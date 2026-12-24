@@ -49,7 +49,7 @@ export function WeaponConfigBar() {
       <div className="flex flex-wrap items-center gap-3">
         {item.attacks.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="mr-1 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               {t('config.attackMode')}
             </span>
             {item.attacks.map((attack) => {
@@ -64,7 +64,7 @@ export function WeaponConfigBar() {
                   className={`rounded-md border px-2 py-1 text-xs font-medium transition ${
                     active
                       ? 'border-energy/60 bg-energy/20 text-energy-bright'
-                      : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
+                      : 'border-border-subtle bg-void text-ink-muted hover:border-border-bright hover:text-ink-secondary'
                   }`}
                 >
                   {attack.name}
@@ -79,9 +79,9 @@ export function WeaponConfigBar() {
 
         {/* Adversary Valence Bonus */}
         {item.isAdversary && (
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/25 bg-amber-500/5 px-2.5 py-1.5">
-            <Flame className="h-3.5 w-3.5 text-amber-400" />
-            <span className="text-[10px] font-semibold tracking-wider text-amber-300 uppercase">
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-accent-amber-strong/25 bg-accent-amber-strong/5 px-2.5 py-1.5">
+            <Flame className="h-3.5 w-3.5 text-accent-amber-strong" />
+            <span className="text-[10px] font-semibold tracking-wider text-accent-amber uppercase">
               {t('config.valence')}
             </span>
             <select
@@ -93,7 +93,7 @@ export function WeaponConfigBar() {
                 })
               }
               aria-label={t('config.element')}
-              className="rounded border border-border-subtle bg-void px-1.5 py-0.5 text-xs text-slate-100 focus:border-orokin focus:outline-none"
+              className="rounded border border-border-subtle bg-void px-1.5 py-0.5 text-xs text-ink focus:border-orokin focus:outline-none"
             >
               {VALENCE_ELEMENTS.map((el) => (
                 <option key={el} value={el}>
@@ -143,7 +143,7 @@ export function WeaponConfigBar() {
                   className={`rounded px-2 py-0.5 text-[11px] font-medium transition ${
                     incarnonChoices.activeForm === form
                       ? 'bg-orokin/25 text-orokin-light'
-                      : 'text-slate-400 hover:text-slate-200'
+                      : 'text-ink-muted hover:text-ink-secondary'
                   }`}
                 >
                   {form === 'normal' ? t('config.normalForm') : t('config.incarnonForm')}
@@ -158,7 +158,7 @@ export function WeaponConfigBar() {
               const selectedIdx = incarnonChoices[tierKey] ?? 0;
               return (
                 <div key={tier.tier} className="space-y-1">
-                  <div className="text-[10px] font-semibold text-slate-400 uppercase">
+                  <div className="text-[10px] font-semibold text-ink-muted uppercase">
                     {t('config.tier', { tier: tier.tier })}
                   </div>
                   <select
@@ -166,7 +166,7 @@ export function WeaponConfigBar() {
                     onChange={(e) =>
                       setIncarnonChoices({ [tierKey]: Number(e.target.value) })
                     }
-                    className="w-full rounded-md border border-border-subtle bg-void px-2 py-1 text-xs text-slate-100 focus:border-energy focus:outline-none"
+                    className="w-full rounded-md border border-border-subtle bg-void px-2 py-1 text-xs text-ink focus:border-energy focus:outline-none"
                   >
                     {tier.perks.map((perk, idx) => (
                       <option key={perk.id} value={idx}>
@@ -183,14 +183,14 @@ export function WeaponConfigBar() {
 
       {/* Row 3: Conditionals */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle pt-2.5 text-xs">
-        <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+        <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
           <SlidersHorizontal className="h-3.5 w-3.5 text-energy" />
           <span>{t('config.conditionals')}</span>
         </div>
 
         {/* Active Statuses */}
         <label className="flex items-center gap-2">
-          <span className="text-slate-400">{t('config.activeStatuses')}</span>
+          <span className="text-ink-muted">{t('config.activeStatuses')}</span>
           <input
             type="number"
             min={0}
@@ -201,7 +201,7 @@ export function WeaponConfigBar() {
                 activeStatusCount: Math.max(0, Math.min(20, Number(e.target.value) || 0)),
               })
             }
-            className="h-7 w-14 rounded-md border border-border-subtle bg-void px-2 text-center font-mono tabular-nums text-slate-100 focus:border-energy focus:outline-none"
+            className="h-7 w-14 rounded-md border border-border-subtle bg-void px-2 text-center font-mono tabular-nums text-ink focus:border-energy focus:outline-none"
           />
         </label>
 
@@ -209,7 +209,7 @@ export function WeaponConfigBar() {
         {isMelee && (
           <>
             <label className="flex items-center gap-2">
-              <span className="text-slate-400">{t('config.comboMult')}</span>
+              <span className="text-ink-muted">{t('config.comboMult')}</span>
               <input
                 type="number"
                 min={1}
@@ -221,12 +221,12 @@ export function WeaponConfigBar() {
                     meleeComboMultiplier: Math.max(1, Math.min(12, Number(e.target.value) || 1)),
                   })
                 }
-                className="h-7 w-14 rounded-md border border-border-subtle bg-void px-2 text-center font-mono tabular-nums text-slate-100 focus:border-energy focus:outline-none"
+                className="h-7 w-14 rounded-md border border-border-subtle bg-void px-2 text-center font-mono tabular-nums text-ink focus:border-energy focus:outline-none"
               />
             </label>
 
             <label
-              className="flex items-center gap-1.5 text-slate-300"
+              className="flex items-center gap-1.5 text-ink-secondary"
               title="Applies when a Heavy Attack or Heavy Slam attack mode is selected"
             >
               <Switch.Root
@@ -236,14 +236,14 @@ export function WeaponConfigBar() {
                 }
                 className="relative h-4 w-7 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-orokin data-[state=checked]:bg-orokin/30"
               >
-                <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-slate-400 transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-orokin-light" />
+                <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-ink-subtle transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-orokin-light" />
               </Switch.Root>
               <span>{t('config.tennokai')}</span>
             </label>
 
             {followThrough !== undefined && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-void px-2 py-1 font-mono text-[11px] text-slate-300">
-                <span className="text-slate-500">{t('config.followThrough')}:</span>
+              <span className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-void px-2 py-1 font-mono text-[11px] text-ink-secondary">
+                <span className="text-ink-subtle">{t('config.followThrough')}:</span>
                 <strong className="text-energy-bright">
                   {Math.round(followThrough * 100)}%
                 </strong>
@@ -254,7 +254,7 @@ export function WeaponConfigBar() {
 
         {/* Headshot Rate */}
         <label className="flex items-center gap-2">
-          <span className="text-slate-400">{t('config.headshotRate')}</span>
+          <span className="text-ink-muted">{t('config.headshotRate')}</span>
           <input
             type="number"
             min={0}
@@ -266,13 +266,13 @@ export function WeaponConfigBar() {
                 headshotRate: Math.max(0, Math.min(100, Number(e.target.value) || 0)) / 100,
               })
             }
-            className="h-7 w-14 rounded-md border border-border-subtle bg-void px-2 text-center font-mono tabular-nums text-slate-100 focus:border-energy focus:outline-none"
+            className="h-7 w-14 rounded-md border border-border-subtle bg-void px-2 text-center font-mono tabular-nums text-ink focus:border-energy focus:outline-none"
           />
         </label>
 
         {/* Toggles */}
         <div className="flex items-center gap-3">
-          <label className="flex items-center gap-1.5 text-slate-300">
+          <label className="flex items-center gap-1.5 text-ink-secondary">
             <Switch.Root
               checked={cond.includeConditionalMods}
               onCheckedChange={(checked) =>
@@ -280,12 +280,12 @@ export function WeaponConfigBar() {
               }
               className="relative h-4 w-7 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-energy data-[state=checked]:bg-energy/30"
             >
-              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-slate-400 transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-energy-bright" />
+              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-ink-subtle transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-energy-bright" />
             </Switch.Root>
             <span>{t('config.conditionalMods')}</span>
           </label>
 
-          <label className="flex items-center gap-1.5 text-slate-300">
+          <label className="flex items-center gap-1.5 text-ink-secondary">
             <Switch.Root
               checked={cond.activeArcaneStacks}
               onCheckedChange={(checked) =>
@@ -293,7 +293,7 @@ export function WeaponConfigBar() {
               }
               className="relative h-4 w-7 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-orokin data-[state=checked]:bg-orokin/30"
             >
-              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-slate-400 transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-orokin-light" />
+              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-ink-subtle transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-orokin-light" />
             </Switch.Root>
             <span>{t('config.arcaneStacks')}</span>
           </label>

@@ -151,7 +151,7 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs" />
+        <Dialog.Overlay className="fixed inset-0 z-50 dialog-overlay backdrop-blur-xs" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[95vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-orokin/40 bg-surface p-4 shadow-2xl">
           <div className="mb-3 flex items-center justify-between">
             <div>
@@ -159,11 +159,11 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
                 <ImageIcon className="h-4 w-4" />
                 <span>{t('exportCard.title')}</span>
               </Dialog.Title>
-              <Dialog.Description className="text-xs text-slate-400">
+              <Dialog.Description className="text-xs text-ink-muted">
                 {t('exportCard.subtitle')}
               </Dialog.Description>
             </div>
-            <Dialog.Close className="rounded-md p-1 text-slate-400 hover:bg-surface-hover hover:text-slate-100">
+            <Dialog.Close className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink">
               <X className="h-4 w-4" />
             </Dialog.Close>
           </div>
@@ -194,8 +194,8 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
           )}
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-300 select-none">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-ink-secondary select-none">
                 <input
                   type="checkbox"
                   checked={includePrice}
@@ -218,7 +218,7 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
               )}
             </div>
             <div className="flex items-center gap-2">
-              <Dialog.Close className="rounded-lg border border-border-subtle bg-surface-elevated px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-border-bright hover:text-slate-100">
+              <Dialog.Close className="rounded-lg border border-border-subtle bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-bright hover:text-ink">
                 {t('modular.cancel')}
               </Dialog.Close>
               <button

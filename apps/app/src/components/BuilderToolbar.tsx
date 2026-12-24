@@ -61,7 +61,7 @@ export function BuilderToolbar() {
             className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition ${
               activeBuild.hasReactorOrCatalyst
                 ? 'border-orokin/50 bg-orokin/15 text-orokin-light'
-                : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright'
+                : 'border-border-subtle bg-void text-ink-muted hover:border-border-bright'
             }`}
           >
             <Zap className="h-3.5 w-3.5" />
@@ -73,7 +73,7 @@ export function BuilderToolbar() {
 
           {/* Item Rank Slider */}
           <div className="flex items-center gap-2 rounded-lg border border-border-subtle bg-void px-2.5 py-1.5">
-            <span className="text-[11px] font-medium text-slate-400">{t('toolbar.rank')}</span>
+            <span className="text-[11px] font-medium text-ink-muted">{t('toolbar.rank')}</span>
             <Slider.Root
               className="relative flex h-4 w-20 touch-none items-center select-none sm:w-24"
               value={[Math.min(activeBuild.itemRank, maxRank)]}
@@ -93,7 +93,7 @@ export function BuilderToolbar() {
                 className="block h-3.5 w-3.5 rounded-full border border-energy-bright bg-void shadow-sm focus:outline-none focus:ring-2 focus:ring-energy/50"
               />
             </Slider.Root>
-            <span className="w-9 text-right font-mono text-xs font-semibold tabular-nums text-slate-100">
+            <span className="w-9 text-right font-mono text-xs font-semibold tabular-nums text-ink">
               {activeBuild.itemRank}/{maxRank}
             </span>
           </div>
@@ -106,7 +106,7 @@ export function BuilderToolbar() {
             className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition ${
               polarityEditMode
                 ? 'border-energy bg-energy/20 text-energy-bright energy-glow'
-                : 'border-border-subtle bg-void text-slate-300 hover:border-border-bright hover:text-slate-100'
+                : 'border-border-subtle bg-void text-ink-secondary hover:border-border-bright hover:text-ink'
             }`}
           >
             <Wrench className="h-3.5 w-3.5" />
@@ -132,10 +132,10 @@ export function BuilderToolbar() {
         </div>
 
         {/* Right: Capacity Bar */}
-        <div className="flex min-w-[200px] flex-1 items-center justify-end gap-3 sm:max-w-[280px]">
+        <div className="flex min-w-[180px] flex-1 items-center justify-end gap-3 sm:max-w-[260px]">
           <div className="flex-1">
             <div className="mb-1 flex items-center justify-between text-[11px]">
-              <span className="font-medium text-slate-400">{t('toolbar.capacity')}</span>
+              <span className="font-medium text-ink-muted">{t('toolbar.capacity')}</span>
               <div className="flex items-center gap-1.5">
                 {capacity.formaRequiredEstimate > 0 && (
                   <span className="inline-flex items-center gap-0.5 rounded bg-orokin/15 px-1.5 py-0.5 font-mono text-[10px] text-orokin-light">
@@ -204,10 +204,10 @@ export function BuilderToolbar() {
               <span className="text-xs font-semibold text-orokin-light">
                 {t('toolbar.formaOptimizerTitle')}:
               </span>
-              <span className="rounded bg-void px-2 py-0.5 font-mono text-xs font-bold text-slate-100">
+              <span className="rounded bg-void px-2 py-0.5 font-mono text-xs font-bold text-ink">
                 {formaResult.formaCount} Forma
               </span>
-              <span className="font-mono text-[11px] text-slate-300">
+              <span className="font-mono text-[11px] text-ink-secondary">
                 {formaResult.capacityBefore} →{' '}
                 <strong className={formaResult.feasible ? 'text-match' : 'text-warn'}>
                   {formaResult.capacityAfter}
@@ -230,7 +230,7 @@ export function BuilderToolbar() {
                 type="button"
                 onClick={clearFormaResult}
                 aria-label="Dismiss"
-                className="rounded p-1 text-slate-400 hover:bg-void hover:text-slate-200"
+                className="rounded p-1 text-ink-muted hover:bg-void hover:text-ink-secondary"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -238,7 +238,7 @@ export function BuilderToolbar() {
           </div>
 
           {formaResult.assignments.length === 0 ? (
-            <p className="mt-1.5 text-[11px] text-slate-300">
+            <p className="mt-1.5 text-[11px] text-ink-secondary">
               {t('toolbar.noChangesNeeded')}
             </p>
           ) : (
@@ -246,16 +246,16 @@ export function BuilderToolbar() {
               {formaResult.assignments.map((a) => (
                 <div
                   key={a.slotIndex}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-void px-2 py-1 font-mono text-[10px] text-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-void px-2 py-1 font-mono text-[10px] text-ink-secondary"
                 >
-                  <span className="text-slate-400">
+                  <span className="text-ink-muted">
                     {a.slotIndex === 8 ? t('grid.exilus') : `S${a.slotIndex + 1}`}
                   </span>
                   <PolarityIcon
                     polarity={a.fromPolarity}
                     className={`h-3 w-3 ${getPolarityColorClass(a.fromPolarity)}`}
                   />
-                  <ArrowRight className="h-2.5 w-2.5 text-slate-500" />
+                  <ArrowRight className="h-2.5 w-2.5 text-ink-subtle" />
                   <PolarityIcon
                     polarity={a.toPolarity}
                     className={`h-3 w-3 ${getPolarityColorClass(a.toPolarity)}`}

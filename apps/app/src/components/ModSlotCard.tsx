@@ -75,7 +75,7 @@ function PricePill({ badge }: { badge: SlotPriceBadge }) {
         <Tooltip.Trigger asChild>
           <span
             onClick={(e) => e.stopPropagation()}
-            className="shrink-0 rounded border border-border-subtle bg-void/80 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none text-slate-500"
+            className="shrink-0 rounded border border-border-subtle bg-void/80 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none text-ink-subtle"
           >
             {t('price.untradeableShort')}
           </span>
@@ -84,7 +84,7 @@ function PricePill({ badge }: { badge: SlotPriceBadge }) {
           <Tooltip.Content
             side="top"
             sideOffset={4}
-            className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+            className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-ink-secondary shadow-xl"
           >
             {t('price.untradeable')}
             <Tooltip.Arrow className="fill-border-bright" />
@@ -102,10 +102,10 @@ function PricePill({ badge }: { badge: SlotPriceBadge }) {
           <Tooltip.Trigger asChild>
             <span
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex shrink-0 items-center gap-0.5 rounded border border-amber-400/35 bg-amber-500/10 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none tabular-nums text-amber-200"
+              className="inline-flex shrink-0 items-center gap-0.5 rounded border border-accent-amber-strong/35 bg-accent-amber-strong/10 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none tabular-nums text-accent-amber"
             >
               <span>~{label}</span>
-              <span className="text-[8px] text-amber-300/80">
+              <span className="text-[8px] text-accent-amber">
                 {t('price.fallbackShort', { rank: badge.usedRank })}
               </span>
             </span>
@@ -114,7 +114,7 @@ function PricePill({ badge }: { badge: SlotPriceBadge }) {
             <Tooltip.Content
               side="top"
               sideOffset={4}
-              className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+              className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-ink-secondary shadow-xl"
             >
               {t('price.fallbackRankTooltip', { rank: badge.usedRank })}
               <Tooltip.Arrow className="fill-border-bright" />
@@ -139,7 +139,7 @@ function PricePill({ badge }: { badge: SlotPriceBadge }) {
       <Tooltip.Trigger asChild>
         <span
           onClick={(e) => e.stopPropagation()}
-          className="shrink-0 rounded border border-border-subtle bg-void/70 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none text-slate-500"
+          className="shrink-0 rounded border border-border-subtle bg-void/70 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none text-ink-subtle"
         >
           —
         </span>
@@ -148,7 +148,7 @@ function PricePill({ badge }: { badge: SlotPriceBadge }) {
         <Tooltip.Content
           side="top"
           sideOffset={4}
-          className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+          className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-ink-secondary shadow-xl"
         >
           {t('price.noData')}
           <Tooltip.Arrow className="fill-border-bright" />
@@ -220,7 +220,7 @@ export function ModSlotCard({
         ? 'text-mismatch bg-mismatch/15 border-mismatch/30'
         : matchKind === 'omni'
           ? 'text-orokin-light bg-orokin/15 border-orokin/40'
-          : 'text-slate-200 bg-void border-border-subtle';
+          : 'text-ink-secondary bg-void border-border-subtle';
 
   const borderClass = isOver
     ? 'border-energy ring-2 ring-energy/40'
@@ -232,7 +232,7 @@ export function ModSlotCard({
           ? 'border-rarity-riven/80'
           : mod
             ? RARITY_BORDER_MAP[mod.rarity]
-            : 'border-dashed border-border-bright/80 hover:border-slate-400/70';
+            : 'border-dashed border-border-bright/80 hover:border-ink-subtle';
 
   return (
     <div
@@ -261,11 +261,11 @@ export function ModSlotCard({
         <div className="flex items-center justify-between gap-1">
           <div className="flex min-w-0 items-center gap-1">
             {orderNumber !== undefined && (
-              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-void font-mono text-[10px] font-bold text-slate-400">
+              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-void font-mono text-[10px] font-bold text-ink-muted">
                 {orderNumber}
               </span>
             )}
-            <span className="truncate text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="truncate text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               {label}
             </span>
           </div>
@@ -310,12 +310,12 @@ export function ModSlotCard({
                 {...listeners}
                 className="flex min-w-0 flex-1 cursor-grab items-start gap-1 active:cursor-grabbing"
               >
-                <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-purple-400/70" />
+                <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-accent-riven-strong" />
                 <div className="min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <div className="flex min-w-0 items-center gap-1">
-                      <Sparkles className="h-2.5 w-2.5 shrink-0 text-purple-300" />
-                      <span className="truncate text-xs font-semibold leading-tight text-purple-200">
+                      <Sparkles className="h-2.5 w-2.5 shrink-0 text-accent-riven" />
+                      <span className="truncate text-xs font-semibold leading-tight text-accent-riven">
                         {riven.name}
                       </span>
                     </div>
@@ -330,23 +330,23 @@ export function ModSlotCard({
                       }
                     />
                   </div>
-                  <div className="mt-0.5 flex flex-wrap gap-x-1.5 font-mono text-[9px] text-slate-300">
+                  <div className="mt-0.5 flex flex-wrap gap-x-1.5 font-mono text-[9px] text-ink-secondary">
                     {riven.stats.map((st, idx) => (
                       <span
                         key={`${st.stat}-${idx}`}
                         className={`inline-flex items-center gap-0.5 ${
                           st.isSpliced
-                            ? 'text-amber-200'
+                            ? 'text-accent-amber'
                             : st.isNegative
                               ? 'text-mismatch'
-                              : 'text-purple-200/90'
+                              : 'text-accent-riven'
                         }`}
                       >
                         {(st.locked || st.isSpliced) && (
                           <Lock className="h-2 w-2 shrink-0 opacity-80" aria-hidden="true" />
                         )}
                         {st.isSpliced && (
-                          <Sparkles className="h-2 w-2 shrink-0 text-amber-300" aria-hidden="true" />
+                          <Sparkles className="h-2 w-2 shrink-0 text-accent-amber" aria-hidden="true" />
                         )}
                         {st.value > 0 ? '+' : ''}
                         {Math.abs(st.value) < 5
@@ -366,7 +366,7 @@ export function ModSlotCard({
                   onRemove();
                 }}
                 aria-label={t('grid.clear')}
-                className="rounded p-0.5 text-slate-500 transition hover:bg-mismatch/20 hover:text-mismatch"
+                className="rounded p-0.5 text-ink-subtle transition hover:bg-mismatch/20 hover:text-mismatch"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -379,7 +379,7 @@ export function ModSlotCard({
                   e.stopPropagation();
                   onCompareRiven();
                 }}
-                className="inline-flex h-6 w-full items-center justify-center gap-1 rounded border border-purple-400/45 bg-purple-500/15 px-1.5 text-[10px] font-semibold text-purple-200 transition hover:bg-purple-500/25"
+                className="inline-flex h-6 w-full items-center justify-center gap-1 rounded border border-accent-riven-strong/45 bg-accent-riven-strong/15 px-1.5 text-[10px] font-semibold text-accent-riven transition hover:bg-accent-riven-strong/25"
               >
                 <BarChart3 className="h-3 w-3" />
                 <span>{t('riven.compareVsNormal')}</span>
@@ -397,13 +397,13 @@ export function ModSlotCard({
                       {...listeners}
                       className="flex min-w-0 flex-1 cursor-grab items-start gap-1 active:cursor-grabbing"
                     >
-                      <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-slate-500" />
+                      <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-ink-subtle" />
                       <div className="min-w-0">
-                        <div className="line-clamp-2 text-xs font-semibold leading-tight text-slate-100">
+                        <div className="line-clamp-2 text-xs font-semibold leading-tight text-ink">
                           {getLocalizedName(mod, localeStrings)}
                         </div>
                         <div className="mt-0.5 flex items-center justify-between gap-1">
-                          <div className="flex min-w-0 items-center gap-1 text-[9px] font-medium tracking-wider text-slate-400 uppercase">
+                          <div className="flex min-w-0 items-center gap-1 text-[9px] font-medium tracking-wider text-ink-muted uppercase">
                             <PolarityIcon
                               polarity={mod.polarity}
                               className={`h-2.5 w-2.5 shrink-0 ${getPolarityColorClass(mod.polarity)}`}
@@ -435,7 +435,7 @@ export function ModSlotCard({
                         onRemove();
                       }}
                       aria-label={t('grid.clear')}
-                      className="rounded p-0.5 text-slate-500 transition hover:bg-mismatch/20 hover:text-mismatch"
+                      className="rounded p-0.5 text-ink-subtle transition hover:bg-mismatch/20 hover:text-mismatch"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -445,7 +445,7 @@ export function ModSlotCard({
                     <ModDescription
                       text={mod.rawDescription}
                       clamped
-                      className="mt-0.5 text-[10px] leading-snug text-slate-300/85"
+                      className="mt-0.5 text-[10px] leading-snug text-ink-secondary"
                     />
                   )}
                 </div>
@@ -456,14 +456,14 @@ export function ModSlotCard({
                     side="top"
                     sideOffset={6}
                     collisionPadding={8}
-                    className="z-50 max-w-xs rounded-lg border border-border-bright bg-surface-elevated p-2.5 text-xs text-slate-200 shadow-2xl"
+                    className="z-50 max-w-xs rounded-lg border border-border-bright bg-surface-elevated p-2.5 text-xs text-ink-secondary shadow-2xl"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-semibold leading-tight text-slate-100">
+                        <div className="font-semibold leading-tight text-ink">
                           {getLocalizedName(mod, localeStrings)}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium tracking-wider text-slate-400 uppercase">
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium tracking-wider text-ink-muted uppercase">
                           <span className="inline-flex items-center gap-1">
                             <PolarityIcon
                               polarity={mod.polarity}
@@ -471,7 +471,7 @@ export function ModSlotCard({
                             />
                             <span>{t(`polarity.${mod.polarity}`)}</span>
                           </span>
-                          <span className="text-slate-600">·</span>
+                          <span className="text-ink-faint">·</span>
                           <span>{mod.rarity}</span>
                         </div>
                       </div>
@@ -488,7 +488,7 @@ export function ModSlotCard({
                     <div className="mt-1.5 border-t border-border-subtle pt-1.5">
                       <ModDescription
                         text={mod.rawDescription}
-                        className="text-[11px] leading-relaxed text-slate-200"
+                        className="text-[11px] leading-relaxed text-ink-secondary"
                       />
                     </div>
                     <Tooltip.Arrow className="fill-border-bright" />
@@ -543,7 +543,7 @@ export function ModSlotCard({
                   includeConditionalMods ? '' : 'opacity-45'
                 }`}
               >
-                <span className="truncate pl-0.5 text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+                <span className="truncate pl-0.5 text-[9px] font-semibold tracking-wider text-ink-muted uppercase">
                   {t('grid.stacksShort')}
                 </span>
                 <div className="flex items-center gap-0.5">
@@ -555,7 +555,7 @@ export function ModSlotCard({
                       onActiveStacksChange(Math.max(0, activeStacks - 1));
                     }}
                     aria-label={t('grid.decreaseStacks')}
-                    className="flex h-4 w-4 items-center justify-center rounded border border-border-subtle bg-surface text-slate-300 transition hover:border-energy/60 hover:text-energy-bright disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-4 w-4 items-center justify-center rounded border border-border-subtle bg-surface text-ink-secondary transition hover:border-energy/60 hover:text-energy-bright disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Minus className="h-2.5 w-2.5" />
                   </button>
@@ -573,7 +573,7 @@ export function ModSlotCard({
                       onActiveStacksChange(Math.min(maxStacks, activeStacks + 1));
                     }}
                     aria-label={t('grid.increaseStacks')}
-                    className="flex h-4 w-4 items-center justify-center rounded border border-border-subtle bg-surface text-slate-300 transition hover:border-energy/60 hover:text-energy-bright disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-4 w-4 items-center justify-center rounded border border-border-subtle bg-surface text-ink-secondary transition hover:border-energy/60 hover:text-energy-bright disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Plus className="h-2.5 w-2.5" />
                   </button>
@@ -582,7 +582,7 @@ export function ModSlotCard({
             )}
           </div>
         ) : (
-          <div className="flex flex-1 items-center justify-center py-2 text-center text-[11px] text-slate-500">
+          <div className="flex flex-1 items-center justify-center py-2 text-center text-[11px] text-ink-subtle">
             {polarityEditMode ? t(`polarity.${slotPolarity}`) : t('grid.emptySlot')}
           </div>
         )}

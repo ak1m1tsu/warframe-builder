@@ -228,7 +228,7 @@ export function LoadoutExportModal({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs" />
+        <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 backdrop-blur-xs" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[96vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-orokin/40 bg-surface p-4 shadow-2xl">
           <div className="mb-3 flex items-center justify-between">
             <div>
@@ -236,11 +236,11 @@ export function LoadoutExportModal({
                 <ImageIcon className="h-4 w-4" />
                 <span>Export Loadout PNG</span>
               </Dialog.Title>
-              <Dialog.Description className="text-xs text-slate-400">
+              <Dialog.Description className="text-xs text-ink-muted">
                 Render an Orokin-styled full loadout sheet with all equipped builds and active buff flow.
               </Dialog.Description>
             </div>
-            <Dialog.Close className="rounded-md p-1 text-slate-400 hover:bg-surface-hover hover:text-slate-100">
+            <Dialog.Close className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink">
               <X className="h-4 w-4" />
             </Dialog.Close>
           </div>
@@ -248,16 +248,16 @@ export function LoadoutExportModal({
           <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-border-subtle bg-void/70 p-3">
             {entries.length === 0 ? (
               <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-border-bright/60 bg-[#090b10] p-8 text-center">
-                <Layers className="mb-2 h-8 w-8 text-slate-600" />
-                <p className="text-sm font-semibold text-slate-300">No builds equipped in this loadout</p>
-                <p className="mt-1 text-xs text-slate-500">
+                <Layers className="mb-2 h-8 w-8 text-ink-faint" />
+                <p className="text-sm font-semibold text-ink-secondary">No builds equipped in this loadout</p>
+                <p className="mt-1 text-xs text-ink-subtle">
                   Assign a Warframe or weapon build first to export a full loadout PNG.
                 </p>
               </div>
             ) : (
               <div
                 ref={sheetRef}
-                className="mx-auto w-full min-w-[640px] max-w-[820px] space-y-4 rounded-xl border border-orokin/50 bg-[#07090e] p-5 text-slate-100 shadow-2xl"
+                className="export-card-dark dark mx-auto w-full min-w-[640px] max-w-[820px] space-y-4 rounded-xl border border-orokin/50 bg-[#07090e] p-5 text-slate-100 shadow-2xl"
               >
                 {/* Loadout Sheet Header */}
                 <div className="rounded-xl border border-orokin/45 bg-[#0b0e16] p-4">
@@ -391,8 +391,8 @@ export function LoadoutExportModal({
           )}
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-300 select-none">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-ink-secondary select-none">
                 <input
                   type="checkbox"
                   checked={includePrice}
@@ -415,7 +415,7 @@ export function LoadoutExportModal({
               )}
             </div>
             <div className="flex items-center gap-2">
-              <Dialog.Close className="rounded-lg border border-border-subtle bg-surface-elevated px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-border-bright hover:text-slate-100">
+              <Dialog.Close className="rounded-lg border border-border-subtle bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-bright hover:text-ink">
                 {t('modular.cancel')}
               </Dialog.Close>
               <button

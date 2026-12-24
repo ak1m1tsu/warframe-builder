@@ -133,7 +133,7 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
+        <Dialog.Overlay className="fixed inset-0 z-50 dialog-overlay backdrop-blur-xs" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex w-[92vw] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col gap-3 rounded-xl border border-border-bright bg-surface p-4 shadow-2xl">
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -141,11 +141,11 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
                 <HardDrive className="h-4 w-4" />
                 <span>{t('offline.title')}</span>
               </Dialog.Title>
-              <Dialog.Description className="text-xs text-slate-400">
+              <Dialog.Description className="text-xs text-ink-muted">
                 {t('offline.subtitle')}
               </Dialog.Description>
             </div>
-            <Dialog.Close className="rounded-md p-1 text-slate-400 hover:bg-surface-hover hover:text-slate-100">
+            <Dialog.Close className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink">
               <X className="h-4 w-4" />
             </Dialog.Close>
           </div>
@@ -153,7 +153,7 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
           {/* Status & Bundle Version */}
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="rounded-lg border border-border-subtle bg-void/70 p-2.5">
-              <div className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+              <div className="text-[10px] font-semibold tracking-wider text-ink-subtle uppercase">
                 {t('offline.status')}
               </div>
               <div className="mt-1 flex items-center gap-1.5 font-semibold">
@@ -164,18 +164,18 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
                   </>
                 ) : (
                   <>
-                    <WifiOff className="h-3.5 w-3.5 text-amber-300" />
-                    <span className="text-amber-300">{t('offline.offline')}</span>
+                    <WifiOff className="h-3.5 w-3.5 text-accent-amber" />
+                    <span className="text-accent-amber">{t('offline.offline')}</span>
                   </>
                 )}
               </div>
             </div>
 
             <div className="rounded-lg border border-border-subtle bg-void/70 p-2.5">
-              <div className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+              <div className="text-[10px] font-semibold tracking-wider text-ink-subtle uppercase">
                 {t('offline.bundleVersion')}
               </div>
-              <div className="mt-1 truncate font-mono font-semibold text-slate-100">
+              <div className="mt-1 truncate font-mono font-semibold text-ink">
                 {catalog?.manifest.version ?? '—'}
               </div>
             </div>
@@ -184,7 +184,7 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
           {/* Cache Stats */}
           <div className="rounded-lg border border-border-subtle bg-surface-elevated p-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-400">{t('offline.cachedAssets')}</span>
+              <span className="text-ink-muted">{t('offline.cachedAssets')}</span>
               <span className="font-mono font-semibold tabular-nums text-energy-bright">
                 {loadingStats ? (
                   <Loader2 className="inline h-3.5 w-3.5 animate-spin" />
@@ -193,7 +193,7 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
                 )}
               </span>
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+            <div className="mt-1.5 flex items-center justify-between text-[11px] text-ink-subtle">
               <span>{t('offline.availableUrls')}</span>
               <span className="font-mono tabular-nums">{assetUrls.length}</span>
             </div>
@@ -204,7 +204,7 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
             <div className="space-y-1.5 rounded-lg border border-energy/35 bg-void/60 p-2.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-energy-bright">{t('offline.downloading')}</span>
-                <span className="font-mono tabular-nums text-slate-300">
+                <span className="font-mono tabular-nums text-ink-secondary">
                   {progress.done} / {progress.total} ({pct}%)
                 </span>
               </div>
@@ -218,7 +218,7 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
           )}
 
           {lastResult && !isPrefetching && (
-            <div className="rounded-lg border border-match/35 bg-match/10 px-3 py-2 font-mono text-[11px] text-slate-200">
+            <div className="rounded-lg border border-match/35 bg-match/10 px-3 py-2 font-mono text-[11px] text-ink-secondary">
               {t('offline.summary', {
                 downloaded: lastResult.downloaded,
                 skipped: lastResult.skipped,
@@ -233,7 +233,7 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
               type="button"
               onClick={() => void handleClear()}
               disabled={isPrefetching || stats.fileCount === 0}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-void px-3 text-xs font-medium text-slate-300 transition hover:border-mismatch/50 hover:text-mismatch disabled:opacity-40"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-void px-3 text-xs font-medium text-ink-secondary transition hover:border-mismatch/50 hover:text-mismatch disabled:opacity-40"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>{t('offline.clearCache')}</span>

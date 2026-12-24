@@ -95,12 +95,12 @@ export function getPolarityColorClass(polarity: Polarity): string {
     case 'omni':
       return 'text-orokin-light';
     case 'umbra':
-      return 'text-purple-300';
+      return 'text-accent-riven';
     case 'aura':
       return 'text-energy-bright';
     case 'none':
-      return 'text-slate-500';
+      return 'text-ink-subtle';
     default:
-      return 'text-slate-200';
+      return 'text-ink-secondary';
   }
 }

@@ -49,14 +49,14 @@ interface BuffFieldDef {
 const BUFF_FIELDS: BuffFieldDef[] = [
   { key: 'roarPercent', labelKey: 'buffs.roar', accent: 'text-orokin-light', placeholder: 'e.g. 30', step: 5 },
   { key: 'nourishViralPercent', labelKey: 'buffs.nourishViral', accent: 'text-dmg-viral', placeholder: 'e.g. 45', step: 5 },
-  { key: 'eclipsePercent', labelKey: 'buffs.eclipse', accent: 'text-amber-300', placeholder: 'e.g. 150', step: 10 },
-  { key: 'baseDamagePercent', labelKey: 'buffs.baseDamage', accent: 'text-slate-100', placeholder: 'e.g. 165', step: 10 },
-  { key: 'fireRatePercent', labelKey: 'buffs.fireRate', accent: 'text-sky-300', placeholder: 'e.g. 60', step: 5 },
-  { key: 'reloadSpeedPercent', labelKey: 'buffs.reloadSpeed', accent: 'text-cyan-300', placeholder: 'e.g. 30', step: 5 },
+  { key: 'eclipsePercent', labelKey: 'buffs.eclipse', accent: 'text-accent-amber', placeholder: 'e.g. 150', step: 10 },
+  { key: 'baseDamagePercent', labelKey: 'buffs.baseDamage', accent: 'text-ink', placeholder: 'e.g. 165', step: 10 },
+  { key: 'fireRatePercent', labelKey: 'buffs.fireRate', accent: 'text-accent-sky', placeholder: 'e.g. 60', step: 5 },
+  { key: 'reloadSpeedPercent', labelKey: 'buffs.reloadSpeed', accent: 'text-accent-sky', placeholder: 'e.g. 30', step: 5 },
   { key: 'multishotPercent', labelKey: 'buffs.multishot', accent: 'text-match', placeholder: 'e.g. 60', step: 5 },
   { key: 'flatCritChance', labelKey: 'buffs.flatCrit', accent: 'text-energy-bright', placeholder: 'e.g. 45', step: 5 },
-  { key: 'additiveCritChance', labelKey: 'buffs.additiveCrit', accent: 'text-sky-200', placeholder: 'e.g. 200', step: 10 },
-  { key: 'critDamageAdditive', labelKey: 'buffs.critDamageAdd', accent: 'text-orange-300', placeholder: 'e.g. 200', step: 10 },
+  { key: 'additiveCritChance', labelKey: 'buffs.additiveCrit', accent: 'text-accent-sky', placeholder: 'e.g. 200', step: 10 },
+  { key: 'critDamageAdditive', labelKey: 'buffs.critDamageAdd', accent: 'text-accent-orange', placeholder: 'e.g. 200', step: 10 },
 ];
 
 const ELEMENT_TEXT_CLASS: Record<
@@ -375,7 +375,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
+        <Dialog.Overlay className="fixed inset-0 z-50 dialog-overlay backdrop-blur-xs" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[88vh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-border-bright bg-surface p-4 shadow-2xl">
           <div className="mb-1 flex shrink-0 items-center justify-between">
             <Dialog.Title className="flex items-center gap-2 text-base font-semibold tracking-wide text-orokin">
@@ -384,12 +384,12 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
             </Dialog.Title>
             <Dialog.Close
               aria-label="Close"
-              className="rounded-md p-1 text-slate-400 hover:bg-surface-hover hover:text-slate-100"
+              className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink"
             >
               <X className="h-4 w-4" />
             </Dialog.Close>
           </div>
-          <Dialog.Description className="mb-3 shrink-0 text-xs text-slate-400">
+          <Dialog.Description className="mb-3 shrink-0 text-xs text-ink-muted">
             {t('buffs.subtitle')}
           </Dialog.Description>
 
@@ -401,8 +401,8 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{t('buffs.presetsTitle')}</span>
                 </div>
-                <label className="flex items-center gap-1.5 text-xs text-slate-300">
-                  <span className="text-[11px] font-medium text-slate-400">
+                <label className="flex items-center gap-1.5 text-xs text-ink-secondary">
+                  <span className="text-[11px] font-medium text-ink-muted">
                     {t('buffs.abilityStrength')}
                   </span>
                   <input
@@ -423,7 +423,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                     }}
                     className="h-7 w-16 rounded-md border border-border-subtle bg-surface px-2 text-center font-mono text-xs tabular-nums text-orokin-light focus:border-orokin focus:outline-none"
                   />
-                  <span className="font-mono text-[11px] text-slate-500">%</span>
+                  <span className="font-mono text-[11px] text-ink-subtle">%</span>
                 </label>
               </div>
 
@@ -433,7 +433,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                   if (defs.length === 0) return null;
                   return (
                     <div key={group} className="space-y-1.5">
-                      <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                      <div className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                         {BUFF_GROUP_LABELS[group]}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -474,7 +474,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                   className={`flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left text-[11px] font-semibold transition ${
                                     isActive
                                       ? 'text-orokin-light'
-                                      : 'text-slate-200 hover:text-orokin-light'
+                                      : 'text-ink-secondary hover:text-orokin-light'
                                   }`}
                                 >
                                   <span>{def.label}</span>
@@ -490,15 +490,15 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                     title={t('buffs.helminthHint')}
                                     className={`rounded border px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase transition ${
                                       isHelminth
-                                        ? 'border-purple-400/60 bg-purple-500/20 text-purple-200'
-                                        : 'border-border-subtle bg-void text-slate-500 hover:border-border-bright hover:text-slate-300'
+                                        ? 'border-accent-riven-strong/60 bg-accent-riven-strong/20 text-accent-riven'
+                                        : 'border-border-subtle bg-void text-ink-subtle hover:border-border-bright hover:text-ink-secondary'
                                     }`}
                                   >
                                     {t('buffs.helminth')}
                                   </button>
                                 )}
                                 {def.scope && def.scope !== 'all' && (
-                                  <span className="rounded bg-void px-1 py-0.5 text-[8.5px] font-semibold text-slate-500 uppercase">
+                                  <span className="rounded bg-void px-1 py-0.5 text-[8.5px] font-semibold text-ink-subtle uppercase">
                                     {def.scope}
                                   </span>
                                 )}
@@ -507,7 +507,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                               {/* Variable sub-controls when active */}
                               {isActive && isThermal && (
                                 <div className="flex items-center gap-1 px-1.5 pb-0.5 text-[10px]">
-                                  <span className="text-slate-400">{t('config.element')}:</span>
+                                  <span className="text-ink-muted">{t('config.element')}:</span>
                                   <select
                                     value={
                                       params.thermalTransferElement ??
@@ -521,7 +521,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                           .value as ThermalTransferElement,
                                       }))
                                     }
-                                    className="rounded border border-border-subtle bg-void px-1.5 py-0.5 text-[10px] text-slate-100 focus:border-orokin focus:outline-none"
+                                    className="rounded border border-border-subtle bg-void px-1.5 py-0.5 text-[10px] text-ink focus:border-orokin focus:outline-none"
                                   >
                                     {(['cold', 'heat', 'blast'] as const).map((el) => (
                                       <option key={el} value={el}>
@@ -532,7 +532,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                 </div>
                               )}
                               {isActive && isFurious && (
-                                <label className="flex items-center gap-1.5 px-1.5 pb-0.5 text-[10px] text-slate-400">
+                                <label className="flex items-center gap-1.5 px-1.5 pb-0.5 text-[10px] text-ink-muted">
                                   <span>{t('buffs.enemiesHit')}:</span>
                                   <input
                                     type="number"
@@ -553,12 +553,12 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                         ),
                                       }))
                                     }
-                                    className="h-5 w-12 rounded border border-border-subtle bg-void px-1 text-center font-mono text-[10px] text-slate-100 focus:border-orokin focus:outline-none"
+                                    className="h-5 w-12 rounded border border-border-subtle bg-void px-1 text-center font-mono text-[10px] text-ink focus:border-orokin focus:outline-none"
                                   />
                                 </label>
                               )}
                               {isActive && isCriticalSurge && (
-                                <label className="flex items-center gap-1.5 px-1.5 pb-0.5 text-[10px] text-slate-400">
+                                <label className="flex items-center gap-1.5 px-1.5 pb-0.5 text-[10px] text-ink-muted">
                                   <span>{t('buffs.metersTraveled')}:</span>
                                   <input
                                     type="number"
@@ -579,7 +579,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                         ),
                                       }))
                                     }
-                                    className="h-5 w-12 rounded border border-border-subtle bg-void px-1 text-center font-mono text-[10px] text-slate-100 focus:border-orokin focus:outline-none"
+                                    className="h-5 w-12 rounded border border-border-subtle bg-void px-1 text-center font-mono text-[10px] text-ink focus:border-orokin focus:outline-none"
                                   />
                                   <span className="font-mono text-[9.5px] text-energy-bright">
                                     m ({formatScaledPercent(scaledVal)} / 250% cap)
@@ -598,7 +598,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
 
             {/* Section 2: Manual Custom Numeric Overrides */}
             <section className="space-y-2.5">
-              <div className="text-[11px] font-bold tracking-wider text-slate-300 uppercase">
+              <div className="text-[11px] font-bold tracking-wider text-ink-secondary uppercase">
                 {t('buffs.customTitle')}
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -629,9 +629,9 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                               },
                             }));
                           }}
-                          className="h-8 w-full rounded-md border border-border-subtle bg-void px-2 font-mono text-xs tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-orokin focus:outline-none"
+                          className="h-8 w-full rounded-md border border-border-subtle bg-void px-2 font-mono text-xs tabular-nums text-ink placeholder:text-ink-faint focus:border-orokin focus:outline-none"
                         />
-                        <span className="font-mono text-[11px] text-slate-500">%</span>
+                        <span className="font-mono text-[11px] text-ink-subtle">%</span>
                       </div>
                     </label>
                   );
@@ -643,7 +643,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                 <button
                   type="button"
                   onClick={() => setShowCustomElements((v) => !v)}
-                  className="flex w-full items-center justify-between text-left text-[11px] font-semibold text-slate-300 hover:text-orokin-light"
+                  className="flex w-full items-center justify-between text-left text-[11px] font-semibold text-ink-secondary hover:text-orokin-light"
                 >
                   <span>{t('buffs.customElementals')}</span>
                   {showCustomElements ? (
@@ -655,7 +655,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                 {showCustomElements && (
                   <div className="mt-2.5 space-y-2.5 border-t border-border-subtle pt-2.5">
                     <div>
-                      <div className="mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                      <div className="mb-1 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                         {BUFF_GROUP_LABELS.combining_elemental}
                       </div>
                       <div className="grid grid-cols-3 gap-2">
@@ -681,9 +681,9 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                     },
                                   }));
                                 }}
-                                className="h-7 w-full rounded border border-border-subtle bg-surface px-1.5 font-mono text-[11px] text-slate-100 focus:border-orokin focus:outline-none"
+                                className="h-7 w-full rounded border border-border-subtle bg-surface px-1.5 font-mono text-[11px] text-ink focus:border-orokin focus:outline-none"
                               />
-                              <span className="font-mono text-slate-500">%</span>
+                              <span className="font-mono text-ink-subtle">%</span>
                             </div>
                           </label>
                         ))}
@@ -691,7 +691,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                     </div>
 
                     <div>
-                      <div className="mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                      <div className="mb-1 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                         {BUFF_GROUP_LABELS.standalone_elemental}
                       </div>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -717,9 +717,9 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                     },
                                   }));
                                 }}
-                                className="h-7 w-full rounded border border-border-subtle bg-surface px-1.5 font-mono text-[11px] text-slate-100 focus:border-orokin focus:outline-none"
+                                className="h-7 w-full rounded border border-border-subtle bg-surface px-1.5 font-mono text-[11px] text-ink focus:border-orokin focus:outline-none"
                               />
-                              <span className="font-mono text-slate-500">%</span>
+                              <span className="font-mono text-ink-subtle">%</span>
                             </div>
                           </label>
                         ))}
@@ -735,13 +735,13 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-void px-3 text-xs font-medium text-slate-300 transition hover:border-mismatch/50 hover:text-mismatch"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-void px-3 text-xs font-medium text-ink-secondary transition hover:border-mismatch/50 hover:text-mismatch"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{t('buffs.reset')}</span>
             </button>
             <div className="flex items-center gap-2">
-              <Dialog.Close className="h-8 rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-medium text-slate-300 hover:bg-surface-hover">
+              <Dialog.Close className="h-8 rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-medium text-ink-secondary hover:bg-surface-hover">
                 Cancel
               </Dialog.Close>
               <button

@@ -125,7 +125,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
+        <Dialog.Overlay className="fixed inset-0 z-50 dialog-overlay backdrop-blur-xs" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[88vh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-orokin/40 bg-surface p-4 shadow-2xl">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
@@ -133,17 +133,17 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                 <Hammer className="h-4 w-4" />
                 <span>{t('modular.title')}</span>
               </Dialog.Title>
-              <Dialog.Description className="text-xs text-slate-400">
+              <Dialog.Description className="text-xs text-ink-muted">
                 {t('modular.subtitle')}
               </Dialog.Description>
             </div>
-            <Dialog.Close className="rounded-md p-1 text-slate-400 hover:bg-surface-hover hover:text-slate-100">
+            <Dialog.Close className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink">
               <X className="h-4 w-4" />
             </Dialog.Close>
           </div>
 
           {!modularCatalog ? (
-            <div className="rounded-lg border border-dashed border-border-subtle bg-void/50 py-10 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-dashed border-border-subtle bg-void/50 py-10 text-center text-sm text-ink-subtle">
               {t('modular.unavailable')}
             </div>
           ) : (
@@ -156,27 +156,27 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                 <Tabs.List className="grid w-full max-w-[260px] grid-cols-2 gap-1 rounded-lg border border-border-subtle bg-void p-1">
                   <Tabs.Trigger
                     value="kitgun"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-slate-400 transition data-[state=active]:bg-surface-elevated data-[state=active]:text-orokin"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-ink-muted transition data-[state=active]:bg-surface-elevated data-[state=active]:text-orokin"
                   >
                     <Target className="h-3.5 w-3.5" />
                     <span>{t('modular.kitgun')}</span>
                   </Tabs.Trigger>
                   <Tabs.Trigger
                     value="zaw"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-slate-400 transition data-[state=active]:bg-surface-elevated data-[state=active]:text-orokin"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-ink-muted transition data-[state=active]:bg-surface-elevated data-[state=active]:text-orokin"
                   >
                     <Swords className="h-3.5 w-3.5" />
                     <span>{t('modular.zaw')}</span>
                   </Tabs.Trigger>
                 </Tabs.List>
 
-                <label className="flex items-center gap-2 rounded-lg border border-border-subtle bg-void px-3 py-1.5 text-xs font-medium text-slate-200">
+                <label className="flex items-center gap-2 rounded-lg border border-border-subtle bg-void px-3 py-1.5 text-xs font-medium text-ink-secondary">
                   <Switch.Root
                     checked={isGilded}
                     onCheckedChange={setIsGilded}
                     className="relative h-4 w-7 rounded-full border border-border-bright bg-surface transition data-[state=checked]:border-orokin data-[state=checked]:bg-orokin/30"
                   >
-                    <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-slate-400 transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-orokin-light" />
+                    <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-ink-subtle transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-orokin-light" />
                   </Switch.Root>
                   <span>{t('modular.gilded')}</span>
                 </label>
@@ -247,7 +247,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
 
               {/* Optional Custom Build Name */}
               <label className="space-y-1 text-xs">
-                <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                   {t('modular.customName')}
                 </span>
                 <input
@@ -255,7 +255,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
                   placeholder={previewWeapon ? `${previewWeapon.name} Build` : ''}
-                  className="h-9 w-full rounded-lg border border-border-subtle bg-void px-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-orokin/60 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-border-subtle bg-void px-3 text-xs text-ink placeholder:text-ink-subtle focus:border-orokin/60 focus:outline-none"
                 />
               </label>
 
@@ -264,10 +264,10 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                 <div className="space-y-3 rounded-xl border border-orokin/35 bg-gradient-to-br from-orokin/10 via-surface-elevated to-void p-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-bold text-slate-50">
+                      <div className="truncate text-sm font-bold text-ink">
                         {previewWeapon.name}
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-400">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-wider text-ink-muted">
                         <span className="text-energy">{t(`category.${previewWeapon.category}`)}</span>
                         <span>•</span>
                         <span>{previewWeapon.subCategory}</span>
@@ -276,11 +276,11 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                       </div>
                     </div>
                     {previewWeapon.disposition !== undefined && (
-                      <div className="rounded-md border border-purple-400/40 bg-purple-500/15 px-2 py-1 text-right">
-                        <div className="text-[9px] font-semibold tracking-wider text-purple-300 uppercase">
+                      <div className="rounded-md border border-accent-riven-strong/40 bg-accent-riven-strong/15 px-2 py-1 text-right">
+                        <div className="text-[9px] font-semibold tracking-wider text-accent-riven uppercase">
                           {t('modular.disposition')}
                         </div>
-                        <div className="font-mono text-xs font-bold tabular-nums text-purple-100">
+                        <div className="font-mono text-xs font-bold tabular-nums text-accent-riven">
                           {previewWeapon.disposition.toFixed(2)}x
                         </div>
                       </div>
@@ -334,7 +334,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
               )}
 
               <div className="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
-                <Dialog.Close className="rounded-lg border border-border-subtle bg-surface-elevated px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-border-bright hover:text-slate-100">
+                <Dialog.Close className="rounded-lg border border-border-subtle bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-bright hover:text-ink">
                   {t('modular.cancel')}
                 </Dialog.Close>
                 <button
@@ -367,13 +367,13 @@ function PartSelect({
 }) {
   return (
     <label className="space-y-1 text-xs">
-      <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+      <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
         {label}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-9 w-full rounded-lg border border-border-subtle bg-void px-2.5 text-xs text-slate-100 focus:border-orokin/60 focus:outline-none"
+        className="h-9 w-full rounded-lg border border-border-subtle bg-void px-2.5 text-xs text-ink focus:border-orokin/60 focus:outline-none"
       >
         {options.map((opt) => (
           <option key={opt.id} value={opt.id}>
@@ -388,7 +388,7 @@ function PartSelect({
 function PreviewStat({
   label,
   value,
-  accent = 'text-slate-100',
+  accent = 'text-ink',
 }: {
   label: string;
   value: string;
@@ -396,7 +396,7 @@ function PreviewStat({
 }) {
   return (
     <div className="rounded-md border border-border-subtle bg-void/70 px-2.5 py-1.5">
-      <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+      <div className="text-[9px] font-semibold tracking-wider text-ink-muted uppercase">
         {label}
       </div>
       <div className={`mt-0.5 font-mono text-xs font-bold tabular-nums ${accent}`}>

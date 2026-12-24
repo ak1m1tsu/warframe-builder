@@ -104,10 +104,10 @@ export function StatPanel() {
   const warframeStats = calculation?.warframeStats;
 
   return (
-    <aside className="flex flex-col gap-3 lg:sticky lg:top-[68px]">
+    <aside className="flex flex-col gap-3 lg:sticky lg:top-[64px]">
       {/* Weapon Stats Card */}
       {weaponStats && (
-        <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-3">
+        <section id="stat-sec-combat" className="scroll-mt-[68px] rounded-xl border border-border-subtle bg-surface p-3 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-orokin uppercase">
               <Crosshair className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export function StatPanel() {
                   ? 'border-orokin/50 bg-orokin/15 text-orokin-light'
                   : weaponStats.gunCoApplied.mode === 'additive'
                     ? 'border-energy/40 bg-energy/15 text-energy-bright'
-                    : 'border-border-subtle bg-void text-slate-400'
+                    : 'border-border-subtle bg-void text-ink-muted'
               }`}
             >
               {t('stats.gunCo')}:{' '}
@@ -137,24 +137,24 @@ export function StatPanel() {
               <div className="text-[10px] font-semibold tracking-wider text-orokin uppercase">
                 {t('stats.totalEffective')}
               </div>
-              <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-slate-50">
+              <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-ink">
                 {formatNumber(weaponStats.dps.totalEffectiveDps)}
               </div>
               {weaponStats.dps.timeToKillSeconds !== undefined && (
-                <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                <div className="mt-0.5 font-mono text-[10px] text-ink-muted">
                   {t('stats.ttk')}: {weaponStats.dps.timeToKillSeconds.toFixed(2)}s
                 </div>
               )}
             </div>
 
             <div className="rounded-lg border border-border-subtle bg-surface-elevated p-2.5">
-              <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <div className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                 {t('stats.rawBurst')}
               </div>
               <div className="mt-0.5 font-mono text-lg font-bold tabular-nums text-energy-bright">
                 {formatNumber(weaponStats.dps.rawBurstDps)}
               </div>
-              <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+              <div className="mt-0.5 font-mono text-[10px] text-ink-muted">
                 {t('stats.rawSustained')}: {formatNumber(weaponStats.dps.rawSustainedDps)}
               </div>
             </div>
@@ -165,7 +165,7 @@ export function StatPanel() {
             <MetricRow
               label={t('stats.critChance')}
               value={`${(weaponStats.critChance * 100).toFixed(1)}%`}
-              accent={weaponStats.critChance >= 1 ? 'text-orokin-light' : 'text-slate-100'}
+              accent={weaponStats.critChance >= 1 ? 'text-orokin-light' : 'text-ink'}
             />
             <MetricRow
               label={t('stats.critMult')}
@@ -207,16 +207,16 @@ export function StatPanel() {
                 value={`${(weaponStats.ammoEfficiency * 100).toFixed(0)}%${
                   weaponStats.ammoEfficiencyCapped ? ` (${t('stats.ammoEfficiencyCap')})` : ''
                 }`}
-                accent={weaponStats.ammoEfficiencyCapped ? 'text-orokin-light' : 'text-slate-100'}
+                accent={weaponStats.ammoEfficiencyCapped ? 'text-orokin-light' : 'text-ink'}
               />
             )}
           </div>
 
           {/* Damage Breakdown Chips */}
           <div className="space-y-2 border-t border-border-subtle pt-2.5">
-            <div className="flex items-center justify-between text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <div className="flex items-center justify-between text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               <span>{t('stats.damageBreakdown')} ({t('stats.direct')})</span>
-              <span className="font-mono text-slate-200">
+              <span className="font-mono text-ink-secondary">
                 {formatNumber(weaponStats.damageBreakdown.totalPerShot)} / shot
               </span>
             </div>
@@ -239,7 +239,7 @@ export function StatPanel() {
             {weaponStats.damageBreakdown.radial &&
               sortedDamageEntries(weaponStats.damageBreakdown.radial).length > 0 && (
                 <div className="space-y-1 pt-1">
-                  <div className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+                  <div className="text-[10px] font-semibold tracking-wider text-ink-subtle uppercase">
                     {t('stats.radial')}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -255,16 +255,16 @@ export function StatPanel() {
             {/* Elemental Combining Order Trace */}
             {weaponStats.elementalOrder.length > 0 && (
               <div className="rounded-lg border border-border-subtle bg-void/60 p-2">
-                <div className="mb-1 text-[9px] font-semibold tracking-wider text-slate-500 uppercase">
+                <div className="mb-1 text-[9px] font-semibold tracking-wider text-ink-subtle uppercase">
                   {t('stats.elementalOrder')}
                 </div>
                 <div className="flex flex-wrap items-center gap-1 text-[10px]">
                   {weaponStats.elementalOrder.map((step, i) => (
                     <span
                       key={`${step.source}-${i}`}
-                      className="inline-flex items-center gap-1 rounded bg-surface-elevated px-1.5 py-0.5 text-slate-300"
+                      className="inline-flex items-center gap-1 rounded bg-surface-elevated px-1.5 py-0.5 text-ink-secondary"
                     >
-                      <span className="text-slate-500">{i + 1}.</span>
+                      <span className="text-ink-subtle">{i + 1}.</span>
                       <span>{formatElementSource(step.source)}</span>
                       <span className="font-mono text-energy-bright">
                         ({t(`dmg.${step.damageType}`)})
@@ -280,24 +280,24 @@ export function StatPanel() {
 
       {/* Status Proc / DoT DPS Breakdown Card */}
       {weaponStats && weaponStats.dotSummary && (
-        <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-orange-300 uppercase">
-              <Flame className="h-3.5 w-3.5" />
-              <span>{t('stats.dotTitle')}</span>
+        <section id="stat-sec-dot" className="scroll-mt-[68px] rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-accent-orange uppercase">
+              <Flame className="h-3.5 w-3.5 shrink-0" />
+              <span className="whitespace-nowrap">{t('stats.dotTitle')}</span>
             </h2>
             {weaponStats.dotSummary.slashBypassesArmor && (
-              <span className="rounded border border-rose-400/40 bg-rose-500/15 px-1.5 py-0.5 text-[9px] font-bold text-rose-200 uppercase">
+              <span className="shrink-0 whitespace-nowrap rounded border border-accent-rose-strong/40 bg-accent-rose-strong/15 px-1.5 py-0.5 text-[9px] font-bold text-accent-rose uppercase">
                 Slash: {t('stats.slashBypass')}
               </span>
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5 text-xs">
+          <div className="grid grid-cols-1 gap-1.5 text-xs">
             <MetricRow
               label={t('stats.totalDotDps')}
               value={formatNumber(weaponStats.dotSummary.totalDotDps)}
-              accent="text-orange-300"
+              accent="text-accent-orange"
             />
             <MetricRow
               label={t('stats.factionDoubleDip')}
@@ -316,18 +316,18 @@ export function StatPanel() {
                     className="flex items-center justify-between rounded-md border border-border-subtle bg-void/60 px-2 py-1 text-xs"
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className="capitalize text-slate-200">{t(`dmg.${dmgType}`)}</span>
+                      <span className="capitalize text-ink-secondary">{t(`dmg.${dmgType}`)}</span>
                       {dmgType === 'slash' && (
-                        <span className="rounded bg-rose-500/20 px-1 text-[9px] font-semibold text-rose-200">
+                        <span className="rounded bg-accent-rose-strong/20 px-1 text-[9px] font-semibold text-accent-rose">
                           True
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
-                      <span className="text-slate-400">
+                      <span className="text-ink-muted">
                         {procsPerSec.toFixed(2)} {t('stats.procsPerSec')}
                       </span>
-                      <span className="font-semibold text-orange-300">
+                      <span className="font-semibold text-accent-orange">
                         {formatNumber(dpsVal)}
                       </span>
                     </div>
@@ -336,7 +336,7 @@ export function StatPanel() {
               })}
             </div>
           ) : (
-            <p className="text-[11px] text-slate-500">{t('stats.noDotProcs')}</p>
+            <p className="text-[11px] text-ink-subtle">{t('stats.noDotProcs')}</p>
           )}
 
           <div className="flex items-center justify-between rounded-lg border border-orokin/35 bg-orokin/10 px-2.5 py-1.5">
@@ -352,7 +352,7 @@ export function StatPanel() {
 
       {/* Melee Summary Card */}
       {weaponStats && weaponStats.meleeSummary && (
-        <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2">
+        <section id="stat-sec-melee" className="scroll-mt-[68px] rounded-xl border border-border-subtle bg-surface p-3 space-y-2">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-energy-bright uppercase">
               <Swords className="h-3.5 w-3.5" />
@@ -400,7 +400,7 @@ export function StatPanel() {
 
       {/* Warframe Stats Card */}
       {warframeStats && (
-        <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-3">
+        <section id="stat-sec-vitals" className="scroll-mt-[68px] rounded-xl border border-border-subtle bg-surface p-3 space-y-3">
           <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-orokin uppercase">
             <Shield className="h-3.5 w-3.5" />
             <span>{t('stats.vitals')}</span>
@@ -414,10 +414,10 @@ export function StatPanel() {
                   <div className="text-[10px] font-semibold tracking-wider text-orokin uppercase">
                     {t('stats.totalEhp')}
                   </div>
-                  <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-slate-50">
+                  <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-ink">
                     {formatNumber(warframeStats.survivability.totalEhp)}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                  <div className="mt-0.5 font-mono text-[10px] text-ink-muted">
                     {t('stats.totalDr')}: {warframeStats.survivability.totalDrPercent.toFixed(1)}%
                   </div>
                 </div>
@@ -436,7 +436,7 @@ export function StatPanel() {
                   <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-energy-bright">
                     {warframeStats.survivability.shieldGateDurationSeconds.toFixed(2)}s
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                  <div className="mt-0.5 font-mono text-[10px] text-ink-muted">
                     {t('stats.armorDr')}: {warframeStats.survivability.armorDrPercent.toFixed(1)}%
                   </div>
                 </div>
@@ -453,7 +453,7 @@ export function StatPanel() {
                 <MetricRow
                   label={t('stats.healthEhp')}
                   value={formatNumber(warframeStats.survivability.healthEhp)}
-                  accent="text-rose-300"
+                  accent="text-accent-rose"
                 />
                 <MetricRow
                   label={t('stats.shieldEhp')}
@@ -463,12 +463,12 @@ export function StatPanel() {
                 <MetricRow
                   label={t('stats.shieldInnateDr')}
                   value={`${(warframeStats.survivability.shieldInnateDrPercent ?? (warframeStats.shield > 0 ? 50 : 0)).toFixed(0)}%`}
-                  accent="text-sky-300"
+                  accent="text-accent-sky"
                 />
                 <MetricRow
                   label={t('stats.adaptationDr')}
                   value={`${warframeStats.survivability.adaptationAverageDrPercent.toFixed(1)}%`}
-                  accent="text-amber-300"
+                  accent="text-accent-amber"
                 />
                 {warframeStats.survivability.shieldRechargePerSec !== undefined && (
                   <MetricRow
@@ -487,7 +487,7 @@ export function StatPanel() {
               {warframeStats.survivability.drBreakdown &&
                 warframeStats.survivability.drBreakdown.length > 0 && (
                   <div className="rounded-lg border border-border-subtle bg-void/60 p-2">
-                    <div className="mb-1 text-[9px] font-semibold tracking-wider text-slate-500 uppercase">
+                    <div className="mb-1 text-[9px] font-semibold tracking-wider text-ink-subtle uppercase">
                       {t('stats.drBreakdown')}
                     </div>
                     <div className="space-y-1">
@@ -500,17 +500,17 @@ export function StatPanel() {
                             <span
                               className={`shrink-0 rounded px-1 py-0.2 text-[8px] font-bold uppercase ${
                                 entry.appliesTo === 'health'
-                                  ? 'bg-rose-500/20 text-rose-300'
+                                  ? 'bg-accent-rose-strong/20 text-accent-rose'
                                   : entry.appliesTo === 'shield'
-                                    ? 'bg-sky-500/20 text-sky-300'
+                                    ? 'bg-accent-sky-strong/20 text-accent-sky'
                                     : 'bg-orokin/20 text-orokin-light'
                               }`}
                             >
                               {entry.appliesTo}
                             </span>
-                            <span className="truncate text-slate-300">{entry.name}</span>
+                            <span className="truncate text-ink-secondary">{entry.name}</span>
                           </div>
-                          <span className="shrink-0 font-mono font-semibold tabular-nums text-slate-100">
+                          <span className="shrink-0 font-mono font-semibold tabular-nums text-ink">
                             {entry.drPercent.toFixed(1)}%
                           </span>
                         </div>
@@ -522,16 +522,16 @@ export function StatPanel() {
           )}
 
           <div className="grid grid-cols-2 gap-1.5 text-xs">
-            <MetricRow label={t('stats.health')} value={formatNumber(warframeStats.health)} accent="text-rose-300" />
+            <MetricRow label={t('stats.health')} value={formatNumber(warframeStats.health)} accent="text-accent-rose" />
             <MetricRow label={t('stats.shield')} value={formatNumber(warframeStats.shield)} accent="text-energy-bright" />
             <MetricRow label={t('stats.armor')} value={formatNumber(warframeStats.armor)} accent="text-orokin-light" />
-            <MetricRow label={t('stats.energy')} value={formatNumber(warframeStats.energy)} accent="text-sky-300" />
+            <MetricRow label={t('stats.energy')} value={formatNumber(warframeStats.energy)} accent="text-accent-sky" />
             <MetricRow label={t('stats.sprint')} value={warframeStats.sprintSpeed.toFixed(2)} />
           </div>
 
           {/* Ability Modifiers */}
           <div className="border-t border-border-subtle pt-2.5">
-            <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               <Zap className="h-3 w-3 text-energy" />
               <span>{t('stats.abilities')}</span>
             </div>
@@ -564,16 +564,16 @@ export function StatPanel() {
                   className="rounded-lg border border-border-subtle bg-void/60 px-2.5 py-1.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-slate-200">{ab.name}</span>
+                    <span className="font-semibold text-ink-secondary">{ab.name}</span>
                     <span className="font-mono text-[10px] text-energy-bright">
                       {ab.energyCost.toFixed(1)}E
                     </span>
                   </div>
                   {Object.keys(ab.scaledValues).length > 0 && (
-                    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[10px] text-slate-400">
+                    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[10px] text-ink-muted">
                       {Object.entries(ab.scaledValues).map(([k, v]) => (
                         <span key={k}>
-                          {k}: <strong className="text-slate-200">{formatNumber(v)}</strong>
+                          {k}: <strong className="text-ink-secondary">{formatNumber(v)}</strong>
                         </span>
                       ))}
                     </div>
@@ -590,8 +590,8 @@ export function StatPanel() {
 
       {/* Warframe Energy Economy Card */}
       {warframeStats && warframeStats.energyEconomy && (
-        <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
-          <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-sky-300 uppercase">
+        <section id="stat-sec-energy" className="scroll-mt-[68px] rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
+          <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-accent-sky uppercase">
             <BatteryCharging className="h-3.5 w-3.5" />
             <span>{t('stats.energyEconomy')}</span>
           </h2>
@@ -600,7 +600,7 @@ export function StatPanel() {
             <MetricRow
               label={t('stats.maxEnergy')}
               value={formatNumber(warframeStats.energyEconomy.maxEnergy)}
-              accent="text-sky-300"
+              accent="text-accent-sky"
             />
             <MetricRow
               label={t('stats.passiveRegen')}
@@ -627,12 +627,12 @@ export function StatPanel() {
             <MetricRow
               label={t('stats.castsFromFull')}
               value={String(warframeStats.energyEconomy.castsFromFullEnergy)}
-              accent="text-sky-200"
+              accent="text-accent-sky"
             />
           </div>
 
           {warframeStats.energyEconomy.notes.length > 0 && (
-            <ul className="space-y-1 rounded-lg border border-border-subtle bg-void/60 p-2 text-[10px] text-slate-400">
+            <ul className="space-y-1 rounded-lg border border-border-subtle bg-void/60 p-2 text-[10px] text-ink-muted">
               {warframeStats.energyEconomy.notes.map((note, idx) => (
                 <li key={idx} className="leading-snug">
                   • {note}
@@ -647,20 +647,20 @@ export function StatPanel() {
       <BuildPriceSection />
 
       {/* Interactive Enemy Target Panel */}
-      <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
+      <section id="stat-sec-enemy" className="scroll-mt-[68px] rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-rose-300 uppercase">
+          <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-accent-rose uppercase">
             <Skull className="h-3.5 w-3.5" />
             <span>{t('enemy.title')}</span>
           </h2>
 
-          <label className="flex items-center gap-1.5 text-[11px] font-medium text-slate-300">
+          <label className="flex items-center gap-1.5 text-[11px] font-medium text-ink-secondary">
             <Switch.Root
               checked={enemyTarget.isSteelPath}
               onCheckedChange={(checked) => updateEnemyTarget({ isSteelPath: checked })}
-              className="relative h-4 w-7 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-rose-400 data-[state=checked]:bg-rose-500/30"
+              className="relative h-4 w-7 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-accent-rose-strong data-[state=checked]:bg-accent-rose-strong/30"
             >
-              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-slate-400 transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-rose-300" />
+              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-ink-subtle transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-accent-rose-strong" />
             </Switch.Root>
             <span>{t('enemy.steelPath')}</span>
           </label>
@@ -683,7 +683,7 @@ export function StatPanel() {
             });
           }}
           aria-label="Enemy Preset"
-          className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-energy focus:outline-none"
+          className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs text-ink focus:border-energy focus:outline-none"
         >
           {ENEMY_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
@@ -695,13 +695,13 @@ export function StatPanel() {
         {/* Faction + Level */}
         <div className="grid grid-cols-2 gap-2 text-xs">
           <label className="space-y-1">
-            <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               {t('enemy.faction')}
             </span>
             <select
               value={enemyTarget.faction}
               onChange={(e) => updateEnemyTarget({ faction: e.target.value as Faction })}
-              className="h-8 w-full rounded-md border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-energy focus:outline-none"
+              className="h-8 w-full rounded-md border border-border-subtle bg-void px-2 text-xs text-ink focus:border-energy focus:outline-none"
             >
               {ALL_FACTIONS.map((f) => (
                 <option key={f} value={f}>
@@ -712,7 +712,7 @@ export function StatPanel() {
           </label>
 
           <label className="space-y-1">
-            <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               {t('enemy.level')}
             </span>
             <input
@@ -725,7 +725,7 @@ export function StatPanel() {
                   level: Math.max(1, Math.min(9999, Number(e.target.value) || 1)),
                 })
               }
-              className="h-8 w-full rounded-md border border-border-subtle bg-void px-2 font-mono tabular-nums text-slate-100 focus:border-energy focus:outline-none"
+              className="h-8 w-full rounded-md border border-border-subtle bg-void px-2 font-mono tabular-nums text-ink focus:border-energy focus:outline-none"
             />
           </label>
         </div>
@@ -734,25 +734,25 @@ export function StatPanel() {
         {weaponStats && (
           <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-border-subtle bg-void/60 p-2 font-mono text-[11px] tabular-nums">
             <div className="flex items-center justify-between">
-              <span className="text-slate-400">{t('enemy.effectiveArmor')}</span>
-              <span className="font-semibold text-amber-300">
+              <span className="text-ink-muted">{t('enemy.effectiveArmor')}</span>
+              <span className="font-semibold text-accent-amber">
                 {Math.round(weaponStats.enemySummary.effectiveArmor)}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-400">{t('stats.armorDr')}</span>
-              <span className="font-semibold text-rose-300">
+              <span className="text-ink-muted">{t('stats.armorDr')}</span>
+              <span className="font-semibold text-accent-rose">
                 {weaponStats.enemySummary.armorDrPercent.toFixed(1)}%
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-400">{t('enemy.factionMult')}</span>
-              <span className="font-semibold text-slate-200">
+              <span className="text-ink-muted">{t('enemy.factionMult')}</span>
+              <span className="font-semibold text-ink-secondary">
                 {weaponStats.enemySummary.factionDamageMultiplier.toFixed(2)}x
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-400">{t('enemy.viralMult')}</span>
+              <span className="text-ink-muted">{t('enemy.viralMult')}</span>
               <span className="font-semibold text-dmg-viral">
                 {weaponStats.enemySummary.viralMultiplier.toFixed(2)}x
               </span>
@@ -774,7 +774,7 @@ export function StatPanel() {
                   viralStacks: Math.max(0, Math.min(10, Number(e.target.value) || 0)),
                 })
               }
-              className="h-7 w-full rounded-md border border-border-subtle bg-void px-2 font-mono tabular-nums text-slate-100 focus:border-dmg-viral focus:outline-none"
+              className="h-7 w-full rounded-md border border-border-subtle bg-void px-2 font-mono tabular-nums text-ink focus:border-dmg-viral focus:outline-none"
             />
           </label>
 
@@ -790,7 +790,7 @@ export function StatPanel() {
                   corrosiveStacks: Math.max(0, Math.min(14, Number(e.target.value) || 0)),
                 })
               }
-              className="h-7 w-full rounded-md border border-border-subtle bg-void px-2 font-mono tabular-nums text-slate-100 focus:border-dmg-corrosive focus:outline-none"
+              className="h-7 w-full rounded-md border border-border-subtle bg-void px-2 font-mono tabular-nums text-ink focus:border-dmg-corrosive focus:outline-none"
             />
           </label>
         </div>
@@ -802,13 +802,13 @@ export function StatPanel() {
               onCheckedChange={(checked) => updateEnemyDebuffs({ heatProcActive: checked })}
               className="relative h-4 w-7 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-dmg-heat data-[state=checked]:bg-dmg-heat/25"
             >
-              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-slate-400 transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-dmg-heat" />
+              <Switch.Thumb className="block h-3 w-3 translate-x-0.5 rounded-full bg-ink-subtle transition data-[state=checked]:translate-x-3.5 data-[state=checked]:bg-dmg-heat" />
             </Switch.Root>
             <span>{t('enemy.heat')}</span>
           </label>
 
           <div className="flex flex-1 items-center gap-2">
-            <span className="shrink-0 text-[10px] text-slate-400">{t('enemy.armorStrip')}</span>
+            <span className="shrink-0 text-[10px] text-ink-muted">{t('enemy.armorStrip')}</span>
             <Slider.Root
               className="relative flex h-4 flex-1 touch-none items-center select-none"
               value={[enemyTarget.debuffs.armorStripPercent]}
@@ -825,7 +825,7 @@ export function StatPanel() {
               </Slider.Track>
               <Slider.Thumb className="block h-3 w-3 rounded-full border border-amber-200 bg-void" />
             </Slider.Root>
-            <span className="w-8 text-right font-mono text-[10px] tabular-nums text-amber-300">
+            <span className="w-8 text-right font-mono text-[10px] tabular-nums text-accent-amber">
               {enemyTarget.debuffs.armorStripPercent}%
             </span>
           </div>
@@ -838,7 +838,7 @@ export function StatPanel() {
 function MetricRow({
   label,
   value,
-  accent = 'text-slate-100',
+  accent = 'text-ink',
 }: {
   label: string;
   value: string;
@@ -846,7 +846,7 @@ function MetricRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-2 rounded-md border border-border-subtle bg-void/60 px-2 py-1.5">
-      <span className="min-w-0 truncate text-[11px] text-slate-400">{label}</span>
+      <span className="min-w-0 truncate text-[11px] text-ink-muted">{label}</span>
       <span className={`shrink-0 font-mono text-xs font-semibold tabular-nums ${accent}`}>
         {value}
       </span>
@@ -865,40 +865,40 @@ function ShardUtilityBonusesCard({
   const fmtFlat = (v: number, suffix = '') => `+${Number(v.toFixed(1))}${suffix}`;
 
   if ((warframeStats.castingSpeed ?? 0) > 0) {
-    rows.push({ label: t('wf.castingSpeed'), value: fmtPct(warframeStats.castingSpeed!), accent: 'text-amber-300' });
+    rows.push({ label: t('wf.castingSpeed'), value: fmtPct(warframeStats.castingSpeed!), accent: 'text-accent-amber' });
   }
   if ((warframeStats.parkourVelocity ?? 0) > 0) {
-    rows.push({ label: t('wf.parkourVelocity'), value: fmtPct(warframeStats.parkourVelocity!), accent: 'text-amber-300' });
+    rows.push({ label: t('wf.parkourVelocity'), value: fmtPct(warframeStats.parkourVelocity!), accent: 'text-accent-amber' });
   }
   if ((warframeStats.healthRegenPerSec ?? 0) > 0) {
-    rows.push({ label: t('wf.healthRegen'), value: fmtFlat(warframeStats.healthRegenPerSec!, '/s'), accent: 'text-sky-300' });
+    rows.push({ label: t('wf.healthRegen'), value: fmtFlat(warframeStats.healthRegenPerSec!, '/s'), accent: 'text-accent-sky' });
   }
   if ((warframeStats.startingEnergyPercent ?? 0) > 0) {
-    rows.push({ label: t('wf.startingEnergy'), value: fmtPct(warframeStats.startingEnergyPercent!), accent: 'text-amber-300' });
+    rows.push({ label: t('wf.startingEnergy'), value: fmtPct(warframeStats.startingEnergyPercent!), accent: 'text-accent-amber' });
   }
   if ((warframeStats.healthOrbEffectiveness ?? 0) > 0) {
-    rows.push({ label: t('wf.healthOrbEff'), value: fmtPct(warframeStats.healthOrbEffectiveness!), accent: 'text-rose-300' });
+    rows.push({ label: t('wf.healthOrbEff'), value: fmtPct(warframeStats.healthOrbEffectiveness!), accent: 'text-accent-rose' });
   }
   if ((warframeStats.energyOrbEffectiveness ?? 0) > 0) {
-    rows.push({ label: t('wf.energyOrbEff'), value: fmtPct(warframeStats.energyOrbEffectiveness!), accent: 'text-sky-300' });
+    rows.push({ label: t('wf.energyOrbEff'), value: fmtPct(warframeStats.energyOrbEffectiveness!), accent: 'text-accent-sky' });
   }
   if ((warframeStats.blastShieldRegen ?? 0) > 0) {
-    rows.push({ label: t('wf.blastShieldRegen'), value: fmtFlat(warframeStats.blastShieldRegen!, ' SHD'), accent: 'text-orange-300' });
+    rows.push({ label: t('wf.blastShieldRegen'), value: fmtFlat(warframeStats.blastShieldRegen!, ' SHD'), accent: 'text-accent-orange' });
   }
   if ((warframeStats.toxinHealthRegen ?? 0) > 0) {
-    rows.push({ label: t('wf.toxinHealthRegen'), value: fmtFlat(warframeStats.toxinHealthRegen!, ' HP'), accent: 'text-emerald-300' });
+    rows.push({ label: t('wf.toxinHealthRegen'), value: fmtFlat(warframeStats.toxinHealthRegen!, ' HP'), accent: 'text-accent-emerald' });
   }
   if ((warframeStats.corrosiveMaxStacksBonus ?? 0) > 0) {
-    rows.push({ label: t('wf.corrosiveMaxBonus'), value: `+${Math.round(warframeStats.corrosiveMaxStacksBonus!)} stacks`, accent: 'text-emerald-300' });
+    rows.push({ label: t('wf.corrosiveMaxBonus'), value: `+${Math.round(warframeStats.corrosiveMaxStacksBonus!)} stacks`, accent: 'text-accent-emerald' });
   }
   if ((warframeStats.abilityDmgOnRadiation ?? 0) > 0) {
-    rows.push({ label: t('wf.abilityDmgRad'), value: fmtPct(warframeStats.abilityDmgOnRadiation!), accent: 'text-orange-300' });
+    rows.push({ label: t('wf.abilityDmgRad'), value: fmtPct(warframeStats.abilityDmgOnRadiation!), accent: 'text-accent-orange' });
   }
   if ((warframeStats.abilityDmgOnCorrosive ?? 0) > 0) {
-    rows.push({ label: t('wf.abilityDmgCorr'), value: fmtPct(warframeStats.abilityDmgOnCorrosive!), accent: 'text-emerald-300' });
+    rows.push({ label: t('wf.abilityDmgCorr'), value: fmtPct(warframeStats.abilityDmgOnCorrosive!), accent: 'text-accent-emerald' });
   }
   if ((warframeStats.abilityDmgOnElectricity ?? 0) > 0) {
-    rows.push({ label: t('wf.abilityDmgElec'), value: fmtPct(warframeStats.abilityDmgOnElectricity!), accent: 'text-violet-300' });
+    rows.push({ label: t('wf.abilityDmgElec'), value: fmtPct(warframeStats.abilityDmgOnElectricity!), accent: 'text-accent-violet' });
   }
 
   if (rows.length === 0) return null;
@@ -968,7 +968,7 @@ function BuildPriceSection() {
   };
 
   return (
-    <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
+    <section id="stat-sec-price" className="scroll-mt-[68px] rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
@@ -985,14 +985,14 @@ function BuildPriceSection() {
             {t('price.platSuffix', { price: summary.fullValue.toLocaleString() })}
           </span>
           {summary.unpricedCount > 0 && (
-            <span className="rounded border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+            <span className="rounded border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
               {t('price.unpricedCount', { count: summary.unpricedCount })}
             </span>
           )}
           {expanded ? (
-            <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronUp className="h-3.5 w-3.5 text-ink-muted" />
           ) : (
-            <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronDown className="h-3.5 w-3.5 text-ink-muted" />
           )}
         </div>
       </button>
@@ -1011,7 +1011,7 @@ function BuildPriceSection() {
             </div>
 
             <div className="rounded-lg border border-border-subtle bg-surface-elevated p-2">
-              <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <div className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                 {t('price.remainingCost')}
               </div>
               <div className="mt-0.5 font-mono text-base font-bold tabular-nums text-energy-bright">
@@ -1021,15 +1021,15 @@ function BuildPriceSection() {
           </div>
 
           {/* Timestamp + source hint + Desktop live Refresh button */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-ink-muted">
             <div className="flex min-w-0 flex-wrap items-center gap-1.5">
               <span className="font-mono">{t('price.asOf', { age: ageLabel })}</span>
               {summary.unpricedCount > 0 && (
-                <span className="rounded border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[9px] text-slate-400">
+                <span className="rounded border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[9px] text-ink-muted">
                   {t('price.unpricedCount', { count: summary.unpricedCount })}
                 </span>
               )}
-              <span className="hidden text-slate-500 xl:inline">
+              <span className="hidden text-ink-subtle xl:inline">
                 {desktopRuntime ? t('price.desktopLiveHint') : t('price.snapshotHint')}
               </span>
             </div>
@@ -1061,7 +1061,7 @@ function BuildPriceSection() {
 
           {/* Itemized list */}
           {summary.items.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border-subtle bg-void/40 px-2.5 py-3 text-center text-[11px] text-slate-500">
+            <p className="rounded-lg border border-dashed border-border-subtle bg-void/40 px-2.5 py-3 text-center text-[11px] text-ink-subtle">
               {t('price.emptyBuild')}
             </p>
           ) : (
@@ -1089,8 +1089,8 @@ function BuildPriceSection() {
                         <span
                           className={`truncate text-[11px] font-medium ${
                             line.owned && line.status === 'priced'
-                              ? 'text-slate-500 line-through'
-                              : 'text-slate-200'
+                              ? 'text-ink-subtle line-through'
+                              : 'text-ink-secondary'
                           }`}
                         >
                           {line.name}
@@ -1101,16 +1101,16 @@ function BuildPriceSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={t('price.viewOnWfm', { name: line.name })}
-                            className="shrink-0 text-slate-500 transition hover:text-energy-bright"
+                            className="shrink-0 text-ink-subtle transition hover:text-energy-bright"
                           >
                             <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
                       </div>
-                      <div className="flex items-center gap-1 text-[9px] text-slate-500 uppercase">
+                      <div className="flex items-center gap-1 text-[9px] text-ink-subtle uppercase">
                         <span>{t(`price.role.${line.role}`)}</span>
                         {line.targetRank !== undefined && (
-                          <span className="font-mono text-slate-400">
+                          <span className="font-mono text-ink-muted">
                             {t('grid.rankShort', { rank: line.targetRank })}
                           </span>
                         )}
@@ -1124,7 +1124,7 @@ function BuildPriceSection() {
                         {line.isFallbackRank && line.usedRank !== undefined && (
                           <Tooltip.Root>
                             <Tooltip.Trigger asChild>
-                              <span className="rounded border border-amber-400/35 bg-amber-500/10 px-1 py-0.5 font-mono text-[9px] font-semibold text-amber-200">
+                              <span className="rounded border border-accent-amber-strong/35 bg-accent-amber-strong/10 px-1 py-0.5 font-mono text-[9px] font-semibold text-accent-amber">
                                 {t('price.fallbackShort', { rank: line.usedRank })}
                               </span>
                             </Tooltip.Trigger>
@@ -1132,7 +1132,7 @@ function BuildPriceSection() {
                               <Tooltip.Content
                                 side="top"
                                 sideOffset={4}
-                                className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                                className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-ink-secondary shadow-xl"
                               >
                                 {t('price.fallbackRankTooltip', { rank: line.usedRank })}
                                 <Tooltip.Arrow className="fill-border-bright" />
@@ -1143,7 +1143,7 @@ function BuildPriceSection() {
                         <span
                           className={`font-mono text-[11px] font-semibold tabular-nums ${
                             line.owned
-                              ? 'text-slate-500 line-through'
+                              ? 'text-ink-subtle line-through'
                               : 'text-orokin-light'
                           }`}
                         >
@@ -1151,12 +1151,12 @@ function BuildPriceSection() {
                         </span>
                       </>
                     ) : line.status === 'untradeable' ? (
-                      <span className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-slate-500">
+                      <span className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-ink-subtle">
                         <span>{t('price.untradeable')}</span>
                         <span className="font-mono">0p</span>
                       </span>
                     ) : (
-                      <span className="rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-slate-400">
+                      <span className="rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-ink-muted">
                         {t('price.noData')}
                       </span>
                     )}

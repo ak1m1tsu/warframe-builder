@@ -93,7 +93,7 @@ function renderUtilityTag(tagName: string, key: string): ReactNode | null {
           role="img"
           aria-label="Shields"
           title="Shields"
-          className="mx-0.5 inline-flex items-center align-[-1px] text-sky-300"
+          className="mx-0.5 inline-flex items-center align-[-1px] text-accent-sky"
         >
           <Shield className="h-3 w-3" aria-hidden="true" />
         </span>
@@ -117,7 +117,7 @@ function renderUtilityTag(tagName: string, key: string): ReactNode | null {
           role="img"
           aria-label="Secondary Fire"
           title="Secondary Fire"
-          className="mx-0.5 inline-flex items-center align-[-1px] text-amber-300"
+          className="mx-0.5 inline-flex items-center align-[-1px] text-accent-amber"
         >
           <Crosshair className="h-3 w-3" aria-hidden="true" />
         </span>
@@ -228,7 +228,7 @@ export function ModDescription({ text, clamped, className }: ModDescriptionProps
       <div className={`line-clamp-2 ${className ?? ''}`.trim()}>
         {lines.map((line, idx) => (
           <Fragment key={idx}>
-            {idx > 0 && <span className="text-slate-500"> · </span>}
+            {idx > 0 && <span className="text-ink-subtle"> · </span>}
             {parseLine(line, `c${idx}`)}
           </Fragment>
         ))}

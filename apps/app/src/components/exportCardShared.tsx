@@ -808,7 +808,7 @@ export function BuildCardSurface({
 
   return (
     <div
-      className={`rounded-xl border border-orokin/60 bg-[#090b10] text-slate-100 shadow-xl ${
+      className={`export-card-dark dark rounded-xl border border-orokin/60 bg-[#090b10] text-slate-100 shadow-xl ${
         compact ? 'p-4' : 'p-5'
       }`}
     >

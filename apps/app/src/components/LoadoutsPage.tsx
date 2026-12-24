@@ -47,7 +47,7 @@ const BUFF_GROUP_ACCENT: Record<BuffGroup, string> = {
   multipliers: 'text-orokin-light border-orokin/45 bg-orokin/15',
   combining_elemental: 'text-energy-bright border-energy/45 bg-energy/15',
   standalone_elemental: 'text-dmg-viral border-dmg-viral/45 bg-dmg-viral/15',
-  fire_rate_crit: 'text-amber-300 border-amber-400/45 bg-amber-500/15',
+  fire_rate_crit: 'text-accent-amber border-accent-amber-strong/45 bg-accent-amber-strong/15',
 };
 
 function isBuffActiveInLoadout(
@@ -342,7 +342,7 @@ export function LoadoutsPage() {
 
         <div className="flex max-h-[68vh] flex-col gap-2 overflow-y-auto pr-1">
           {loadouts.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-border-bright/60 bg-void/40 px-3 py-8 text-center text-xs text-slate-500">
+            <div className="rounded-lg border border-dashed border-border-bright/60 bg-void/40 px-3 py-8 text-center text-xs text-ink-subtle">
               {t('loadout.noLoadouts')}
             </div>
           ) : (
@@ -360,7 +360,7 @@ export function LoadoutsPage() {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-xs font-semibold text-slate-100">
+                  <span className="truncate text-xs font-semibold text-ink">
                     {l.name}
                   </span>
                   <button
@@ -370,12 +370,12 @@ export function LoadoutsPage() {
                       void deleteLoadout(l.id);
                     }}
                     aria-label={t('loadout.delete')}
-                    className="rounded p-1 text-slate-500 hover:bg-mismatch/20 hover:text-mismatch"
+                    className="rounded p-1 text-ink-subtle hover:bg-mismatch/20 hover:text-mismatch"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>
                 </div>
-                <div className="mt-1 flex flex-wrap gap-1 text-[10px] text-slate-400">
+                <div className="mt-1 flex flex-wrap gap-1 text-[10px] text-ink-muted">
                   {l.activeAbilityBuffs
                     .filter((b) => !b.startsWith('!'))
                     .map((b) => (
@@ -402,15 +402,15 @@ export function LoadoutsPage() {
               value={draft.name}
               onChange={(e) => setDraft((prev) => ({ ...prev, name: e.target.value }))}
               aria-label={t('loadout.loadoutName')}
-              className="h-9 w-full max-w-sm rounded-lg border border-border-subtle bg-void px-3 text-sm font-bold text-slate-100 focus:border-orokin focus:outline-none"
+              className="h-9 w-full max-w-sm rounded-lg border border-border-subtle bg-void px-3 text-sm font-bold text-ink focus:border-orokin focus:outline-none"
             />
-            <p className="mt-1 text-xs text-slate-400">{t('loadout.pageSubtitle')}</p>
+            <p className="mt-1 text-xs text-ink-muted">{t('loadout.pageSubtitle')}</p>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setExportOpen(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-slate-200 transition hover:border-orokin/50 hover:text-orokin-light"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-ink-secondary transition hover:border-orokin/50 hover:text-orokin-light"
             >
               <ImageIcon className="h-3.5 w-3.5" />
               <span>Export PNG</span>
@@ -468,7 +468,7 @@ export function LoadoutsPage() {
           />
           <SlotPicker
             label={t('loadout.secondarySlot')}
-            icon={<Swords className="h-3.5 w-3.5 text-sky-300" />}
+            icon={<Swords className="h-3.5 w-3.5 text-accent-sky" />}
             value={draft.secondaryBuildId ?? ''}
             builds={secondaryBuilds}
             onChange={(val) =>
@@ -483,7 +483,7 @@ export function LoadoutsPage() {
           />
           <SlotPicker
             label={t('loadout.meleeSlot')}
-            icon={<Swords className="h-3.5 w-3.5 text-rose-300" />}
+            icon={<Swords className="h-3.5 w-3.5 text-accent-rose" />}
             value={draft.meleeBuildId ?? ''}
             builds={meleeBuilds}
             onChange={(val) =>
@@ -538,8 +538,8 @@ export function LoadoutsPage() {
 
         {/* Active Warframe / Augment & Squad Buff Toggles */}
         <div className="space-y-3 border-t border-border-subtle pt-3">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-            <Flame className="h-3.5 w-3.5 text-amber-400" />
+          <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-ink-muted uppercase">
+            <Flame className="h-3.5 w-3.5 text-accent-amber-strong" />
             <span>{t('loadout.activeBuffs')}</span>
           </div>
 
@@ -566,7 +566,7 @@ export function LoadoutsPage() {
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                       active
                         ? BUFF_GROUP_ACCENT[def.group]
-                        : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
+                        : 'border-border-subtle bg-void text-ink-muted hover:border-border-bright hover:text-ink-secondary'
                     }`}
                   >
                     <span>{def.label}</span>
@@ -583,7 +583,7 @@ export function LoadoutsPage() {
 
           {/* Group 2: Squad / External Buffs */}
           <div className="space-y-2 rounded-lg border border-border-subtle bg-void/40 p-2.5">
-            <div className="text-[10px] font-semibold tracking-wider text-slate-300 uppercase">
+            <div className="text-[10px] font-semibold tracking-wider text-ink-secondary uppercase">
               {t('loadout.squadExternalBuffs')}
             </div>
             {(['multipliers', 'combining_elemental', 'standalone_elemental', 'fire_rate_crit'] as const).map(
@@ -592,7 +592,7 @@ export function LoadoutsPage() {
                 if (defs.length === 0) return null;
                 return (
                   <div key={group} className="space-y-1">
-                    <div className="text-[9.5px] font-medium tracking-wider text-slate-500 uppercase">
+                    <div className="text-[9.5px] font-medium tracking-wider text-ink-subtle uppercase">
                       {BUFF_GROUP_LABELS[group]}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -612,7 +612,7 @@ export function LoadoutsPage() {
                             className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                               active
                                 ? BUFF_GROUP_ACCENT[def.group]
-                                : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
+                                : 'border-border-subtle bg-void text-ink-muted hover:border-border-bright hover:text-ink-secondary'
                             }`}
                           >
                             {def.label}
@@ -630,7 +630,7 @@ export function LoadoutsPage() {
           {(isThermalActive || isFuriousActive || isCriticalSurgeActive) && (
             <div className="flex flex-wrap items-center gap-3 rounded-lg border border-energy/25 bg-energy/5 px-3 py-2 text-xs">
               {isThermalActive && (
-                <label className="flex items-center gap-1.5 text-slate-300">
+                <label className="flex items-center gap-1.5 text-ink-secondary">
                   <span className="font-semibold text-energy-bright">Thermal Transfer:</span>
                   <select
                     aria-label="Thermal Transfer element"
@@ -643,7 +643,7 @@ export function LoadoutsPage() {
                         thermalTransferElement: e.target.value as ThermalTransferElement,
                       })
                     }
-                    className="h-7 rounded border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-orokin focus:outline-none"
+                    className="h-7 rounded border border-border-subtle bg-void px-2 text-xs text-ink focus:border-orokin focus:outline-none"
                   >
                     {(['cold', 'heat', 'blast'] as const).map((el) => (
                       <option key={el} value={el}>
@@ -655,7 +655,7 @@ export function LoadoutsPage() {
               )}
 
               {isFuriousActive && (
-                <label className="flex items-center gap-1.5 text-slate-300">
+                <label className="flex items-center gap-1.5 text-ink-secondary">
                   <span className="font-semibold text-orokin-light">Furious Javelin:</span>
                   <input
                     type="number"
@@ -675,15 +675,15 @@ export function LoadoutsPage() {
                         ),
                       })
                     }
-                    className="h-7 w-14 rounded border border-border-subtle bg-void px-1.5 text-center font-mono text-xs text-slate-100 focus:border-orokin focus:outline-none"
+                    className="h-7 w-14 rounded border border-border-subtle bg-void px-1.5 text-center font-mono text-xs text-ink focus:border-orokin focus:outline-none"
                   />
-                  <span className="text-[11px] text-slate-400">{t('buffs.enemiesHit')}</span>
+                  <span className="text-[11px] text-ink-muted">{t('buffs.enemiesHit')}</span>
                 </label>
               )}
 
               {isCriticalSurgeActive && (
-                <label className="flex items-center gap-1.5 text-slate-300">
-                  <span className="font-semibold text-amber-300">Critical Surge:</span>
+                <label className="flex items-center gap-1.5 text-ink-secondary">
+                  <span className="font-semibold text-accent-amber">Critical Surge:</span>
                   <input
                     type="number"
                     min={0}
@@ -702,9 +702,9 @@ export function LoadoutsPage() {
                         ),
                       })
                     }
-                    className="h-7 w-14 rounded border border-border-subtle bg-void px-1.5 text-center font-mono text-xs text-slate-100 focus:border-orokin focus:outline-none"
+                    className="h-7 w-14 rounded border border-border-subtle bg-void px-1.5 text-center font-mono text-xs text-ink focus:border-orokin focus:outline-none"
                   />
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-ink-muted">
                     m (
                     {Math.round(
                       resolveBuffScaledValue(getBuffDef('critical-surge')!, {
@@ -727,14 +727,14 @@ export function LoadoutsPage() {
               <ArrowRight className="h-3.5 w-3.5" />
               <span>{t('loadout.buffFlow')}</span>
             </div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-slate-200">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-ink-secondary">
               {derivedBuffPills.map((pill) => (
                 <span key={pill.key}>
                   {pill.label} {pill.valueText}
                 </span>
               ))}
               {derivedBuffPills.length === 0 ? (
-                <span className="text-slate-500">No active buff multipliers flowing yet.</span>
+                <span className="text-ink-subtle">No active buff multipliers flowing yet.</span>
               ) : null}
             </div>
           </div>
@@ -758,7 +758,7 @@ export function LoadoutsPage() {
               {priceSummary.hasFallbackRank && (
                 <Tooltip.Root>
                   <Tooltip.Trigger asChild>
-                    <span className="inline-flex cursor-help items-center text-amber-300">
+                    <span className="inline-flex cursor-help items-center text-accent-amber">
                       <Info className="h-3 w-3" />
                     </span>
                   </Tooltip.Trigger>
@@ -766,7 +766,7 @@ export function LoadoutsPage() {
                     <Tooltip.Content
                       side="top"
                       sideOffset={4}
-                      className="z-50 max-w-[220px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] font-normal normal-case tracking-normal text-slate-200 shadow-xl"
+                      className="z-50 max-w-[220px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] font-normal normal-case tracking-normal text-ink-secondary shadow-xl"
                     >
                       {t('price.fallbackNote')}
                       <Tooltip.Arrow className="fill-border-bright" />
@@ -777,7 +777,7 @@ export function LoadoutsPage() {
             </div>
 
             {priceSummary.unpricedCount > 0 && (
-              <span className="rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+              <span className="rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
                 {t('price.unpricedCount', { count: priceSummary.unpricedCount })}
               </span>
             )}
@@ -793,7 +793,7 @@ export function LoadoutsPage() {
               </div>
             </div>
             <div className="rounded-md border border-border-subtle bg-surface-elevated p-2">
-              <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <div className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                 {t('price.remainingCost')}
               </div>
               <div className="mt-0.5 font-mono text-lg font-bold tabular-nums text-energy-bright">
@@ -803,7 +803,7 @@ export function LoadoutsPage() {
           </div>
 
           {priceSummary.dedupedCount > 0 && (
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-ink-muted">
               {t('price.dedupedNote', { count: priceSummary.dedupedCount })}
             </p>
           )}
@@ -815,15 +815,15 @@ export function LoadoutsPage() {
                   key={entry.buildId}
                   className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface-elevated px-2 py-1 text-[11px]"
                 >
-                  <span className="text-[9px] font-semibold tracking-wider text-slate-500 uppercase">
+                  <span className="text-[9px] font-semibold tracking-wider text-ink-subtle uppercase">
                     {entry.itemCategory}
                   </span>
-                  <span className="font-medium text-slate-200">{entry.itemName}</span>
+                  <span className="font-medium text-ink-secondary">{entry.itemName}</span>
                   <span className="font-mono font-semibold tabular-nums text-orokin-light">
                     {t('price.platSuffix', { price: entry.fullValue.toLocaleString() })}
                   </span>
                   {entry.unpricedCount > 0 && (
-                    <span className="font-mono text-[9px] text-slate-400">
+                    <span className="font-mono text-[9px] text-ink-muted">
                       {t('price.unpricedCount', { count: entry.unpricedCount })}
                     </span>
                   )}
@@ -873,7 +873,7 @@ function SlotPicker({
   return (
     <div className="space-y-1.5 rounded-lg border border-border-subtle bg-void/60 p-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+        <span className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-secondary">
           {icon}
           <span>{label}</span>
         </span>
@@ -887,7 +887,7 @@ function SlotPicker({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-8 min-w-0 flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-slate-100 focus:border-orokin focus:outline-none"
+          className="h-8 min-w-0 flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-ink focus:border-orokin focus:outline-none"
         >
           <option value="">{t('loadout.none')}</option>
           {builds.map((b) => (

@@ -407,11 +407,11 @@ export function RivensPage() {
       <section className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-3.5">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="flex items-center gap-1.5 text-sm font-bold tracking-wide text-purple-200">
-              <Sparkles className="h-4 w-4 text-purple-300" />
+            <h1 className="flex items-center gap-1.5 text-sm font-bold tracking-wide text-accent-riven">
+              <Sparkles className="h-4 w-4 text-accent-riven" />
               <span>{t('riven.pageTitle')}</span>
             </h1>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-ink-muted">
               {rivens.length} saved · {t('riven.uniformDispNote')}
             </p>
           </div>
@@ -422,7 +422,7 @@ export function RivensPage() {
               setAutoNameEnabled(true);
               setCompareResult(null);
             }}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-purple-400/50 bg-purple-500/15 px-2.5 text-xs font-semibold text-purple-200 hover:bg-purple-500/25"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-accent-riven-strong/50 bg-accent-riven-strong/15 px-2.5 text-xs font-semibold text-accent-riven hover:bg-accent-riven-strong/25"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{t('riven.newRiven')}</span>
@@ -431,7 +431,7 @@ export function RivensPage() {
 
         <div className="flex max-h-[68vh] flex-col gap-2 overflow-y-auto pr-1">
           {rivens.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-border-bright/60 bg-void/40 px-3 py-8 text-center text-xs text-slate-500">
+            <div className="rounded-lg border border-dashed border-border-bright/60 bg-void/40 px-3 py-8 text-center text-xs text-ink-subtle">
               {t('riven.noRivens')}
             </div>
           ) : (
@@ -447,16 +447,16 @@ export function RivensPage() {
                   }}
                   className={`cursor-pointer rounded-lg border p-2.5 transition ${
                     selected
-                      ? 'border-purple-400 bg-purple-500/15'
-                      : 'border-border-subtle bg-surface-elevated hover:border-purple-400/50'
+                      ? 'border-accent-riven-strong bg-accent-riven-strong/15'
+                      : 'border-border-subtle bg-surface-elevated hover:border-accent-riven-strong/50'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-purple-100">
+                      <div className="truncate text-xs font-semibold text-accent-riven">
                         {r.name}
                       </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-400">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-ink-muted">
                         <span>{r.weaponFamily}</span>
                         <span>•</span>
                         <span>R{r.rank}</span>
@@ -474,22 +474,22 @@ export function RivensPage() {
                           void deleteRiven(r.id);
                         }}
                         aria-label={t('riven.delete')}
-                        className="rounded p-1 text-slate-500 hover:bg-mismatch/20 hover:text-mismatch"
+                        className="rounded p-1 text-ink-subtle hover:bg-mismatch/20 hover:text-mismatch"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
                     </div>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[10px] text-slate-300">
+                  <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[10px] text-ink-secondary">
                     {r.stats.map((s, idx) => (
                       <span
                         key={`${s.stat}-${idx}`}
                         className={`inline-flex items-center gap-0.5 ${
                           s.isSpliced
-                            ? 'text-amber-200'
+                            ? 'text-accent-amber'
                             : s.isNegative
                               ? 'text-mismatch'
-                              : 'text-purple-200/90'
+                              : 'text-accent-riven'
                         }`}
                       >
                         {(s.locked || s.isSpliced) && (
@@ -510,11 +510,11 @@ export function RivensPage() {
       <section className="space-y-4 rounded-xl border border-border-subtle bg-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
           <div>
-            <h2 className="text-base font-bold text-slate-100">{t('riven.editRiven')}</h2>
-            <p className="text-xs text-slate-400">{t('riven.pageSubtitle')}</p>
+            <h2 className="text-base font-bold text-ink">{t('riven.editRiven')}</h2>
+            <p className="text-xs text-ink-muted">{t('riven.pageSubtitle')}</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-purple-400/40 bg-purple-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-purple-200">
+            <span className="rounded-full border border-accent-riven-strong/40 bg-accent-riven-strong/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-riven">
               Disp {UNIFORM_RIVEN_DISPOSITION.toFixed(1)}
             </span>
             <span
@@ -540,7 +540,7 @@ export function RivensPage() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                 {t('riven.name')}
               </span>
               <button
@@ -548,8 +548,8 @@ export function RivensPage() {
                 onClick={handleAutoNameClick}
                 className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold transition ${
                   autoNameEnabled
-                    ? 'bg-purple-500/20 text-purple-200'
-                    : 'text-slate-400 hover:bg-purple-500/15 hover:text-purple-200'
+                    ? 'bg-accent-riven-strong/20 text-accent-riven'
+                    : 'text-ink-muted hover:bg-accent-riven-strong/15 hover:text-accent-riven'
                 }`}
               >
                 <Wand2 className="h-2.5 w-2.5" />
@@ -563,12 +563,12 @@ export function RivensPage() {
                 setAutoNameEnabled(false);
                 setDraft((prev) => ({ ...prev, name: e.target.value }));
               }}
-              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2.5 text-xs text-slate-100 focus:border-purple-400 focus:outline-none"
+              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2.5 text-xs text-ink focus:border-accent-riven-strong focus:outline-none"
             />
           </div>
 
           <label className="space-y-1">
-            <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               {t('riven.weaponFamily')}
             </span>
             <select
@@ -579,7 +579,7 @@ export function RivensPage() {
                   weaponFamily: e.target.value,
                 }))
               }
-              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-purple-400 focus:outline-none"
+              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs text-ink focus:border-accent-riven-strong focus:outline-none"
             >
               {weaponFamilies.map((f) => (
                 <option key={f.family} value={f.family}>
@@ -593,7 +593,7 @@ export function RivensPage() {
           </label>
 
           <label className="space-y-1">
-            <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               {t('riven.polarity')}
             </span>
             <select
@@ -601,7 +601,7 @@ export function RivensPage() {
               onChange={(e) =>
                 setDraft((prev) => ({ ...prev, polarity: e.target.value as Polarity }))
               }
-              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs capitalize text-slate-100 focus:border-purple-400 focus:outline-none"
+              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs capitalize text-ink focus:border-accent-riven-strong focus:outline-none"
             >
               {RIVEN_POLARITIES.map((p) => (
                 <option key={p} value={p}>
@@ -612,7 +612,7 @@ export function RivensPage() {
           </label>
 
           <label className="space-y-1">
-            <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               {t('riven.rank')} (0–8)
             </span>
             <input
@@ -624,7 +624,7 @@ export function RivensPage() {
                 const rank = Math.max(0, Math.min(8, Number(e.target.value) || 0));
                 setDraft((prev) => ({ ...prev, rank, drain: 10 + rank }));
               }}
-              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 font-mono text-xs tabular-nums text-slate-100 focus:border-purple-400 focus:outline-none"
+              className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 font-mono text-xs tabular-nums text-ink focus:border-accent-riven-strong focus:outline-none"
             />
           </label>
         </div>
@@ -632,14 +632,14 @@ export function RivensPage() {
         {/* Positive Stats (2-3) */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-purple-200">
+            <span className="text-xs font-semibold text-accent-riven">
               {t('riven.positiveStats')}
             </span>
             {positives.length < 3 && (
               <button
                 type="button"
                 onClick={addPositiveStat}
-                className="inline-flex h-7 items-center gap-1 rounded border border-purple-400/40 bg-purple-500/15 px-2 text-[11px] font-medium text-purple-200 hover:bg-purple-500/25"
+                className="inline-flex h-7 items-center gap-1 rounded border border-accent-riven-strong/40 bg-accent-riven-strong/15 px-2 text-[11px] font-medium text-accent-riven hover:bg-accent-riven-strong/25"
               >
                 <Plus className="h-3 w-3" />
                 <span>{t('riven.addPositive')}</span>
@@ -660,7 +660,7 @@ export function RivensPage() {
                   key={`pos-${idx}`}
                   className={`flex flex-wrap items-center gap-2 rounded-lg border p-2 ${
                     entry.isSpliced
-                      ? 'border-amber-400/45 bg-amber-950/15'
+                      ? 'border-accent-amber-strong/45 bg-accent-amber-strong/10'
                       : 'border-border-subtle bg-void/60'
                   }`}
                 >
@@ -668,7 +668,7 @@ export function RivensPage() {
                     value={entry.stat}
                     disabled={Boolean(entry.isSpliced)}
                     onChange={(e) => updateStatAt(idx, { stat: e.target.value as StatKey })}
-                    className="h-8 min-w-[160px] flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-slate-100 focus:border-purple-400 focus:outline-none disabled:opacity-80"
+                    className="h-8 min-w-[160px] flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-ink focus:border-accent-riven-strong focus:outline-none disabled:opacity-80"
                   >
                     {visibleStatOptions.map((o) => (
                       <option key={o.key} value={o.key}>
@@ -684,7 +684,7 @@ export function RivensPage() {
                     onChange={(e) =>
                       updateStatAt(idx, { value: Number(e.target.value) || 0 })
                     }
-                    className="h-8 w-24 rounded border border-border-subtle bg-surface-elevated px-2 font-mono text-xs tabular-nums text-slate-100 focus:border-purple-400 focus:outline-none"
+                    className="h-8 w-24 rounded border border-border-subtle bg-surface-elevated px-2 font-mono text-xs tabular-nums text-ink focus:border-accent-riven-strong focus:outline-none"
                   />
 
                   <span
@@ -704,7 +704,7 @@ export function RivensPage() {
                   </span>
 
                   {entry.isSpliced ? (
-                    <span className="inline-flex h-7 items-center gap-1 rounded border border-amber-400/40 bg-amber-500/15 px-2 text-[10px] font-semibold text-amber-200">
+                    <span className="inline-flex h-7 items-center gap-1 rounded border border-accent-amber-strong/40 bg-accent-amber-strong/15 px-2 text-[10px] font-semibold text-accent-amber">
                       <Lock className="h-3 w-3" />
                       <span>{t('riven.locked')}</span>
                     </span>
@@ -716,8 +716,8 @@ export function RivensPage() {
                       title={t('riven.lock')}
                       className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[10px] font-medium transition ${
                         entry.locked
-                          ? 'border-purple-400/60 bg-purple-500/20 text-purple-100'
-                          : 'border-border-subtle bg-void text-slate-400 hover:border-purple-400/40 hover:text-purple-200 disabled:opacity-40'
+                          ? 'border-accent-riven-strong/60 bg-accent-riven-strong/20 text-accent-riven'
+                          : 'border-border-subtle bg-void text-ink-muted hover:border-accent-riven-strong/40 hover:text-accent-riven disabled:opacity-40'
                       }`}
                     >
                       {entry.locked ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
@@ -729,7 +729,7 @@ export function RivensPage() {
                       type="button"
                       onClick={() => removePositiveStat(idx)}
                       aria-label={t('grid.clear')}
-                      className="rounded p-1 text-slate-500 hover:bg-mismatch/20 hover:text-mismatch"
+                      className="rounded p-1 text-ink-subtle hover:bg-mismatch/20 hover:text-mismatch"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -746,7 +746,7 @@ export function RivensPage() {
                         })
                       }
                       aria-label="Un-splice"
-                      className="rounded p-1 text-amber-300/70 hover:bg-mismatch/20 hover:text-mismatch"
+                      className="rounded p-1 text-accent-amber/70 hover:bg-mismatch/20 hover:text-mismatch"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -760,13 +760,13 @@ export function RivensPage() {
         {/* Optional Negative Stat */}
         <div className="space-y-2 border-t border-border-subtle pt-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-rose-300">
+            <span className="text-xs font-semibold text-accent-rose">
               {t('riven.negativeStat')}
             </span>
             <button
               type="button"
               onClick={toggleNegativeStat}
-              className="inline-flex h-7 items-center gap-1 rounded border border-border-subtle bg-void px-2 text-[11px] font-medium text-slate-300 hover:border-rose-400/50 hover:text-rose-200"
+              className="inline-flex h-7 items-center gap-1 rounded border border-border-subtle bg-void px-2 text-[11px] font-medium text-ink-secondary hover:border-accent-rose-strong/50 hover:text-accent-rose"
             >
               {negative ? t('grid.clear') : t('riven.addNegative')}
             </button>
@@ -780,11 +780,11 @@ export function RivensPage() {
             );
             const lockable = canToggleManualLock(draft, negIdx);
             return (
-              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-950/15 p-2">
+              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-accent-rose-strong/30 bg-accent-rose-strong/10 p-2">
                 <select
                   value={negative.stat}
                   onChange={(e) => updateStatAt(negIdx, { stat: e.target.value as StatKey })}
-                  className="h-8 min-w-[160px] flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-slate-100 focus:border-rose-400 focus:outline-none"
+                  className="h-8 min-w-[160px] flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-ink focus:border-accent-rose-strong focus:outline-none"
                 >
                   {visibleStatOptions.map((o) => (
                     <option key={o.key} value={o.key}>
@@ -799,7 +799,7 @@ export function RivensPage() {
                   onChange={(e) =>
                     updateStatAt(negIdx, { value: Number(e.target.value) || 0 })
                   }
-                  className="h-8 w-24 rounded border border-border-subtle bg-surface-elevated px-2 font-mono text-xs tabular-nums text-rose-200 focus:border-rose-400 focus:outline-none"
+                  className="h-8 w-24 rounded border border-border-subtle bg-surface-elevated px-2 font-mono text-xs tabular-nums text-accent-rose focus:border-accent-rose-strong focus:outline-none"
                 />
                 <span
                   className={`rounded border px-2 py-1 font-mono text-[10px] ${
@@ -821,8 +821,8 @@ export function RivensPage() {
                   title={t('riven.lock')}
                   className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[10px] font-medium transition ${
                     negative.locked
-                      ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
-                      : 'border-border-subtle bg-void text-slate-400 hover:border-rose-400/40 hover:text-rose-200 disabled:opacity-40'
+                      ? 'border-accent-rose-strong/60 bg-accent-rose-strong/20 text-accent-rose'
+                      : 'border-border-subtle bg-void text-ink-muted hover:border-accent-rose-strong/40 hover:text-accent-rose disabled:opacity-40'
                   }`}
                 >
                   {negative.locked ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
@@ -833,27 +833,27 @@ export function RivensPage() {
         </div>
 
         {/* Riven Splicing Panel */}
-        <div className="space-y-2 rounded-lg border border-amber-400/30 bg-amber-950/10 p-3">
+        <div className="space-y-2 rounded-lg border border-accent-amber-strong/30 bg-accent-amber-strong/10 p-3">
           <div className="flex items-center justify-between">
-            <h3 className="flex items-center gap-1.5 text-xs font-bold text-amber-200">
+            <h3 className="flex items-center gap-1.5 text-xs font-bold text-accent-amber">
               <Merge className="h-3.5 w-3.5" />
               <span>{t('riven.splicingTitle')}</span>
             </h3>
             {hasSplicedTrait && (
-              <span className="text-[10px] font-semibold text-amber-300">
+              <span className="text-[10px] font-semibold text-accent-amber">
                 {t('riven.splicingActive')}
               </span>
             )}
           </div>
 
           {hasSplicedTrait ? null : availableSplices.length === 0 ? (
-            <p className="text-[11px] text-slate-400">{t('riven.splicingEmpty')}</p>
+            <p className="text-[11px] text-ink-muted">{t('riven.splicingEmpty')}</p>
           ) : (
             <div className="flex flex-wrap items-center gap-2">
               <select
                 value={Math.min(selectedSpliceIdx, availableSplices.length - 1)}
                 onChange={(e) => setSelectedSpliceIdx(Number(e.target.value) || 0)}
-                className="h-8 min-w-[210px] flex-1 rounded border border-amber-400/35 bg-void px-2 text-xs text-amber-100 focus:border-amber-400 focus:outline-none"
+                className="h-8 min-w-[210px] flex-1 rounded border border-accent-amber-strong/35 bg-void px-2 text-xs text-accent-amber focus:border-accent-amber-strong focus:outline-none"
               >
                 {availableSplices.map((opt, idx) => (
                   <option key={`${opt.recipe.id}-${idx}`} value={idx}>
@@ -869,7 +869,7 @@ export function RivensPage() {
                 value={replacementStat}
                 onChange={(e) => setReplacementStat(e.target.value as StatKey)}
                 aria-label={t('riven.replacementStat')}
-                className="h-8 min-w-[150px] rounded border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-amber-400 focus:outline-none"
+                className="h-8 min-w-[150px] rounded border border-border-subtle bg-void px-2 text-xs text-ink focus:border-accent-amber-strong focus:outline-none"
               >
                 {visibleStatOptions.map((o) => (
                   <option key={o.key} value={o.key}>
@@ -881,7 +881,7 @@ export function RivensPage() {
               <button
                 type="button"
                 onClick={handleRollReplacement}
-                className="inline-flex h-8 items-center gap-1 rounded border border-border-subtle bg-surface-elevated px-2.5 text-[11px] font-medium text-slate-200 hover:border-amber-400/50 hover:text-amber-200"
+                className="inline-flex h-8 items-center gap-1 rounded border border-border-subtle bg-surface-elevated px-2.5 text-[11px] font-medium text-ink-secondary hover:border-accent-amber-strong/50 hover:text-accent-amber"
               >
                 <Dices className="h-3.5 w-3.5" />
                 <span>{t('riven.rollReplacement')}</span>
@@ -890,7 +890,7 @@ export function RivensPage() {
               <button
                 type="button"
                 onClick={handleApplySplice}
-                className="inline-flex h-8 items-center gap-1 rounded border border-amber-400/60 bg-amber-500/20 px-3 text-xs font-semibold text-amber-100 hover:bg-amber-500/30"
+                className="inline-flex h-8 items-center gap-1 rounded border border-accent-amber-strong/60 bg-accent-amber-strong/20 px-3 text-xs font-semibold text-accent-amber hover:bg-accent-amber-strong/30"
               >
                 <Merge className="h-3.5 w-3.5" />
                 <span>{t('riven.spliceAction')}</span>
@@ -920,7 +920,7 @@ export function RivensPage() {
           <button
             type="button"
             onClick={() => void handleSave()}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-purple-400/60 bg-purple-500/25 px-4 text-xs font-semibold text-purple-100 hover:bg-purple-500/35"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-accent-riven-strong/60 bg-accent-riven-strong/25 px-4 text-xs font-semibold text-accent-riven hover:bg-accent-riven-strong/35"
           >
             <Save className="h-3.5 w-3.5" />
             <span>{t('riven.save')}</span>
@@ -934,19 +934,19 @@ export function RivensPage() {
           </div>
         )}
         {compareResult && (
-          <div className="space-y-2 rounded-lg border border-purple-400/40 bg-purple-500/10 p-3">
-            <div className="text-xs font-bold text-purple-200">
+          <div className="space-y-2 rounded-lg border border-accent-riven-strong/40 bg-accent-riven-strong/10 p-3">
+            <div className="text-xs font-bold text-accent-riven">
               {t('riven.comparisonTitle')}
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="rounded border border-purple-400/30 bg-void/70 p-2">
-                <div className="text-[10px] text-purple-300 uppercase">{t('riven.rivenDps')}</div>
-                <div className="font-mono text-sm font-bold text-slate-100">
+              <div className="rounded border border-accent-riven-strong/30 bg-void/70 p-2">
+                <div className="text-[10px] text-accent-riven uppercase">{t('riven.rivenDps')}</div>
+                <div className="font-mono text-sm font-bold text-ink">
                   {Math.round(compareResult.rivenDps).toLocaleString()}
                 </div>
               </div>
               <div className="rounded border border-border-subtle bg-void/70 p-2">
-                <div className="text-[10px] text-slate-400 uppercase">
+                <div className="text-[10px] text-ink-muted uppercase">
                   {compareResult.bestNormalModName ?? t('riven.bestNormalDps')}
                 </div>
                 <div className="font-mono text-sm font-bold text-energy-bright">
@@ -954,7 +954,7 @@ export function RivensPage() {
                 </div>
               </div>
               <div className="rounded border border-border-subtle bg-void/70 p-2">
-                <div className="text-[10px] text-slate-400 uppercase">Delta</div>
+                <div className="text-[10px] text-ink-muted uppercase">Delta</div>
                 <div
                   className={`font-mono text-sm font-bold ${
                     compareResult.deltaDps >= 0 ? 'text-match' : 'text-mismatch'

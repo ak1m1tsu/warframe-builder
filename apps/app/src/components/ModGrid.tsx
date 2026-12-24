@@ -71,7 +71,7 @@ function ArcaneSlotRowWithPrice({
       <select
         value={arcSlot.arcaneId ?? ''}
         onChange={(e) => onAssign(e.target.value || undefined)}
-        className="min-w-0 flex-1 rounded-md border border-border-subtle bg-void px-2 py-1.5 text-xs text-slate-100 focus:border-orokin focus:outline-none"
+        className="min-w-0 flex-1 rounded-md border border-border-subtle bg-void px-2 py-1.5 text-xs text-ink focus:border-orokin focus:outline-none"
       >
         <option value="">{t('grid.emptyArcane')}</option>
         {compatibleArcanes.map((arcane) => (
@@ -87,9 +87,9 @@ function ArcaneSlotRowWithPrice({
             badge.isFallbackRank && badge.usedRank !== undefined ? (
               <Tooltip.Root>
                 <Tooltip.Trigger asChild>
-                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded border border-amber-400/35 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-amber-200">
+                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded border border-accent-amber-strong/35 bg-accent-amber-strong/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-accent-amber">
                     <span>~{t('price.platSuffix', { price: badge.price.toLocaleString() })}</span>
-                    <span className="text-[9px] text-amber-300/80">
+                    <span className="text-[9px] text-accent-amber">
                       {t('price.fallbackShort', { rank: badge.usedRank })}
                     </span>
                   </span>
@@ -98,7 +98,7 @@ function ArcaneSlotRowWithPrice({
                   <Tooltip.Content
                     side="top"
                     sideOffset={4}
-                    className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                    className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-ink-secondary shadow-xl"
                   >
                     {t('price.fallbackRankTooltip', { rank: badge.usedRank })}
                     <Tooltip.Arrow className="fill-border-bright" />
@@ -113,7 +113,7 @@ function ArcaneSlotRowWithPrice({
           ) : badge.status === 'untradeable' ? (
             <Tooltip.Root>
               <Tooltip.Trigger asChild>
-                <span className="shrink-0 rounded border border-border-subtle bg-void/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
+                <span className="shrink-0 rounded border border-border-subtle bg-void/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-subtle">
                   {t('price.untradeableShort')}
                 </span>
               </Tooltip.Trigger>
@@ -121,7 +121,7 @@ function ArcaneSlotRowWithPrice({
                 <Tooltip.Content
                   side="top"
                   sideOffset={4}
-                  className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                  className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-ink-secondary shadow-xl"
                 >
                   {t('price.untradeable')}
                   <Tooltip.Arrow className="fill-border-bright" />
@@ -131,7 +131,7 @@ function ArcaneSlotRowWithPrice({
           ) : (
             <Tooltip.Root>
               <Tooltip.Trigger asChild>
-                <span className="shrink-0 rounded border border-border-subtle bg-void/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
+                <span className="shrink-0 rounded border border-border-subtle bg-void/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-subtle">
                   —
                 </span>
               </Tooltip.Trigger>
@@ -139,7 +139,7 @@ function ArcaneSlotRowWithPrice({
                 <Tooltip.Content
                   side="top"
                   sideOffset={4}
-                  className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                  className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-ink-secondary shadow-xl"
                 >
                   {t('price.noData')}
                   <Tooltip.Arrow className="fill-border-bright" />
@@ -164,7 +164,7 @@ function ArcaneSlotRowWithPrice({
             type="button"
             onClick={() => onAssign(undefined)}
             aria-label={t('grid.clear')}
-            className="rounded p-1 text-slate-500 hover:bg-mismatch/20 hover:text-mismatch"
+            className="rounded p-1 text-ink-subtle hover:bg-mismatch/20 hover:text-mismatch"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -316,11 +316,11 @@ export function ModGrid() {
 
       {/* 2x4 Main Slots (1-8 order for elemental combining) */}
       <div>
-        <div className="mb-1.5 flex items-center justify-between text-[10px] text-slate-400">
-          <span className="font-semibold tracking-wider uppercase">Main Mod Slots (1–8)</span>
+        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] text-ink-muted">
+          <span className="whitespace-nowrap font-semibold tracking-wider uppercase">Main Mod Slots (1–8)</span>
           <span className="hidden sm:inline">{t('grid.orderHint')}</span>
         </div>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
           {mainSlots.map((slot, idx) => (
             <ModSlotCardWithPrice
               key={slot.slotIndex}
@@ -356,9 +356,9 @@ export function ModGrid() {
 
       {/* Riven vs Best Normal Mod Comparison Result */}
       {(isComparingRiven || rivenComparisonResult || rivenComparisonError) && (
-        <div className="rounded-lg border border-purple-400/40 bg-purple-500/10 p-3">
+        <div className="rounded-lg border border-accent-riven-strong/40 bg-accent-riven-strong/10 p-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-purple-200">
+            <div className="flex items-center gap-2 text-xs font-semibold text-accent-riven">
               {isComparingRiven ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
@@ -372,7 +372,7 @@ export function ModGrid() {
               type="button"
               onClick={clearRivenComparison}
               aria-label="Dismiss"
-              className="rounded p-0.5 text-slate-400 hover:bg-void hover:text-slate-100"
+              className="rounded p-0.5 text-ink-muted hover:bg-void hover:text-ink"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -385,14 +385,14 @@ export function ModGrid() {
           {rivenComparisonResult && (
             <div className="mt-2 space-y-2">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <div className="rounded-md border border-purple-400/35 bg-void/70 p-2">
-                  <div className="text-[10px] text-purple-300 uppercase">{t('riven.rivenDps')}</div>
-                  <div className="font-mono text-sm font-bold text-slate-100">
+                <div className="rounded-md border border-accent-riven-strong/35 bg-void/70 p-2">
+                  <div className="text-[10px] text-accent-riven uppercase">{t('riven.rivenDps')}</div>
+                  <div className="font-mono text-sm font-bold text-ink">
                     {Math.round(rivenComparisonResult.rivenDps).toLocaleString()}
                   </div>
                 </div>
                 <div className="rounded-md border border-border-subtle bg-void/70 p-2">
-                  <div className="text-[10px] text-slate-400 uppercase">
+                  <div className="text-[10px] text-ink-muted uppercase">
                     {rivenComparisonResult.bestNormalModName ?? t('riven.bestNormalDps')}
                   </div>
                   <div className="font-mono text-sm font-bold text-energy-bright">
@@ -400,7 +400,7 @@ export function ModGrid() {
                   </div>
                 </div>
                 <div className="rounded-md border border-border-subtle bg-void/70 p-2">
-                  <div className="text-[10px] text-slate-400 uppercase">Delta vs Normal</div>
+                  <div className="text-[10px] text-ink-muted uppercase">Delta vs Normal</div>
                   <div
                     className={`font-mono text-sm font-bold ${
                       rivenComparisonResult.deltaDps >= 0 ? 'text-match' : 'text-mismatch'
@@ -414,7 +414,7 @@ export function ModGrid() {
 
               {rivenComparisonResult.topAlternatives.length > 0 && (
                 <div>
-                  <div className="mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                  <div className="mb-1 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
                     {t('riven.topAlternatives')}
                   </div>
                   <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
@@ -423,8 +423,8 @@ export function ModGrid() {
                         key={alt.modId}
                         className="flex items-center justify-between rounded border border-border-subtle bg-void/60 px-2 py-1 text-[11px]"
                       >
-                        <span className="truncate text-slate-200">{alt.modName}</span>
-                        <span className="ml-2 shrink-0 font-mono text-slate-400">
+                        <span className="truncate text-ink-secondary">{alt.modName}</span>
+                        <span className="ml-2 shrink-0 font-mono text-ink-muted">
                           {Math.round(alt.dps).toLocaleString()}{' '}
                           <span
                             className={

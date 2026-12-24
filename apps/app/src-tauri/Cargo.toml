@@ -1,6 +1,6 @@
 [package]
 name = "warframe-builder"
-version = "0.1.0"
+version = "0.1.1"
 description = "Warframe Builder Desktop"
 edition = "2021"
 
@@ -9,10 +9,10 @@ name = "warframe_builder_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = "2"
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = "2"
+tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 serde = { version = "1", features = ["derive"] }

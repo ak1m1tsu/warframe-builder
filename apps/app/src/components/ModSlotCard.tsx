@@ -1,0 +1,326 @@
+import { useDraggable, useDroppable } from '@dnd-kit/core';
+import { CSS } from '@dnd-kit/utilities';
+import * as Slider from '@radix-ui/react-slider';
+import { BarChart3, GripVertical, Sparkles, X } from 'lucide-react';
+import type {
+  BuildModSlot,
+  CapacitySlotDrain,
+  Mod,
+  ModRarity,
+  Polarity,
+  Riven,
+} from '@wf-builder/data';
+import { getLocalizedName, t } from '../i18n';
+import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
+
+const RARITY_BORDER_MAP: Record<ModRarity, string> = {
+  common: 'border-rarity-common/60',
+  uncommon: 'border-rarity-uncommon/60',
+  rare: 'border-rarity-rare/70',
+  legendary: 'border-rarity-legendary/75',
+  galvanized: 'border-rarity-galvanized/75',
+  archon: 'border-rarity-archon/75',
+  amalgam: 'border-rarity-amalgam/75',
+  riven: 'border-rarity-riven/80',
+};
+
+const RARITY_ACCENT_MAP: Record<ModRarity, string> = {
+  common: 'bg-rarity-common',
+  uncommon: 'bg-rarity-uncommon',
+  rare: 'bg-rarity-rare',
+  legendary: 'bg-rarity-legendary',
+  galvanized: 'bg-rarity-galvanized',
+  archon: 'bg-rarity-archon',
+  amalgam: 'bg-rarity-amalgam',
+  riven: 'bg-rarity-riven',
+};
+
+interface ModSlotCardProps {
+  slot: BuildModSlot;
+  mod?: Mod;
+  riven?: Riven;
+  slotPolarity: Polarity;
+  drainInfo?: CapacitySlotDrain;
+  localeStrings: Record<string, string>;
+  polarityEditMode: boolean;
+  isSelected: boolean;
+  onSelect: () => void;
+  onCyclePolarity: () => void;
+  onRemove: () => void;
+  onRankChange: (rank: number) => void;
+  onCompareRiven?: () => void;
+  label: string;
+  orderNumber?: number;
+}
+
+export function ModSlotCard({
+  slot,
+  mod,
+  riven,
+  slotPolarity,
+  drainInfo,
+  localeStrings,
+  polarityEditMode,
+  isSelected,
+  onSelect,
+  onCyclePolarity,
+  onRemove,
+  onRankChange,
+  onCompareRiven,
+  label,
+  orderNumber,
+}: ModSlotCardProps) {
+  const { setNodeRef: setDropRef, isOver } = useDroppable({
+    id: `slot-${slot.slotIndex}`,
+    data: { kind: 'slot', slotIndex: slot.slotIndex },
+  });
+
+  const hasCard = Boolean(mod || riven);
+
+  const {
+    attributes,
+    listeners,
+    setNodeRef: setDragRef,
+    transform,
+    isDragging,
+  } = useDraggable({
+    id: `drag-slot-${slot.slotIndex}`,
+    data: {
+      kind: 'slot-mod',
+      slotIndex: slot.slotIndex,
+      modId: mod?.id,
+      rivenId: riven?.id,
+    },
+    disabled: !hasCard || polarityEditMode,
+  });
+
+  const style = transform
+    ? { transform: CSS.Translate.toString(transform), zIndex: 40 }
+    : undefined;
+
+  const currentRank = slot.modRank ?? mod?.maxRank ?? riven?.rank ?? 0;
+  const drainValue = drainInfo?.effectiveDrain;
+  const matchKind = drainInfo?.polarityMatch ?? 'neutral';
+
+  const drainColorClass =
+    matchKind === 'match'
+      ? 'text-match bg-match/15 border-match/30'
+      : matchKind === 'mismatch'
+        ? 'text-mismatch bg-mismatch/15 border-mismatch/30'
+        : matchKind === 'omni'
+          ? 'text-orokin-light bg-orokin/15 border-orokin/40'
+          : 'text-slate-200 bg-void border-border-subtle';
+
+  const borderClass = isOver
+    ? 'border-energy ring-2 ring-energy/40'
+    : polarityEditMode
+      ? 'border-energy/40 hover:border-energy'
+      : isSelected
+        ? 'border-orokin/80 ring-1 ring-orokin/40'
+        : riven
+          ? 'border-rarity-riven/80'
+          : mod
+            ? RARITY_BORDER_MAP[mod.rarity]
+            : 'border-dashed border-border-bright/80 hover:border-slate-400/70';
+
+  return (
+    <div
+      ref={setDropRef}
+      className={`relative min-h-[104px] rounded-lg border bg-surface-elevated/90 transition ${borderClass} ${
+        isDragging ? 'opacity-40' : ''
+      }`}
+    >
+      {/* Top accent bar for equipped mod/riven rarity */}
+      {riven ? (
+        <div className="absolute inset-x-0 top-0 h-0.5 rounded-t-lg bg-rarity-riven" />
+      ) : mod ? (
+        <div
+          className={`absolute inset-x-0 top-0 h-0.5 rounded-t-lg ${RARITY_ACCENT_MAP[mod.rarity]}`}
+        />
+      ) : null}
+
+      {/* Draggable inner surface */}
+      <div
+        ref={setDragRef}
+        style={style}
+        onClick={polarityEditMode ? onCyclePolarity : onSelect}
+        className="flex h-full flex-col justify-between p-2"
+      >
+        {/* Header: order / label + polarity + drain */}
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex min-w-0 items-center gap-1">
+            {orderNumber !== undefined && (
+              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-void font-mono text-[10px] font-bold text-slate-400">
+                {orderNumber}
+              </span>
+            )}
+            <span className="truncate text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              {label}
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1">
+            {/* Slot Polarity button */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onCyclePolarity();
+              }}
+              title={`${t(`polarity.${slotPolarity}`)} — ${t('toolbar.formaModeHint')}`}
+              className={`flex h-5 w-5 items-center justify-center rounded border transition ${
+                polarityEditMode
+                  ? 'border-energy/70 bg-energy/20 hover:bg-energy/30'
+                  : 'border-border-subtle bg-void hover:border-border-bright'
+              } ${getPolarityColorClass(slotPolarity)}`}
+            >
+              <PolarityIcon polarity={slotPolarity} className="h-3 w-3" />
+            </button>
+
+            {/* Effective Drain Badge */}
+            {hasCard && drainValue !== undefined && (
+              <span
+                className={`rounded border px-1 py-0.5 font-mono text-[10px] font-bold leading-none tabular-nums ${drainColorClass}`}
+              >
+                {slot.kind === 'aura' || slot.kind === 'stance'
+                  ? `+${Math.abs(drainValue)}`
+                  : drainValue}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Body */}
+        {riven ? (
+          <div className="mt-1.5 flex flex-1 flex-col justify-between gap-1.5">
+            <div className="flex items-start justify-between gap-1">
+              <div
+                {...attributes}
+                {...listeners}
+                className="flex min-w-0 flex-1 cursor-grab items-start gap-1 active:cursor-grabbing"
+              >
+                <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-purple-400/70" />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1">
+                    <Sparkles className="h-2.5 w-2.5 shrink-0 text-purple-300" />
+                    <span className="truncate text-xs font-semibold leading-tight text-purple-200">
+                      {riven.name}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 flex flex-wrap gap-x-1.5 font-mono text-[9px] text-slate-300">
+                    {riven.stats.map((st, idx) => (
+                      <span
+                        key={`${st.stat}-${idx}`}
+                        className={st.isNegative ? 'text-mismatch' : 'text-purple-200/90'}
+                      >
+                        {st.value > 0 ? '+' : ''}
+                        {Math.abs(st.value) < 5
+                          ? `${(st.value * 100).toFixed(0)}%`
+                          : st.value.toFixed(1)}{' '}
+                        {st.stat}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRemove();
+                }}
+                aria-label={t('grid.clear')}
+                className="rounded p-0.5 text-slate-500 transition hover:bg-mismatch/20 hover:text-mismatch"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </div>
+
+            {onCompareRiven && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onCompareRiven();
+                }}
+                className="inline-flex h-6 w-full items-center justify-center gap-1 rounded border border-purple-400/45 bg-purple-500/15 px-1.5 text-[10px] font-semibold text-purple-200 transition hover:bg-purple-500/25"
+              >
+                <BarChart3 className="h-3 w-3" />
+                <span>{t('riven.compareVsNormal')}</span>
+              </button>
+            )}
+          </div>
+        ) : mod ? (
+          <div className="mt-1.5 flex flex-1 flex-col justify-between gap-1.5">
+            <div className="flex items-start justify-between gap-1">
+              <div
+                {...attributes}
+                {...listeners}
+                className="flex min-w-0 flex-1 cursor-grab items-start gap-1 active:cursor-grabbing"
+              >
+                <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-slate-500" />
+                <div className="min-w-0">
+                  <div className="line-clamp-2 text-xs font-semibold leading-tight text-slate-100">
+                    {getLocalizedName(mod, localeStrings)}
+                  </div>
+                  <div className="mt-0.5 flex items-center gap-1 text-[9px] font-medium tracking-wider text-slate-400 uppercase">
+                    <PolarityIcon
+                      polarity={mod.polarity}
+                      className={`h-2.5 w-2.5 ${getPolarityColorClass(mod.polarity)}`}
+                    />
+                    <span>{mod.rarity}</span>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRemove();
+                }}
+                aria-label={t('grid.clear')}
+                className="rounded p-0.5 text-slate-500 transition hover:bg-mismatch/20 hover:text-mismatch"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </div>
+
+            {/* Per-slot Rank Slider */}
+            {mod.maxRank > 0 && (
+              <div
+                className="flex items-center gap-1.5 pt-0.5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Slider.Root
+                  className="relative flex h-3.5 flex-1 touch-none items-center select-none"
+                  value={[Math.min(currentRank, mod.maxRank)]}
+                  min={0}
+                  max={mod.maxRank}
+                  step={1}
+                  onValueChange={(vals) => {
+                    const v = vals[0];
+                    if (v !== undefined) onRankChange(v);
+                  }}
+                >
+                  <Slider.Track className="relative h-1 grow rounded-full bg-void">
+                    <Slider.Range className="absolute h-full rounded-full bg-orokin" />
+                  </Slider.Track>
+                  <Slider.Thumb className="block h-2.5 w-2.5 rounded-full border border-orokin-light bg-void" />
+                </Slider.Root>
+                <span className="w-7 text-right font-mono text-[10px] tabular-nums text-orokin-light">
+                  {currentRank}/{mod.maxRank}
+                </span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-1 items-center justify-center py-2 text-center text-[11px] text-slate-500">
+            {polarityEditMode ? t(`polarity.${slotPolarity}`) : t('grid.emptySlot')}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

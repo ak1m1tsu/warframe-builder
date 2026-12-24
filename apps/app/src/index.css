@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Warframe Dark Surfaces */
+  --color-void: #0b0e14;
+  --color-void-deep: #07090e;
+  --color-surface: #121722;
+  --color-surface-elevated: #181f2e;
+  --color-surface-hover: #1e273a;
+  --color-border-subtle: #252f44;
+  --color-border-bright: #33415c;
+
+  /* Orokin & Energy Accents */
+  --color-orokin: #d4af37;
+  --color-orokin-light: #f0d060;
+  --color-orokin-dim: #9e8123;
+  --color-energy: #38bdf8;
+  --color-energy-bright: #7dd3fc;
+  --color-energy-dim: #0284c7;
+
+  /* Status & Polarity Colors */
+  --color-match: #34d399;
+  --color-mismatch: #f87171;
+  --color-warn: #fbbf24;
+
+  /* Elemental Damage Tokens */
+  --color-dmg-impact: #94a3b8;
+  --color-dmg-puncture: #cbd5e1;
+  --color-dmg-slash: #fda4af;
+  --color-dmg-heat: #fb923c;
+  --color-dmg-cold: #67e8f9;
+  --color-dmg-electricity: #a78bfa;
+  --color-dmg-toxin: #4ade80;
+  --color-dmg-blast: #f97316;
+  --color-dmg-corrosive: #a3e635;
+  --color-dmg-gas: #2dd4bf;
+  --color-dmg-magnetic: #818cf8;
+  --color-dmg-radiation: #facc15;
+  --color-dmg-viral: #f472b6;
+  --color-dmg-void: #38bdf8;
+  --color-dmg-tau: #f87171;
+  --color-dmg-true: #e2e8f0;
+
+  /* Rarity Tokens */
+  --color-rarity-common: #a87b51;
+  --color-rarity-uncommon: #cbd5e1;
+  --color-rarity-rare: #d4af37;
+  --color-rarity-legendary: #e2e8f0;
+  --color-rarity-galvanized: #38bdf8;
+  --color-rarity-archon: #c084fc;
+  --color-rarity-amalgam: #2dd4bf;
+  --color-rarity-riven: #a78bfa;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-void);
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a354d transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #2a354d;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #3d4d70;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.orokin-glow {
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25), 0 8px 24px -12px rgba(212, 175, 55, 0.25);
+}
+
+.energy-glow {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3), 0 8px 24px -12px rgba(56, 189, 248, 0.28);
+}
+
+.grid-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(212, 175, 55, 0.06), transparent);
+}

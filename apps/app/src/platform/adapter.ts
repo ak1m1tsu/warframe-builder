@@ -1,0 +1,386 @@
+import React, { useEffect, useState } from 'react';
+
+export interface AssetCacheStats {
+  fileCount: number;
+  totalBytes: number;
+}
+
+export interface PrefetchResult {
+  total: number;
+  downloaded: number;
+  skipped: number;
+  failed: number;
+}
+
+export const WEB_ART_CACHE_NAME = 'warframe-art-cache';
+
+export interface PlatformAdapter {
+  readonly kind: 'web' | 'tauri';
+  fetchAssetUrl(assetPath: string): Promise<string>;
+  exportFile(filename: string, contents: string, mimeType?: string): Promise<void>;
+  exportBinaryFile(
+    filename: string,
+    bytes: Uint8Array,
+    mimeType: string,
+    filterName?: string,
+    extensions?: string[],
+  ): Promise<void>;
+  importFile(accept?: string): Promise<string | null>;
+  getAssetCacheStats(): Promise<AssetCacheStats>;
+  clearAssetCache(): Promise<void>;
+  prefetchAssetPack(
+    urls: string[],
+    onProgress?: (done: number, total: number) => void,
+    signal?: AbortSignal,
+  ): Promise<PrefetchResult>;
+}
+
+declare global {
+  interface Window {
+    __TAURI_INTERNALS__?: {
+      invoke?: <T = unknown>(cmd: string, args?: Record<string, unknown>) => Promise<T>;
+    };
+  }
+}
+
+export function isTauriRuntime(): boolean {
+  return typeof window !== 'undefined' && typeof window.__TAURI_INTERNALS__ !== 'undefined';
+}
+
+function createWebAdapter(): PlatformAdapter {
+  return {
+    kind: 'web',
+    async fetchAssetUrl(assetPath: string): Promise<string> {
+      return assetPath;
+    },
+    async exportFile(filename: string, contents: string, mimeType = 'application/json'): Promise<void> {
+      const blob = new Blob([contents], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      URL.revokeObjectURL(url);
+    },
+    async exportBinaryFile(
+      filename: string,
+      bytes: Uint8Array,
+      mimeType: string,
+    ): Promise<void> {
+      const copy = new Uint8Array(bytes);
+      const blob = new Blob([copy.buffer as ArrayBuffer], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      URL.revokeObjectURL(url);
+    },
+    async importFile(accept = '.json,application/json'): Promise<string | null> {
+      return new Promise((resolve) => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = accept;
+        input.onchange = async () => {
+          const file = input.files?.[0];
+          if (!file) {
+            resolve(null);
+            return;
+          }
+          resolve(await file.text());
+        };
+        input.oncancel = () => resolve(null);
+        input.click();
+      });
+    },
+    async getAssetCacheStats(): Promise<AssetCacheStats> {
+      if (typeof caches === 'undefined') {
+        return { fileCount: 0, totalBytes: 0 };
+      }
+      try {
+        const cache = await caches.open(WEB_ART_CACHE_NAME);
+        const keys = await cache.keys();
+        let totalBytes = 0;
+        for (const req of keys) {
+          const resp = await cache.match(req);
+          if (!resp) continue;
+          const contentLength = resp.headers.get('content-length');
+          if (contentLength && Number.isFinite(Number(contentLength))) {
+            totalBytes += Number(contentLength);
+          } else {
+            try {
+              const buf = await resp.clone().arrayBuffer();
+              totalBytes += buf.byteLength;
+            } catch {
+              // Opaque responses cannot be measured
+            }
+          }
+        }
+        return { fileCount: keys.length, totalBytes };
+      } catch {
+        return { fileCount: 0, totalBytes: 0 };
+      }
+    },
+    async clearAssetCache(): Promise<void> {
+      if (typeof caches === 'undefined') return;
+      try {
+        await caches.delete(WEB_ART_CACHE_NAME);
+      } catch {
+        // Ignore storage errors
+      }
+    },
+    async prefetchAssetPack(
+      urls: string[],
+      onProgress?: (done: number, total: number) => void,
+      signal?: AbortSignal,
+    ): Promise<PrefetchResult> {
+      const uniqueUrls = Array.from(new Set(urls.filter(Boolean)));
+      const result: PrefetchResult = {
+        total: uniqueUrls.length,
+        downloaded: 0,
+        skipped: 0,
+        failed: 0,
+      };
+      if (uniqueUrls.length === 0 || typeof caches === 'undefined') {
+        onProgress?.(0, uniqueUrls.length);
+        return result;
+      }
+
+      const cache = await caches.open(WEB_ART_CACHE_NAME);
+      const batchSize = 6;
+      let done = 0;
+
+      for (let i = 0; i < uniqueUrls.length; i += batchSize) {
+        if (signal?.aborted) break;
+        const batch = uniqueUrls.slice(i, i + batchSize);
+        await Promise.all(
+          batch.map(async (url) => {
+            if (signal?.aborted) return;
+            try {
+              const existing = await cache.match(url);
+              if (existing) {
+                result.skipped += 1;
+              } else {
+                const resp = await fetch(url, { mode: 'cors', signal });
+                if (resp.ok) {
+                  await cache.put(url, resp.clone());
+                  result.downloaded += 1;
+                } else {
+                  result.failed += 1;
+                }
+              }
+            } catch {
+              if (!signal?.aborted) {
+                result.failed += 1;
+              }
+            } finally {
+              done += 1;
+              onProgress?.(done, uniqueUrls.length);
+            }
+          }),
+        );
+      }
+
+      return result;
+    },
+  };
+}
+
+function createTauriAdapter(): PlatformAdapter {
+  return {
+    kind: 'tauri',
+    async fetchAssetUrl(assetPath: string): Promise<string> {
+      try {
+        const { invoke } = await import('@tauri-apps/api/core');
+        const cached = await invoke<string | null>('get_cached_asset', { url: assetPath });
+        return cached ?? assetPath;
+      } catch {
+        return assetPath;
+      }
+    },
+    async exportFile(filename: string, contents: string): Promise<void> {
+      try {
+        const { save } = await import('@tauri-apps/plugin-dialog');
+        const { writeTextFile } = await import('@tauri-apps/plugin-fs');
+        const target = await save({
+          defaultPath: filename,
+          filters: [{ name: 'JSON', extensions: ['json'] }],
+        });
+        if (target) {
+          await writeTextFile(target, contents);
+        }
+      } catch {
+        // Fallback to web download if Tauri plugin is unavailable
+        await createWebAdapter().exportFile(filename, contents);
+      }
+    },
+    async exportBinaryFile(
+      filename: string,
+      bytes: Uint8Array,
+      mimeType: string,
+      filterName = 'PNG Image',
+      extensions = ['png'],
+    ): Promise<void> {
+      try {
+        const { save } = await import('@tauri-apps/plugin-dialog');
+        const { writeFile } = await import('@tauri-apps/plugin-fs');
+        const target = await save({
+          defaultPath: filename,
+          filters: [{ name: filterName, extensions }],
+        });
+        if (target) {
+          await writeFile(target, bytes);
+        }
+      } catch {
+        await createWebAdapter().exportBinaryFile(filename, bytes, mimeType, filterName, extensions);
+      }
+    },
+    async importFile(): Promise<string | null> {
+      try {
+        const { open } = await import('@tauri-apps/plugin-dialog');
+        const { readTextFile } = await import('@tauri-apps/plugin-fs');
+        const selected = await open({
+          multiple: false,
+          filters: [{ name: 'JSON', extensions: ['json'] }],
+        });
+        if (typeof selected === 'string') {
+          return await readTextFile(selected);
+        }
+        return null;
+      } catch {
+        return await createWebAdapter().importFile();
+      }
+    },
+    async getAssetCacheStats(): Promise<AssetCacheStats> {
+      try {
+        const { invoke } = await import('@tauri-apps/api/core');
+        const stats = await invoke<{ fileCount?: number; file_count?: number; totalBytes?: number; total_bytes?: number }>('get_cache_stats');
+        return {
+          fileCount: stats.fileCount ?? stats.file_count ?? 0,
+          totalBytes: stats.totalBytes ?? stats.total_bytes ?? 0,
+        };
+      } catch {
+        return { fileCount: 0, totalBytes: 0 };
+      }
+    },
+    async clearAssetCache(): Promise<void> {
+      try {
+        const { invoke } = await import('@tauri-apps/api/core');
+        await invoke('clear_asset_cache');
+      } catch {
+        // Ignore if unavailable
+      }
+    },
+    async prefetchAssetPack(
+      urls: string[],
+      onProgress?: (done: number, total: number) => void,
+      signal?: AbortSignal,
+    ): Promise<PrefetchResult> {
+      const uniqueUrls = Array.from(new Set(urls.filter(Boolean)));
+      const result: PrefetchResult = {
+        total: uniqueUrls.length,
+        downloaded: 0,
+        skipped: 0,
+        failed: 0,
+      };
+      if (uniqueUrls.length === 0) {
+        onProgress?.(0, 0);
+        return result;
+      }
+      const { invoke } = await import('@tauri-apps/api/core');
+      const batchSize = 20;
+      let done = 0;
+
+      for (let i = 0; i < uniqueUrls.length; i += batchSize) {
+        if (signal?.aborted) break;
+        const batch = uniqueUrls.slice(i, i + batchSize);
+        try {
+          const batchResult = await invoke<Partial<PrefetchResult>>('prefetch_assets', {
+            urls: batch,
+          });
+          result.downloaded += batchResult.downloaded ?? 0;
+          result.skipped += batchResult.skipped ?? 0;
+          result.failed += batchResult.failed ?? 0;
+        } catch {
+          result.failed += batch.length;
+        }
+        done = Math.min(uniqueUrls.length, done + batch.length);
+        onProgress?.(done, uniqueUrls.length);
+      }
+
+      return result;
+    },
+  };
+}
+
+let cachedAdapter: PlatformAdapter | null = null;
+
+export function getPlatformAdapter(): PlatformAdapter {
+  if (!cachedAdapter) {
+    cachedAdapter = isTauriRuntime() ? createTauriAdapter() : createWebAdapter();
+  }
+  return cachedAdapter;
+}
+
+interface LazyGameImageProps {
+  src?: string;
+  alt: string;
+  className?: string;
+  fallbackLabel?: string;
+}
+
+export function LazyGameImage({ src, alt, className = '', fallbackLabel }: LazyGameImageProps) {
+  const [resolvedUrl, setResolvedUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setFailed(false);
+    if (!src) {
+      setResolvedUrl(null);
+      return;
+    }
+    void getPlatformAdapter()
+      .fetchAssetUrl(src)
+      .then((url) => {
+        if (active) setResolvedUrl(url);
+      })
+      .catch(() => {
+        if (active) setFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [src]);
+
+  const initials = (fallbackLabel ?? alt)
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('');
+
+  if (!resolvedUrl || failed) {
+    return React.createElement(
+      'div',
+      {
+        className: `flex items-center justify-center rounded-md border border-border-subtle bg-surface-elevated font-mono text-xs font-semibold tracking-wider text-orokin/80 select-none ${className}`,
+        'aria-label': alt,
+      },
+      initials || 'WF',
+    );
+  }
+
+  return React.createElement('img', {
+    src: resolvedUrl,
+    alt,
+    loading: 'lazy',
+    decoding: 'async',
+    onError: () => setFailed(true),
+    className: `object-contain ${className}`,
+  });
+}

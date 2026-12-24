@@ -11,6 +11,10 @@ import {
   resolvePolarityMatch,
   validateBuildRules,
 } from '../src/index.js';
+import {
+  combineTauWithPhysical,
+  isTauCombinedElement,
+} from '../src/modding/elements.js';
 
 function makeMod(overrides: Partial<Mod> & Pick<Mod, 'id' | 'name'>): Mod {
   return {
@@ -649,5 +653,198 @@ describe('E2E regression fixes', () => {
     expect(res.weaponStats?.meleeSummary?.isHeavyAttack).toBe(true);
     expect(res.weaponStats?.meleeSummary?.isTennokai).toBe(true);
     expect(res.weaponStats?.elementalOrder[0]?.source).toBe('slot:1:Hellfire');
+  });
+});
+
+describe('Update 45 Tau, Tau+IPS types, and factionSentient', () => {
+  it('applies Sensate Tau damage mods to physical and innate-Tau (Haalvu) weapons', () => {
+    const sensateRounds = makeMod({
+      id: 'sensate-rounds',
+      name: 'Sensate Rounds',
+      polarity: 'naramon',
+      baseDrain: 6,
+      maxRank: 5,
+      effects: [
+        { stat: 'tau', operation: 'additive', baseValue: 0.15, valuePerRank: 0.15, condition: 'always' },
+      ],
+    });
+
+    const physicalWeapon = makeWeapon();
+    const withoutTau = evaluateBuild({
+      item: physicalWeapon,
+      build: makeBuild(),
+      modsById: {},
+    });
+    const withTau = evaluateBuild({
+      item: physicalWeapon,
+      build: makeBuild({
+        slots: [{ slotIndex: 0, kind: 'main', modId: sensateRounds.id, modRank: 5 }],
+      }),
+      modsById: { [sensateRounds.id]: sensateRounds },
+    });
+
+    // Base physical damage stays intact and Tau adds +90% (90) without altering IPS-only builds
+    expect(withoutTau.weaponStats?.damageBreakdown.direct).toEqual({
+      impact: 20,
+      puncture: 30,
+      slash: 50,
+    });
+    expect(withTau.weaponStats?.damageBreakdown.direct.tau).toBeCloseTo(90, 4);
+    expect(withTau.weaponStats?.damageBreakdown.totalPerProjectile).toBeCloseTo(190, 4);
+    expect(withTau.weaponStats?.statusWeighting.tau).toBeCloseTo(90 / 190, 4);
+
+    // Haalvu (innate Tau = 33) + Sensate Rounds (+90%) -> 62.7 Tau
+    const haalvu = makeWeapon({
+      id: 'haalvu',
+      name: 'Haalvu',
+      attacks: [
+        {
+          id: 'normal-attack',
+          name: 'Normal Attack',
+          modeGroup: 'normal',
+          damage: { tau: 33 },
+          critChance: 0.25,
+          critMultiplier: 2.5,
+          statusChance: 0.19,
+          multishot: 1,
+          fireRate: 13,
+          magazineSize: 150,
+          reloadTime: 1,
+          triggerType: 'auto',
+        },
+      ],
+    });
+    const haalvuWithTau = evaluateBuild({
+      item: haalvu,
+      build: makeBuild({
+        itemId: 'haalvu',
+        slots: [{ slotIndex: 0, kind: 'main', modId: sensateRounds.id, modRank: 5 }],
+      }),
+      modsById: { [sensateRounds.id]: sensateRounds },
+    });
+    expect(haalvuWithTau.weaponStats?.damageBreakdown.direct.tau).toBeCloseTo(62.7, 4);
+    expect(haalvuWithTau.weaponStats?.statusWeighting.tau).toBeCloseTo(1, 5);
+  });
+
+  it('applies Kinbound factionSentient multiplier only against sentient targets', () => {
+    const kinboundHornet = makeMod({
+      id: 'kinbound-hornet-strike',
+      name: 'Kinbound Hornet Strike',
+      polarity: 'umbra',
+      baseDrain: 6,
+      maxRank: 10,
+      effects: [
+        { stat: 'damage', operation: 'additive', baseValue: 0.2, valuePerRank: 0.2, condition: 'always' },
+        {
+          stat: 'factionSentient',
+          operation: 'multiplicative',
+          baseValue: 0.03,
+          valuePerRank: 0.03,
+          condition: 'always',
+        },
+      ],
+    });
+    const baseDebuffs = {
+      viralStacks: 0,
+      corrosiveStacks: 0,
+      heatProcActive: false,
+      magneticStacks: 0,
+      punctureStacks: 0,
+      coldStacks: 0,
+      armorStripPercent: 0,
+    };
+    const weapon = makeWeapon({ category: 'secondary', subCategory: 'Pistol' });
+    const buildWithMod = makeBuild({
+      itemCategory: 'secondary',
+      slots: [{ slotIndex: 0, kind: 'main', modId: kinboundHornet.id, modRank: 10 }],
+    });
+    const buildNoFaction = makeBuild({
+      itemCategory: 'secondary',
+      slots: [{ slotIndex: 0, kind: 'main', modId: 'hornet-no-faction', modRank: 10 }],
+    });
+    const hornetNoFaction = makeMod({
+      ...kinboundHornet,
+      id: 'hornet-no-faction',
+      effects: [{ stat: 'damage', operation: 'additive', baseValue: 0.2, valuePerRank: 0.2, condition: 'always' }],
+    });
+
+    const sentientEnemy = {
+      name: 'Battalyst',
+      faction: 'sentient' as const,
+      level: 100,
+      isSteelPath: false,
+      baseHealth: 1000,
+      baseShield: 0,
+      baseArmor: 0,
+      debuffs: baseDebuffs,
+    };
+    const grineerEnemy = {
+      ...sentientEnemy,
+      name: 'Lancer',
+      faction: 'grineer' as const,
+    };
+
+    const vsSentientWith = evaluateBuild({
+      item: weapon,
+      build: buildWithMod,
+      modsById: { [kinboundHornet.id]: kinboundHornet },
+      enemy: sentientEnemy,
+    });
+    const vsSentientBase = evaluateBuild({
+      item: weapon,
+      build: buildNoFaction,
+      modsById: { [hornetNoFaction.id]: hornetNoFaction },
+      enemy: sentientEnemy,
+    });
+    expect(
+      vsSentientWith.weaponStats!.dps.enemyAdjustedBurstDps /
+        vsSentientBase.weaponStats!.dps.enemyAdjustedBurstDps,
+    ).toBeCloseTo(1.33, 4);
+
+    const vsGrineerWith = evaluateBuild({
+      item: weapon,
+      build: buildWithMod,
+      modsById: { [kinboundHornet.id]: kinboundHornet },
+      enemy: grineerEnemy,
+    });
+    const vsGrineerBase = evaluateBuild({
+      item: weapon,
+      build: buildNoFaction,
+      modsById: { [hornetNoFaction.id]: hornetNoFaction },
+      enemy: grineerEnemy,
+    });
+    expect(vsGrineerWith.weaponStats!.dps.enemyAdjustedBurstDps).toBeCloseTo(
+      vsGrineerBase.weaponStats!.dps.enemyAdjustedBurstDps,
+      4,
+    );
+  });
+
+  it('exposes Tau+IPS recipes and keeps bind/marrow/rend standalone', () => {
+    expect(isTauCombinedElement('bind')).toBe(true);
+    expect(isTauCombinedElement('marrow')).toBe(true);
+    expect(isTauCombinedElement('rend')).toBe(true);
+    expect(isTauCombinedElement('tau')).toBe(false);
+    expect(combineTauWithPhysical('impact')).toBe('bind');
+    expect(combineTauWithPhysical('puncture')).toBe('marrow');
+    expect(combineTauWithPhysical('slash')).toBe('rend');
+
+    const res = combineElements(
+      { impact: 20, puncture: 30, slash: 50 },
+      [
+        { source: 'slot:0', damageType: 'bind', value: 40, standalone: true },
+        { source: 'slot:1', damageType: 'marrow', value: 50, standalone: true },
+        { source: 'slot:2', damageType: 'rend', value: 60, standalone: true },
+      ],
+      [],
+      undefined,
+    );
+    expect(res.damageMap).toEqual({
+      impact: 20,
+      puncture: 30,
+      slash: 50,
+      bind: 40,
+      marrow: 50,
+      rend: 60,
+    });
   });
 });

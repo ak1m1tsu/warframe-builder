@@ -183,6 +183,9 @@ export const enMessages: Record<string, string> = {
   'dmg.viral': 'Viral',
   'dmg.void': 'Void',
   'dmg.tau': 'Tau',
+  'dmg.bind': 'Bind',
+  'dmg.marrow': 'Marrow',
+  'dmg.rend': 'Rend',
   'dmg.true': 'True',
 
   // Factions

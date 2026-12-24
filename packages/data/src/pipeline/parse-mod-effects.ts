@@ -22,6 +22,11 @@ const STAT_PATTERNS: PatternRule[] = [
   { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Magnetic(?:\s+Damage)?$/i, stat: 'magnetic', operation: 'additive', percent: true },
   { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Radiation(?:\s+Damage)?$/i, stat: 'radiation', operation: 'additive', percent: true },
   { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Viral(?:\s+Damage)?$/i, stat: 'viral', operation: 'additive', percent: true },
+  { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Void(?:\s+Damage)?$/i, stat: 'void', operation: 'additive', percent: true },
+  { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Tau(?:\s+Damage)?$/i, stat: 'tau', operation: 'additive', percent: true },
+  { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Bind(?:\s+Damage)?$/i, stat: 'bind', operation: 'additive', percent: true },
+  { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Marrow(?:\s+Damage)?$/i, stat: 'marrow', operation: 'additive', percent: true },
+  { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Rend(?:\s+Damage)?$/i, stat: 'rend', operation: 'additive', percent: true },
 
   // Base damage
   { regex: /^([+-]?\d+(?:\.\d+)?)%\s+(?:Melee\s+)?Damage$/i, stat: 'damage', operation: 'additive', percent: true },
@@ -32,6 +37,7 @@ const STAT_PATTERNS: PatternRule[] = [
   { regex: /^x(\d+(?:\.\d+)?)\s+Damage\s+to\s+Infested$/i, stat: 'factionInfested', operation: 'multiplicative', percent: false },
   { regex: /^x(\d+(?:\.\d+)?)\s+Damage\s+to\s+Corrupted$/i, stat: 'factionCorrupted', operation: 'multiplicative', percent: false },
   { regex: /^x(\d+(?:\.\d+)?)\s+Damage\s+to\s+(?:The\s+)?Murmur$/i, stat: 'factionMurmur', operation: 'multiplicative', percent: false },
+  { regex: /^x(\d+(?:\.\d+)?)\s+Damage\s+to\s+Sentients?$/i, stat: 'factionSentient', operation: 'multiplicative', percent: false },
 
   // Crit & Status
   { regex: /^([+-]?\d+(?:\.\d+)?)%\s+Critical\s+Chance$/i, stat: 'critChance', operation: 'additive', percent: true },

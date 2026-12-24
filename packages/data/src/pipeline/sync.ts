@@ -43,6 +43,9 @@ const VALID_DAMAGE_TYPES = new Set<DamageType>([
   'viral',
   'void',
   'tau',
+  'bind',
+  'marrow',
+  'rend',
   'true',
 ]);
 

@@ -46,6 +46,9 @@ export const DamageTypeSchema = z.enum([
   'viral',
   'void',
   'tau',
+  'bind',
+  'marrow',
+  'rend',
   'true',
 ]);
 export type DamageType = z.infer<typeof DamageTypeSchema>;
@@ -96,6 +99,10 @@ export const StatKeySchema = z.enum([
   'radiation',
   'viral',
   'void',
+  'tau',
+  'bind',
+  'marrow',
+  'rend',
   'critChance',
   'critMultiplier',
   'statusChance',
@@ -116,6 +123,7 @@ export const StatKeySchema = z.enum([
   'factionMurmur',
   'factionScaldra',
   'factionTechrot',
+  'factionSentient',
   'headshotMultiplier',
   'meleeRange',
   'heavyAttackEfficiency',

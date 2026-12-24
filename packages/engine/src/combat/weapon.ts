@@ -24,6 +24,7 @@ import {
   combineElements,
   isBaseElement,
   isCombinedElement,
+  isTauCombinedElement,
   type ElementalContribution,
 } from '../modding/elements.js';
 import { getEffectiveModRank } from '../modding/capacity.js';
@@ -50,6 +51,10 @@ const ELEMENTAL_STAT_KEYS = new Set<StatKey>([
   'radiation',
   'viral',
   'void',
+  'tau',
+  'bind',
+  'marrow',
+  'rend',
 ]);
 
 function sumDamageMap(map: DamageMap | undefined): number {
@@ -170,6 +175,8 @@ function getFactionStatKeyForTarget(faction: EnemyTarget['faction']): StatKey | 
       return 'factionScaldra';
     case 'techrot':
       return 'factionTechrot';
+    case 'sentient':
+      return 'factionSentient';
     default:
       return undefined;
   }
@@ -214,7 +221,7 @@ function splitBaseDamageWithValence(
     const dtype = key as DamageType;
     if (isBaseElement(dtype)) {
       innateBase.push({ source: `innate:${dtype}`, damageType: dtype, value: val });
-    } else if (isCombinedElement(dtype)) {
+    } else if (isCombinedElement(dtype) || isTauCombinedElement(dtype)) {
       innateCombined.push({ source: `innate:${dtype}`, damageType: dtype, value: val });
     } else {
       physicalAndOther[dtype] = (physicalAndOther[dtype] ?? 0) + val;
@@ -384,7 +391,11 @@ export function evaluateWeapon(
         source: sourceLabel,
         damageType: dtype,
         percent: value,
-        standalone: isCombinedElement(dtype) || dtype === 'void',
+        standalone:
+          isCombinedElement(dtype) ||
+          isTauCombinedElement(dtype) ||
+          dtype === 'tau' ||
+          dtype === 'void',
       });
       return;
     }
@@ -462,6 +473,7 @@ export function evaluateWeapon(
       case 'factionMurmur':
       case 'factionScaldra':
       case 'factionTechrot':
+      case 'factionSentient':
         specificFactionDamage[modifier.stat] =
           (specificFactionDamage[modifier.stat] ?? 0) + value;
         break;

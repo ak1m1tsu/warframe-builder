@@ -2263,11 +2263,6 @@
       "source": "wiki.warframe.com/w/Braton_Prime (hitscan direct damage additive; Incarnon AoE radial excluded)"
     },
     "incarnon": {
-      "chargeRequirement": 20,
-      "incarnonFormAttackIds": [
-        "incarnon-form",
-        "incarnon-form-aoe"
-      ],
       "evolutions": [
         {
           "tier": 1,
@@ -2391,7 +2386,12 @@
             }
           ]
         }
-      ]
+      ],
+      "incarnonFormAttackIds": [
+        "incarnon-form",
+        "incarnon-form-aoe"
+      ],
+      "chargeRequirement": 20
     }
   },
   {
@@ -4829,10 +4829,6 @@
       "source": "wiki.warframe.com/w/Felarx (direct projectiles scale multiplicatively with Galvanized Savvy)"
     },
     "incarnon": {
-      "chargeRequirement": 8,
-      "incarnonFormAttackIds": [
-        "incarnon-form"
-      ],
       "evolutions": [
         {
           "tier": 1,
@@ -4920,7 +4916,11 @@
             }
           ]
         }
-      ]
+      ],
+      "incarnonFormAttackIds": [
+        "incarnon-form"
+      ],
+      "chargeRequirement": 8
     }
   },
   {
@@ -14738,10 +14738,6 @@
       "source": "wiki.warframe.com/w/Torid (direct beam/cloud interaction; AoE radial excluded)"
     },
     "incarnon": {
-      "chargeRequirement": 5,
-      "incarnonFormAttackIds": [
-        "incarnon-form"
-      ],
       "evolutions": [
         {
           "tier": 1,
@@ -14859,7 +14855,11 @@
             }
           ]
         }
-      ]
+      ],
+      "incarnonFormAttackIds": [
+        "incarnon-form"
+      ],
+      "chargeRequirement": 5
     }
   },
   {
@@ -21853,10 +21853,6 @@
       "source": "wiki.warframe.com/w/Laetum (normal projectile form scales multiplicatively with Galvanized Shot; radial unaffected)"
     },
     "incarnon": {
-      "chargeRequirement": 12,
-      "incarnonFormAttackIds": [
-        "incarnon-form"
-      ],
       "evolutions": [
         {
           "tier": 1,
@@ -21939,7 +21935,11 @@
             }
           ]
         }
-      ]
+      ],
+      "incarnonFormAttackIds": [
+        "incarnon-form"
+      ],
+      "chargeRequirement": 12
     }
   },
   {

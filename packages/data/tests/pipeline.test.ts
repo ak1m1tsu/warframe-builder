@@ -158,6 +158,55 @@ describe('@wf-builder/data snapshot & pipeline', () => {
     expect(mods[0]?.stat).toBe('damage');
     expect(mods[0]?.valuePerRank).toBeCloseTo(0.15, 4);
     expect(mods[1]?.stat).toBe('heat');
+
+    const u45 = parseModDescription(
+      '+90% <DT_SENTIENT_COLOR>Tau Damage\n+60% Bind Damage\n+60% Marrow Damage\n+60% Rend Damage\n+30% Void Damage\nx1.33 Damage to Sentients',
+      5,
+    );
+    expect(u45.map((m) => m.stat)).toEqual([
+      'tau',
+      'bind',
+      'marrow',
+      'rend',
+      'void',
+      'factionSentient',
+    ]);
+    expect(u45[0]?.valuePerRank).toBeCloseTo(0.15, 4);
+    expect(u45[5]?.operation).toBe('multiplicative');
+    expect(u45[5]?.valuePerRank).toBeCloseTo(0.055, 4);
+  });
+
+  it('parses all 7 Sensate mods and both Kinbound mods in snapshot/mods.json', () => {
+    const mods = readSnapshotJson<Mod[]>('mods.json');
+    const byName = new Map(mods.map((m) => [m.name, m]));
+
+    for (const name of [
+      'Sensate Barrel',
+      'Sensate Claws',
+      'Sensate Edge',
+      'Sensate Rounds',
+      'Sensate Shell',
+      'Sensate Shot',
+      'Sensate Strike',
+    ]) {
+      const m = byName.get(name);
+      expect(m, `Expected mod "${name}" in snapshot`).toBeDefined();
+      expect(m!.effects.length).toBeGreaterThan(0);
+      expect(m!.effects[0]?.stat).toBe('tau');
+      expect(m!.effects[0]?.valuePerRank).toBeCloseTo(0.15, 4);
+    }
+
+    const kg = byName.get('Kinbound Gunslinger');
+    expect(kg?.effects.find((e) => e.stat === 'fireRate')?.valuePerRank).toBeCloseTo(0.12, 4);
+    const kgSentient = kg?.effects.find((e) => e.stat === 'factionSentient');
+    expect(kgSentient?.operation).toBe('multiplicative');
+    expect(kgSentient?.valuePerRank).toBeCloseTo(0.03, 4);
+
+    const khs = byName.get('Kinbound Hornet Strike');
+    expect(khs?.effects.find((e) => e.stat === 'damage')?.valuePerRank).toBeCloseTo(0.2, 4);
+    const khsSentient = khs?.effects.find((e) => e.stat === 'factionSentient');
+    expect(khsSentient?.operation).toBe('multiplicative');
+    expect(khsSentient?.valuePerRank).toBeCloseTo(0.03, 4);
   });
 
   it('validates phase2-catalog.json with all 6 Archon Shards, Helminth abilities, and Riven stats', () => {

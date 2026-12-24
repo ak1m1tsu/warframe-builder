@@ -47,6 +47,9 @@ const DAMAGE_LABEL_MAP: Record<DamageType, string> = {
   viral: 'Viral',
   void: 'Void',
   tau: 'Tau',
+  bind: 'Bind',
+  marrow: 'Marrow',
+  rend: 'Rend',
   true: 'True',
 };
 

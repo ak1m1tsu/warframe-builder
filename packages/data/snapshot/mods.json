@@ -785,6 +785,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "barrel-diffusion",
     "effects": [
       {
         "stat": "multishot",
@@ -796,8 +797,7 @@
     ],
     "rawDescription": "+110% Multishot\r\n+60% Dodge Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/TacticalDiffusion.jpg!00_iiiuBW0wz4KErAClyn2ugA",
-    "i18nKey": "mod.amalgam-barrel-diffusion.name",
-    "incompatibilityGroup": "barrel-diffusion"
+    "i18nKey": "mod.amalgam-barrel-diffusion.name"
   },
   {
     "id": "amalgam-daikyu-target-acquired",
@@ -890,6 +890,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "organ-shatter",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -908,8 +909,7 @@
     ],
     "rawDescription": "+85% Critical Damage\r\n+60% Heavy Attack Wind Up Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/SwiftShatter.jpg!00_xEUJIlyB06187LwLsNk68A",
-    "i18nKey": "mod.amalgam-organ-shatter.name",
-    "incompatibilityGroup": "organ-shatter"
+    "i18nKey": "mod.amalgam-organ-shatter.name"
   },
   {
     "id": "amalgam-ripkas-true-steel",
@@ -926,11 +926,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "true-steel",
     "effects": [],
     "rawDescription": "+187% Critical Chance (x2 for Heavy Attacks)\r\n+20% Reload Speed on Shotguns<LINE_SEPARATOR>+100% Gore Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/AmalgamRipkas.jpg!00_b0ppGr5+AYYr902g6AnDlg",
-    "i18nKey": "mod.amalgam-ripkas-true-steel.name",
-    "incompatibilityGroup": "true-steel"
+    "i18nKey": "mod.amalgam-ripkas-true-steel.name"
   },
   {
     "id": "amalgam-serration",
@@ -947,6 +947,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "serration",
     "effects": [
       {
         "stat": "damage",
@@ -965,8 +966,7 @@
     ],
     "rawDescription": "+155% Damage\r\n+25% Sprint Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/SerratedRush.jpg!00_VWLRrbGMamf6yPdSFAVT8Q",
-    "i18nKey": "mod.amalgam-serration.name",
-    "incompatibilityGroup": "serration"
+    "i18nKey": "mod.amalgam-serration.name"
   },
   {
     "id": "amalgam-shotgun-barrage",
@@ -983,6 +983,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shotgun-barrage",
     "effects": [
       {
         "stat": "fireRate",
@@ -994,8 +995,7 @@
     ],
     "rawDescription": "+85% Fire Rate\r\n+45% Revive Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/VampireShot.jpg!00_hX0ednw0kogUPRo50S5pRg",
-    "i18nKey": "mod.amalgam-shotgun-barrage.name",
-    "incompatibilityGroup": "shotgun-barrage"
+    "i18nKey": "mod.amalgam-shotgun-barrage.name"
   },
   {
     "id": "amanata-pressure",
@@ -1100,6 +1100,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "ammo-chain",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -1111,8 +1112,7 @@
     ],
     "rawDescription": "+100% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingRifleAmmoMaxMod.jpg!00_3NPzJRYT39kGx27bybJZsA",
-    "i18nKey": "mod.ammo-chain.name",
-    "incompatibilityGroup": "ammo-chain"
+    "i18nKey": "mod.ammo-chain.name"
   },
   {
     "id": "ammo-drum",
@@ -1129,6 +1129,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "ammo-drum",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -1140,8 +1141,7 @@
     ],
     "rawDescription": "+90% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleAmmoMaxMod.jpg!00_J9tK+1vZ48vD+lw4KVLo0g",
-    "i18nKey": "mod.ammo-drum.name",
-    "incompatibilityGroup": "ammo-drum"
+    "i18nKey": "mod.ammo-drum.name"
   },
   {
     "id": "ammo-stock",
@@ -1158,6 +1158,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "ammo-stock",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -1169,8 +1170,7 @@
     ],
     "rawDescription": "+60% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunClipMaxMod.jpg!00_eaYhOeXQ8Z1wSHXQg4zKOw",
-    "i18nKey": "mod.ammo-stock.name",
-    "incompatibilityGroup": "ammo-stock"
+    "i18nKey": "mod.ammo-stock.name"
   },
   {
     "id": "anabolic-pollination",
@@ -1322,11 +1322,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "animal-instinct",
     "effects": [],
     "rawDescription": "+30m Loot Radar\r\n+18m Enemy Radar",
     "imagePath": "/Lotus/Interface/Cards/Images/Pets/AnimalInstincts.jpg!00_t3OO243gWGL0ULi-m5TftQ",
-    "i18nKey": "mod.animal-instinct.name",
-    "incompatibilityGroup": "animal-instinct"
+    "i18nKey": "mod.animal-instinct.name"
   },
   {
     "id": "anti-flak-plating",
@@ -1483,11 +1483,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "antitoxin",
     "effects": [],
     "rawDescription": "+45% <DT_POISON_COLOR>Toxin Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistancePoison.jpg!00_Y5lL50dWDSJf250qSPMkuw",
-    "i18nKey": "mod.antitoxin.name",
-    "incompatibilityGroup": "antitoxin"
+    "i18nKey": "mod.antitoxin.name"
   },
   {
     "id": "apex-predator",
@@ -1564,6 +1564,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "continuity",
     "effects": [
       {
         "stat": "abilityDuration",
@@ -1575,8 +1576,7 @@
     ],
     "rawDescription": "+55% Ability Duration\r\nAbilities that inflict a <DT_POISON_COLOR>Toxin status effect will also apply a <DT_CORROSIVE_COLOR>Corrosive status effect.",
     "imagePath": "/Lotus/Interface/Cards/Images/Kahl/KahlAvatarAbilityDurationMod.jpg!00_Tiv8aBLJf6dL64ayH8UYkg",
-    "i18nKey": "mod.archon-continuity.name",
-    "incompatibilityGroup": "continuity"
+    "i18nKey": "mod.archon-continuity.name"
   },
   {
     "id": "archon-flow",
@@ -1593,6 +1593,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flow",
     "effects": [
       {
         "stat": "energy",
@@ -1604,8 +1605,7 @@
     ],
     "rawDescription": "+185% Energy Max\r\nEnemies killed by <DT_FREEZE_COLOR>Cold Abilities have 10% chance to drop an Energy Orb. Cooldown: 10s",
     "imagePath": "/Lotus/Interface/Cards/Images/Kahl/KahlAvatarPowerMaxMod.jpg!00_SDAVqv2ThXRFDXfHJyY77A",
-    "i18nKey": "mod.archon-flow.name",
-    "incompatibilityGroup": "flow"
+    "i18nKey": "mod.archon-flow.name"
   },
   {
     "id": "archon-intensify",
@@ -1622,6 +1622,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "intensify",
     "effects": [
       {
         "stat": "abilityStrength",
@@ -1633,8 +1634,7 @@
     ],
     "rawDescription": "+30% Ability Strength\r\nRestoring health with abilities grants +30% Ability Strength for 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/Kahl/KahlAvatarAbilityStrengthMod.jpg!00_CFBFYmWwXCBUVRbIUnc60Q",
-    "i18nKey": "mod.archon-intensify.name",
-    "incompatibilityGroup": "intensify"
+    "i18nKey": "mod.archon-intensify.name"
   },
   {
     "id": "archon-stretch",
@@ -1651,6 +1651,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "stretch",
     "effects": [
       {
         "stat": "abilityRange",
@@ -1662,8 +1663,7 @@
     ],
     "rawDescription": "+45% Ability Range\r\nAbilities that deal <DT_ELECTRICITY_COLOR>Electricity Damage restore +2 Energy/s over 5s.",
     "imagePath": "/Lotus/Interface/Cards/Images/Kahl/KahlAvatarAbilityRangeMod.jpg!00_343bR3mJcyt1q9K29itc3A",
-    "i18nKey": "mod.archon-stretch.name",
-    "incompatibilityGroup": "stretch"
+    "i18nKey": "mod.archon-stretch.name"
   },
   {
     "id": "archon-vitality",
@@ -1680,6 +1680,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "vitality",
     "effects": [
       {
         "stat": "health",
@@ -1691,8 +1692,7 @@
     ],
     "rawDescription": "+100% Health\r\nStatus Effects from abilities that deal <DT_FIRE_COLOR>Heat Damage will be applied twice.",
     "imagePath": "/Lotus/Interface/Cards/Images/Kahl/KahlAvatarHealthMaxMod.jpg!00_PASr6EbbWgxDYtVp5wXwow",
-    "i18nKey": "mod.archon-vitality.name",
-    "incompatibilityGroup": "vitality"
+    "i18nKey": "mod.archon-vitality.name"
   },
   {
     "id": "argent-scourge",
@@ -1757,11 +1757,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "argon-scope",
     "effects": [],
     "rawDescription": "On Weak Point Hit:\r\n+135% Critical Chance when Aiming for 9s",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/CritChanceWhileAiming.jpg!00_CNFkcJr0EjsPVdjufbB7EA",
-    "i18nKey": "mod.argon-scope.name",
-    "incompatibilityGroup": "argon-scope"
+    "i18nKey": "mod.argon-scope.name"
   },
   {
     "id": "armored-acrobatics",
@@ -2560,6 +2560,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -2571,8 +2572,7 @@
     ],
     "rawDescription": "x1.3 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageCorpus.jpg!00_T3tUYvRmabWTOdn3Z5W+nQ",
-    "i18nKey": "mod.bane-of-corpus.name",
-    "incompatibilityGroup": "bane-of-corpus"
+    "i18nKey": "mod.bane-of-corpus.name"
   },
   {
     "id": "bane-of-orokin",
@@ -2589,11 +2589,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-orokin",
     "effects": [],
     "rawDescription": "x1.3 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageCorrupted.jpg!00_MukElBcxJsOhn67EmKZQRA",
-    "i18nKey": "mod.bane-of-orokin.name",
-    "incompatibilityGroup": "bane-of-orokin"
+    "i18nKey": "mod.bane-of-orokin.name"
   },
   {
     "id": "bane-of-grineer",
@@ -2610,6 +2610,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -2621,8 +2622,7 @@
     ],
     "rawDescription": "x1.3 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageGrineer.jpg!00_t82vNcbjse8Xe6GnQ6185Q",
-    "i18nKey": "mod.bane-of-grineer.name",
-    "incompatibilityGroup": "bane-of-grineer"
+    "i18nKey": "mod.bane-of-grineer.name"
   },
   {
     "id": "bane-of-infested",
@@ -2639,6 +2639,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -2650,8 +2651,7 @@
     ],
     "rawDescription": "x1.3 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageInfested.jpg!00_ul9oVFWaqX+MAC9Y+PcEyA",
-    "i18nKey": "mod.bane-of-infested.name",
-    "incompatibilityGroup": "bane-of-infested"
+    "i18nKey": "mod.bane-of-infested.name"
   },
   {
     "id": "bane-of-the-murmur",
@@ -2668,6 +2668,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -2679,8 +2680,7 @@
     ],
     "rawDescription": "x1.3 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/WeaponFactionDamageMurmurs.jpg!00_NpeJWOsJhW+O1E7d+hrnVg",
-    "i18nKey": "mod.bane-of-the-murmur.name",
-    "incompatibilityGroup": "bane-of-the-murmur"
+    "i18nKey": "mod.bane-of-the-murmur.name"
   },
   {
     "id": "barrel-diffusion",
@@ -2697,6 +2697,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "barrel-diffusion",
     "effects": [
       {
         "stat": "multishot",
@@ -2708,8 +2709,7 @@
     ],
     "rawDescription": "+120% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFireIterationsMod.jpg!00_gejz+4B3jCQRP4s6DHunAw",
-    "i18nKey": "mod.barrel-diffusion.name",
-    "incompatibilityGroup": "barrel-diffusion"
+    "i18nKey": "mod.barrel-diffusion.name"
   },
   {
     "id": "battering-maneuver",
@@ -2826,11 +2826,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "berserker-fury",
     "effects": [],
     "rawDescription": "On Melee Kill:\r\n+35% Attack Speed for 10s. Stacks up to 2x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeBerserkerMod.jpg!00_HkjA7bU1fP1+MBUOZHU8Nw",
-    "i18nKey": "mod.berserker-fury.name",
-    "incompatibilityGroup": "berserker-fury"
+    "i18nKey": "mod.berserker-fury.name"
   },
   {
     "id": "bhisaj-bal",
@@ -3551,6 +3551,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "blunderbuss",
     "effects": [
       {
         "stat": "critChance",
@@ -3562,8 +3563,7 @@
     ],
     "rawDescription": "+90% Critical Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunCriticalChanceMod.jpg!00_Vw09f9zqDY6XMnY0ncw6NA",
-    "i18nKey": "mod.blunderbuss.name",
-    "incompatibilityGroup": "blunderbuss"
+    "i18nKey": "mod.blunderbuss.name"
   },
   {
     "id": "body-count",
@@ -5034,6 +5034,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "charged-shell",
     "effects": [
       {
         "stat": "electricity",
@@ -5045,8 +5046,7 @@
     ],
     "rawDescription": "+90% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunElectricityDamageMod.jpg!00_+sKDZzjIpX61-ya3ZJzRog",
-    "i18nKey": "mod.charged-shell.name",
-    "incompatibilityGroup": "charged-shell"
+    "i18nKey": "mod.charged-shell.name"
   },
   {
     "id": "charm",
@@ -5138,6 +5138,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "chilling-grasp",
     "effects": [
       {
         "stat": "cold",
@@ -5149,8 +5150,7 @@
     ],
     "rawDescription": "+90% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFreezeDamageMod.jpg!00_oDwxSxrBIogxUNCtLsnO0A",
-    "i18nKey": "mod.chilling-grasp.name",
-    "incompatibilityGroup": "chilling-grasp"
+    "i18nKey": "mod.chilling-grasp.name"
   },
   {
     "id": "chilling-reload",
@@ -5242,6 +5242,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -5253,8 +5254,7 @@
     ],
     "rawDescription": "x1.3 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageCorpus.jpg!00_vLrZ2-1aPZA-wnLpWiEE6g",
-    "i18nKey": "mod.cleanse-corpus.name",
-    "incompatibilityGroup": "cleanse-corpus"
+    "i18nKey": "mod.cleanse-corpus.name"
   },
   {
     "id": "cleanse-orokin",
@@ -5271,11 +5271,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-orokin",
     "effects": [],
     "rawDescription": "x1.3 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageCorrupted.jpg!00_2nSHyyNvFdJHNQDv5ZEusA",
-    "i18nKey": "mod.cleanse-orokin.name",
-    "incompatibilityGroup": "cleanse-orokin"
+    "i18nKey": "mod.cleanse-orokin.name"
   },
   {
     "id": "cleanse-grineer",
@@ -5292,6 +5292,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -5303,8 +5304,7 @@
     ],
     "rawDescription": "x1.3 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageGrineer.jpg!00_0Zzm6x7Kw7fVkyzIvGU1cw",
-    "i18nKey": "mod.cleanse-grineer.name",
-    "incompatibilityGroup": "cleanse-grineer"
+    "i18nKey": "mod.cleanse-grineer.name"
   },
   {
     "id": "cleanse-infested",
@@ -5321,6 +5321,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -5332,8 +5333,7 @@
     ],
     "rawDescription": "x1.3 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageInfested.jpg!00_2NAX3kuoYAirp0oDPRPdDQ",
-    "i18nKey": "mod.cleanse-infested.name",
-    "incompatibilityGroup": "cleanse-infested"
+    "i18nKey": "mod.cleanse-infested.name"
   },
   {
     "id": "cleanse-the-murmur",
@@ -5350,6 +5350,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -5361,8 +5362,7 @@
     ],
     "rawDescription": "x1.3 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/WeaponShotgunFactionDamageMurmurs.jpg!00_0P1q4KQVaeaQbA0JTRfnrA",
-    "i18nKey": "mod.cleanse-the-murmur.name",
-    "incompatibilityGroup": "cleanse-the-murmur"
+    "i18nKey": "mod.cleanse-the-murmur.name"
   },
   {
     "id": "cleaving-whirlwind",
@@ -5740,6 +5740,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "combustion-rounds",
     "effects": [
       {
         "stat": "heat",
@@ -5751,8 +5752,7 @@
     ],
     "rawDescription": "+120% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponFireDamageModRifle.jpg!00_f56xJmMnV2DhQ5huXeNpag",
-    "i18nKey": "mod.combustion-rounds.name",
-    "incompatibilityGroup": "combustion-rounds"
+    "i18nKey": "mod.combustion-rounds.name"
   },
   {
     "id": "comet-blast",
@@ -5877,6 +5877,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "concussion-rounds",
     "effects": [
       {
         "stat": "impact",
@@ -5888,8 +5889,7 @@
     ],
     "rawDescription": "+90% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/ImpactDamagePistolMod.jpg!00_TydavNM8+YkxdBn3XKMqKg",
-    "i18nKey": "mod.concussion-rounds.name",
-    "incompatibilityGroup": "concussion-rounds"
+    "i18nKey": "mod.concussion-rounds.name"
   },
   {
     "id": "condition-overload",
@@ -6111,6 +6111,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "contagious-spread",
     "effects": [
       {
         "stat": "toxin",
@@ -6122,8 +6123,7 @@
     ],
     "rawDescription": "+90% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/PoisonDamageShotgunMod.jpg!00_+5AyfFX4H1IQajY7ndBj9w",
-    "i18nKey": "mod.contagious-spread.name",
-    "incompatibilityGroup": "contagious-spread"
+    "i18nKey": "mod.contagious-spread.name"
   },
   {
     "id": "containment-breach",
@@ -6210,6 +6210,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "continuity",
     "effects": [
       {
         "stat": "abilityDuration",
@@ -6221,8 +6222,7 @@
     ],
     "rawDescription": "+30% Ability Duration",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityDurationMod.jpg!00_NWWbuqD1sDS5jzP0mjX+4A",
-    "i18nKey": "mod.continuity.name",
-    "incompatibilityGroup": "continuity"
+    "i18nKey": "mod.continuity.name"
   },
   {
     "id": "continuous-misery",
@@ -6287,6 +6287,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "convulsion",
     "effects": [
       {
         "stat": "electricity",
@@ -6298,8 +6299,7 @@
     ],
     "rawDescription": "+90% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolElectricityDamageMod.jpg!00_lH0f31DlJp1SHruVs2VX9g",
-    "i18nKey": "mod.convulsion.name",
-    "incompatibilityGroup": "convulsion"
+    "i18nKey": "mod.convulsion.name"
   },
   {
     "id": "coolant-leak",
@@ -6444,11 +6444,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "counterbalance",
     "effects": [],
     "rawDescription": "-60% Weapon Recoil",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/WeaponRecoilShotgunMod.jpg!00_6JWoL8OA+VhypQ35mx3ZOA",
-    "i18nKey": "mod.counterbalance.name",
-    "incompatibilityGroup": "counterbalance"
+    "i18nKey": "mod.counterbalance.name"
   },
   {
     "id": "countermeasures",
@@ -6676,6 +6676,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pistol-gambit",
     "effects": [
       {
         "stat": "critChance",
@@ -6694,8 +6695,7 @@
     ],
     "rawDescription": "+200% Critical Chance\r\n-20% Fire Rate",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/CorruptedCritChanceFireRatePistolMod.jpg!00_Rt5TOetOckQTbjehbB7Vkw",
-    "i18nKey": "mod.creeping-bullseye.name",
-    "incompatibilityGroup": "pistol-gambit"
+    "i18nKey": "mod.creeping-bullseye.name"
   },
   {
     "id": "creeping-terrify",
@@ -6857,6 +6857,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "blunderbuss",
     "effects": [
       {
         "stat": "critChance",
@@ -6875,8 +6876,7 @@
     ],
     "rawDescription": "+200% Critical Chance\r\n-20% Fire Rate",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/CorruptedCritChanceFireRateShotgunMod.jpg!00_c5QyNBfon2Va4AinTcnxbg",
-    "i18nKey": "mod.critical-deceleration.name",
-    "incompatibilityGroup": "blunderbuss"
+    "i18nKey": "mod.critical-deceleration.name"
   },
   {
     "id": "critical-delay",
@@ -6893,6 +6893,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "point-strike",
     "effects": [
       {
         "stat": "critChance",
@@ -6911,8 +6912,7 @@
     ],
     "rawDescription": "+200% Critical Chance\r\n-20% Fire Rate (x2 for Bows)",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/CorruptedCriticalRateForFireRateMod.jpg!00_5H0C57DQilPdpFUxK9p7Yg",
-    "i18nKey": "mod.critical-delay.name",
-    "incompatibilityGroup": "point-strike"
+    "i18nKey": "mod.critical-delay.name"
   },
   {
     "id": "critical-focus",
@@ -7159,6 +7159,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cryo-rounds",
     "effects": [
       {
         "stat": "cold",
@@ -7170,8 +7171,7 @@
     ],
     "rawDescription": "+90% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFreezeDamageMod.jpg!00_nrOgIU-JHIZJlJL79Ny-kA",
-    "i18nKey": "mod.cryo-rounds.name",
-    "incompatibilityGroup": "cryo-rounds"
+    "i18nKey": "mod.cryo-rounds.name"
   },
   {
     "id": "cull-the-weak",
@@ -7432,11 +7432,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "deadly-efficiency",
     "effects": [],
     "rawDescription": "On Reload From Empty:\r\n+120% Damage for 9s",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingDamageAfterReloadMod.jpg!00_G9dNc+WUcjk31TPcnViK9A",
-    "i18nKey": "mod.deadly-efficiency.name",
-    "incompatibilityGroup": "deadly-efficiency"
+    "i18nKey": "mod.deadly-efficiency.name"
   },
   {
     "id": "deadly-maneuvers",
@@ -7650,6 +7650,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "deep-freeze",
     "effects": [
       {
         "stat": "cold",
@@ -7661,8 +7662,7 @@
     ],
     "rawDescription": "+90% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFreezeDamageMod.jpg!00_AJUjD+h64pR78fkzs2KSEA",
-    "i18nKey": "mod.deep-freeze.name",
-    "incompatibilityGroup": "deep-freeze"
+    "i18nKey": "mod.deep-freeze.name"
   },
   {
     "id": "defensive-fire",
@@ -7874,11 +7874,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "diamond-skin",
     "effects": [],
     "rawDescription": "+45% <DT_RADIATION_COLOR>Radiation Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceLaser.jpg!00_JFkWrSsV-hc-YEX3tVhHQw",
-    "i18nKey": "mod.diamond-skin.name",
-    "incompatibilityGroup": "diamond-skin"
+    "i18nKey": "mod.diamond-skin.name"
   },
   {
     "id": "discipline-s-merit",
@@ -8043,6 +8043,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "disruptor",
     "effects": [
       {
         "stat": "impact",
@@ -8054,8 +8055,7 @@
     ],
     "rawDescription": "+90% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ImpactDamageShotgunMod.jpg!00_THDldRGKc2kP31uRjL74Rw",
-    "i18nKey": "mod.disruptor.name",
-    "incompatibilityGroup": "disruptor"
+    "i18nKey": "mod.disruptor.name"
   },
   {
     "id": "divine-retribution",
@@ -8410,6 +8410,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "dual-rounds",
     "effects": [
       {
         "stat": "multishot",
@@ -8421,8 +8422,7 @@
     ],
     "rawDescription": "+60% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingRifleFireIterationsMod.jpg!00_kdJ2IRfI03PbT01EL0hrog",
-    "i18nKey": "mod.dual-rounds.name",
-    "incompatibilityGroup": "dual-rounds"
+    "i18nKey": "mod.dual-rounds.name"
   },
   {
     "id": "duality",
@@ -8635,6 +8635,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "electrified-barrel",
     "effects": [
       {
         "stat": "electricity",
@@ -8646,8 +8647,7 @@
     ],
     "rawDescription": "+120% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponElectricityDamageModRifle.jpg!00_JZu8FhpFxlluTjbS6xTltw",
-    "i18nKey": "mod.electrified-barrel.name",
-    "incompatibilityGroup": "electrified-barrel"
+    "i18nKey": "mod.electrified-barrel.name"
   },
   {
     "id": "electro-pulse",
@@ -9019,11 +9019,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "enemy-sense",
     "effects": [],
     "rawDescription": "+30m Enemy Radar",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/EnemyRadarMod.jpg!00_V1dFlepMx23WxWeuWcDtRA",
-    "i18nKey": "mod.enemy-sense.name",
-    "incompatibilityGroup": "enemy-sense"
+    "i18nKey": "mod.enemy-sense.name"
   },
   {
     "id": "energizing-shot",
@@ -9440,11 +9440,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "equilibrium",
     "effects": [],
     "rawDescription": "Health pickups give +110% Energy. Energy pickups give +110% Health.",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarPickupBonusMod.jpg!00_KEMz9w1B+AUVT+RqtHsvOg",
-    "i18nKey": "mod.equilibrium.name",
-    "incompatibilityGroup": "equilibrium"
+    "i18nKey": "mod.equilibrium.name"
   },
   {
     "id": "equilibrium-audit",
@@ -9729,6 +9729,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -9740,8 +9741,7 @@
     ],
     "rawDescription": "x1.3 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageCorpus.jpg!00_i-2jbHiOERfLN93OAOEkqQ",
-    "i18nKey": "mod.expel-corpus.name",
-    "incompatibilityGroup": "expel-corpus"
+    "i18nKey": "mod.expel-corpus.name"
   },
   {
     "id": "expel-orokin",
@@ -9758,11 +9758,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-orokin",
     "effects": [],
     "rawDescription": "x1.3 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageCorrupted.jpg!00_axqUj2GxZfmt0SyQ3KRXSA",
-    "i18nKey": "mod.expel-orokin.name",
-    "incompatibilityGroup": "expel-orokin"
+    "i18nKey": "mod.expel-orokin.name"
   },
   {
     "id": "expel-grineer",
@@ -9779,6 +9779,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -9790,8 +9791,7 @@
     ],
     "rawDescription": "x1.3 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageGrineer.jpg!00_XA5ue8t8UGYH3jMWSV7r0Q",
-    "i18nKey": "mod.expel-grineer.name",
-    "incompatibilityGroup": "expel-grineer"
+    "i18nKey": "mod.expel-grineer.name"
   },
   {
     "id": "expel-infested",
@@ -9808,6 +9808,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -9819,8 +9820,7 @@
     ],
     "rawDescription": "x1.3 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageInfested.jpg!00_xhj10nxfXPARY-DW2bhqHA",
-    "i18nKey": "mod.expel-infested.name",
-    "incompatibilityGroup": "expel-infested"
+    "i18nKey": "mod.expel-infested.name"
   },
   {
     "id": "expel-the-murmur",
@@ -9837,6 +9837,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -9848,8 +9849,7 @@
     ],
     "rawDescription": "x1.3 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/WeaponPistolFactionDamageMurmurs.jpg!00_q5E+dHF5vFM-kbIVWXRz6A",
-    "i18nKey": "mod.expel-the-murmur.name",
-    "incompatibilityGroup": "expel-the-murmur"
+    "i18nKey": "mod.expel-the-murmur.name"
   },
   {
     "id": "exploitation",
@@ -10094,6 +10094,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fast-deflection",
     "effects": [
       {
         "stat": "shieldRecharge",
@@ -10112,8 +10113,7 @@
     ],
     "rawDescription": "+90% Shield Recharge\r\n-45% Shield Recharge Delay",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/ShieldRechargeRate.jpg!00_VQDaW0hBUsouJ74XmlKp5w",
-    "i18nKey": "mod.fast-deflection.name",
-    "incompatibilityGroup": "fast-deflection"
+    "i18nKey": "mod.fast-deflection.name"
   },
   {
     "id": "fast-hands",
@@ -10130,6 +10130,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fast-hands",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -10141,8 +10142,7 @@
     ],
     "rawDescription": "+30% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleReloadSpeedMod.jpg!00_63rPWkfzPDDI0wILKEaqgA",
-    "i18nKey": "mod.fast-hands.name",
-    "incompatibilityGroup": "fast-hands"
+    "i18nKey": "mod.fast-hands.name"
   },
   {
     "id": "fatal-acceleration",
@@ -10342,6 +10342,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fever-strike",
     "effects": [
       {
         "stat": "toxin",
@@ -10353,8 +10354,7 @@
     ],
     "rawDescription": "+90% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/PoisonDamageMeleeMod.jpg!00_UxnH53eQvuZWtd3iKt69Dg",
-    "i18nKey": "mod.fever-strike.name",
-    "incompatibilityGroup": "fever-strike"
+    "i18nKey": "mod.fever-strike.name"
   },
   {
     "id": "final-act",
@@ -10559,11 +10559,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "firestorm",
     "effects": [],
     "rawDescription": "Improves the Blast Radius of weapons with Radial Attacks.\r\n+24% Blast Range",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/FirestormMod.jpg!00_9Y9UmRe+sZwevEPYar1Rtg",
-    "i18nKey": "mod.firestorm.name",
-    "incompatibilityGroup": "firestorm"
+    "i18nKey": "mod.firestorm.name"
   },
   {
     "id": "firewalker",
@@ -10695,11 +10695,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flame-repellent",
     "effects": [],
     "rawDescription": "+60% <DT_FIRE_COLOR>Heat Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceFire.jpg!00_3Pkv0paqiPqXM9Zr4ch4Qg",
-    "i18nKey": "mod.flame-repellent.name",
-    "incompatibilityGroup": "flame-repellent"
+    "i18nKey": "mod.flame-repellent.name"
   },
   {
     "id": "flawed-ammo-drum",
@@ -10716,6 +10716,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "ammo-drum",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -10727,8 +10728,7 @@
     ],
     "rawDescription": "+10% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleAmmoMaxMod.jpg!00_J9tK+1vZ48vD+lw4KVLo0g",
-    "i18nKey": "mod.flawed-ammo-drum.name",
-    "incompatibilityGroup": "ammo-drum"
+    "i18nKey": "mod.flawed-ammo-drum.name"
   },
   {
     "id": "flawed-ammo-stock",
@@ -10745,6 +10745,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "ammo-stock",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -10756,8 +10757,7 @@
     ],
     "rawDescription": "+20% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunClipMaxMod.jpg!00_eaYhOeXQ8Z1wSHXQg4zKOw",
-    "i18nKey": "mod.flawed-ammo-stock.name",
-    "incompatibilityGroup": "ammo-stock"
+    "i18nKey": "mod.flawed-ammo-stock.name"
   },
   {
     "id": "flawed-antitoxin",
@@ -10774,11 +10774,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "antitoxin",
     "effects": [],
     "rawDescription": "+20% <DT_POISON_COLOR>Toxin Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistancePoison.jpg!00_Y5lL50dWDSJf250qSPMkuw",
-    "i18nKey": "mod.flawed-antitoxin.name",
-    "incompatibilityGroup": "antitoxin"
+    "i18nKey": "mod.flawed-antitoxin.name"
   },
   {
     "id": "flawed-bane-of-corpus",
@@ -10795,6 +10795,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -10806,8 +10807,7 @@
     ],
     "rawDescription": "x1.1 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageCorpus.jpg!00_T3tUYvRmabWTOdn3Z5W+nQ",
-    "i18nKey": "mod.flawed-bane-of-corpus.name",
-    "incompatibilityGroup": "bane-of-corpus"
+    "i18nKey": "mod.flawed-bane-of-corpus.name"
   },
   {
     "id": "flawed-bane-of-grineer",
@@ -10824,6 +10824,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -10835,8 +10836,7 @@
     ],
     "rawDescription": "x1.1 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageGrineer.jpg!00_t82vNcbjse8Xe6GnQ6185Q",
-    "i18nKey": "mod.flawed-bane-of-grineer.name",
-    "incompatibilityGroup": "bane-of-grineer"
+    "i18nKey": "mod.flawed-bane-of-grineer.name"
   },
   {
     "id": "flawed-bane-of-infested",
@@ -10853,6 +10853,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -10864,8 +10865,7 @@
     ],
     "rawDescription": "x1.1 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageInfested.jpg!00_ul9oVFWaqX+MAC9Y+PcEyA",
-    "i18nKey": "mod.flawed-bane-of-infested.name",
-    "incompatibilityGroup": "bane-of-infested"
+    "i18nKey": "mod.flawed-bane-of-infested.name"
   },
   {
     "id": "flawed-barrel-diffusion",
@@ -10882,6 +10882,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "barrel-diffusion",
     "effects": [
       {
         "stat": "multishot",
@@ -10893,8 +10894,7 @@
     ],
     "rawDescription": "+40% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFireIterationsMod.jpg!00_gejz+4B3jCQRP4s6DHunAw",
-    "i18nKey": "mod.flawed-barrel-diffusion.name",
-    "incompatibilityGroup": "barrel-diffusion"
+    "i18nKey": "mod.flawed-barrel-diffusion.name"
   },
   {
     "id": "flawed-berserker-fury",
@@ -10911,11 +10911,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "berserker-fury",
     "effects": [],
     "rawDescription": "On Melee Kill:\r\n+23.3% Attack Speed for 10s. Stacks up to 2x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeBerserkerMod.jpg!00_HkjA7bU1fP1+MBUOZHU8Nw",
-    "i18nKey": "mod.flawed-berserker-fury.name",
-    "incompatibilityGroup": "berserker-fury"
+    "i18nKey": "mod.flawed-berserker-fury.name"
   },
   {
     "id": "flawed-blunderbuss",
@@ -10932,6 +10932,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "blunderbuss",
     "effects": [
       {
         "stat": "critChance",
@@ -10943,8 +10944,7 @@
     ],
     "rawDescription": "+40% Critical Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunCriticalChanceMod.jpg!00_Vw09f9zqDY6XMnY0ncw6NA",
-    "i18nKey": "mod.flawed-blunderbuss.name",
-    "incompatibilityGroup": "blunderbuss"
+    "i18nKey": "mod.flawed-blunderbuss.name"
   },
   {
     "id": "flawed-charged-shell",
@@ -10961,6 +10961,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "charged-shell",
     "effects": [
       {
         "stat": "electricity",
@@ -10972,8 +10973,7 @@
     ],
     "rawDescription": "+40% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunElectricityDamageMod.jpg!00_+sKDZzjIpX61-ya3ZJzRog",
-    "i18nKey": "mod.flawed-charged-shell.name",
-    "incompatibilityGroup": "charged-shell"
+    "i18nKey": "mod.flawed-charged-shell.name"
   },
   {
     "id": "flawed-chilling-grasp",
@@ -10990,6 +10990,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "chilling-grasp",
     "effects": [
       {
         "stat": "cold",
@@ -11001,8 +11002,7 @@
     ],
     "rawDescription": "+40% <DT_FREEZE_COLOR>Cold",
     "imagePath": "FlawedChillingGraspMod.png",
-    "i18nKey": "mod.flawed-chilling-grasp.name",
-    "incompatibilityGroup": "chilling-grasp"
+    "i18nKey": "mod.flawed-chilling-grasp.name"
   },
   {
     "id": "flawed-cleanse-corpus",
@@ -11019,6 +11019,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -11030,8 +11031,7 @@
     ],
     "rawDescription": "x1.12 Damage to Corpus",
     "imagePath": "FlawedCleanseCorpusMod.png",
-    "i18nKey": "mod.flawed-cleanse-corpus.name",
-    "incompatibilityGroup": "cleanse-corpus"
+    "i18nKey": "mod.flawed-cleanse-corpus.name"
   },
   {
     "id": "flawed-cleanse-grineer",
@@ -11048,6 +11048,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -11059,8 +11060,7 @@
     ],
     "rawDescription": "x1.12 Damage to Grineer",
     "imagePath": "FlawedCleanseGrineerMod.png",
-    "i18nKey": "mod.flawed-cleanse-grineer.name",
-    "incompatibilityGroup": "cleanse-grineer"
+    "i18nKey": "mod.flawed-cleanse-grineer.name"
   },
   {
     "id": "flawed-cleanse-infested",
@@ -11077,6 +11077,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -11088,8 +11089,7 @@
     ],
     "rawDescription": "x1.12 Damage to Infested",
     "imagePath": "FlawedCleanseInfestedMod.png",
-    "i18nKey": "mod.flawed-cleanse-infested.name",
-    "incompatibilityGroup": "cleanse-infested"
+    "i18nKey": "mod.flawed-cleanse-infested.name"
   },
   {
     "id": "flawed-concussion-rounds",
@@ -11106,6 +11106,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "concussion-rounds",
     "effects": [
       {
         "stat": "impact",
@@ -11117,8 +11118,7 @@
     ],
     "rawDescription": "+32% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/ImpactDamagePistolMod.jpg!00_TydavNM8+YkxdBn3XKMqKg",
-    "i18nKey": "mod.flawed-concussion-rounds.name",
-    "incompatibilityGroup": "concussion-rounds"
+    "i18nKey": "mod.flawed-concussion-rounds.name"
   },
   {
     "id": "flawed-contagious-spread",
@@ -11135,6 +11135,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "contagious-spread",
     "effects": [
       {
         "stat": "toxin",
@@ -11146,8 +11147,7 @@
     ],
     "rawDescription": "+40% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/PoisonDamageShotgunMod.jpg!00_+5AyfFX4H1IQajY7ndBj9w",
-    "i18nKey": "mod.flawed-contagious-spread.name",
-    "incompatibilityGroup": "contagious-spread"
+    "i18nKey": "mod.flawed-contagious-spread.name"
   },
   {
     "id": "flawed-continuity",
@@ -11164,6 +11164,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "continuity",
     "effects": [
       {
         "stat": "abilityDuration",
@@ -11175,8 +11176,7 @@
     ],
     "rawDescription": "+12% Ability Duration",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityDurationMod.jpg!00_NWWbuqD1sDS5jzP0mjX+4A",
-    "i18nKey": "mod.flawed-continuity.name",
-    "incompatibilityGroup": "continuity"
+    "i18nKey": "mod.flawed-continuity.name"
   },
   {
     "id": "flawed-convulsion",
@@ -11193,6 +11193,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "convulsion",
     "effects": [
       {
         "stat": "electricity",
@@ -11204,8 +11205,7 @@
     ],
     "rawDescription": "+40% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolElectricityDamageMod.jpg!00_lH0f31DlJp1SHruVs2VX9g",
-    "i18nKey": "mod.flawed-convulsion.name",
-    "incompatibilityGroup": "convulsion"
+    "i18nKey": "mod.flawed-convulsion.name"
   },
   {
     "id": "flawed-cryo-rounds",
@@ -11222,6 +11222,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cryo-rounds",
     "effects": [
       {
         "stat": "cold",
@@ -11233,8 +11234,7 @@
     ],
     "rawDescription": "+40% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFreezeDamageMod.jpg!00_nrOgIU-JHIZJlJL79Ny-kA",
-    "i18nKey": "mod.flawed-cryo-rounds.name",
-    "incompatibilityGroup": "cryo-rounds"
+    "i18nKey": "mod.flawed-cryo-rounds.name"
   },
   {
     "id": "flawed-deep-freeze",
@@ -11251,6 +11251,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "deep-freeze",
     "effects": [
       {
         "stat": "cold",
@@ -11262,8 +11263,7 @@
     ],
     "rawDescription": "+20% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFreezeDamageMod.jpg!00_AJUjD+h64pR78fkzs2KSEA",
-    "i18nKey": "mod.flawed-deep-freeze.name",
-    "incompatibilityGroup": "deep-freeze"
+    "i18nKey": "mod.flawed-deep-freeze.name"
   },
   {
     "id": "flawed-diamond-skin",
@@ -11280,11 +11280,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "diamond-skin",
     "effects": [],
     "rawDescription": "+20% <DT_RADIATION_COLOR>Radiation Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceLaser.jpg!00_JFkWrSsV-hc-YEX3tVhHQw",
-    "i18nKey": "mod.flawed-diamond-skin.name",
-    "incompatibilityGroup": "diamond-skin"
+    "i18nKey": "mod.flawed-diamond-skin.name"
   },
   {
     "id": "flawed-disruptor",
@@ -11301,6 +11301,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "disruptor",
     "effects": [
       {
         "stat": "impact",
@@ -11312,8 +11313,7 @@
     ],
     "rawDescription": "+12% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ImpactDamageShotgunMod.jpg!00_THDldRGKc2kP31uRjL74Rw",
-    "i18nKey": "mod.flawed-disruptor.name",
-    "incompatibilityGroup": "disruptor"
+    "i18nKey": "mod.flawed-disruptor.name"
   },
   {
     "id": "flawed-enemy-sense",
@@ -11330,11 +11330,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "enemy-sense",
     "effects": [],
     "rawDescription": "+12m Enemy Radar",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/EnemyRadarMod.jpg!00_V1dFlepMx23WxWeuWcDtRA",
-    "i18nKey": "mod.flawed-enemy-sense.name",
-    "incompatibilityGroup": "enemy-sense"
+    "i18nKey": "mod.flawed-enemy-sense.name"
   },
   {
     "id": "flawed-equilibrium",
@@ -11351,11 +11351,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "equilibrium",
     "effects": [],
     "rawDescription": "Health pickups give +32% Energy. Energy pickups give +32% Health.",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarPickupBonusMod.jpg!00_KEMz9w1B+AUVT+RqtHsvOg",
-    "i18nKey": "mod.flawed-equilibrium.name",
-    "incompatibilityGroup": "equilibrium"
+    "i18nKey": "mod.flawed-equilibrium.name"
   },
   {
     "id": "flawed-expel-corpus",
@@ -11372,6 +11372,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -11383,8 +11384,7 @@
     ],
     "rawDescription": "x1.1 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageCorpus.jpg!00_i-2jbHiOERfLN93OAOEkqQ",
-    "i18nKey": "mod.flawed-expel-corpus.name",
-    "incompatibilityGroup": "expel-corpus"
+    "i18nKey": "mod.flawed-expel-corpus.name"
   },
   {
     "id": "flawed-expel-grineer",
@@ -11401,6 +11401,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -11412,8 +11413,7 @@
     ],
     "rawDescription": "x1.1 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageGrineer.jpg!00_XA5ue8t8UGYH3jMWSV7r0Q",
-    "i18nKey": "mod.flawed-expel-grineer.name",
-    "incompatibilityGroup": "expel-grineer"
+    "i18nKey": "mod.flawed-expel-grineer.name"
   },
   {
     "id": "flawed-expel-infested",
@@ -11430,6 +11430,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -11441,8 +11442,7 @@
     ],
     "rawDescription": "x1.1 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageInfested.jpg!00_xhj10nxfXPARY-DW2bhqHA",
-    "i18nKey": "mod.flawed-expel-infested.name",
-    "incompatibilityGroup": "expel-infested"
+    "i18nKey": "mod.flawed-expel-infested.name"
   },
   {
     "id": "flawed-fast-deflection",
@@ -11459,6 +11459,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fast-deflection",
     "effects": [
       {
         "stat": "shieldRecharge",
@@ -11470,8 +11471,7 @@
     ],
     "rawDescription": "+40% Shield Recharge",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/ShieldRechargeRate.jpg!00_VQDaW0hBUsouJ74XmlKp5w",
-    "i18nKey": "mod.flawed-fast-deflection.name",
-    "incompatibilityGroup": "fast-deflection"
+    "i18nKey": "mod.flawed-fast-deflection.name"
   },
   {
     "id": "flawed-fast-hands",
@@ -11488,6 +11488,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fast-hands",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -11499,8 +11500,7 @@
     ],
     "rawDescription": "+12% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleReloadSpeedMod.jpg!00_63rPWkfzPDDI0wILKEaqgA",
-    "i18nKey": "mod.flawed-fast-hands.name",
-    "incompatibilityGroup": "fast-hands"
+    "i18nKey": "mod.flawed-fast-hands.name"
   },
   {
     "id": "flawed-fever-strike",
@@ -11517,6 +11517,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fever-strike",
     "effects": [
       {
         "stat": "toxin",
@@ -11528,8 +11529,7 @@
     ],
     "rawDescription": "+60% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/PoisonDamageMeleeMod.jpg!00_UxnH53eQvuZWtd3iKt69Dg",
-    "i18nKey": "mod.flawed-fever-strike.name",
-    "incompatibilityGroup": "fever-strike"
+    "i18nKey": "mod.flawed-fever-strike.name"
   },
   {
     "id": "flawed-flame-repellent",
@@ -11546,11 +11546,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flame-repellent",
     "effects": [],
     "rawDescription": "+20% <DT_FIRE_COLOR>Heat Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceFire.jpg!00_3Pkv0paqiPqXM9Zr4ch4Qg",
-    "i18nKey": "mod.flawed-flame-repellent.name",
-    "incompatibilityGroup": "flame-repellent"
+    "i18nKey": "mod.flawed-flame-repellent.name"
   },
   {
     "id": "flawed-flechette",
@@ -11567,6 +11567,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flechette",
     "effects": [
       {
         "stat": "puncture",
@@ -11578,8 +11579,7 @@
     ],
     "rawDescription": "+12% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunPunctureDepthMod.jpg!00_06KRR4M88meXT5gmu7TCAg",
-    "i18nKey": "mod.flawed-flechette.name",
-    "incompatibilityGroup": "flechette"
+    "i18nKey": "mod.flawed-flechette.name"
   },
   {
     "id": "flawed-flow",
@@ -11596,6 +11596,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flow",
     "effects": [
       {
         "stat": "energy",
@@ -11607,8 +11608,7 @@
     ],
     "rawDescription": "+50% Energy Max",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/PowerMaxMod.jpg!00_C8ivWmHKR4TVuZg7HNTaRg",
-    "i18nKey": "mod.flawed-flow.name",
-    "incompatibilityGroup": "flow"
+    "i18nKey": "mod.flawed-flow.name"
   },
   {
     "id": "flawed-fury",
@@ -11625,6 +11625,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fury",
     "effects": [
       {
         "stat": "attackSpeed",
@@ -11636,8 +11637,7 @@
     ],
     "rawDescription": "+20% Attack Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeFireRateMod.jpg!00_im+d-+5RkNzDl-Knurv-XQ",
-    "i18nKey": "mod.flawed-fury.name",
-    "incompatibilityGroup": "fury"
+    "i18nKey": "mod.flawed-fury.name"
   },
   {
     "id": "flawed-gunslinger",
@@ -11654,6 +11654,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "gunslinger",
     "effects": [
       {
         "stat": "fireRate",
@@ -11665,8 +11666,7 @@
     ],
     "rawDescription": "+30% Fire Rate",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFireRateMod.jpg!00_xIg+fE-X06TGrUtJiPkyJw",
-    "i18nKey": "mod.flawed-gunslinger.name",
-    "incompatibilityGroup": "gunslinger"
+    "i18nKey": "mod.flawed-gunslinger.name"
   },
   {
     "id": "flawed-heated-charge",
@@ -11683,6 +11683,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "heated-charge",
     "effects": [
       {
         "stat": "heat",
@@ -11694,8 +11695,7 @@
     ],
     "rawDescription": "+40% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFireDamageMod.jpg!00_UEzpWAUQY8fGWmN5e5-t+A",
-    "i18nKey": "mod.flawed-heated-charge.name",
-    "incompatibilityGroup": "heated-charge"
+    "i18nKey": "mod.flawed-heated-charge.name"
   },
   {
     "id": "flawed-heavy-impact",
@@ -11712,11 +11712,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "heavy-impact",
     "effects": [],
     "rawDescription": "Create 2m seismic shockwaves from heavy landings, dealing 200 Damage and knocking foes off their feet.",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarHeavyImpactMod.jpg!00_i1kwC57Zk+d0sXW5FwEu6A",
-    "i18nKey": "mod.flawed-heavy-impact.name",
-    "incompatibilityGroup": "heavy-impact"
+    "i18nKey": "mod.flawed-heavy-impact.name"
   },
   {
     "id": "flawed-heavy-trauma",
@@ -11733,6 +11733,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "heavy-trauma",
     "effects": [
       {
         "stat": "impact",
@@ -11744,8 +11745,7 @@
     ],
     "rawDescription": "+60% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/ImpactDamageMeleeMod.jpg!00_ZLx47QPC1Pa2IF7rtGLGVg",
-    "i18nKey": "mod.flawed-heavy-trauma.name",
-    "incompatibilityGroup": "heavy-trauma"
+    "i18nKey": "mod.flawed-heavy-trauma.name"
   },
   {
     "id": "flawed-hell-s-chamber",
@@ -11762,6 +11762,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hells-chamber",
     "effects": [
       {
         "stat": "multishot",
@@ -11773,8 +11774,7 @@
     ],
     "rawDescription": "+40% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFireIterationsMod.jpg!00_8AMZSFycne9JIVWu1SlEuA",
-    "i18nKey": "mod.flawed-hell-s-chamber.name",
-    "incompatibilityGroup": "hells-chamber"
+    "i18nKey": "mod.flawed-hell-s-chamber.name"
   },
   {
     "id": "flawed-hellfire",
@@ -11791,6 +11791,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hellfire",
     "effects": [
       {
         "stat": "heat",
@@ -11802,8 +11803,7 @@
     ],
     "rawDescription": "+40% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFireDamageMod.jpg!00_eO1tplZgwFOSY95kV-eNBA",
-    "i18nKey": "mod.flawed-hellfire.name",
-    "incompatibilityGroup": "hellfire"
+    "i18nKey": "mod.flawed-hellfire.name"
   },
   {
     "id": "flawed-hornet-strike",
@@ -11820,6 +11820,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hornet-strike",
     "effects": [
       {
         "stat": "damage",
@@ -11831,8 +11832,7 @@
     ],
     "rawDescription": "+40% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageAmountMod.jpg!00_OTuh4SstLyjT8E33T4ZEBQ",
-    "i18nKey": "mod.flawed-hornet-strike.name",
-    "incompatibilityGroup": "hornet-strike"
+    "i18nKey": "mod.flawed-hornet-strike.name"
   },
   {
     "id": "flawed-incendiary-coat",
@@ -11849,6 +11849,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "incendiary-coat",
     "effects": [
       {
         "stat": "heat",
@@ -11860,8 +11861,7 @@
     ],
     "rawDescription": "+40% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFireDamageMod.jpg!00_EMSmMx3PfN6pTp23A9JI-g",
-    "i18nKey": "mod.flawed-incendiary-coat.name",
-    "incompatibilityGroup": "incendiary-coat"
+    "i18nKey": "mod.flawed-incendiary-coat.name"
   },
   {
     "id": "flawed-infected-clip",
@@ -11878,6 +11878,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "infected-clip",
     "effects": [
       {
         "stat": "toxin",
@@ -11889,8 +11890,7 @@
     ],
     "rawDescription": "+40% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/PoisonDamageRifleMod.jpg!00_c7twqwTIWsWWBEybwhYljg",
-    "i18nKey": "mod.flawed-infected-clip.name",
-    "incompatibilityGroup": "infected-clip"
+    "i18nKey": "mod.flawed-infected-clip.name"
   },
   {
     "id": "flawed-intruder",
@@ -11907,11 +11907,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "intruder",
     "effects": [],
     "rawDescription": "+2s to Hacking",
     "imagePath": "FlawedIntruderMod.png",
-    "i18nKey": "mod.flawed-intruder.name",
-    "incompatibilityGroup": "intruder"
+    "i18nKey": "mod.flawed-intruder.name"
   },
   {
     "id": "flawed-insulation",
@@ -11928,11 +11928,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "insulation",
     "effects": [],
     "rawDescription": "+20% <DT_FREEZE_COLOR>Cold Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceIce.jpg!00_P2q5mBeYuERqI+DX3q-uuQ",
-    "i18nKey": "mod.flawed-insulation.name",
-    "incompatibilityGroup": "insulation"
+    "i18nKey": "mod.flawed-insulation.name"
   },
   {
     "id": "flawed-intensify",
@@ -11949,6 +11949,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "intensify",
     "effects": [
       {
         "stat": "abilityStrength",
@@ -11960,8 +11961,7 @@
     ],
     "rawDescription": "+12% Ability Strength",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityStrengthMod.jpg!00_15fxIiyrHkJG566ZMuzHJA",
-    "i18nKey": "mod.flawed-intensify.name",
-    "incompatibilityGroup": "intensify"
+    "i18nKey": "mod.flawed-intensify.name"
   },
   {
     "id": "flawed-jagged-edge",
@@ -11978,6 +11978,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "jagged-edge",
     "effects": [
       {
         "stat": "slash",
@@ -11989,8 +11990,7 @@
     ],
     "rawDescription": "+60% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/BleedDamageMeleeMod.jpg!00_yCRlJqZNY2gLy8UfM1AKDA",
-    "i18nKey": "mod.flawed-jagged-edge.name",
-    "incompatibilityGroup": "jagged-edge"
+    "i18nKey": "mod.flawed-jagged-edge.name"
   },
   {
     "id": "flawed-lightning-rod",
@@ -12007,11 +12007,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "lightning-rod",
     "effects": [],
     "rawDescription": "+20% <DT_ELECTRICITY_COLOR>Electricity Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceElectricity.jpg!00_HklBAtPRzcw06Mo6QTi71w",
-    "i18nKey": "mod.flawed-lightning-rod.name",
-    "incompatibilityGroup": "lightning-rod"
+    "i18nKey": "mod.flawed-lightning-rod.name"
   },
   {
     "id": "flawed-magazine-warp",
@@ -12028,6 +12028,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "magazine-warp",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -12039,8 +12040,7 @@
     ],
     "rawDescription": "+12% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleClipMaxMod.jpg!00_UmqpjC7lvnT3-xjVT3jyUg",
-    "i18nKey": "mod.flawed-magazine-warp.name",
-    "incompatibilityGroup": "magazine-warp"
+    "i18nKey": "mod.flawed-magazine-warp.name"
   },
   {
     "id": "flawed-maglev",
@@ -12057,11 +12057,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "maglev",
     "effects": [],
     "rawDescription": "+20% Slide\r\n-20% Friction",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/SlideResistanceDecreaseMod.jpg!00_MHjspXAbg7eqx-OhWdxFVA",
-    "i18nKey": "mod.flawed-maglev.name",
-    "incompatibilityGroup": "maglev"
+    "i18nKey": "mod.flawed-maglev.name"
   },
   {
     "id": "flawed-melee-prowess",
@@ -12078,6 +12078,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "melee-prowess",
     "effects": [
       {
         "stat": "statusChance",
@@ -12089,8 +12090,7 @@
     ],
     "rawDescription": "+60% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/StatusChanceMeleeMod.jpg!00_RRghpIoNBPbscpHlqjZcAg",
-    "i18nKey": "mod.flawed-melee-prowess.name",
-    "incompatibilityGroup": "melee-prowess"
+    "i18nKey": "mod.flawed-melee-prowess.name"
   },
   {
     "id": "flawed-metal-auger",
@@ -12107,6 +12107,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "metal-auger",
     "effects": [
       {
         "stat": "punchThrough",
@@ -12118,8 +12119,7 @@
     ],
     "rawDescription": "+1 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RiflePunctureDepthMod.jpg!00_NEG4jGmTs4HcKDtZThxtMg",
-    "i18nKey": "mod.flawed-metal-auger.name",
-    "incompatibilityGroup": "metal-auger"
+    "i18nKey": "mod.flawed-metal-auger.name"
   },
   {
     "id": "flawed-molten-impact",
@@ -12136,6 +12136,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "molten-impact",
     "effects": [
       {
         "stat": "heat",
@@ -12147,8 +12148,7 @@
     ],
     "rawDescription": "+60% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeFireDamageMod.jpg!00_6NvQKcf3EtlEAWRBRReT4Q",
-    "i18nKey": "mod.flawed-molten-impact.name",
-    "incompatibilityGroup": "molten-impact"
+    "i18nKey": "mod.flawed-molten-impact.name"
   },
   {
     "id": "flawed-no-return",
@@ -12165,6 +12165,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "no-return",
     "effects": [
       {
         "stat": "puncture",
@@ -12176,8 +12177,7 @@
     ],
     "rawDescription": "+20% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolArmorPiercingDamageMod.jpg!00_pdJYYWnaJDMYigYWSi4z+w",
-    "i18nKey": "mod.flawed-no-return.name",
-    "incompatibilityGroup": "no-return"
+    "i18nKey": "mod.flawed-no-return.name"
   },
   {
     "id": "flawed-north-wind",
@@ -12194,6 +12194,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "north-wind",
     "effects": [
       {
         "stat": "cold",
@@ -12205,8 +12206,7 @@
     ],
     "rawDescription": "+60% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeFreezeDamageMod.jpg!00_eZDDN+yDgyM1X3fjRe3Llw",
-    "i18nKey": "mod.flawed-north-wind.name",
-    "incompatibilityGroup": "north-wind"
+    "i18nKey": "mod.flawed-north-wind.name"
   },
   {
     "id": "flawed-organ-shatter",
@@ -12223,6 +12223,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "organ-shatter",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -12234,8 +12235,7 @@
     ],
     "rawDescription": "+60% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeCritDamageMod.jpg!00_beLb402ZW0VCAgJHT9Z-TA",
-    "i18nKey": "mod.flawed-organ-shatter.name",
-    "incompatibilityGroup": "organ-shatter"
+    "i18nKey": "mod.flawed-organ-shatter.name"
   },
   {
     "id": "flawed-parry",
@@ -12252,11 +12252,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "parry",
     "effects": [],
     "rawDescription": "+48% chance to open enemies to Finisher Attacks after Warframe blocks Melee",
     "imagePath": "FlawedParryMod.png",
-    "i18nKey": "mod.flawed-parry.name",
-    "incompatibilityGroup": "parry"
+    "i18nKey": "mod.flawed-parry.name"
   },
   {
     "id": "flawed-pathogen-rounds",
@@ -12273,6 +12273,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pathogen-rounds",
     "effects": [
       {
         "stat": "toxin",
@@ -12284,8 +12285,7 @@
     ],
     "rawDescription": "+40% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PoisonDamagePistolMod.jpg!00_KtAvSH4d-yB-tysjrso5gw",
-    "i18nKey": "mod.flawed-pathogen-rounds.name",
-    "incompatibilityGroup": "pathogen-rounds"
+    "i18nKey": "mod.flawed-pathogen-rounds.name"
   },
   {
     "id": "flawed-piercing-hit",
@@ -12302,6 +12302,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "piercing-hit",
     "effects": [
       {
         "stat": "puncture",
@@ -12313,8 +12314,7 @@
     ],
     "rawDescription": "+12% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleArmorPiercingMod.jpg!00_D9Tq5bcePMAxc3rrB+DNzw",
-    "i18nKey": "mod.flawed-piercing-hit.name",
-    "incompatibilityGroup": "piercing-hit"
+    "i18nKey": "mod.flawed-piercing-hit.name"
   },
   {
     "id": "flawed-pistol-gambit",
@@ -12331,6 +12331,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pistol-gambit",
     "effects": [
       {
         "stat": "critChance",
@@ -12342,8 +12343,7 @@
     ],
     "rawDescription": "+60% Critical Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolCritChanceMod.jpg!00_BqSeR3FBV3B2VonFfJ4XJg",
-    "i18nKey": "mod.flawed-pistol-gambit.name",
-    "incompatibilityGroup": "pistol-gambit"
+    "i18nKey": "mod.flawed-pistol-gambit.name"
   },
   {
     "id": "flawed-point-blank",
@@ -12360,6 +12360,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "point-blank",
     "effects": [
       {
         "stat": "damage",
@@ -12371,8 +12372,7 @@
     ],
     "rawDescription": "+40% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageAmountMod.jpg!00_coEsfC3hTrsNDmTQfIV1uw",
-    "i18nKey": "mod.flawed-point-blank.name",
-    "incompatibilityGroup": "point-blank"
+    "i18nKey": "mod.flawed-point-blank.name"
   },
   {
     "id": "flawed-point-strike",
@@ -12389,6 +12389,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "point-strike",
     "effects": [
       {
         "stat": "critChance",
@@ -12400,8 +12401,7 @@
     ],
     "rawDescription": "+60% Critical Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleCritChanceMod.jpg!00_NuvH1sB7tW-jDJNW73Ksxg",
-    "i18nKey": "mod.flawed-point-strike.name",
-    "incompatibilityGroup": "point-strike"
+    "i18nKey": "mod.flawed-point-strike.name"
   },
   {
     "id": "flawed-power-throw",
@@ -12418,6 +12418,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "power-throw",
     "effects": [
       {
         "stat": "punchThrough",
@@ -12429,8 +12430,7 @@
     ],
     "rawDescription": "+1.3 Punch Through\r\nOn Consecutive throw (Max stacks 3):\r\n+66.7% Throw Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/GlaivePunctureMod.jpg!00_X107Z3wZlNMCd0Pc4RH5XQ",
-    "i18nKey": "mod.flawed-power-throw.name",
-    "incompatibilityGroup": "power-throw"
+    "i18nKey": "mod.flawed-power-throw.name"
   },
   {
     "id": "flawed-pressure-point",
@@ -12447,6 +12447,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pressure-point",
     "effects": [
       {
         "stat": "damage",
@@ -12458,8 +12459,7 @@
     ],
     "rawDescription": "+80% Melee Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageMod.jpg!00_TFWbL2B10CMbM-rKtC4cyw",
-    "i18nKey": "mod.flawed-pressure-point.name",
-    "incompatibilityGroup": "pressure-point"
+    "i18nKey": "mod.flawed-pressure-point.name"
   },
   {
     "id": "flawed-provoked",
@@ -12476,11 +12476,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "provoked",
     "effects": [],
     "rawDescription": "+20% Damage during Bleedout",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarProvokedMod.jpg!00_fAvBanGFSxUrNOi2bA9Lug",
-    "i18nKey": "mod.flawed-provoked.name",
-    "incompatibilityGroup": "provoked"
+    "i18nKey": "mod.flawed-provoked.name"
   },
   {
     "id": "flawed-quick-thinking",
@@ -12497,11 +12497,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "quick-thinking",
     "effects": [],
     "rawDescription": "Drains Energy to stop Lethal Damage with 80% Efficiency.",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarQuickThinkingMod.jpg!00_OTBRO1Z80D03lPHM3bNkEQ",
-    "i18nKey": "mod.flawed-quick-thinking.name",
-    "incompatibilityGroup": "quick-thinking"
+    "i18nKey": "mod.flawed-quick-thinking.name"
   },
   {
     "id": "flawed-quickdraw",
@@ -12518,6 +12518,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "quickdraw",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -12529,8 +12530,7 @@
     ],
     "rawDescription": "+20% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolReloadSpeedMod.jpg!00_nNZPsYXzs9Vyvgz8ArK5TA",
-    "i18nKey": "mod.flawed-quickdraw.name",
-    "incompatibilityGroup": "quickdraw"
+    "i18nKey": "mod.flawed-quickdraw.name"
   },
   {
     "id": "flawed-ravage",
@@ -12547,6 +12547,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "ravage",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -12558,8 +12559,7 @@
     ],
     "rawDescription": "+30% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunCritDamageMod.jpg!00_DQQ2x1FoDjHyS7i-0UjZFg",
-    "i18nKey": "mod.flawed-ravage.name",
-    "incompatibilityGroup": "ravage"
+    "i18nKey": "mod.flawed-ravage.name"
   },
   {
     "id": "flawed-razor-shot",
@@ -12576,6 +12576,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "razor-shot",
     "effects": [
       {
         "stat": "slash",
@@ -12587,8 +12588,7 @@
     ],
     "rawDescription": "+30% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/BleedDamagePistolMod.jpg!00_rlMQFyQsK+4EyW21gTGEfA",
-    "i18nKey": "mod.flawed-razor-shot.name",
-    "incompatibilityGroup": "razor-shot"
+    "i18nKey": "mod.flawed-razor-shot.name"
   },
   {
     "id": "flawed-redirection",
@@ -12605,6 +12605,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "redirection",
     "effects": [
       {
         "stat": "shield",
@@ -12616,8 +12617,7 @@
     ],
     "rawDescription": "+25% Shield Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/ShieldMaxMod.jpg!00_C2LfyFlL2OulI26OHRIA7w",
-    "i18nKey": "mod.flawed-redirection.name",
-    "incompatibilityGroup": "redirection"
+    "i18nKey": "mod.flawed-redirection.name"
   },
   {
     "id": "flawed-reflection",
@@ -12634,11 +12634,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "reflection",
     "effects": [],
     "rawDescription": "+48% Damage taken is reflected when Blocking attacks while Channeling",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarParryReflectMod.jpg!00_1FHai0B0NJxQWWnPK-N-UA",
-    "i18nKey": "mod.flawed-reflection.name",
-    "incompatibilityGroup": "reflection"
+    "i18nKey": "mod.flawed-reflection.name"
   },
   {
     "id": "flawed-reflex-coil",
@@ -12655,6 +12655,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "reflex-coil",
     "effects": [
       {
         "stat": "heavyAttackEfficiency",
@@ -12666,8 +12667,7 @@
     ],
     "rawDescription": "+40% Heavy Attack Efficiency",
     "imagePath": "FlawedReflexCoilMod.png",
-    "i18nKey": "mod.flawed-reflex-coil.name",
-    "incompatibilityGroup": "reflex-coil"
+    "i18nKey": "mod.flawed-reflex-coil.name"
   },
   {
     "id": "flawed-rifle-aptitude",
@@ -12684,6 +12684,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "rifle-aptitude",
     "effects": [
       {
         "stat": "statusChance",
@@ -12695,8 +12696,7 @@
     ],
     "rawDescription": "+60% Status Chance",
     "imagePath": "FlawedRifleAptitudeMod.png",
-    "i18nKey": "mod.flawed-rifle-aptitude.name",
-    "incompatibilityGroup": "rifle-aptitude"
+    "i18nKey": "mod.flawed-rifle-aptitude.name"
   },
   {
     "id": "flawed-rupture",
@@ -12713,6 +12713,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "rupture",
     "effects": [
       {
         "stat": "impact",
@@ -12724,8 +12725,7 @@
     ],
     "rawDescription": "+12% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/ImpactDamageRifleMod.jpg!00_FQVl3ueczvZ2pQvtVGlkzg",
-    "i18nKey": "mod.flawed-rupture.name",
-    "incompatibilityGroup": "rupture"
+    "i18nKey": "mod.flawed-rupture.name"
   },
   {
     "id": "flawed-rush",
@@ -12742,6 +12742,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "rush",
     "effects": [
       {
         "stat": "sprintSpeed",
@@ -12753,8 +12754,7 @@
     ],
     "rawDescription": "+10% Sprint Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/SprintSpeedMod.jpg!00_FiYXd87Z+F7WKwYqgFF99Q",
-    "i18nKey": "mod.flawed-rush.name",
-    "incompatibilityGroup": "rush"
+    "i18nKey": "mod.flawed-rush.name"
   },
   {
     "id": "flawed-sawtooth-clip",
@@ -12771,6 +12771,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "sawtooth-clip",
     "effects": [
       {
         "stat": "slash",
@@ -12782,8 +12783,7 @@
     ],
     "rawDescription": "+10% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/BleedDamageRifleMod.jpg!00_tejQ0E3dIa1u52G7uGaNtg",
-    "i18nKey": "mod.flawed-sawtooth-clip.name",
-    "incompatibilityGroup": "sawtooth-clip"
+    "i18nKey": "mod.flawed-sawtooth-clip.name"
   },
   {
     "id": "flawed-seeker",
@@ -12800,6 +12800,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "seeker",
     "effects": [
       {
         "stat": "punchThrough",
@@ -12811,8 +12812,7 @@
     ],
     "rawDescription": "+0.6 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolPunctureDepthMod.jpg!00_VE+gr5E8aRknEjeuQvZ+Ag",
-    "i18nKey": "mod.flawed-seeker.name",
-    "incompatibilityGroup": "seeker"
+    "i18nKey": "mod.flawed-seeker.name"
   },
   {
     "id": "flawed-seeking-force",
@@ -12829,6 +12829,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "seeking-force",
     "effects": [
       {
         "stat": "punchThrough",
@@ -12840,8 +12841,7 @@
     ],
     "rawDescription": "+0.8 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunArmorPiercingDamageMod.jpg!00_AqFHqxPUDat8rTXXXY+Wwg",
-    "i18nKey": "mod.flawed-seeking-force.name",
-    "incompatibilityGroup": "seeking-force"
+    "i18nKey": "mod.flawed-seeking-force.name"
   },
   {
     "id": "flawed-serration",
@@ -12858,6 +12858,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "serration",
     "effects": [
       {
         "stat": "damage",
@@ -12869,8 +12870,7 @@
     ],
     "rawDescription": "+40% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageAmountMod.jpg!00_LB-rq5f9lY6XmLf0UNvZUg",
-    "i18nKey": "mod.flawed-serration.name",
-    "incompatibilityGroup": "serration"
+    "i18nKey": "mod.flawed-serration.name"
   },
   {
     "id": "flawed-shell-compression",
@@ -12887,6 +12887,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "shell-compression",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -12898,8 +12899,7 @@
     ],
     "rawDescription": "+12% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunAmmoMaxMod.jpg!00_i6qB2X-XjZGGreWQ8+4AIQ",
-    "i18nKey": "mod.flawed-shell-compression.name",
-    "incompatibilityGroup": "shell-compression"
+    "i18nKey": "mod.flawed-shell-compression.name"
   },
   {
     "id": "flawed-shredder",
@@ -12916,6 +12916,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shredder",
     "effects": [
       {
         "stat": "slash",
@@ -12927,8 +12928,7 @@
     ],
     "rawDescription": "+12% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/BleedDamageShotgunMod.jpg!00_QO3Vt3zqOex-XfaokDmsRw",
-    "i18nKey": "mod.flawed-shredder.name",
-    "incompatibilityGroup": "shredder"
+    "i18nKey": "mod.flawed-shredder.name"
   },
   {
     "id": "flawed-shocking-touch",
@@ -12945,6 +12945,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shocking-touch",
     "effects": [
       {
         "stat": "electricity",
@@ -12956,8 +12957,7 @@
     ],
     "rawDescription": "+60% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeElectricityDamageMod.jpg!00_VevDLG3dpeEhAL26cxtseg",
-    "i18nKey": "mod.flawed-shocking-touch.name",
-    "incompatibilityGroup": "shocking-touch"
+    "i18nKey": "mod.flawed-shocking-touch.name"
   },
   {
     "id": "flawed-shotgun-barrage",
@@ -12974,6 +12974,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shotgun-barrage",
     "effects": [
       {
         "stat": "fireRate",
@@ -12985,8 +12986,7 @@
     ],
     "rawDescription": "+40% Fire Rate",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFireRateMod.jpg!00_zFM2Cs0tK6ZRudPV9+aVeQ",
-    "i18nKey": "mod.flawed-shotgun-barrage.name",
-    "incompatibilityGroup": "shotgun-barrage"
+    "i18nKey": "mod.flawed-shotgun-barrage.name"
   },
   {
     "id": "flawed-shotgun-savvy",
@@ -13003,6 +13003,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shotgun-savvy",
     "effects": [
       {
         "stat": "statusChance",
@@ -13014,8 +13015,7 @@
     ],
     "rawDescription": "+12% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/StatusChanceShotgunMod.jpg!00_GecbzMv7lnYxApBDflyPfQ",
-    "i18nKey": "mod.flawed-shotgun-savvy.name",
-    "incompatibilityGroup": "shotgun-savvy"
+    "i18nKey": "mod.flawed-shotgun-savvy.name"
   },
   {
     "id": "flawed-slip-magazine",
@@ -13032,6 +13032,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "slip-magazine",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -13043,8 +13044,7 @@
     ],
     "rawDescription": "+10% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolClipMax.jpg!00_PMVJQ2lJFq8eMrSflVNICg",
-    "i18nKey": "mod.flawed-slip-magazine.name",
-    "incompatibilityGroup": "slip-magazine"
+    "i18nKey": "mod.flawed-slip-magazine.name"
   },
   {
     "id": "flawed-smite-corpus",
@@ -13061,6 +13061,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -13072,8 +13073,7 @@
     ],
     "rawDescription": "x1.2 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageCorpus.jpg!00_cQP+XC8NDiOaANNd+E1GVw",
-    "i18nKey": "mod.flawed-smite-corpus.name",
-    "incompatibilityGroup": "smite-corpus"
+    "i18nKey": "mod.flawed-smite-corpus.name"
   },
   {
     "id": "flawed-smite-grineer",
@@ -13090,6 +13090,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -13101,8 +13102,7 @@
     ],
     "rawDescription": "x1.2 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageGrineer.jpg!00_4pTy+SWruRp-2aTpFf9EBg",
-    "i18nKey": "mod.flawed-smite-grineer.name",
-    "incompatibilityGroup": "smite-grineer"
+    "i18nKey": "mod.flawed-smite-grineer.name"
   },
   {
     "id": "flawed-smite-infested",
@@ -13119,6 +13119,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -13130,8 +13131,7 @@
     ],
     "rawDescription": "x1.2 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageInfested.jpg!00_fr0pRQYR0hXyYv1qzhb3Rw",
-    "i18nKey": "mod.flawed-smite-infested.name",
-    "incompatibilityGroup": "smite-infested"
+    "i18nKey": "mod.flawed-smite-infested.name"
   },
   {
     "id": "flawed-speed-trigger",
@@ -13148,6 +13148,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "speed-trigger",
     "effects": [
       {
         "stat": "fireRate",
@@ -13159,8 +13160,7 @@
     ],
     "rawDescription": "+20% Fire Rate (x2 for Bows)",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFireRateMod.jpg!00_gIslUCFuuMeJrS0709zKsw",
-    "i18nKey": "mod.flawed-speed-trigger.name",
-    "incompatibilityGroup": "speed-trigger"
+    "i18nKey": "mod.flawed-speed-trigger.name"
   },
   {
     "id": "flawed-split-chamber",
@@ -13177,6 +13177,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "split-chamber",
     "effects": [
       {
         "stat": "multishot",
@@ -13188,8 +13189,7 @@
     ],
     "rawDescription": "+20% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFireIterationsMod.jpg!00_lIgFB2TxWq4tXdNofRNSNw",
-    "i18nKey": "mod.flawed-split-chamber.name",
-    "incompatibilityGroup": "split-chamber"
+    "i18nKey": "mod.flawed-split-chamber.name"
   },
   {
     "id": "flawed-steel-fiber",
@@ -13206,6 +13206,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "steel-fiber",
     "effects": [
       {
         "stat": "armor",
@@ -13217,8 +13218,7 @@
     ],
     "rawDescription": "+32% Armor",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/ArmourMod.jpg!00_pjsWvpwUkQbuV1XLwgqZuQ",
-    "i18nKey": "mod.flawed-steel-fiber.name",
-    "incompatibilityGroup": "steel-fiber"
+    "i18nKey": "mod.flawed-steel-fiber.name"
   },
   {
     "id": "flawed-stormbringer",
@@ -13235,6 +13235,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "stormbringer",
     "effects": [
       {
         "stat": "electricity",
@@ -13246,8 +13247,7 @@
     ],
     "rawDescription": "+40% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleElectricityDamageMod.jpg!00_gvtZmHCnzvfnpH59NDgJSQ",
-    "i18nKey": "mod.flawed-stormbringer.name",
-    "incompatibilityGroup": "stormbringer"
+    "i18nKey": "mod.flawed-stormbringer.name"
   },
   {
     "id": "flawed-streamline",
@@ -13264,6 +13264,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "streamline",
     "effects": [
       {
         "stat": "abilityEfficiency",
@@ -13275,8 +13276,7 @@
     ],
     "rawDescription": "+12% Ability Efficiency",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityEfficiencyMod.jpg!00_abgKHq7hGj2t6odg+WJS5Q",
-    "i18nKey": "mod.flawed-streamline.name",
-    "incompatibilityGroup": "streamline"
+    "i18nKey": "mod.flawed-streamline.name"
   },
   {
     "id": "flawed-stretch",
@@ -13293,6 +13293,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "stretch",
     "effects": [
       {
         "stat": "abilityRange",
@@ -13304,8 +13305,7 @@
     ],
     "rawDescription": "+20% Ability Range",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityRangeMod.jpg!00_19hOG5xbldPQ8ZA867+SKw",
-    "i18nKey": "mod.flawed-stretch.name",
-    "incompatibilityGroup": "stretch"
+    "i18nKey": "mod.flawed-stretch.name"
   },
   {
     "id": "flawed-sundering-strike",
@@ -13322,6 +13322,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "sundering-strike",
     "effects": [
       {
         "stat": "puncture",
@@ -13333,8 +13334,7 @@
     ],
     "rawDescription": "+60% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "FlawedSunderingStrikeMod.png",
-    "i18nKey": "mod.flawed-sundering-strike.name",
-    "incompatibilityGroup": "sundering-strike"
+    "i18nKey": "mod.flawed-sundering-strike.name"
   },
   {
     "id": "flawed-sure-shot",
@@ -13351,6 +13351,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "sure-shot",
     "effects": [
       {
         "stat": "statusChance",
@@ -13362,8 +13363,7 @@
     ],
     "rawDescription": "+4% Status Chance",
     "imagePath": "FlawedSureShotMod.png",
-    "i18nKey": "mod.flawed-sure-shot.name",
-    "incompatibilityGroup": "sure-shot"
+    "i18nKey": "mod.flawed-sure-shot.name"
   },
   {
     "id": "flawed-tactical-pump",
@@ -13380,6 +13380,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "tactical-pump",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -13391,8 +13392,7 @@
     ],
     "rawDescription": "+12% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunReloadSpeedMod.jpg!00_UhODq+OPor-+3FvLBh2Xgg",
-    "i18nKey": "mod.flawed-tactical-pump.name",
-    "incompatibilityGroup": "tactical-pump"
+    "i18nKey": "mod.flawed-tactical-pump.name"
   },
   {
     "id": "flawed-target-cracker",
@@ -13409,6 +13409,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "target-cracker",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -13420,8 +13421,7 @@
     ],
     "rawDescription": "+30% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolCritDamageMod.jpg!00_Rjv7Ett43OzsPrXhydNKjQ",
-    "i18nKey": "mod.flawed-target-cracker.name",
-    "incompatibilityGroup": "target-cracker"
+    "i18nKey": "mod.flawed-target-cracker.name"
   },
   {
     "id": "flawed-thief-s-wit",
@@ -13438,11 +13438,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "thief-s-wit",
     "effects": [],
     "rawDescription": "Minimap shows loot crates.\r\n+20m Loot Radar",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/LootRadarMod.jpg!00_Hg9Y99-z72Bb8J6DFwFBJg",
-    "i18nKey": "mod.flawed-thief-s-wit.name",
-    "incompatibilityGroup": "thief-s-wit"
+    "i18nKey": "mod.flawed-thief-s-wit.name"
   },
   {
     "id": "flawed-trick-mag",
@@ -13459,6 +13459,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "trick-mag",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -13470,8 +13471,7 @@
     ],
     "rawDescription": "+40% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolAmmoMaxMod.jpg!00_NYBjsp0zZegKAJOSRSJv9Q",
-    "i18nKey": "mod.flawed-trick-mag.name",
-    "incompatibilityGroup": "trick-mag"
+    "i18nKey": "mod.flawed-trick-mag.name"
   },
   {
     "id": "flawed-true-steel",
@@ -13488,11 +13488,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "true-steel",
     "effects": [],
     "rawDescription": "+80% Critical Chance (x2 for Heavy Attacks)",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeCritChanceMod.jpg!00_VzAp2gvAPPd-ZTCJwIvKDA",
-    "i18nKey": "mod.flawed-true-steel.name",
-    "incompatibilityGroup": "true-steel"
+    "i18nKey": "mod.flawed-true-steel.name"
   },
   {
     "id": "flawed-vital-sense",
@@ -13509,6 +13509,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "vital-sense",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -13520,8 +13521,7 @@
     ],
     "rawDescription": "+60% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleCritDamageMod.jpg!00_zAbjNEEOfnMw2xyqKfdPQA",
-    "i18nKey": "mod.flawed-vital-sense.name",
-    "incompatibilityGroup": "vital-sense"
+    "i18nKey": "mod.flawed-vital-sense.name"
   },
   {
     "id": "flawed-vitality",
@@ -13538,6 +13538,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "vitality",
     "effects": [
       {
         "stat": "health",
@@ -13549,8 +13550,7 @@
     ],
     "rawDescription": "+25% Health",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/HealthMaxMod.jpg!00_TDrQUvHbp8gOnvi1CLZ59g",
-    "i18nKey": "mod.flawed-vitality.name",
-    "incompatibilityGroup": "vitality"
+    "i18nKey": "mod.flawed-vitality.name"
   },
   {
     "id": "flawed-whirlwind",
@@ -13567,6 +13567,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "whirlwind",
     "effects": [
       {
         "stat": "projectileSpeed",
@@ -13578,8 +13579,7 @@
     ],
     "rawDescription": "+120% Projectile Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/GlaiveWhirlwindMod.jpg!00_122tSn8iCw3mqEI7UgaHGA",
-    "i18nKey": "mod.flawed-whirlwind.name",
-    "incompatibilityGroup": "whirlwind"
+    "i18nKey": "mod.flawed-whirlwind.name"
   },
   {
     "id": "flechette",
@@ -13596,6 +13596,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flechette",
     "effects": [
       {
         "stat": "puncture",
@@ -13607,8 +13608,7 @@
     ],
     "rawDescription": "+90% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunPunctureDepthMod.jpg!00_06KRR4M88meXT5gmu7TCAg",
-    "i18nKey": "mod.flechette.name",
-    "incompatibilityGroup": "flechette"
+    "i18nKey": "mod.flechette.name"
   },
   {
     "id": "fleeting-expertise",
@@ -13660,6 +13660,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flow",
     "effects": [
       {
         "stat": "energy",
@@ -13671,8 +13672,7 @@
     ],
     "rawDescription": "+100% Energy Max",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/PowerMaxMod.jpg!00_C8ivWmHKR4TVuZg7HNTaRg",
-    "i18nKey": "mod.flow.name",
-    "incompatibilityGroup": "flow"
+    "i18nKey": "mod.flow.name"
   },
   {
     "id": "flow-burn",
@@ -14353,11 +14353,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fulmination",
     "effects": [],
     "rawDescription": "Improves the Blast Radius of weapons with Radial Attacks.\r\n+24% Blast Range",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/SecondaryFirestormMod.jpg!00_9R+fHl84KvfXL-RQIhLvow",
-    "i18nKey": "mod.fulmination.name",
-    "incompatibilityGroup": "fulmination"
+    "i18nKey": "mod.fulmination.name"
   },
   {
     "id": "funnel-clouds",
@@ -14442,6 +14442,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fury",
     "effects": [
       {
         "stat": "attackSpeed",
@@ -14453,8 +14454,7 @@
     ],
     "rawDescription": "+30% Attack Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeFireRateMod.jpg!00_im+d-+5RkNzDl-Knurv-XQ",
-    "i18nKey": "mod.fury.name",
-    "incompatibilityGroup": "fury"
+    "i18nKey": "mod.fury.name"
   },
   {
     "id": "fused-crucible",
@@ -14648,6 +14648,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "split-chamber",
     "effects": [
       {
         "stat": "multishot",
@@ -14668,8 +14669,7 @@
     ],
     "rawDescription": "+80% Multishot\r\nOn Kill:\r\n+30% Multishot for 20s. Stacks up to 5x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/Galvanized/WeaponFireIterationsSPMod.jpg!00_SPJDpUKjOxInk8FgZRqJLw",
-    "i18nKey": "mod.galvanized-chamber.name",
-    "incompatibilityGroup": "split-chamber"
+    "i18nKey": "mod.galvanized-chamber.name"
   },
   {
     "id": "galvanized-crosshairs",
@@ -14686,6 +14686,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hydraulic-crosshairs",
     "effects": [
       {
         "stat": "critChance",
@@ -14706,8 +14707,7 @@
     ],
     "rawDescription": "On Weak Point Hit:\r\n+120% Critical Chance when Aiming for 12s\r\nOn Weak Point Kill:\r\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/Galvanized/CritChanceWhileAimingPistolSPMod.jpg!00_va+CuSX97xGgi1ywP5snBA",
-    "i18nKey": "mod.galvanized-crosshairs.name",
-    "incompatibilityGroup": "hydraulic-crosshairs"
+    "i18nKey": "mod.galvanized-crosshairs.name"
   },
   {
     "id": "galvanized-diffusion",
@@ -14724,6 +14724,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "barrel-diffusion",
     "effects": [
       {
         "stat": "multishot",
@@ -14744,8 +14745,7 @@
     ],
     "rawDescription": "+110% Multishot\r\nOn Kill:\r\n+30% Multishot for 20s. Stacks up to 4x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/Galvanized/WeaponFireIterationsSPMod.jpg!00_ch5S-ecZzyn1Tr-O2jTO-A",
-    "i18nKey": "mod.galvanized-diffusion.name",
-    "incompatibilityGroup": "barrel-diffusion"
+    "i18nKey": "mod.galvanized-diffusion.name"
   },
   {
     "id": "galvanized-elementalist",
@@ -14799,6 +14799,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hells-chamber",
     "effects": [
       {
         "stat": "multishot",
@@ -14819,8 +14820,7 @@
     ],
     "rawDescription": "+110% Multishot\r\nOn Kill:\r\n+30% Multishot for 20s. Stacks up to 4x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/Galvanized/WeaponFireIterationsSPMod.jpg!00_19NsnGcdAWQpxzaXP+eXZw",
-    "i18nKey": "mod.galvanized-hell.name",
-    "incompatibilityGroup": "hells-chamber"
+    "i18nKey": "mod.galvanized-hell.name"
   },
   {
     "id": "galvanized-reflex",
@@ -14911,6 +14911,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "argon-scope",
     "effects": [
       {
         "stat": "critChance",
@@ -14931,8 +14932,7 @@
     ],
     "rawDescription": "On Weak Point Hit:\r\n+120% Critical Chance when Aiming for 12s\r\nOn Weak Point Kill:\r\n+40% Critical Chance when Aiming for 12s. Stacks up to 5x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/Galvanized/CritChanceWhileAimingRifleSPMod.jpg!00_OpDK+FSgIVUQLBJS9swyrA",
-    "i18nKey": "mod.galvanized-scope.name",
-    "incompatibilityGroup": "argon-scope"
+    "i18nKey": "mod.galvanized-scope.name"
   },
   {
     "id": "galvanized-shot",
@@ -15679,6 +15679,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "gunslinger",
     "effects": [
       {
         "stat": "fireRate",
@@ -15690,8 +15691,7 @@
     ],
     "rawDescription": "+72% Fire Rate",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFireRateMod.jpg!00_xIg+fE-X06TGrUtJiPkyJw",
-    "i18nKey": "mod.gunslinger.name",
-    "incompatibilityGroup": "gunslinger"
+    "i18nKey": "mod.gunslinger.name"
   },
   {
     "id": "hall-of-malevolence",
@@ -16141,6 +16141,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "heated-charge",
     "effects": [
       {
         "stat": "heat",
@@ -16152,8 +16153,7 @@
     ],
     "rawDescription": "+90% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFireDamageMod.jpg!00_UEzpWAUQY8fGWmN5e5-t+A",
-    "i18nKey": "mod.heated-charge.name",
-    "incompatibilityGroup": "heated-charge"
+    "i18nKey": "mod.heated-charge.name"
   },
   {
     "id": "heavy-caliber",
@@ -16198,11 +16198,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "heavy-impact",
     "effects": [],
     "rawDescription": "Create 6m seismic shockwaves from heavy landings, dealing 300 Damage and knocking foes off their feet.",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarHeavyImpactMod.jpg!00_i1kwC57Zk+d0sXW5FwEu6A",
-    "i18nKey": "mod.heavy-impact.name",
-    "incompatibilityGroup": "heavy-impact"
+    "i18nKey": "mod.heavy-impact.name"
   },
   {
     "id": "heavy-trauma",
@@ -16219,6 +16219,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "heavy-trauma",
     "effects": [
       {
         "stat": "impact",
@@ -16230,8 +16231,7 @@
     ],
     "rawDescription": "+90% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/ImpactDamageMeleeMod.jpg!00_ZLx47QPC1Pa2IF7rtGLGVg",
-    "i18nKey": "mod.heavy-trauma.name",
-    "incompatibilityGroup": "heavy-trauma"
+    "i18nKey": "mod.heavy-trauma.name"
   },
   {
     "id": "heavy-warhead",
@@ -16311,6 +16311,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hells-chamber",
     "effects": [
       {
         "stat": "multishot",
@@ -16322,8 +16323,7 @@
     ],
     "rawDescription": "+120% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFireIterationsMod.jpg!00_8AMZSFycne9JIVWu1SlEuA",
-    "i18nKey": "mod.hell-s-chamber.name",
-    "incompatibilityGroup": "hells-chamber"
+    "i18nKey": "mod.hell-s-chamber.name"
   },
   {
     "id": "hellfire",
@@ -16340,6 +16340,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hellfire",
     "effects": [
       {
         "stat": "heat",
@@ -16351,8 +16352,7 @@
     ],
     "rawDescription": "+90% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFireDamageMod.jpg!00_eO1tplZgwFOSY95kV-eNBA",
-    "i18nKey": "mod.hellfire.name",
-    "incompatibilityGroup": "hellfire"
+    "i18nKey": "mod.hellfire.name"
   },
   {
     "id": "hemorrhage",
@@ -16615,6 +16615,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hornet-strike",
     "effects": [
       {
         "stat": "damage",
@@ -16626,8 +16627,7 @@
     ],
     "rawDescription": "+220% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageAmountMod.jpg!00_OTuh4SstLyjT8E33T4ZEBQ",
-    "i18nKey": "mod.hornet-strike.name",
-    "incompatibilityGroup": "hornet-strike"
+    "i18nKey": "mod.hornet-strike.name"
   },
   {
     "id": "howl",
@@ -16949,11 +16949,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "hydraulic-crosshairs",
     "effects": [],
     "rawDescription": "On Weak Point Hit:\r\n+135% Critical Chance when Aiming for 9s",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/CritChanceWhileAiming.jpg!00_uZDWXhEs7e0wt8+-IkRtpA",
-    "i18nKey": "mod.hydraulic-crosshairs.name",
-    "incompatibilityGroup": "hydraulic-crosshairs"
+    "i18nKey": "mod.hydraulic-crosshairs.name"
   },
   {
     "id": "hydraulic-gauge",
@@ -17356,6 +17356,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "incendiary-coat",
     "effects": [
       {
         "stat": "heat",
@@ -17367,8 +17368,7 @@
     ],
     "rawDescription": "+90% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFireDamageMod.jpg!00_EMSmMx3PfN6pTp23A9JI-g",
-    "i18nKey": "mod.incendiary-coat.name",
-    "incompatibilityGroup": "incendiary-coat"
+    "i18nKey": "mod.incendiary-coat.name"
   },
   {
     "id": "indomitable-matrix",
@@ -17425,6 +17425,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "infected-clip",
     "effects": [
       {
         "stat": "toxin",
@@ -17436,8 +17437,7 @@
     ],
     "rawDescription": "+90% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/PoisonDamageRifleMod.jpg!00_c7twqwTIWsWWBEybwhYljg",
-    "i18nKey": "mod.infected-clip.name",
-    "incompatibilityGroup": "infected-clip"
+    "i18nKey": "mod.infected-clip.name"
   },
   {
     "id": "infectious-bite",
@@ -17609,11 +17609,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "insulation",
     "effects": [],
     "rawDescription": "+60% <DT_FREEZE_COLOR>Cold Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceIce.jpg!00_P2q5mBeYuERqI+DX3q-uuQ",
-    "i18nKey": "mod.insulation.name",
-    "incompatibilityGroup": "insulation"
+    "i18nKey": "mod.insulation.name"
   },
   {
     "id": "intensify",
@@ -17630,6 +17630,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "intensify",
     "effects": [
       {
         "stat": "abilityStrength",
@@ -17641,8 +17642,7 @@
     ],
     "rawDescription": "+30% Ability Strength",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityStrengthMod.jpg!00_15fxIiyrHkJG566ZMuzHJA",
-    "i18nKey": "mod.intensify.name",
-    "incompatibilityGroup": "intensify"
+    "i18nKey": "mod.intensify.name"
   },
   {
     "id": "internal-bleeding",
@@ -17699,11 +17699,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "intruder",
     "effects": [],
     "rawDescription": "+8s to Hacking",
     "imagePath": "/Lotus/Interface/Cards/Images/DataSpike/DataSpikeIntruderMod.jpg!00_ylRrrRgEMv2lVKTPYmstPQ",
-    "i18nKey": "mod.intruder.name",
-    "incompatibilityGroup": "intruder"
+    "i18nKey": "mod.intruder.name"
   },
   {
     "id": "intruder-stasis",
@@ -17975,6 +17975,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "jagged-edge",
     "effects": [
       {
         "stat": "slash",
@@ -17986,8 +17987,7 @@
     ],
     "rawDescription": "+90% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/BleedDamageMeleeMod.jpg!00_yCRlJqZNY2gLy8UfM1AKDA",
-    "i18nKey": "mod.jagged-edge.name",
-    "incompatibilityGroup": "jagged-edge"
+    "i18nKey": "mod.jagged-edge.name"
   },
   {
     "id": "jahu",
@@ -18414,6 +18414,13 @@
         "baseValue": 0.12,
         "valuePerRank": 0.12,
         "condition": "always"
+      },
+      {
+        "stat": "factionSentient",
+        "operation": "multiplicative",
+        "baseValue": 0.03,
+        "valuePerRank": 0.03,
+        "condition": "always"
       }
     ],
     "rawDescription": "+132% Fire Rate\r\nx1.33 Damage to Sentients",
@@ -18442,6 +18449,13 @@
         "operation": "additive",
         "baseValue": 0.2,
         "valuePerRank": 0.2,
+        "condition": "always"
+      },
+      {
+        "stat": "factionSentient",
+        "operation": "multiplicative",
+        "baseValue": 0.03,
+        "valuePerRank": 0.03,
         "condition": "always"
       }
     ],
@@ -18915,11 +18929,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "lightning-rod",
     "effects": [],
     "rawDescription": "+60% <DT_ELECTRICITY_COLOR>Electricity Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarDamageResistanceElectricity.jpg!00_HklBAtPRzcw06Mo6QTi71w",
-    "i18nKey": "mod.lightning-rod.name",
-    "incompatibilityGroup": "lightning-rod"
+    "i18nKey": "mod.lightning-rod.name"
   },
   {
     "id": "lingering-torment",
@@ -19519,6 +19533,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "magazine-warp",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -19530,8 +19545,7 @@
     ],
     "rawDescription": "+30% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleClipMaxMod.jpg!00_UmqpjC7lvnT3-xjVT3jyUg",
-    "i18nKey": "mod.magazine-warp.name",
-    "incompatibilityGroup": "magazine-warp"
+    "i18nKey": "mod.magazine-warp.name"
   },
   {
     "id": "maglev",
@@ -19548,11 +19562,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "maglev",
     "effects": [],
     "rawDescription": "+30% Slide\r\n-30% Friction",
     "imagePath": "MaglevMod.png",
-    "i18nKey": "mod.maglev.name",
-    "incompatibilityGroup": "maglev"
+    "i18nKey": "mod.maglev.name"
   },
   {
     "id": "magma-chamber",
@@ -20518,6 +20532,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "melee-prowess",
     "effects": [
       {
         "stat": "statusChance",
@@ -20529,8 +20544,7 @@
     ],
     "rawDescription": "+90% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/StatusChanceMeleeMod.jpg!00_RRghpIoNBPbscpHlqjZcAg",
-    "i18nKey": "mod.melee-prowess.name",
-    "incompatibilityGroup": "melee-prowess"
+    "i18nKey": "mod.melee-prowess.name"
   },
   {
     "id": "mending-shot",
@@ -20702,6 +20716,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "metal-auger",
     "effects": [
       {
         "stat": "punchThrough",
@@ -20713,8 +20728,7 @@
     ],
     "rawDescription": "+2.1 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RiflePunctureDepthMod.jpg!00_NEG4jGmTs4HcKDtZThxtMg",
-    "i18nKey": "mod.metal-auger.name",
-    "incompatibilityGroup": "metal-auger"
+    "i18nKey": "mod.metal-auger.name"
   },
   {
     "id": "metal-fiber",
@@ -21030,6 +21044,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "molten-impact",
     "effects": [
       {
         "stat": "heat",
@@ -21041,8 +21056,7 @@
     ],
     "rawDescription": "+90% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeFireDamageMod.jpg!00_6NvQKcf3EtlEAWRBRReT4Q",
-    "i18nKey": "mod.molten-impact.name",
-    "incompatibilityGroup": "molten-impact"
+    "i18nKey": "mod.molten-impact.name"
   },
   {
     "id": "momentary-pause",
@@ -21099,6 +21113,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "morphic-transformer",
     "effects": [
       {
         "stat": "abilityStrength",
@@ -21110,8 +21125,7 @@
     ],
     "rawDescription": "+20% Ability Strength",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingSuit/ArchwingSuitAbilityStrengthMod.jpg!00_fJFgPcDW4GTss7tzftasRg",
-    "i18nKey": "mod.morphic-transformer.name",
-    "incompatibilityGroup": "morphic-transformer"
+    "i18nKey": "mod.morphic-transformer.name"
   },
   {
     "id": "mortal-conduct",
@@ -22448,6 +22462,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "no-return",
     "effects": [
       {
         "stat": "puncture",
@@ -22459,8 +22474,7 @@
     ],
     "rawDescription": "+90% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolArmorPiercingDamageMod.jpg!00_pdJYYWnaJDMYigYWSi4z+w",
-    "i18nKey": "mod.no-return.name",
-    "incompatibilityGroup": "no-return"
+    "i18nKey": "mod.no-return.name"
   },
   {
     "id": "noble-cadence",
@@ -22517,6 +22531,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "north-wind",
     "effects": [
       {
         "stat": "cold",
@@ -22528,8 +22543,7 @@
     ],
     "rawDescription": "+90% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeFreezeDamageMod.jpg!00_eZDDN+yDgyM1X3fjRe3Llw",
-    "i18nKey": "mod.north-wind.name",
-    "incompatibilityGroup": "north-wind"
+    "i18nKey": "mod.north-wind.name"
   },
   {
     "id": "null-audit",
@@ -22726,6 +22740,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "organ-shatter",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -22737,8 +22752,7 @@
     ],
     "rawDescription": "+90% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeCritDamageMod.jpg!00_beLb402ZW0VCAgJHT9Z-TA",
-    "i18nKey": "mod.organ-shatter.name",
-    "incompatibilityGroup": "organ-shatter"
+    "i18nKey": "mod.organ-shatter.name"
   },
   {
     "id": "orgone-tuning-matrix",
@@ -23005,11 +23019,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pack-leader",
     "effects": [],
     "rawDescription": "Heal your Companion with Melee hits. Excess healing grants Overguard.\r\n+100 Health per hit\r\n+1,200 Overguard Max",
     "imagePath": "/Lotus/Interface/Cards/Images/Kubrow/KubrowPackLeader.jpg!00_4JcMaWXx+pwpeq8rpaQCNw",
-    "i18nKey": "mod.pack-leader.name",
-    "incompatibilityGroup": "pack-leader"
+    "i18nKey": "mod.pack-leader.name"
   },
   {
     "id": "pain-points",
@@ -23154,11 +23168,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "parry",
     "effects": [],
     "rawDescription": "+96% chance to open enemies to Finisher Attacks after Warframe blocks Melee",
     "imagePath": "/Lotus/Interface/Cards/Images/MeleeChanneling/ChannelingParryMod.jpg!00_he-H9cyYjiu3NBQLVYVwCQ",
-    "i18nKey": "mod.parry.name",
-    "incompatibilityGroup": "parry"
+    "i18nKey": "mod.parry.name"
   },
   {
     "id": "particle-ram",
@@ -23255,6 +23269,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pathogen-rounds",
     "effects": [
       {
         "stat": "toxin",
@@ -23266,8 +23281,7 @@
     ],
     "rawDescription": "+90% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PoisonDamagePistolMod.jpg!00_KtAvSH4d-yB-tysjrso5gw",
-    "i18nKey": "mod.pathogen-rounds.name",
-    "incompatibilityGroup": "pathogen-rounds"
+    "i18nKey": "mod.pathogen-rounds.name"
   },
   {
     "id": "peaceful-provocation",
@@ -23608,6 +23622,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "piercing-hit",
     "effects": [
       {
         "stat": "puncture",
@@ -23619,8 +23634,7 @@
     ],
     "rawDescription": "+90% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleArmorPiercingMod.jpg!00_D9Tq5bcePMAxc3rrB+DNzw",
-    "i18nKey": "mod.piercing-hit.name",
-    "incompatibilityGroup": "piercing-hit"
+    "i18nKey": "mod.piercing-hit.name"
   },
   {
     "id": "piercing-navigator",
@@ -23785,11 +23799,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "pistol-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Primary ammo pickups to 50% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolAmmoMutatorMod.jpg!00_EkmdJv2tABhaDM9b5jfKuQ",
-    "i18nKey": "mod.pistol-ammo-mutation.name",
-    "incompatibilityGroup": "pistol-ammo-mutation"
+    "i18nKey": "mod.pistol-ammo-mutation.name"
   },
   {
     "id": "pistol-amp",
@@ -23854,6 +23868,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pistol-gambit",
     "effects": [
       {
         "stat": "critChance",
@@ -23865,8 +23880,7 @@
     ],
     "rawDescription": "+120% Critical Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolCritChanceMod.jpg!00_BqSeR3FBV3B2VonFfJ4XJg",
-    "i18nKey": "mod.pistol-gambit.name",
-    "incompatibilityGroup": "pistol-gambit"
+    "i18nKey": "mod.pistol-gambit.name"
   },
   {
     "id": "pistol-pestilence",
@@ -23978,6 +23992,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "point-blank",
     "effects": [
       {
         "stat": "damage",
@@ -23989,8 +24004,7 @@
     ],
     "rawDescription": "+90% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageAmountMod.jpg!00_coEsfC3hTrsNDmTQfIV1uw",
-    "i18nKey": "mod.point-blank.name",
-    "incompatibilityGroup": "point-blank"
+    "i18nKey": "mod.point-blank.name"
   },
   {
     "id": "point-strike",
@@ -24007,6 +24021,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "point-strike",
     "effects": [
       {
         "stat": "critChance",
@@ -24018,8 +24033,7 @@
     ],
     "rawDescription": "+150% Critical Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleCritChanceMod.jpg!00_NuvH1sB7tW-jDJNW73Ksxg",
-    "i18nKey": "mod.point-strike.name",
-    "incompatibilityGroup": "point-strike"
+    "i18nKey": "mod.point-strike.name"
   },
   {
     "id": "pointed-wind",
@@ -24084,6 +24098,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "polar-magazine",
     "effects": [
       {
         "stat": "cold",
@@ -24095,8 +24110,7 @@
     ],
     "rawDescription": "+120% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponFreezeDamageModRifle.jpg!00_CXv9elGHyQ-EeBSy5TtkCw",
-    "i18nKey": "mod.polar-magazine.name",
-    "incompatibilityGroup": "polar-magazine"
+    "i18nKey": "mod.polar-magazine.name"
   },
   {
     "id": "pool-of-life",
@@ -24261,6 +24275,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "power-throw",
     "effects": [
       {
         "stat": "punchThrough",
@@ -24272,8 +24287,7 @@
     ],
     "rawDescription": "+2 Punch Through\r\nOn Consecutive throw (Max stacks 3):\r\n+100% Throw Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/GlaivePunctureMod.jpg!00_X107Z3wZlNMCd0Pc4RH5XQ",
-    "i18nKey": "mod.power-throw.name",
-    "incompatibilityGroup": "power-throw"
+    "i18nKey": "mod.power-throw.name"
   },
   {
     "id": "power-of-three",
@@ -24338,11 +24352,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "intensify",
     "effects": [],
     "rawDescription": "+90% Ability Strength for your 4th Ability",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarAbilityFourStrengthMod.jpg!00_JNuwYccJKIB32yQlHT2dVg",
-    "i18nKey": "mod.precision-intensify.name",
-    "incompatibilityGroup": "intensify"
+    "i18nKey": "mod.precision-intensify.name"
   },
   {
     "id": "precision-munition",
@@ -24447,6 +24461,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pressure-point",
     "effects": [
       {
         "stat": "damage",
@@ -24458,8 +24473,7 @@
     ],
     "rawDescription": "+120% Melee Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageMod.jpg!00_TFWbL2B10CMbM-rKtC4cyw",
-    "i18nKey": "mod.pressure-point.name",
-    "incompatibilityGroup": "pressure-point"
+    "i18nKey": "mod.pressure-point.name"
   },
   {
     "id": "pressurized-magazine",
@@ -24584,6 +24598,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "ammo-chain",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -24595,8 +24610,7 @@
     ],
     "rawDescription": "+165% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingRifleAmmoMaxMod.jpg!00_3NPzJRYT39kGx27bybJZsA",
-    "i18nKey": "mod.primed-ammo-chain.name",
-    "incompatibilityGroup": "ammo-chain"
+    "i18nKey": "mod.primed-ammo-chain.name"
   },
   {
     "id": "primed-ammo-stock",
@@ -24613,6 +24627,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "ammo-stock",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -24624,8 +24639,7 @@
     ],
     "rawDescription": "+110% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunClipMaxMod.jpg!00_eaYhOeXQ8Z1wSHXQg4zKOw",
-    "i18nKey": "mod.primed-ammo-stock.name",
-    "incompatibilityGroup": "ammo-stock"
+    "i18nKey": "mod.primed-ammo-stock.name"
   },
   {
     "id": "primed-animal-instinct",
@@ -24642,11 +24656,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "animal-instinct",
     "effects": [],
     "rawDescription": "+55m Loot Radar\r\n+33m Enemy Radar",
     "imagePath": "/Lotus/Interface/Cards/Images/Pets/AnimalInstincts.jpg!00_t3OO243gWGL0ULi-m5TftQ",
-    "i18nKey": "mod.primed-animal-instinct.name",
-    "incompatibilityGroup": "animal-instinct"
+    "i18nKey": "mod.primed-animal-instinct.name"
   },
   {
     "id": "primed-bane-of-corpus",
@@ -24663,6 +24677,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -24674,8 +24689,7 @@
     ],
     "rawDescription": "x1.55 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageCorpus.jpg!00_T3tUYvRmabWTOdn3Z5W+nQ",
-    "i18nKey": "mod.primed-bane-of-corpus.name",
-    "incompatibilityGroup": "bane-of-corpus"
+    "i18nKey": "mod.primed-bane-of-corpus.name"
   },
   {
     "id": "primed-bane-of-orokin",
@@ -24692,11 +24706,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-orokin",
     "effects": [],
     "rawDescription": "x1.55 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageCorrupted.jpg!00_MukElBcxJsOhn67EmKZQRA",
-    "i18nKey": "mod.primed-bane-of-orokin.name",
-    "incompatibilityGroup": "bane-of-orokin"
+    "i18nKey": "mod.primed-bane-of-orokin.name"
   },
   {
     "id": "primed-bane-of-grineer",
@@ -24713,6 +24727,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -24724,8 +24739,7 @@
     ],
     "rawDescription": "x1.55 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageGrineer.jpg!00_t82vNcbjse8Xe6GnQ6185Q",
-    "i18nKey": "mod.primed-bane-of-grineer.name",
-    "incompatibilityGroup": "bane-of-grineer"
+    "i18nKey": "mod.primed-bane-of-grineer.name"
   },
   {
     "id": "primed-bane-of-infested",
@@ -24742,6 +24756,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -24753,8 +24768,7 @@
     ],
     "rawDescription": "x1.55 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageInfested.jpg!00_ul9oVFWaqX+MAC9Y+PcEyA",
-    "i18nKey": "mod.primed-bane-of-infested.name",
-    "incompatibilityGroup": "bane-of-infested"
+    "i18nKey": "mod.primed-bane-of-infested.name"
   },
   {
     "id": "primed-bane-of-the-murmur",
@@ -24771,6 +24785,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "bane-of-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -24782,8 +24797,7 @@
     ],
     "rawDescription": "x1.55 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/WeaponFactionDamageMurmurs.jpg!00_NpeJWOsJhW+O1E7d+hrnVg",
-    "i18nKey": "mod.primed-bane-of-the-murmur.name",
-    "incompatibilityGroup": "bane-of-the-murmur"
+    "i18nKey": "mod.primed-bane-of-the-murmur.name"
   },
   {
     "id": "primed-chamber",
@@ -24820,6 +24834,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "charged-shell",
     "effects": [
       {
         "stat": "electricity",
@@ -24831,8 +24846,7 @@
     ],
     "rawDescription": "+165% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunElectricityDamageMod.jpg!00_+sKDZzjIpX61-ya3ZJzRog",
-    "i18nKey": "mod.primed-charged-shell.name",
-    "incompatibilityGroup": "charged-shell"
+    "i18nKey": "mod.primed-charged-shell.name"
   },
   {
     "id": "primed-chilling-grasp",
@@ -24849,6 +24863,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "chilling-grasp",
     "effects": [
       {
         "stat": "cold",
@@ -24860,8 +24875,7 @@
     ],
     "rawDescription": "+165% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFreezeDamageMod.jpg!00_oDwxSxrBIogxUNCtLsnO0A",
-    "i18nKey": "mod.primed-chilling-grasp.name",
-    "incompatibilityGroup": "chilling-grasp"
+    "i18nKey": "mod.primed-chilling-grasp.name"
   },
   {
     "id": "primed-cleanse-corpus",
@@ -24878,6 +24892,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -24889,8 +24904,7 @@
     ],
     "rawDescription": "x1.55 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageCorpus.jpg!00_vLrZ2-1aPZA-wnLpWiEE6g",
-    "i18nKey": "mod.primed-cleanse-corpus.name",
-    "incompatibilityGroup": "cleanse-corpus"
+    "i18nKey": "mod.primed-cleanse-corpus.name"
   },
   {
     "id": "primed-cleanse-orokin",
@@ -24907,11 +24921,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-orokin",
     "effects": [],
     "rawDescription": "x1.55 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageCorrupted.jpg!00_2nSHyyNvFdJHNQDv5ZEusA",
-    "i18nKey": "mod.primed-cleanse-orokin.name",
-    "incompatibilityGroup": "cleanse-orokin"
+    "i18nKey": "mod.primed-cleanse-orokin.name"
   },
   {
     "id": "primed-cleanse-grineer",
@@ -24928,6 +24942,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -24939,8 +24954,7 @@
     ],
     "rawDescription": "x1.55 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageGrineer.jpg!00_0Zzm6x7Kw7fVkyzIvGU1cw",
-    "i18nKey": "mod.primed-cleanse-grineer.name",
-    "incompatibilityGroup": "cleanse-grineer"
+    "i18nKey": "mod.primed-cleanse-grineer.name"
   },
   {
     "id": "primed-cleanse-infested",
@@ -24957,6 +24971,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -24968,8 +24983,7 @@
     ],
     "rawDescription": "x1.55 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageInfested.jpg!00_2NAX3kuoYAirp0oDPRPdDQ",
-    "i18nKey": "mod.primed-cleanse-infested.name",
-    "incompatibilityGroup": "cleanse-infested"
+    "i18nKey": "mod.primed-cleanse-infested.name"
   },
   {
     "id": "primed-cleanse-the-murmur",
@@ -24986,6 +25000,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cleanse-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -24997,8 +25012,7 @@
     ],
     "rawDescription": "x1.55 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/WeaponShotgunFactionDamageMurmurs.jpg!00_0P1q4KQVaeaQbA0JTRfnrA",
-    "i18nKey": "mod.primed-cleanse-the-murmur.name",
-    "incompatibilityGroup": "cleanse-the-murmur"
+    "i18nKey": "mod.primed-cleanse-the-murmur.name"
   },
   {
     "id": "primed-combustion-rounds",
@@ -25015,6 +25029,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "combustion-rounds",
     "effects": [
       {
         "stat": "heat",
@@ -25026,8 +25041,7 @@
     ],
     "rawDescription": "+187% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponFireDamageModRifle.jpg!00_f56xJmMnV2DhQ5huXeNpag",
-    "i18nKey": "mod.primed-combustion-rounds.name",
-    "incompatibilityGroup": "combustion-rounds"
+    "i18nKey": "mod.primed-combustion-rounds.name"
   },
   {
     "id": "primed-continuity",
@@ -25044,6 +25058,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "continuity",
     "effects": [
       {
         "stat": "abilityDuration",
@@ -25055,8 +25070,7 @@
     ],
     "rawDescription": "+55% Ability Duration",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityDurationMod.jpg!00_NWWbuqD1sDS5jzP0mjX+4A",
-    "i18nKey": "mod.primed-continuity.name",
-    "incompatibilityGroup": "continuity"
+    "i18nKey": "mod.primed-continuity.name"
   },
   {
     "id": "primed-convulsion",
@@ -25073,6 +25087,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "convulsion",
     "effects": [
       {
         "stat": "electricity",
@@ -25084,8 +25099,7 @@
     ],
     "rawDescription": "+165% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolElectricityDamageMod.jpg!00_lH0f31DlJp1SHruVs2VX9g",
-    "i18nKey": "mod.primed-convulsion.name",
-    "incompatibilityGroup": "convulsion"
+    "i18nKey": "mod.primed-convulsion.name"
   },
   {
     "id": "primed-counterbalance",
@@ -25102,11 +25116,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "counterbalance",
     "effects": [],
     "rawDescription": "-85% Weapon Recoil",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/WeaponRecoilShotgunMod.jpg!00_6JWoL8OA+VhypQ35mx3ZOA",
-    "i18nKey": "mod.primed-counterbalance.name",
-    "incompatibilityGroup": "counterbalance"
+    "i18nKey": "mod.primed-counterbalance.name"
   },
   {
     "id": "primed-cryo-rounds",
@@ -25123,6 +25137,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "cryo-rounds",
     "effects": [
       {
         "stat": "cold",
@@ -25134,8 +25149,7 @@
     ],
     "rawDescription": "+165% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFreezeDamageMod.jpg!00_nrOgIU-JHIZJlJL79Ny-kA",
-    "i18nKey": "mod.primed-cryo-rounds.name",
-    "incompatibilityGroup": "cryo-rounds"
+    "i18nKey": "mod.primed-cryo-rounds.name"
   },
   {
     "id": "primed-deadly-efficiency",
@@ -25152,11 +25166,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "deadly-efficiency",
     "effects": [],
     "rawDescription": "On Reload From Empty:\r\n+220% Damage for 16.5s",
     "imagePath": "PrimedDeadlyEfficiencyMod.png",
-    "i18nKey": "mod.primed-deadly-efficiency.name",
-    "incompatibilityGroup": "deadly-efficiency"
+    "i18nKey": "mod.primed-deadly-efficiency.name"
   },
   {
     "id": "primed-dual-rounds",
@@ -25173,6 +25187,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "dual-rounds",
     "effects": [
       {
         "stat": "multishot",
@@ -25184,8 +25199,7 @@
     ],
     "rawDescription": "+110% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingRifleFireIterationsMod.jpg!00_kdJ2IRfI03PbT01EL0hrog",
-    "i18nKey": "mod.primed-dual-rounds.name",
-    "incompatibilityGroup": "dual-rounds"
+    "i18nKey": "mod.primed-dual-rounds.name"
   },
   {
     "id": "primed-electrified-barrel",
@@ -25202,6 +25216,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "electrified-barrel",
     "effects": [
       {
         "stat": "electricity",
@@ -25213,8 +25228,7 @@
     ],
     "rawDescription": "+187% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponElectricityDamageModRifle.jpg!00_JZu8FhpFxlluTjbS6xTltw",
-    "i18nKey": "mod.primed-electrified-barrel.name",
-    "incompatibilityGroup": "electrified-barrel"
+    "i18nKey": "mod.primed-electrified-barrel.name"
   },
   {
     "id": "primed-expel-corpus",
@@ -25231,6 +25245,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -25242,8 +25257,7 @@
     ],
     "rawDescription": "x1.55 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageCorpus.jpg!00_i-2jbHiOERfLN93OAOEkqQ",
-    "i18nKey": "mod.primed-expel-corpus.name",
-    "incompatibilityGroup": "expel-corpus"
+    "i18nKey": "mod.primed-expel-corpus.name"
   },
   {
     "id": "primed-expel-orokin",
@@ -25260,11 +25274,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-orokin",
     "effects": [],
     "rawDescription": "x1.55 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageCorrupted.jpg!00_axqUj2GxZfmt0SyQ3KRXSA",
-    "i18nKey": "mod.primed-expel-orokin.name",
-    "incompatibilityGroup": "expel-orokin"
+    "i18nKey": "mod.primed-expel-orokin.name"
   },
   {
     "id": "primed-expel-grineer",
@@ -25281,6 +25295,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -25292,8 +25307,7 @@
     ],
     "rawDescription": "x1.55 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageGrineer.jpg!00_XA5ue8t8UGYH3jMWSV7r0Q",
-    "i18nKey": "mod.primed-expel-grineer.name",
-    "incompatibilityGroup": "expel-grineer"
+    "i18nKey": "mod.primed-expel-grineer.name"
   },
   {
     "id": "primed-expel-infested",
@@ -25310,6 +25324,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -25321,8 +25336,7 @@
     ],
     "rawDescription": "x1.55 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolDamageInfested.jpg!00_xhj10nxfXPARY-DW2bhqHA",
-    "i18nKey": "mod.primed-expel-infested.name",
-    "incompatibilityGroup": "expel-infested"
+    "i18nKey": "mod.primed-expel-infested.name"
   },
   {
     "id": "primed-expel-the-murmur",
@@ -25339,6 +25353,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "expel-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -25350,8 +25365,7 @@
     ],
     "rawDescription": "x1.55 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/WeaponPistolFactionDamageMurmurs.jpg!00_q5E+dHF5vFM-kbIVWXRz6A",
-    "i18nKey": "mod.primed-expel-the-murmur.name",
-    "incompatibilityGroup": "expel-the-murmur"
+    "i18nKey": "mod.primed-expel-the-murmur.name"
   },
   {
     "id": "primed-fast-hands",
@@ -25368,6 +25382,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fast-hands",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -25379,8 +25394,7 @@
     ],
     "rawDescription": "+55% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleReloadSpeedMod.jpg!00_63rPWkfzPDDI0wILKEaqgA",
-    "i18nKey": "mod.primed-fast-hands.name",
-    "incompatibilityGroup": "fast-hands"
+    "i18nKey": "mod.primed-fast-hands.name"
   },
   {
     "id": "primed-fever-strike",
@@ -25397,6 +25411,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fever-strike",
     "effects": [
       {
         "stat": "toxin",
@@ -25408,8 +25423,7 @@
     ],
     "rawDescription": "+165% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/PoisonDamageMeleeMod.jpg!00_UxnH53eQvuZWtd3iKt69Dg",
-    "i18nKey": "mod.primed-fever-strike.name",
-    "incompatibilityGroup": "fever-strike"
+    "i18nKey": "mod.primed-fever-strike.name"
   },
   {
     "id": "primed-firestorm",
@@ -25426,11 +25440,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "firestorm",
     "effects": [],
     "rawDescription": "Improves the Blast Radius of weapons with Radial Attacks.\r\n+44% Blast Range",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/FirestormMod.jpg!00_9Y9UmRe+sZwevEPYar1Rtg",
-    "i18nKey": "mod.primed-firestorm.name",
-    "incompatibilityGroup": "firestorm"
+    "i18nKey": "mod.primed-firestorm.name"
   },
   {
     "id": "primed-flow",
@@ -25447,6 +25461,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "flow",
     "effects": [
       {
         "stat": "energy",
@@ -25458,8 +25473,7 @@
     ],
     "rawDescription": "+185% Energy Max",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/PowerMaxMod.jpg!00_C8ivWmHKR4TVuZg7HNTaRg",
-    "i18nKey": "mod.primed-flow.name",
-    "incompatibilityGroup": "flow"
+    "i18nKey": "mod.primed-flow.name"
   },
   {
     "id": "primed-fulmination",
@@ -25476,11 +25490,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fulmination",
     "effects": [],
     "rawDescription": "Improves the Blast Radius of weapons with Radial Attacks.\r\n+44% Blast Range",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/SecondaryFirestormMod.jpg!00_9R+fHl84KvfXL-RQIhLvow",
-    "i18nKey": "mod.primed-fulmination.name",
-    "incompatibilityGroup": "fulmination"
+    "i18nKey": "mod.primed-fulmination.name"
   },
   {
     "id": "primed-fury",
@@ -25497,6 +25511,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "fury",
     "effects": [
       {
         "stat": "attackSpeed",
@@ -25508,8 +25523,7 @@
     ],
     "rawDescription": "+55% Attack Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeFireRateMod.jpg!00_im+d-+5RkNzDl-Knurv-XQ",
-    "i18nKey": "mod.primed-fury.name",
-    "incompatibilityGroup": "fury"
+    "i18nKey": "mod.primed-fury.name"
   },
   {
     "id": "primed-heated-charge",
@@ -25526,6 +25540,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "heated-charge",
     "effects": [
       {
         "stat": "heat",
@@ -25537,8 +25552,7 @@
     ],
     "rawDescription": "+165% <DT_FIRE_COLOR>Heat",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolFireDamageMod.jpg!00_UEzpWAUQY8fGWmN5e5-t+A",
-    "i18nKey": "mod.primed-heated-charge.name",
-    "incompatibilityGroup": "heated-charge"
+    "i18nKey": "mod.primed-heated-charge.name"
   },
   {
     "id": "primed-heavy-trauma",
@@ -25555,6 +25569,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "heavy-trauma",
     "effects": [
       {
         "stat": "impact",
@@ -25566,8 +25581,7 @@
     ],
     "rawDescription": "+165% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/ImpactDamageMeleeMod.jpg!00_ZLx47QPC1Pa2IF7rtGLGVg",
-    "i18nKey": "mod.primed-heavy-trauma.name",
-    "incompatibilityGroup": "heavy-trauma"
+    "i18nKey": "mod.primed-heavy-trauma.name"
   },
   {
     "id": "primed-magazine-warp",
@@ -25584,6 +25598,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "magazine-warp",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -25595,8 +25610,7 @@
     ],
     "rawDescription": "+55% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleClipMaxMod.jpg!00_UmqpjC7lvnT3-xjVT3jyUg",
-    "i18nKey": "mod.primed-magazine-warp.name",
-    "incompatibilityGroup": "magazine-warp"
+    "i18nKey": "mod.primed-magazine-warp.name"
   },
   {
     "id": "primed-morphic-transformer",
@@ -25613,6 +25627,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "morphic-transformer",
     "effects": [
       {
         "stat": "abilityStrength",
@@ -25624,8 +25639,7 @@
     ],
     "rawDescription": "+55% Ability Strength",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingSuit/ArchwingSuitAbilityStrengthMod.jpg!00_fJFgPcDW4GTss7tzftasRg",
-    "i18nKey": "mod.primed-morphic-transformer.name",
-    "incompatibilityGroup": "morphic-transformer"
+    "i18nKey": "mod.primed-morphic-transformer.name"
   },
   {
     "id": "primed-pack-leader",
@@ -25642,11 +25656,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pack-leader",
     "effects": [],
     "rawDescription": "Heal your Companion with Melee hits. Excess healing grants Overguard.\r\n+183 Health per hit\r\n+2,200 Overguard Max",
     "imagePath": "/Lotus/Interface/Cards/Images/Kubrow/KubrowPackLeader.jpg!00_4JcMaWXx+pwpeq8rpaQCNw",
-    "i18nKey": "mod.primed-pack-leader.name",
-    "incompatibilityGroup": "pack-leader"
+    "i18nKey": "mod.primed-pack-leader.name"
   },
   {
     "id": "primed-pistol-ammo-mutation",
@@ -25663,11 +25677,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "pistol-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Primary ammo pickups to 92% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolAmmoMutatorMod.jpg!00_EkmdJv2tABhaDM9b5jfKuQ",
-    "i18nKey": "mod.primed-pistol-ammo-mutation.name",
-    "incompatibilityGroup": "pistol-ammo-mutation"
+    "i18nKey": "mod.primed-pistol-ammo-mutation.name"
   },
   {
     "id": "primed-pistol-gambit",
@@ -25684,6 +25698,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pistol-gambit",
     "effects": [
       {
         "stat": "critChance",
@@ -25695,8 +25710,7 @@
     ],
     "rawDescription": "+187% Critical Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolCritChanceMod.jpg!00_BqSeR3FBV3B2VonFfJ4XJg",
-    "i18nKey": "mod.primed-pistol-gambit.name",
-    "incompatibilityGroup": "pistol-gambit"
+    "i18nKey": "mod.primed-pistol-gambit.name"
   },
   {
     "id": "primed-polar-magazine",
@@ -25713,6 +25727,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "polar-magazine",
     "effects": [
       {
         "stat": "cold",
@@ -25724,8 +25739,7 @@
     ],
     "rawDescription": "+187% <DT_FREEZE_COLOR>Cold",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponFreezeDamageModRifle.jpg!00_CXv9elGHyQ-EeBSy5TtkCw",
-    "i18nKey": "mod.primed-polar-magazine.name",
-    "incompatibilityGroup": "polar-magazine"
+    "i18nKey": "mod.primed-polar-magazine.name"
   },
   {
     "id": "primed-point-blank",
@@ -25742,6 +25756,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "point-blank",
     "effects": [
       {
         "stat": "damage",
@@ -25753,8 +25768,7 @@
     ],
     "rawDescription": "+165% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunDamageAmountMod.jpg!00_coEsfC3hTrsNDmTQfIV1uw",
-    "i18nKey": "mod.primed-point-blank.name",
-    "incompatibilityGroup": "point-blank"
+    "i18nKey": "mod.primed-point-blank.name"
   },
   {
     "id": "primed-pressure-point",
@@ -25771,6 +25785,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "pressure-point",
     "effects": [
       {
         "stat": "damage",
@@ -25782,8 +25797,7 @@
     ],
     "rawDescription": "+165% Melee Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageMod.jpg!00_TFWbL2B10CMbM-rKtC4cyw",
-    "i18nKey": "mod.primed-pressure-point.name",
-    "incompatibilityGroup": "pressure-point"
+    "i18nKey": "mod.primed-pressure-point.name"
   },
   {
     "id": "primed-quickdraw",
@@ -25800,6 +25814,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "quickdraw",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -25811,8 +25826,7 @@
     ],
     "rawDescription": "+88% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolReloadSpeedMod.jpg!00_nNZPsYXzs9Vyvgz8ArK5TA",
-    "i18nKey": "mod.primed-quickdraw.name",
-    "incompatibilityGroup": "quickdraw"
+    "i18nKey": "mod.primed-quickdraw.name"
   },
   {
     "id": "primed-ravage",
@@ -25829,6 +25843,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "ravage",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -25840,8 +25855,7 @@
     ],
     "rawDescription": "+110% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunCritDamageMod.jpg!00_DQQ2x1FoDjHyS7i-0UjZFg",
-    "i18nKey": "mod.primed-ravage.name",
-    "incompatibilityGroup": "ravage"
+    "i18nKey": "mod.primed-ravage.name"
   },
   {
     "id": "primed-reach",
@@ -25858,6 +25872,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "reach",
     "effects": [
       {
         "stat": "meleeRange",
@@ -25869,8 +25884,7 @@
     ],
     "rawDescription": "+3 Range",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeRangeMod.jpg!00_qnYPlPngaS0bOsKi9U9qyw",
-    "i18nKey": "mod.primed-reach.name",
-    "incompatibilityGroup": "reach"
+    "i18nKey": "mod.primed-reach.name"
   },
   {
     "id": "primed-redirection",
@@ -25887,6 +25901,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "redirection",
     "effects": [
       {
         "stat": "shield",
@@ -25898,8 +25913,7 @@
     ],
     "rawDescription": "+180% Shield Capacity",
     "imagePath": "PrimedRedirectionMod.png",
-    "i18nKey": "mod.primed-redirection.name",
-    "incompatibilityGroup": "redirection"
+    "i18nKey": "mod.primed-redirection.name"
   },
   {
     "id": "primed-regen",
@@ -25916,11 +25930,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "regen",
     "effects": [],
     "rawDescription": "Sentinel recovery time reduced by 35s. Revives with 10s of invulnerability.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pets/SentinelRegenMod.jpg!00_NYx37hVNfZl8TlDpy-gGpg",
-    "i18nKey": "mod.primed-regen.name",
-    "incompatibilityGroup": "regen"
+    "i18nKey": "mod.primed-regen.name"
   },
   {
     "id": "primed-rifle-ammo-mutation",
@@ -25937,11 +25951,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "rifle-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Secondary ammo pickups to 92% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleAmmoMutatorMod.jpg!00_WC+Es4JfVgNh4km723+hzA",
-    "i18nKey": "mod.primed-rifle-ammo-mutation.name",
-    "incompatibilityGroup": "rifle-ammo-mutation"
+    "i18nKey": "mod.primed-rifle-ammo-mutation.name"
   },
   {
     "id": "primed-rubedo-lined-barrel",
@@ -25958,6 +25972,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "rubedo-lined-barrel",
     "effects": [
       {
         "stat": "damage",
@@ -25969,8 +25984,7 @@
     ],
     "rawDescription": "+187% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingRifleDamageAmountMod.jpg!00_NFZG5Q5FNh2tuP5czipm-A",
-    "i18nKey": "mod.primed-rubedo-lined-barrel.name",
-    "incompatibilityGroup": "rubedo-lined-barrel"
+    "i18nKey": "mod.primed-rubedo-lined-barrel.name"
   },
   {
     "id": "primed-shotgun-ammo-mutation",
@@ -25987,11 +26001,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shotgun-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Secondary ammo pickups to 92% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunAmmoMutatorMod.jpg!00_RLfbzXi47+8fojZUaWihhQ",
-    "i18nKey": "mod.primed-shotgun-ammo-mutation.name",
-    "incompatibilityGroup": "shotgun-ammo-mutation"
+    "i18nKey": "mod.primed-shotgun-ammo-mutation.name"
   },
   {
     "id": "primed-shred",
@@ -26008,6 +26022,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shred",
     "effects": [
       {
         "stat": "fireRate",
@@ -26026,8 +26041,7 @@
     ],
     "rawDescription": "+55% Fire Rate (x2 for Bows)\r\n+2.2 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/Shred.jpg!00_zVLR1cFGyOTmAhQ+K-OAmQ",
-    "i18nKey": "mod.primed-shred.name",
-    "incompatibilityGroup": "shred"
+    "i18nKey": "mod.primed-shred.name"
   },
   {
     "id": "primed-slip-magazine",
@@ -26044,6 +26058,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "slip-magazine",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -26055,8 +26070,7 @@
     ],
     "rawDescription": "+55% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolClipMax.jpg!00_PMVJQ2lJFq8eMrSflVNICg",
-    "i18nKey": "mod.primed-slip-magazine.name",
-    "incompatibilityGroup": "slip-magazine"
+    "i18nKey": "mod.primed-slip-magazine.name"
   },
   {
     "id": "primed-smite-corpus",
@@ -26073,6 +26087,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -26084,8 +26099,7 @@
     ],
     "rawDescription": "x1.55 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageCorpus.jpg!00_cQP+XC8NDiOaANNd+E1GVw",
-    "i18nKey": "mod.primed-smite-corpus.name",
-    "incompatibilityGroup": "smite-corpus"
+    "i18nKey": "mod.primed-smite-corpus.name"
   },
   {
     "id": "primed-smite-orokin",
@@ -26102,11 +26116,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-orokin",
     "effects": [],
     "rawDescription": "x1.55 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageCorrupted.jpg!00_B4T0MLTSzqVV1qPsZo8bHg",
-    "i18nKey": "mod.primed-smite-orokin.name",
-    "incompatibilityGroup": "smite-orokin"
+    "i18nKey": "mod.primed-smite-orokin.name"
   },
   {
     "id": "primed-smite-grineer",
@@ -26123,6 +26137,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -26134,8 +26149,7 @@
     ],
     "rawDescription": "x1.55 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageGrineer.jpg!00_4pTy+SWruRp-2aTpFf9EBg",
-    "i18nKey": "mod.primed-smite-grineer.name",
-    "incompatibilityGroup": "smite-grineer"
+    "i18nKey": "mod.primed-smite-grineer.name"
   },
   {
     "id": "primed-smite-infested",
@@ -26152,6 +26166,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -26163,8 +26178,7 @@
     ],
     "rawDescription": "x1.55 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageInfested.jpg!00_fr0pRQYR0hXyYv1qzhb3Rw",
-    "i18nKey": "mod.primed-smite-infested.name",
-    "incompatibilityGroup": "smite-infested"
+    "i18nKey": "mod.primed-smite-infested.name"
   },
   {
     "id": "primed-smite-the-murmur",
@@ -26181,6 +26195,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -26192,8 +26207,7 @@
     ],
     "rawDescription": "x1.55 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/WeaponMeleeFactionDamageMurmurs.jpg!00_52yE48IzZCsLBfNzJ-UNSw",
-    "i18nKey": "mod.primed-smite-the-murmur.name",
-    "incompatibilityGroup": "smite-the-murmur"
+    "i18nKey": "mod.primed-smite-the-murmur.name"
   },
   {
     "id": "primed-sniper-ammo-mutation",
@@ -26210,11 +26224,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "sniper-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Secondary ammo pickups to 92% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/SniperAmmoMutatorMod.jpg!00_UCmfUwfYq+4iwDEZ4LS12w",
-    "i18nKey": "mod.primed-sniper-ammo-mutation.name",
-    "incompatibilityGroup": "sniper-ammo-mutation"
+    "i18nKey": "mod.primed-sniper-ammo-mutation.name"
   },
   {
     "id": "primed-stabilizer",
@@ -26231,11 +26245,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "stabilizer",
     "effects": [],
     "rawDescription": "-85% Weapon Recoil",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleRecoilReductionMod.jpg!00_AWDbR3-DlZ0cnYvFNTG-CQ",
-    "i18nKey": "mod.primed-stabilizer.name",
-    "incompatibilityGroup": "stabilizer"
+    "i18nKey": "mod.primed-stabilizer.name"
   },
   {
     "id": "primed-steady-hands",
@@ -26252,11 +26266,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "steady-hands",
     "effects": [],
     "rawDescription": "-85% Weapon Recoil",
     "imagePath": "PrimedSteadyHandsMod.png",
-    "i18nKey": "mod.primed-steady-hands.name",
-    "incompatibilityGroup": "steady-hands"
+    "i18nKey": "mod.primed-steady-hands.name"
   },
   {
     "id": "primed-sure-footed",
@@ -26273,11 +26287,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "sure-footed",
     "effects": [],
     "rawDescription": "+100% Chance to Resist Knockdown",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarSureFootedMod.jpg!00_Ksz+Z0Z9SD-C2fNESQcBew",
-    "i18nKey": "mod.primed-sure-footed.name",
-    "incompatibilityGroup": "sure-footed"
+    "i18nKey": "mod.primed-sure-footed.name"
   },
   {
     "id": "primed-streamline",
@@ -26294,6 +26308,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "streamline",
     "effects": [
       {
         "stat": "abilityEfficiency",
@@ -26305,8 +26320,7 @@
     ],
     "rawDescription": "+55% Ability Efficiency",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityEfficiencyMod.jpg!00_abgKHq7hGj2t6odg+WJS5Q",
-    "i18nKey": "mod.primed-streamline.name",
-    "incompatibilityGroup": "streamline"
+    "i18nKey": "mod.primed-streamline.name"
   },
   {
     "id": "primed-tactical-pump",
@@ -26323,6 +26337,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "tactical-pump",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -26334,8 +26349,7 @@
     ],
     "rawDescription": "+100% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunReloadSpeedMod.jpg!00_UhODq+OPor-+3FvLBh2Xgg",
-    "i18nKey": "mod.primed-tactical-pump.name",
-    "incompatibilityGroup": "tactical-pump"
+    "i18nKey": "mod.primed-tactical-pump.name"
   },
   {
     "id": "primed-target-cracker",
@@ -26352,6 +26366,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "target-cracker",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -26363,8 +26378,7 @@
     ],
     "rawDescription": "+110% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolCritDamageMod.jpg!00_Rjv7Ett43OzsPrXhydNKjQ",
-    "i18nKey": "mod.primed-target-cracker.name",
-    "incompatibilityGroup": "target-cracker"
+    "i18nKey": "mod.primed-target-cracker.name"
   },
   {
     "id": "primed-venomous-clip",
@@ -26381,6 +26395,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "venomous-clip",
     "effects": [
       {
         "stat": "toxin",
@@ -26392,8 +26407,7 @@
     ],
     "rawDescription": "+187% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponToxinDamageModRifle.jpg!00_C0L0iourDsgGWXRRNMdnYw",
-    "i18nKey": "mod.primed-venomous-clip.name",
-    "incompatibilityGroup": "venomous-clip"
+    "i18nKey": "mod.primed-venomous-clip.name"
   },
   {
     "id": "primed-vigor",
@@ -26410,6 +26424,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "vigor",
     "effects": [
       {
         "stat": "shield",
@@ -26428,8 +26443,7 @@
     ],
     "rawDescription": "+75% Shield Capacity\r\n+75% Health",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/Vigor.jpg!00_6PMrSLV5c4O47d-IE9djDQ",
-    "i18nKey": "mod.primed-vigor.name",
-    "incompatibilityGroup": "vigor"
+    "i18nKey": "mod.primed-vigor.name"
   },
   {
     "id": "primo-flair",
@@ -26732,11 +26746,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "provoked",
     "effects": [],
     "rawDescription": "+110% Damage during Bleedout",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarProvokedMod.jpg!00_fAvBanGFSxUrNOi2bA9Lug",
-    "i18nKey": "mod.provoked.name",
-    "incompatibilityGroup": "provoked"
+    "i18nKey": "mod.provoked.name"
   },
   {
     "id": "pummel",
@@ -27025,11 +27039,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "quick-thinking",
     "effects": [],
     "rawDescription": "Drains Energy to stop Lethal Damage with 240% Efficiency.",
     "imagePath": "QuickThinkingMod.png",
-    "i18nKey": "mod.quick-thinking.name",
-    "incompatibilityGroup": "quick-thinking"
+    "i18nKey": "mod.quick-thinking.name"
   },
   {
     "id": "quickdraw",
@@ -27046,6 +27060,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "quickdraw",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -27057,8 +27072,7 @@
     ],
     "rawDescription": "+48% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolReloadSpeedMod.jpg!00_nNZPsYXzs9Vyvgz8ArK5TA",
-    "i18nKey": "mod.quickdraw.name",
-    "incompatibilityGroup": "quickdraw"
+    "i18nKey": "mod.quickdraw.name"
   },
   {
     "id": "quickening",
@@ -27340,6 +27354,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "ravage",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -27351,8 +27366,7 @@
     ],
     "rawDescription": "+60% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunCritDamageMod.jpg!00_DQQ2x1FoDjHyS7i-0UjZFg",
-    "i18nKey": "mod.ravage.name",
-    "incompatibilityGroup": "ravage"
+    "i18nKey": "mod.ravage.name"
   },
   {
     "id": "ravenous-wraith",
@@ -27429,6 +27443,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "razor-shot",
     "effects": [
       {
         "stat": "slash",
@@ -27440,8 +27455,7 @@
     ],
     "rawDescription": "+90% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/BleedDamagePistolMod.jpg!00_rlMQFyQsK+4EyW21gTGEfA",
-    "i18nKey": "mod.razor-shot.name",
-    "incompatibilityGroup": "razor-shot"
+    "i18nKey": "mod.razor-shot.name"
   },
   {
     "id": "razorwing-blitz",
@@ -27478,6 +27492,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "reach",
     "effects": [
       {
         "stat": "meleeRange",
@@ -27489,8 +27504,7 @@
     ],
     "rawDescription": "+1.5 Range",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeRangeMod.jpg!00_qnYPlPngaS0bOsKi9U9qyw",
-    "i18nKey": "mod.reach.name",
-    "incompatibilityGroup": "reach"
+    "i18nKey": "mod.reach.name"
   },
   {
     "id": "reactive-storm",
@@ -27707,6 +27721,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "redirection",
     "effects": [
       {
         "stat": "shield",
@@ -27718,8 +27733,7 @@
     ],
     "rawDescription": "+100% Shield Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/ShieldMaxMod.jpg!00_C2LfyFlL2OulI26OHRIA7w",
-    "i18nKey": "mod.redirection.name",
-    "incompatibilityGroup": "redirection"
+    "i18nKey": "mod.redirection.name"
   },
   {
     "id": "redline-barrage",
@@ -27776,11 +27790,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "reflection",
     "effects": [],
     "rawDescription": "+40% chance to Stagger on Block\r\n+10% chance to Stun on Block",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarParryReflectMod.jpg!00_1FHai0B0NJxQWWnPK-N-UA",
-    "i18nKey": "mod.reflection.name",
-    "incompatibilityGroup": "reflection"
+    "i18nKey": "mod.reflection.name"
   },
   {
     "id": "reflex-coil",
@@ -27797,6 +27811,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "reflex-coil",
     "effects": [
       {
         "stat": "heavyAttackEfficiency",
@@ -27808,8 +27823,7 @@
     ],
     "rawDescription": "+60% Heavy Attack Efficiency",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeChargeRateMod.jpg!00_2iNQF8JSyd7S0GiURP74WQ",
-    "i18nKey": "mod.reflex-coil.name",
-    "incompatibilityGroup": "reflex-coil"
+    "i18nKey": "mod.reflex-coil.name"
   },
   {
     "id": "reflex-denial",
@@ -27886,11 +27900,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "regen",
     "effects": [],
     "rawDescription": "Sentinel recovery time reduced by 20s. Revives with 10s of invulnerability.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pets/SentinelRegenMod.jpg!00_NYx37hVNfZl8TlDpy-gGpg",
-    "i18nKey": "mod.regen.name",
-    "incompatibilityGroup": "regen"
+    "i18nKey": "mod.regen.name"
   },
   {
     "id": "regenerating-vitality",
@@ -28550,11 +28564,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "rifle-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Secondary ammo pickups to 50% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleAmmoMutatorMod.jpg!00_WC+Es4JfVgNh4km723+hzA",
-    "i18nKey": "mod.rifle-ammo-mutation.name",
-    "incompatibilityGroup": "rifle-ammo-mutation"
+    "i18nKey": "mod.rifle-ammo-mutation.name"
   },
   {
     "id": "rifle-amp",
@@ -28591,6 +28605,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "rifle-aptitude",
     "effects": [
       {
         "stat": "statusChance",
@@ -28602,8 +28617,7 @@
     ],
     "rawDescription": "+90% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/StatusChanceRifleMod.jpg!00_DAH9JFgQcz3LYtXyQMxdYA",
-    "i18nKey": "mod.rifle-aptitude.name",
-    "incompatibilityGroup": "rifle-aptitude"
+    "i18nKey": "mod.rifle-aptitude.name"
   },
   {
     "id": "rifle-elementalist",
@@ -28983,6 +28997,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "rubedo-lined-barrel",
     "effects": [
       {
         "stat": "damage",
@@ -28994,8 +29009,7 @@
     ],
     "rawDescription": "+100% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingRifleDamageAmountMod.jpg!00_NFZG5Q5FNh2tuP5czipm-A",
-    "i18nKey": "mod.rubedo-lined-barrel.name",
-    "incompatibilityGroup": "rubedo-lined-barrel"
+    "i18nKey": "mod.rubedo-lined-barrel.name"
   },
   {
     "id": "ruinous-extension",
@@ -29072,6 +29086,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "rupture",
     "effects": [
       {
         "stat": "impact",
@@ -29083,8 +29098,7 @@
     ],
     "rawDescription": "+90% <DT_IMPACT_COLOR>Impact",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/ImpactDamageRifleMod.jpg!00_FQVl3ueczvZ2pQvtVGlkzg",
-    "i18nKey": "mod.rupture.name",
-    "incompatibilityGroup": "rupture"
+    "i18nKey": "mod.rupture.name"
   },
   {
     "id": "rush",
@@ -29101,6 +29115,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "rush",
     "effects": [
       {
         "stat": "sprintSpeed",
@@ -29112,8 +29127,7 @@
     ],
     "rawDescription": "+30% Sprint Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/SprintSpeedMod.jpg!00_FiYXd87Z+F7WKwYqgFF99Q",
-    "i18nKey": "mod.rush.name",
-    "incompatibilityGroup": "rush"
+    "i18nKey": "mod.rush.name"
   },
   {
     "id": "sabot-rounds",
@@ -29186,6 +29200,7 @@
     "isStance": false,
     "isExilus": false,
     "isUmbra": true,
+    "incompatibilityGroup": "pressure-point",
     "setId": "sacrificial-set",
     "setName": "Sacrificial Set",
     "effects": [
@@ -29207,8 +29222,7 @@
     ],
     "rawDescription": "+110% Melee Damage\r\nx1.33 Damage to Sentients",
     "imagePath": "/Lotus/Interface/Cards/Images/Sets/Sacrifice/MeleeSacrificeModA.jpg!00_4GcvT4b3U8r2ITpKwPV01A",
-    "i18nKey": "mod.sacrificial-pressure.name",
-    "incompatibilityGroup": "pressure-point"
+    "i18nKey": "mod.sacrificial-pressure.name"
   },
   {
     "id": "sacrificial-steel",
@@ -29226,6 +29240,7 @@
     "isStance": false,
     "isExilus": false,
     "isUmbra": true,
+    "incompatibilityGroup": "true-steel",
     "setId": "sacrificial-set",
     "setName": "Sacrificial Set",
     "effects": [
@@ -29248,8 +29263,7 @@
     ],
     "rawDescription": "+220% Critical Chance (x2 for Heavy Attacks)\r\nx1.33 Damage to Sentients",
     "imagePath": "/Lotus/Interface/Cards/Images/Sets/Sacrifice/MeleeSacrificeModB.jpg!00_6ByLqNANR7Vq0KuD29OcBA",
-    "i18nKey": "mod.sacrificial-steel.name",
-    "incompatibilityGroup": "true-steel"
+    "i18nKey": "mod.sacrificial-steel.name"
   },
   {
     "id": "safeguard",
@@ -29406,6 +29420,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "sawtooth-clip",
     "effects": [
       {
         "stat": "slash",
@@ -29417,8 +29432,7 @@
     ],
     "rawDescription": "+90% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/BleedDamageRifleMod.jpg!00_tejQ0E3dIa1u52G7uGaNtg",
-    "i18nKey": "mod.sawtooth-clip.name",
-    "incompatibilityGroup": "sawtooth-clip"
+    "i18nKey": "mod.sawtooth-clip.name"
   },
   {
     "id": "saxum-carapace",
@@ -29859,6 +29873,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "seeker",
     "effects": [
       {
         "stat": "punchThrough",
@@ -29870,8 +29885,7 @@
     ],
     "rawDescription": "+2.1 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolPunctureDepthMod.jpg!00_VE+gr5E8aRknEjeuQvZ+Ag",
-    "i18nKey": "mod.seeker.name",
-    "incompatibilityGroup": "seeker"
+    "i18nKey": "mod.seeker.name"
   },
   {
     "id": "seeker-volley",
@@ -29908,6 +29922,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "seeking-force",
     "effects": [
       {
         "stat": "punchThrough",
@@ -29919,8 +29934,7 @@
     ],
     "rawDescription": "+2.1 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunArmorPiercingDamageMod.jpg!00_AqFHqxPUDat8rTXXXY+Wwg",
-    "i18nKey": "mod.seeking-force.name",
-    "incompatibilityGroup": "seeking-force"
+    "i18nKey": "mod.seeking-force.name"
   },
   {
     "id": "seeking-fury",
@@ -30142,7 +30156,15 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "tau",
+        "operation": "additive",
+        "baseValue": 0.15,
+        "valuePerRank": 0.15,
+        "condition": "always"
+      }
+    ],
     "rawDescription": "+90% <DT_SENTIENT_COLOR>Tau Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponElectricityDamageModRifle.jpg!00_JZu8FhpFxlluTjbS6xTltw",
     "i18nKey": "mod.sensate-barrel.name"
@@ -30162,7 +30184,15 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "tau",
+        "operation": "additive",
+        "baseValue": 0.15,
+        "valuePerRank": 0.15,
+        "condition": "always"
+      }
+    ],
     "rawDescription": "+90% <DT_SENTIENT_COLOR>Tau Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Kubrow/WeaponTauDamageMod.jpg!00_Pqi4yr0Xe-M02BAy1-4YWQ",
     "i18nKey": "mod.sensate-claws.name"
@@ -30182,7 +30212,15 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "tau",
+        "operation": "additive",
+        "baseValue": 0.15,
+        "valuePerRank": 0.15,
+        "condition": "always"
+      }
+    ],
     "rawDescription": "+90% <DT_SENTIENT_COLOR>Tau Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingMelee/ArchwingWeaponFireDamageModMelee.jpg!00_U7N3EZXzTPrVUalJakPmBA",
     "i18nKey": "mod.sensate-edge.name"
@@ -30202,7 +30240,15 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "tau",
+        "operation": "additive",
+        "baseValue": 0.15,
+        "valuePerRank": 0.15,
+        "condition": "always"
+      }
+    ],
     "rawDescription": "+90% <DT_SENTIENT_COLOR>Tau Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/WeaponTauDamageMod.jpg!00_len0Lp0ywRZOXASOZsBP-g",
     "i18nKey": "mod.sensate-rounds.name"
@@ -30222,7 +30268,15 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "tau",
+        "operation": "additive",
+        "baseValue": 0.15,
+        "valuePerRank": 0.15,
+        "condition": "always"
+      }
+    ],
     "rawDescription": "+90% <DT_SENTIENT_COLOR>Tau Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/WeaponTauDamageMod.jpg!00_15BPpcq5BBPQuHJtAKCP2g",
     "i18nKey": "mod.sensate-shell.name"
@@ -30242,7 +30296,15 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "tau",
+        "operation": "additive",
+        "baseValue": 0.15,
+        "valuePerRank": 0.15,
+        "condition": "always"
+      }
+    ],
     "rawDescription": "+90% <DT_SENTIENT_COLOR>Tau Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/WeaponTauDamageMod.jpg!00_CMOVcSieAqGkrvmPnftL0g",
     "i18nKey": "mod.sensate-shot.name"
@@ -30262,7 +30324,15 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "tau",
+        "operation": "additive",
+        "baseValue": 0.15,
+        "valuePerRank": 0.15,
+        "condition": "always"
+      }
+    ],
     "rawDescription": "+90% <DT_SENTIENT_COLOR>Tau Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/WeaponTauDamageMod.jpg!00_BG6r1GNeSrklTh34GVFyCg",
     "i18nKey": "mod.sensate-strike.name"
@@ -30497,6 +30567,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "serration",
     "effects": [
       {
         "stat": "damage",
@@ -30508,8 +30579,7 @@
     ],
     "rawDescription": "+165% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleDamageAmountMod.jpg!00_LB-rq5f9lY6XmLf0UNvZUg",
-    "i18nKey": "mod.serration.name",
-    "incompatibilityGroup": "serration"
+    "i18nKey": "mod.serration.name"
   },
   {
     "id": "shadow-harvest",
@@ -30774,6 +30844,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "shell-compression",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -30785,8 +30856,7 @@
     ],
     "rawDescription": "+90% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunAmmoMaxMod.jpg!00_i6qB2X-XjZGGreWQ8+4AIQ",
-    "i18nKey": "mod.shell-compression.name",
-    "incompatibilityGroup": "shell-compression"
+    "i18nKey": "mod.shell-compression.name"
   },
   {
     "id": "shell-rush",
@@ -31168,6 +31238,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shocking-touch",
     "effects": [
       {
         "stat": "electricity",
@@ -31179,8 +31250,7 @@
     ],
     "rawDescription": "+90% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeElectricityDamageMod.jpg!00_VevDLG3dpeEhAL26cxtseg",
-    "i18nKey": "mod.shocking-touch.name",
-    "incompatibilityGroup": "shocking-touch"
+    "i18nKey": "mod.shocking-touch.name"
   },
   {
     "id": "shockwave-actuators",
@@ -31217,11 +31287,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "shotgun-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Secondary ammo pickups to 50% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunAmmoMutatorMod.jpg!00_RLfbzXi47+8fojZUaWihhQ",
-    "i18nKey": "mod.shotgun-ammo-mutation.name",
-    "incompatibilityGroup": "shotgun-ammo-mutation"
+    "i18nKey": "mod.shotgun-ammo-mutation.name"
   },
   {
     "id": "shotgun-amp",
@@ -31258,6 +31328,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shotgun-barrage",
     "effects": [
       {
         "stat": "fireRate",
@@ -31269,8 +31340,7 @@
     ],
     "rawDescription": "+90% Fire Rate",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunFireRateMod.jpg!00_zFM2Cs0tK6ZRudPV9+aVeQ",
-    "i18nKey": "mod.shotgun-barrage.name",
-    "incompatibilityGroup": "shotgun-barrage"
+    "i18nKey": "mod.shotgun-barrage.name"
   },
   {
     "id": "semi-shotgun-cannonade",
@@ -31370,6 +31440,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shotgun-savvy",
     "effects": [
       {
         "stat": "statusChance",
@@ -31381,8 +31452,7 @@
     ],
     "rawDescription": "+90% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/StatusChanceShotgunMod.jpg!00_GecbzMv7lnYxApBDflyPfQ",
-    "i18nKey": "mod.shotgun-savvy.name",
-    "incompatibilityGroup": "shotgun-savvy"
+    "i18nKey": "mod.shotgun-savvy.name"
   },
   {
     "id": "shotgun-scavenger",
@@ -31474,6 +31544,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shred",
     "effects": [
       {
         "stat": "fireRate",
@@ -31492,8 +31563,7 @@
     ],
     "rawDescription": "+30% Fire Rate (x2 for Bows)\r\n+1.2 Punch Through",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/Shred.jpg!00_zVLR1cFGyOTmAhQ+K-OAmQ",
-    "i18nKey": "mod.shred.name",
-    "incompatibilityGroup": "shred"
+    "i18nKey": "mod.shred.name"
   },
   {
     "id": "shred-shot",
@@ -31530,6 +31600,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "shredder",
     "effects": [
       {
         "stat": "slash",
@@ -31541,8 +31612,7 @@
     ],
     "rawDescription": "+90% <DT_SLASH_COLOR>Slash",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/BleedDamageShotgunMod.jpg!00_QO3Vt3zqOex-XfaokDmsRw",
-    "i18nKey": "mod.shredder.name",
-    "incompatibilityGroup": "shredder"
+    "i18nKey": "mod.shredder.name"
   },
   {
     "id": "signal-flare",
@@ -31739,6 +31809,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "slip-magazine",
     "effects": [
       {
         "stat": "magazineCapacity",
@@ -31750,8 +31821,7 @@
     ],
     "rawDescription": "+30% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolClipMax.jpg!00_PMVJQ2lJFq8eMrSflVNICg",
-    "i18nKey": "mod.slip-magazine.name",
-    "incompatibilityGroup": "slip-magazine"
+    "i18nKey": "mod.slip-magazine.name"
   },
   {
     "id": "sly-devolution",
@@ -31788,6 +31858,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-corpus",
     "effects": [
       {
         "stat": "factionCorpus",
@@ -31799,8 +31870,7 @@
     ],
     "rawDescription": "x1.3 Damage to Corpus",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageCorpus.jpg!00_cQP+XC8NDiOaANNd+E1GVw",
-    "i18nKey": "mod.smite-corpus.name",
-    "incompatibilityGroup": "smite-corpus"
+    "i18nKey": "mod.smite-corpus.name"
   },
   {
     "id": "smite-orokin",
@@ -31817,11 +31887,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-orokin",
     "effects": [],
     "rawDescription": "x1.3 Damage to Orokin",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageCorrupted.jpg!00_B4T0MLTSzqVV1qPsZo8bHg",
-    "i18nKey": "mod.smite-orokin.name",
-    "incompatibilityGroup": "smite-orokin"
+    "i18nKey": "mod.smite-orokin.name"
   },
   {
     "id": "smite-grineer",
@@ -31838,6 +31908,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-grineer",
     "effects": [
       {
         "stat": "factionGrineer",
@@ -31849,8 +31920,7 @@
     ],
     "rawDescription": "x1.3 Damage to Grineer",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageGrineer.jpg!00_4pTy+SWruRp-2aTpFf9EBg",
-    "i18nKey": "mod.smite-grineer.name",
-    "incompatibilityGroup": "smite-grineer"
+    "i18nKey": "mod.smite-grineer.name"
   },
   {
     "id": "smite-infested",
@@ -31867,6 +31937,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-infested",
     "effects": [
       {
         "stat": "factionInfested",
@@ -31878,8 +31949,7 @@
     ],
     "rawDescription": "x1.3 Damage to Infested",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeDamageInfested.jpg!00_fr0pRQYR0hXyYv1qzhb3Rw",
-    "i18nKey": "mod.smite-infested.name",
-    "incompatibilityGroup": "smite-infested"
+    "i18nKey": "mod.smite-infested.name"
   },
   {
     "id": "smite-the-murmur",
@@ -31896,6 +31966,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "smite-the-murmur",
     "effects": [
       {
         "stat": "factionMurmur",
@@ -31907,8 +31978,7 @@
     ],
     "rawDescription": "x1.3 Damage to Murmur",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/WeaponMeleeFactionDamageMurmurs.jpg!00_52yE48IzZCsLBfNzJ-UNSw",
-    "i18nKey": "mod.smite-the-murmur.name",
-    "incompatibilityGroup": "smite-the-murmur"
+    "i18nKey": "mod.smite-the-murmur.name"
   },
   {
     "id": "smite-infusion",
@@ -31985,11 +32055,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "sniper-ammo-mutation",
     "effects": [],
     "rawDescription": "Converts Secondary ammo pickups to 50% of Ammo Pick Up.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/SniperAmmoMutatorMod.jpg!00_UCmfUwfYq+4iwDEZ4LS12w",
-    "i18nKey": "mod.sniper-ammo-mutation.name",
-    "incompatibilityGroup": "sniper-ammo-mutation"
+    "i18nKey": "mod.sniper-ammo-mutation.name"
   },
   {
     "id": "sniper-scavenger",
@@ -32339,6 +32409,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "speed-trigger",
     "effects": [
       {
         "stat": "fireRate",
@@ -32350,8 +32421,7 @@
     ],
     "rawDescription": "+60% Fire Rate (x2 for Bows)",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFireRateMod.jpg!00_gIslUCFuuMeJrS0709zKsw",
-    "i18nKey": "mod.speed-trigger.name",
-    "incompatibilityGroup": "speed-trigger"
+    "i18nKey": "mod.speed-trigger.name"
   },
   {
     "id": "spellbound-harvest",
@@ -32408,6 +32478,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "split-chamber",
     "effects": [
       {
         "stat": "multishot",
@@ -32419,8 +32490,7 @@
     ],
     "rawDescription": "+90% Multishot",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleFireIterationsMod.jpg!00_lIgFB2TxWq4tXdNofRNSNw",
-    "i18nKey": "mod.split-chamber.name",
-    "incompatibilityGroup": "split-chamber"
+    "i18nKey": "mod.split-chamber.name"
   },
   {
     "id": "split-flights",
@@ -32640,11 +32710,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "stabilizer",
     "effects": [],
     "rawDescription": "-60% Weapon Recoil",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleRecoilReductionMod.jpg!00_AWDbR3-DlZ0cnYvFNTG-CQ",
-    "i18nKey": "mod.stabilizer.name",
-    "incompatibilityGroup": "stabilizer"
+    "i18nKey": "mod.stabilizer.name"
   },
   {
     "id": "staggering-shield",
@@ -32849,11 +32919,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "steady-hands",
     "effects": [],
     "rawDescription": "-60% Weapon Recoil",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolRecoilReductionMod.jpg!00_9y8xrkJ0TKikAlGwl5YH3A",
-    "i18nKey": "mod.steady-hands.name",
-    "incompatibilityGroup": "steady-hands"
+    "i18nKey": "mod.steady-hands.name"
   },
   {
     "id": "stealth-drift",
@@ -32910,6 +32980,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "steel-fiber",
     "effects": [
       {
         "stat": "armor",
@@ -32921,8 +32992,7 @@
     ],
     "rawDescription": "+100% Armor",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/ArmourMod.jpg!00_pjsWvpwUkQbuV1XLwgqZuQ",
-    "i18nKey": "mod.steel-fiber.name",
-    "incompatibilityGroup": "steel-fiber"
+    "i18nKey": "mod.steel-fiber.name"
   },
   {
     "id": "stinging-thorn",
@@ -33007,6 +33077,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "stormbringer",
     "effects": [
       {
         "stat": "electricity",
@@ -33018,8 +33089,7 @@
     ],
     "rawDescription": "+90% <DT_ELECTRICITY_COLOR>Electricity",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleElectricityDamageMod.jpg!00_gvtZmHCnzvfnpH59NDgJSQ",
-    "i18nKey": "mod.stormbringer.name",
-    "incompatibilityGroup": "stormbringer"
+    "i18nKey": "mod.stormbringer.name"
   },
   {
     "id": "strafing-slide",
@@ -33144,6 +33214,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "streamline",
     "effects": [
       {
         "stat": "abilityEfficiency",
@@ -33155,8 +33226,7 @@
     ],
     "rawDescription": "+30% Ability Efficiency",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityEfficiencyMod.jpg!00_abgKHq7hGj2t6odg+WJS5Q",
-    "i18nKey": "mod.streamline.name",
-    "incompatibilityGroup": "streamline"
+    "i18nKey": "mod.streamline.name"
   },
   {
     "id": "streamlined-form",
@@ -33193,6 +33263,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "stretch",
     "effects": [
       {
         "stat": "abilityRange",
@@ -33204,8 +33275,7 @@
     ],
     "rawDescription": "+45% Ability Range",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AbilityRangeMod.jpg!00_19hOG5xbldPQ8ZA867+SKw",
-    "i18nKey": "mod.stretch.name",
-    "incompatibilityGroup": "stretch"
+    "i18nKey": "mod.stretch.name"
   },
   {
     "id": "striker",
@@ -33345,6 +33415,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "sundering-strike",
     "effects": [
       {
         "stat": "puncture",
@@ -33356,8 +33427,7 @@
     ],
     "rawDescription": "+90% <DT_PUNCTURE_COLOR>Puncture",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeArmorPiercingDamageMod.jpg!00_iS844BX2lEebsLG8cSneWQ",
-    "i18nKey": "mod.sundering-strike.name",
-    "incompatibilityGroup": "sundering-strike"
+    "i18nKey": "mod.sundering-strike.name"
   },
   {
     "id": "sundering-weave",
@@ -33449,11 +33519,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "sure-footed",
     "effects": [],
     "rawDescription": "+60% Chance to Resist Knockdown",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/AvatarSureFootedMod.jpg!00_Ksz+Z0Z9SD-C2fNESQcBew",
-    "i18nKey": "mod.sure-footed.name",
-    "incompatibilityGroup": "sure-footed"
+    "i18nKey": "mod.sure-footed.name"
   },
   {
     "id": "sure-shot",
@@ -33470,6 +33540,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "sure-shot",
     "effects": [
       {
         "stat": "statusChance",
@@ -33481,8 +33552,7 @@
     ],
     "rawDescription": "+90% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/StatusChancePistolMod.jpg!00_IPKBK8wrV1CrjxGs1ajL4g",
-    "i18nKey": "mod.sure-shot.name",
-    "incompatibilityGroup": "sure-shot"
+    "i18nKey": "mod.sure-shot.name"
   },
   {
     "id": "surging-blades",
@@ -33939,6 +34009,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "tactical-pump",
     "effects": [
       {
         "stat": "reloadSpeed",
@@ -33950,8 +34021,7 @@
     ],
     "rawDescription": "+60% Reload Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/ShotgunReloadSpeedMod.jpg!00_UhODq+OPor-+3FvLBh2Xgg",
-    "i18nKey": "mod.tactical-pump.name",
-    "incompatibilityGroup": "tactical-pump"
+    "i18nKey": "mod.tactical-pump.name"
   },
   {
     "id": "tactical-reload",
@@ -34186,6 +34256,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "target-cracker",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -34197,8 +34268,7 @@
     ],
     "rawDescription": "+60% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolCritDamageMod.jpg!00_Rjv7Ett43OzsPrXhydNKjQ",
-    "i18nKey": "mod.target-cracker.name",
-    "incompatibilityGroup": "target-cracker"
+    "i18nKey": "mod.target-cracker.name"
   },
   {
     "id": "target-fixation",
@@ -34863,11 +34933,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "thief-s-wit",
     "effects": [],
     "rawDescription": "Minimap shows loot crates.\r\n+42m Loot Radar",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/LootRadarMod.jpg!00_Hg9Y99-z72Bb8J6DFwFBJg",
-    "i18nKey": "mod.thief-s-wit.name",
-    "incompatibilityGroup": "thief-s-wit"
+    "i18nKey": "mod.thief-s-wit.name"
   },
   {
     "id": "thrall-pact",
@@ -35378,6 +35448,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "trick-mag",
     "effects": [
       {
         "stat": "ammoMaximum",
@@ -35389,8 +35460,7 @@
     ],
     "rawDescription": "+90% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/PistolAmmoMaxMod.jpg!00_NYBjsp0zZegKAJOSRSJv9Q",
-    "i18nKey": "mod.trick-mag.name",
-    "incompatibilityGroup": "trick-mag"
+    "i18nKey": "mod.trick-mag.name"
   },
   {
     "id": "triple-tap",
@@ -35467,11 +35537,11 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "true-steel",
     "effects": [],
     "rawDescription": "+120% Critical Chance (x2 for Heavy Attacks)",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/MeleeCritChanceMod.jpg!00_VzAp2gvAPPd-ZTCJwIvKDA",
-    "i18nKey": "mod.true-steel.name",
-    "incompatibilityGroup": "true-steel"
+    "i18nKey": "mod.true-steel.name"
   },
   {
     "id": "truth-s-flame",
@@ -35704,6 +35774,7 @@
     "isStance": false,
     "isExilus": false,
     "isUmbra": true,
+    "incompatibilityGroup": "steel-fiber",
     "setId": "umbral-set",
     "setName": "Umbral Set",
     "effects": [
@@ -35717,8 +35788,7 @@
     ],
     "rawDescription": "+100% Armor\r\n+11% <DT_SENTIENT>Tau Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/Sets/Umbra/WarframeUmbraModB.jpg!00_GU+YzC0IvPonLtFrZWiiXg",
-    "i18nKey": "mod.umbral-fiber.name",
-    "incompatibilityGroup": "steel-fiber"
+    "i18nKey": "mod.umbral-fiber.name"
   },
   {
     "id": "umbral-intensify",
@@ -35736,6 +35806,7 @@
     "isStance": false,
     "isExilus": false,
     "isUmbra": true,
+    "incompatibilityGroup": "intensify",
     "setId": "umbral-set",
     "setName": "Umbral Set",
     "effects": [
@@ -35749,8 +35820,7 @@
     ],
     "rawDescription": "+44% Ability Strength\r\n+11% <DT_SENTIENT>Tau Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/Sets/Umbra/WarframeUmbraModC.jpg!00_sPJsgVuCsx0fn5UA1CiEEw",
-    "i18nKey": "mod.umbral-intensify.name",
-    "incompatibilityGroup": "intensify"
+    "i18nKey": "mod.umbral-intensify.name"
   },
   {
     "id": "umbral-vitality",
@@ -35768,6 +35838,7 @@
     "isStance": false,
     "isExilus": false,
     "isUmbra": true,
+    "incompatibilityGroup": "vitality",
     "setId": "umbral-set",
     "setName": "Umbral Set",
     "effects": [
@@ -35781,8 +35852,7 @@
     ],
     "rawDescription": "+100% Health\r\n+11% <DT_SENTIENT>Tau Resistance",
     "imagePath": "/Lotus/Interface/Cards/Images/Sets/Umbra/WarframeUmbraModA.jpg!00_vjK-+aPxmSogQNEgpLyB1w",
-    "i18nKey": "mod.umbral-vitality.name",
-    "incompatibilityGroup": "vitality"
+    "i18nKey": "mod.umbral-vitality.name"
   },
   {
     "id": "undying-rampage",
@@ -36394,6 +36464,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "venomous-clip",
     "effects": [
       {
         "stat": "toxin",
@@ -36405,8 +36476,7 @@
     ],
     "rawDescription": "+120% <DT_POISON_COLOR>Toxin",
     "imagePath": "/Lotus/Interface/Cards/Images/ArchwingMods/ArchwingRifle/ArchwingWeaponToxinDamageModRifle.jpg!00_C0L0iourDsgGWXRRNMdnYw",
-    "i18nKey": "mod.venomous-clip.name",
-    "incompatibilityGroup": "venomous-clip"
+    "i18nKey": "mod.venomous-clip.name"
   },
   {
     "id": "venomous-rise",
@@ -36797,6 +36867,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "vigor",
     "effects": [
       {
         "stat": "shield",
@@ -36815,8 +36886,7 @@
     ],
     "rawDescription": "+50% Shield Capacity\r\n+50% Health",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/Vigor.jpg!00_6PMrSLV5c4O47d-IE9djDQ",
-    "i18nKey": "mod.vigor.name",
-    "incompatibilityGroup": "vigor"
+    "i18nKey": "mod.vigor.name"
   },
   {
     "id": "vigorous-swap",
@@ -37011,6 +37081,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "vital-sense",
     "effects": [
       {
         "stat": "critMultiplier",
@@ -37022,8 +37093,7 @@
     ],
     "rawDescription": "+120% Critical Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/RifleCritDamageMod.jpg!00_zAbjNEEOfnMw2xyqKfdPQA",
-    "i18nKey": "mod.vital-sense.name",
-    "incompatibilityGroup": "vital-sense"
+    "i18nKey": "mod.vital-sense.name"
   },
   {
     "id": "vital-systems-bypass",
@@ -37068,6 +37138,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
+    "incompatibilityGroup": "vitality",
     "effects": [
       {
         "stat": "health",
@@ -37079,8 +37150,7 @@
     ],
     "rawDescription": "+100% Health",
     "imagePath": "/Lotus/Interface/Cards/Images/AvatarMods/HealthMaxMod.jpg!00_TDrQUvHbp8gOnvi1CLZ59g",
-    "i18nKey": "mod.vitality.name",
-    "incompatibilityGroup": "vitality"
+    "i18nKey": "mod.vitality.name"
   },
   {
     "id": "void-cloak",
@@ -37657,6 +37727,7 @@
     "isAura": false,
     "isStance": false,
     "isExilus": true,
+    "incompatibilityGroup": "whirlwind",
     "effects": [
       {
         "stat": "projectileSpeed",
@@ -37668,8 +37739,7 @@
     ],
     "rawDescription": "+180% Projectile Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/GlaiveWhirlwindMod.jpg!00_122tSn8iCw3mqEI7UgaHGA",
-    "i18nKey": "mod.whirlwind.name",
-    "incompatibilityGroup": "whirlwind"
+    "i18nKey": "mod.whirlwind.name"
   },
   {
     "id": "wild-frenzy",

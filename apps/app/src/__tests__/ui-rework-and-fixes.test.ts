@@ -5,6 +5,7 @@ import React from 'react';
 import type { Build, Mod, WarframeItem, WeaponItem } from '@wf-builder/data';
 import modsSnapshot from '@wf-builder/data/snapshot/mods.json';
 import weaponsSnapshot from '@wf-builder/data/snapshot/weapons.json';
+import { ElementChip } from '../components/ElementChip';
 import { ModDescription, stripModDescription } from '../components/ModDescription';
 import { isModCompatible } from '../components/ModSearchPanel';
 import { createEmptyBuild, normalizeBuildSlots } from '../data/loader';
@@ -262,5 +263,23 @@ describe('resolveCandidateSlotIndex', () => {
       isAura: true,
     });
     expect(resolveCandidateSlotIndex(primaryBuild, aura, undefined)).toBe(0);
+  });
+});
+
+describe('ElementChip Tau and Tau+IPS types', () => {
+  it('renders tau, bind, marrow, and rend chips with their labels and color tokens', () => {
+    for (const [dmg, label] of [
+      ['tau', 'Tau'],
+      ['bind', 'Bind'],
+      ['marrow', 'Marrow'],
+      ['rend', 'Rend'],
+    ] as const) {
+      const html = renderToStaticMarkup(
+        React.createElement(ElementChip, { damageType: dmg, value: 42 }),
+      );
+      expect(html).toContain(`text-dmg-${dmg}`);
+      expect(html).toContain(label);
+      expect(html).toContain('42.0');
+    }
   });
 });

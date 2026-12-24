@@ -1,6 +1,6 @@
 {
   "version": "wf-10a7f363b64d",
-  "generatedAt": "2026-12-24T02:38:03.199Z",
+  "generatedAt": "2026-12-24T05:32:00.843Z",
   "publicExportIndexHash": "10a7f363b64d4f6028e3fdc459d7ddcf8a4810d87f6487d0ea65119dca800026",
   "wikiRevisionNote": "Module:Weapons/data/primary@2836741, Module:Weapons/data/secondary@2830876, Module:Weapons/data/melee@2832340, Module:Weapons/data/modular@2821326, Module:Weapons/data/misc@2825505, Module:Warframes/data@2830628, Module:Mods/data@2837467, Module:Arcane/data@2833450, Module:Ability/data@2832218, Module:DamageTypes/data@2837372, Module:Modular/data@2826491",
   "counts": {
@@ -16,11 +16,11 @@
     },
     "weapons": {
       "file": "weapons.json",
-      "sha256": "02e6dbefd394a97eda700d2db0beb4cccb2900cbba4d5701ebbfd8217fb08024"
+      "sha256": "0dba027637dd00bedb6525dd8d24a9000a1a69cbb75a98d8eab8706b36163a93"
     },
     "mods": {
       "file": "mods.json",
-      "sha256": "8be6e3234725cbb5e7bc157eca6216fe6b9a1f3f099a471fc9d1319451f25158"
+      "sha256": "fdcc45665af6714b712ef08da2eb2212fb2a2f046c4e84ef600f1244e77b75ae"
     },
     "arcanes": {
       "file": "arcanes.json",

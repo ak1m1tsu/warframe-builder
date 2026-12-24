@@ -95,6 +95,24 @@ export const DAMAGE_STYLE_MAP: Record<
     text: 'text-dmg-tau',
     dot: 'bg-dmg-tau',
   },
+  bind: {
+    bg: 'bg-rose-500/15',
+    border: 'border-rose-400/35',
+    text: 'text-dmg-bind',
+    dot: 'bg-dmg-bind',
+  },
+  marrow: {
+    bg: 'bg-amber-500/15',
+    border: 'border-amber-400/35',
+    text: 'text-dmg-marrow',
+    dot: 'bg-dmg-marrow',
+  },
+  rend: {
+    bg: 'bg-fuchsia-500/15',
+    border: 'border-fuchsia-400/35',
+    text: 'text-dmg-rend',
+    dot: 'bg-dmg-rend',
+  },
   true: {
     bg: 'bg-slate-200/15',
     border: 'border-slate-200/35',

@@ -1,0 +1,603 @@
+{
+  "_meta": {
+    "source": "Aggregated from overrides/{abilities,archon-shards,riven-stats}.json (wiki.warframe.com)",
+    "verifiedPatch": "U38-41",
+    "notes": "Phase 2 catalog containing Archon Shards, Helminth abilities, Riven base stats, and native Warframe weapon buffs."
+  },
+  "archonShards": [
+    {
+      "id": "crimson-ability-strength",
+      "color": "crimson",
+      "label": "+10% (+15%) Ability Strength",
+      "stat": "abilityStrength",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "crimson-ability-duration",
+      "color": "crimson",
+      "label": "+10% (+15%) Ability Duration",
+      "stat": "abilityDuration",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "crimson-primary-status",
+      "color": "crimson",
+      "label": "+25% (+37.5%) Primary Status Chance",
+      "stat": "statusChance",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "primary"
+    },
+    {
+      "id": "crimson-secondary-crit",
+      "color": "crimson",
+      "label": "+25% (+37.5%) Secondary Critical Chance",
+      "stat": "critChance",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "secondary"
+    },
+    {
+      "id": "crimson-melee-crit-damage",
+      "color": "crimson",
+      "label": "+25% (+37.5%) Melee Critical Damage",
+      "stat": "critMultiplier",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "melee"
+    },
+    {
+      "id": "amber-casting-speed",
+      "color": "amber",
+      "label": "+25% (+37.5%) Casting Speed",
+      "stat": "castingSpeed",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "amber-parkour-velocity",
+      "color": "amber",
+      "label": "+15% (+22.5%) Parkour Velocity",
+      "stat": "parkourVelocity",
+      "normalValue": 0.15,
+      "tauforgedValue": 0.225,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "amber-energy-orb-efficiency",
+      "color": "amber",
+      "label": "+50% (+75%) Effectiveness on Energy Orbs",
+      "stat": "energy",
+      "normalValue": 0.5,
+      "tauforgedValue": 0.75,
+      "unit": "percent",
+      "scope": "warframe",
+      "notes": "Increases energy gained from picking up Energy Orbs."
+    },
+    {
+      "id": "azure-health",
+      "color": "azure",
+      "label": "+150 (+225) Health",
+      "stat": "health",
+      "normalValue": 150,
+      "tauforgedValue": 225,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "azure-shield",
+      "color": "azure",
+      "label": "+150 (+225) Shield Capacity",
+      "stat": "shield",
+      "normalValue": 150,
+      "tauforgedValue": 225,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "azure-armor",
+      "color": "azure",
+      "label": "+150 (+225) Armor",
+      "stat": "armor",
+      "normalValue": 150,
+      "tauforgedValue": 225,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "azure-max-energy",
+      "color": "azure",
+      "label": "+50 (+75) Energy Max",
+      "stat": "energy",
+      "normalValue": 50,
+      "tauforgedValue": 75,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "topaz-secondary-crit-per-heat-kill",
+      "color": "topaz",
+      "label": "+1% (+1.5%) Secondary Critical Chance per Heat-affected kill",
+      "stat": "secondaryCritPerHeatKill",
+      "normalValue": 0.01,
+      "tauforgedValue": 0.015,
+      "unit": "percent",
+      "scope": "secondary",
+      "notes": "Stacks up to 50% (75% Tauforged) per shard."
+    },
+    {
+      "id": "topaz-blast-shield-regen",
+      "color": "topaz",
+      "label": "Regenerate +5 (+7.5) Shields on inflicting Blast status",
+      "stat": "shield",
+      "normalValue": 5,
+      "tauforgedValue": 7.5,
+      "unit": "flat",
+      "scope": "warframe",
+      "notes": "Triggers per enemy afflicted with Blast status."
+    },
+    {
+      "id": "topaz-radiation-ability-damage",
+      "color": "topaz",
+      "label": "+10% (+15%) Ability Damage on Radiation-affected enemies",
+      "stat": "abilityStrength",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "enemy_debuff"
+    },
+    {
+      "id": "emerald-corrosive-max-stacks",
+      "color": "emerald",
+      "label": "+2 (+3) max stacks of Corrosive Status",
+      "stat": "corrosiveMaxStacks",
+      "normalValue": 2,
+      "tauforgedValue": 3,
+      "unit": "stacks",
+      "scope": "enemy_debuff",
+      "notes": "Reaching 14 stacks enables 100% armor strip from Corrosive alone."
+    },
+    {
+      "id": "emerald-toxin-status-damage",
+      "color": "emerald",
+      "label": "+30% (+45%) Toxin Status Effect Damage",
+      "stat": "toxin",
+      "normalValue": 0.3,
+      "tauforgedValue": 0.45,
+      "unit": "percent",
+      "scope": "all_weapons"
+    },
+    {
+      "id": "emerald-ability-damage-corrosive",
+      "color": "emerald",
+      "label": "+10% (+15%) Ability Damage on Corrosive-affected enemies",
+      "stat": "abilityStrength",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "enemy_debuff"
+    },
+    {
+      "id": "violet-melee-crit-damage",
+      "color": "violet",
+      "label": "+25% (+37.5%) Melee Critical Damage (doubled over 500 Max Energy)",
+      "stat": "meleeCritDamageDoubleOver500Energy",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "melee",
+      "notes": "Doubles to +50% (+75% Tauforged) when Warframe Max Energy exceeds 500."
+    },
+    {
+      "id": "violet-primary-electricity",
+      "color": "violet",
+      "label": "+30% (+45%) Primary Electricity Damage (+10%/+15% per Crimson/Azure/Violet shard)",
+      "stat": "primaryElectricity",
+      "normalValue": 0.3,
+      "tauforgedValue": 0.45,
+      "unit": "percent",
+      "scope": "primary",
+      "notes": "Scales further by +10% (+15% Tauforged) for each equipped Crimson, Azure, or Violet shard."
+    },
+    {
+      "id": "violet-equilibrium-conversion",
+      "color": "violet",
+      "label": "Health/Energy Orbs convert +20% (+30%) to the other pool",
+      "stat": "energy",
+      "normalValue": 0.2,
+      "tauforgedValue": 0.3,
+      "unit": "percent",
+      "scope": "warframe",
+      "notes": "Health pickups grant Energy and Energy pickups grant Health (Equilibrium effect)."
+    }
+  ],
+  "helminthAbilities": [
+    {
+      "id": "roar",
+      "name": "Roar",
+      "sourceWarframe": "Rhino",
+      "energyCost": 75,
+      "description": "Grants all nearby Warframes increased faction-style damage (+30% base when subsumed, diminished from Rhino's native 50%).",
+      "buffType": "roar",
+      "baseBuffValue": 0.3,
+      "scalesWithStrength": true,
+      "diminished": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Roar",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "nourish",
+      "name": "Nourish",
+      "sourceWarframe": "Grendel",
+      "energyCost": 50,
+      "description": "Grants Viral weapon damage (+45% base when subsumed, diminished from Grendel's native 75%) and boosts energy source multiplier.",
+      "buffType": "nourish",
+      "baseBuffValue": 0.45,
+      "scalesWithStrength": true,
+      "diminished": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Nourish",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "sourceWarframe": "Mirage",
+      "energyCost": 25,
+      "description": "Hold to increase weapon damage (+30% base when subsumed, diminished from Mirage's native 200%); tap for damage reduction.",
+      "buffType": "eclipse",
+      "baseBuffValue": 0.3,
+      "scalesWithStrength": true,
+      "diminished": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Eclipse",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "xatas-whisper",
+      "name": "Xata's Whisper",
+      "sourceWarframe": "Xaku",
+      "energyCost": 25,
+      "description": "Adds a separate Void damage instance (+26% base) to all weapon attacks.",
+      "buffType": "xata",
+      "baseBuffValue": 0.26,
+      "scalesWithStrength": true,
+      "diminished": false,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Xata%27s_Whisper",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "pillage",
+      "name": "Pillage",
+      "sourceWarframe": "Hildryn",
+      "energyCost": 150,
+      "description": "Strips 25% of enemy Shields and Armor at 100% Ability Strength, replenishing Shields/Overshields and cleansing status effects. Costs 150 Shields on Hildryn.",
+      "buffType": "other",
+      "baseBuffValue": 0.25,
+      "scalesWithStrength": true,
+      "diminished": false,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Pillage",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "gloom",
+      "name": "Gloom",
+      "sourceWarframe": "Sevagoth",
+      "energyCost": 50,
+      "description": "Radial pulse wave that slows enemies (35% base slow, capped at 95%) and grants lifesteal to allies.",
+      "buffType": "other",
+      "baseBuffValue": 0.35,
+      "scalesWithStrength": true,
+      "diminished": false,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Gloom",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "wrathful-advance",
+      "name": "Wrathful Advance",
+      "sourceWarframe": "Kullervo",
+      "energyCost": 25,
+      "description": "Teleports to target with a Heavy Attack and grants flat Melee Critical Chance (+100% base when subsumed, diminished from Kullervo's native 200%).",
+      "buffType": "other",
+      "baseBuffValue": 1,
+      "scalesWithStrength": true,
+      "diminished": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Wrathful_Advance",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "thermal-sunder",
+      "name": "Thermal Sunder",
+      "sourceWarframe": "Gauss",
+      "energyCost": 50,
+      "description": "Inflicts Cold (tap) or Heat (hold) in a radius; applying both strips Armor or triggers Blast.",
+      "buffType": "other",
+      "scalesWithStrength": true,
+      "diminished": false,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Thermal_Sunder",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    {
+      "id": "breach-surge",
+      "name": "Breach Surge",
+      "sourceWarframe": "Wisp",
+      "energyCost": 50,
+      "description": "Blinds nearby enemies and causes damaged targets to emit Surge sparks (2.0x base damage multiplier).",
+      "buffType": "other",
+      "baseBuffValue": 2,
+      "scalesWithStrength": true,
+      "diminished": false,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Breach_Surge",
+        "verifiedPatch": "U38-41"
+      }
+    }
+  ],
+  "rivenBaseStats": {
+    "_meta": {
+      "source": "https://wiki.warframe.com/w/Riven_Mods",
+      "verifiedPatch": "U38-41",
+      "notes": "Riven Mod base stat multipliers per weapon class (ratio form, e.g. 1.65 = +165%), attribute count combo multipliers, and ±10% roll variance."
+    },
+    "categoryMultipliers": {
+      "rifle": {
+        "damage": 1.65,
+        "multishot": 0.9,
+        "critChance": 1.5,
+        "critMultiplier": 1.2,
+        "statusChance": 0.9,
+        "statusDuration": 1,
+        "fireRate": 0.6003,
+        "reloadSpeed": 0.5,
+        "magazineCapacity": 0.5,
+        "ammoMaximum": 0.5,
+        "projectileSpeed": 0.9,
+        "punchThrough": 2.7,
+        "impact": 1.2,
+        "puncture": 1.2,
+        "slash": 1.2,
+        "heat": 0.9,
+        "cold": 0.9,
+        "electricity": 0.9,
+        "toxin": 0.9,
+        "factionGrineer": 0.45,
+        "factionCorpus": 0.45,
+        "factionInfested": 0.45
+      },
+      "shotgun": {
+        "damage": 1.65,
+        "multishot": 1.2,
+        "critChance": 0.9,
+        "critMultiplier": 0.9,
+        "statusChance": 0.9,
+        "statusDuration": 1,
+        "fireRate": 0.9,
+        "reloadSpeed": 0.5,
+        "magazineCapacity": 0.5,
+        "ammoMaximum": 0.9,
+        "projectileSpeed": 0.9,
+        "punchThrough": 2.7,
+        "impact": 1.2,
+        "puncture": 1.2,
+        "slash": 1.2,
+        "heat": 0.9,
+        "cold": 0.9,
+        "electricity": 0.9,
+        "toxin": 0.9,
+        "factionGrineer": 0.45,
+        "factionCorpus": 0.45,
+        "factionInfested": 0.45
+      },
+      "pistol": {
+        "damage": 2.2,
+        "multishot": 1.2,
+        "critChance": 1.5,
+        "critMultiplier": 0.9,
+        "statusChance": 0.9,
+        "statusDuration": 1,
+        "fireRate": 0.75,
+        "reloadSpeed": 0.5,
+        "magazineCapacity": 0.5,
+        "ammoMaximum": 0.9,
+        "projectileSpeed": 0.9,
+        "punchThrough": 2.7,
+        "impact": 1.2,
+        "puncture": 1.2,
+        "slash": 1.2,
+        "heat": 0.9,
+        "cold": 0.9,
+        "electricity": 0.9,
+        "toxin": 0.9,
+        "factionGrineer": 0.45,
+        "factionCorpus": 0.45,
+        "factionInfested": 0.45
+      },
+      "melee": {
+        "damage": 1.65,
+        "critChance": 1.8,
+        "critMultiplier": 0.9,
+        "statusChance": 0.9,
+        "statusDuration": 1,
+        "attackSpeed": 0.55,
+        "meleeRange": 2,
+        "comboDuration": 8,
+        "initialCombo": 25,
+        "heavyAttackEfficiency": 0.75,
+        "impact": 1.2,
+        "puncture": 1.2,
+        "slash": 1.2,
+        "heat": 0.9,
+        "cold": 0.9,
+        "electricity": 0.9,
+        "toxin": 0.9,
+        "factionGrineer": 0.45,
+        "factionCorpus": 0.45,
+        "factionInfested": 0.45
+      },
+      "kitgun": {
+        "damage": 2.2,
+        "multishot": 1.2,
+        "critChance": 1.5,
+        "critMultiplier": 0.9,
+        "statusChance": 0.9,
+        "statusDuration": 1,
+        "fireRate": 0.75,
+        "reloadSpeed": 0.5,
+        "magazineCapacity": 0.5,
+        "ammoMaximum": 0.9,
+        "projectileSpeed": 0.9,
+        "punchThrough": 2.7,
+        "impact": 1.2,
+        "puncture": 1.2,
+        "slash": 1.2,
+        "heat": 0.9,
+        "cold": 0.9,
+        "electricity": 0.9,
+        "toxin": 0.9,
+        "factionGrineer": 0.45,
+        "factionCorpus": 0.45,
+        "factionInfested": 0.45
+      },
+      "zaw": {
+        "damage": 1.65,
+        "critChance": 1.8,
+        "critMultiplier": 0.9,
+        "statusChance": 0.9,
+        "statusDuration": 1,
+        "attackSpeed": 0.55,
+        "meleeRange": 2,
+        "comboDuration": 8,
+        "initialCombo": 25,
+        "heavyAttackEfficiency": 0.75,
+        "impact": 1.2,
+        "puncture": 1.2,
+        "slash": 1.2,
+        "heat": 0.9,
+        "cold": 0.9,
+        "electricity": 0.9,
+        "toxin": 0.9,
+        "factionGrineer": 0.45,
+        "factionCorpus": 0.45,
+        "factionInfested": 0.45
+      }
+    },
+    "comboMultipliers": {
+      "2+0": {
+        "pos": 0.99
+      },
+      "2+1": {
+        "pos": 1.2375,
+        "neg": -0.495
+      },
+      "3+0": {
+        "pos": 0.75
+      },
+      "3+1": {
+        "pos": 0.9375,
+        "neg": -0.75
+      }
+    },
+    "rollVariance": {
+      "min": 0.9,
+      "max": 1.1
+    }
+  },
+  "warframeBuffs": {
+    "rhino": {
+      "abilityName": "Roar",
+      "buffType": "roar",
+      "baseValue": 0.5,
+      "scalesWithStrength": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Roar",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    "grendel": {
+      "abilityName": "Nourish",
+      "buffType": "nourish",
+      "baseValue": 0.75,
+      "scalesWithStrength": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Nourish",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    "mirage": {
+      "abilityName": "Eclipse",
+      "buffType": "eclipse",
+      "baseValue": 2,
+      "scalesWithStrength": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Eclipse",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    "chroma": {
+      "abilityName": "Vex Armor",
+      "buffType": "vex_armor",
+      "baseValue": 2.75,
+      "scalesWithStrength": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Vex_Armor",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    "xaku": {
+      "abilityName": "Xata's Whisper",
+      "buffType": "xata",
+      "baseValue": 0.26,
+      "scalesWithStrength": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Xata%27s_Whisper",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    "wisp": {
+      "abilityName": "Haste Mote",
+      "buffType": "other",
+      "baseValue": 0.3,
+      "scalesWithStrength": true,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Reservoirs",
+        "verifiedPatch": "U38-41"
+      }
+    },
+    "harrow": {
+      "abilityName": "Covenant",
+      "buffType": "other",
+      "baseValue": 0.5,
+      "scalesWithStrength": false,
+      "_meta": {
+        "source": "https://wiki.warframe.com/w/Covenant",
+        "verifiedPatch": "U38-41"
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "_meta": {
+    "source": "https://wiki.warframe.com/w/Stance & individual stance pages (Melee 3.0)",
+    "verifiedPatch": "U38-41",
+    "notes": "Curated Melee 3.0 stance combo multipliers and forced status procs for 8 major stances."
+  },
+  "stances": {
+    "Blind Justice": [
+      {
+        "name": "Zato's Creed",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 2.0, "forcedProcs": [] },
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] }
+        ]
+      },
+      {
+        "name": "Destined Path",
+        "inputType": "forward",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 2.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] }
+        ]
+      },
+      {
+        "name": "Heeding Call",
+        "inputType": "forward_block",
+        "hits": [
+          { "multiplier": 2.0, "forcedProcs": ["slash"], "lifted": true },
+          { "multiplier": 3.0, "forcedProcs": [] }
+        ]
+      }
+    ],
+    "Decisive Judgement": [
+      {
+        "name": "Swift Retribution",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 2.0, "forcedProcs": [] },
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": [] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] }
+        ]
+      },
+      {
+        "name": "Windless Cuts",
+        "inputType": "forward",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": ["impact"] }
+        ]
+      },
+      {
+        "name": "Consent Decree",
+        "inputType": "forward_block",
+        "hits": [
+          { "multiplier": 3.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": ["impact"], "lifted": true }
+        ]
+      }
+    ],
+    "Sovereign Outcast": [
+      {
+        "name": "Lethal Outcast",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": [] }
+        ]
+      },
+      {
+        "name": "Unrivaled Triumph",
+        "inputType": "forward",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] }
+        ]
+      }
+    ],
+    "Tempo Royale": [
+      {
+        "name": "August Mesto",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 2.0, "forcedProcs": [] },
+          { "multiplier": 2.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["impact"] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] }
+        ]
+      },
+      {
+        "name": "Resplendent Calma",
+        "inputType": "forward",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 2.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": [] }
+        ]
+      },
+      {
+        "name": "Bold Reprise",
+        "inputType": "forward_block",
+        "hits": [
+          { "multiplier": 3.0, "forcedProcs": ["impact"], "lifted": true },
+          { "multiplier": 4.0, "forcedProcs": ["slash"] }
+        ]
+      }
+    ],
+    "Cleaving Whirlwind": [
+      {
+        "name": "Crowd Fall",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 2.0, "forcedProcs": [] },
+          { "multiplier": 3.0, "forcedProcs": ["impact"] }
+        ]
+      },
+      {
+        "name": "Broken Bull",
+        "inputType": "block",
+        "hits": [
+          { "multiplier": 4.0, "forcedProcs": [] },
+          { "multiplier": 4.0, "forcedProcs": [] }
+        ]
+      },
+      {
+        "name": "Sundered Tusk",
+        "inputType": "forward",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 2.0, "forcedProcs": [] },
+          { "multiplier": 3.0, "forcedProcs": ["impact"], "ragdoll": true }
+        ]
+      }
+    ],
+    "Wise Razor": [
+      {
+        "name": "Cut Thrice",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["impact"], "lifted": true },
+          { "multiplier": 4.0, "forcedProcs": ["slash"] }
+        ]
+      },
+      {
+        "name": "Calling Thunder",
+        "inputType": "forward",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 1.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": [] }
+        ]
+      }
+    ],
+    "Twirling Spire": [
+      {
+        "name": "Vaulting Turn",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": ["impact"] },
+          { "multiplier": 2.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["impact"], "lifted": true }
+        ]
+      },
+      {
+        "name": "Dancing Edge",
+        "inputType": "forward",
+        "hits": [
+          { "multiplier": 1.0, "forcedProcs": [] },
+          { "multiplier": 2.0, "forcedProcs": ["slash"] },
+          { "multiplier": 2.0, "forcedProcs": ["puncture"] }
+        ]
+      }
+    ],
+    "Crimson Dervish": [
+      {
+        "name": "Crimson Orbit",
+        "inputType": "neutral",
+        "hits": [
+          { "multiplier": 3.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"] }
+        ]
+      },
+      {
+        "name": "Coiling Impale",
+        "inputType": "forward_block",
+        "hits": [
+          { "multiplier": 3.0, "forcedProcs": ["puncture"] },
+          { "multiplier": 3.0, "forcedProcs": ["slash"], "lifted": true }
+        ]
+      }
+    ]
+  }
+}

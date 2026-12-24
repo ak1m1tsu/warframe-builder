@@ -1,0 +1,46 @@
+{
+  "version": "wf-10a7f363b64d",
+  "generatedAt": "2026-12-24T02:38:03.199Z",
+  "publicExportIndexHash": "10a7f363b64d4f6028e3fdc459d7ddcf8a4810d87f6487d0ea65119dca800026",
+  "wikiRevisionNote": "Module:Weapons/data/primary@2836741, Module:Weapons/data/secondary@2830876, Module:Weapons/data/melee@2832340, Module:Weapons/data/modular@2821326, Module:Weapons/data/misc@2825505, Module:Warframes/data@2830628, Module:Mods/data@2837467, Module:Arcane/data@2833450, Module:Ability/data@2832218, Module:DamageTypes/data@2837372, Module:Modular/data@2826491",
+  "counts": {
+    "warframes": 127,
+    "weapons": 610,
+    "mods": 1583,
+    "arcanes": 179
+  },
+  "shards": {
+    "warframes": {
+      "file": "warframes.json",
+      "sha256": "10543a6ca8fd3c5eefaee603c7ab76943f3404ec43fce36d21c026288581309d"
+    },
+    "weapons": {
+      "file": "weapons.json",
+      "sha256": "2417701f9ad473702ce091fd9d33fde32629ec10e8dca78ef7871420b79706b8"
+    },
+    "mods": {
+      "file": "mods.json",
+      "sha256": "e4ff86e6488d28145292614c77cae88e6813ec290aa0ec436b8b41867a7b33c2"
+    },
+    "arcanes": {
+      "file": "arcanes.json",
+      "sha256": "810cd1225e777089315d3df3bc143a34150dcf0bd614c50303e7fda58b2dc58e"
+    },
+    "damage30": {
+      "file": "damage30.json",
+      "sha256": "995587fcc42987162a586da22fe57148fc33249093128293c5f29c86b1752b1b"
+    },
+    "locales/en": {
+      "file": "locales/en.json",
+      "sha256": "69c4d39f3f71fad527a1fb6844fd4bf5a47447b5de612dec0b3930e11f92a6b1"
+    },
+    "phase2-catalog": {
+      "file": "phase2-catalog.json",
+      "sha256": "182f28f5ce9550966638347881edc4876064a1afa7c6329116581040bbb21e2b"
+    },
+    "modular": {
+      "file": "modular.json",
+      "sha256": "9cda2ea6799075aec343766a75a639894a3e401ff1975463bfdb9712a9ebfe09"
+    }
+  }
+}

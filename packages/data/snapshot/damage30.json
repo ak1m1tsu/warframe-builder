@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "source": "wiki.warframe.com/w/Module:DamageTypes/data (rev 2837372) & Damage 3.0 (Update 36 Jade Shadows / Update 38 Warframe: 1999)",
+    "verifiedPatch": "U38-41",
+    "notes": "In Damage 3.0, faction weaknesses deal 1.5x (+50%) and resistances deal 0.5x (-50%); neutral is 1.0x. Armor caps at 2700 (90% DR) with exponent 0.5."
+  },
+  "armorCap": 2700,
+  "maxArmorDr": 0.9,
+  "armorCurveExponent": 0.5,
+  "corrosiveBaseStrip": 0.26,
+  "corrosivePerStackStrip": 0.06,
+  "corrosiveMaxStacksDefault": 10,
+  "heatArmorStrip": 0.5,
+  "viralBaseBonus": 1,
+  "viralPerStackBonus": 0.25,
+  "magneticBaseBonus": 1,
+  "magneticPerStackBonus": 0.25,
+  "factions": {
+    "grineer": {
+      "multipliers": {
+        "impact": 1.5,
+        "corrosive": 1.5
+      }
+    },
+    "kuva_grineer": {
+      "multipliers": {
+        "impact": 1.5,
+        "corrosive": 1.5,
+        "heat": 0.5
+      }
+    },
+    "corpus": {
+      "multipliers": {
+        "puncture": 1.5,
+        "magnetic": 1.5
+      }
+    },
+    "corpus_amalgam": {
+      "multipliers": {
+        "electricity": 1.5,
+        "magnetic": 1.5,
+        "blast": 0.5
+      }
+    },
+    "infested": {
+      "multipliers": {
+        "slash": 1.5,
+        "heat": 1.5
+      }
+    },
+    "infested_deimos": {
+      "multipliers": {
+        "blast": 1.5,
+        "gas": 1.5,
+        "viral": 0.5
+      }
+    },
+    "corrupted": {
+      "multipliers": {
+        "puncture": 1.5,
+        "viral": 1.5,
+        "radiation": 0.5
+      }
+    },
+    "sentient": {
+      "multipliers": {
+        "cold": 1.5,
+        "radiation": 1.5,
+        "corrosive": 0.5
+      }
+    },
+    "narmer": {
+      "multipliers": {
+        "slash": 1.5,
+        "toxin": 1.5,
+        "magnetic": 0.5
+      }
+    },
+    "murmur": {
+      "multipliers": {
+        "electricity": 1.5,
+        "radiation": 1.5,
+        "viral": 0.5
+      }
+    },
+    "scaldra": {
+      "multipliers": {
+        "impact": 1.5,
+        "corrosive": 1.5,
+        "gas": 0.5
+      }
+    },
+    "techrot": {
+      "multipliers": {
+        "gas": 1.5,
+        "magnetic": 1.5,
+        "cold": 0.5
+      }
+    },
+    "zariman": {
+      "multipliers": {
+        "void": 1.5
+      }
+    }
+  }
+}

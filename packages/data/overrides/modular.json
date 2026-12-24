@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "source": "https://wiki.warframe.com/w/Kitgun, https://wiki.warframe.com/w/Zaw, Module:Modular/data, Module:Weapons/data/modular",
+    "verifiedPatch": "U38-41",
+    "notes": "Documents Kitgun/Zaw gilding rules, grip primary/secondary and 1H/2H mappings, and Riven disposition overrides. Current unified Riven disposition is 1.2 for all Kitgun chambers and Zaw strikes per Module:Weapons/data/modular; historical per-part dispositions from Module:Modular/data / _RetiredDisposition are recorded for reference."
+  },
+  "gildingRules": {
+    "kitgun": {
+      "requiresGildingForMastery": true,
+      "unlocksArcaneSlotOnGild": true,
+      "unlocksRivenAndNamingOnGild": true,
+      "masteryPart": "kitgun_chamber",
+      "addsPolaritiesOnGild": 1
+    },
+    "zaw": {
+      "requiresGildingForMastery": true,
+      "unlocksArcaneSlotOnGild": true,
+      "unlocksRivenAndNamingOnGild": true,
+      "masteryPart": "zaw_strike",
+      "addsPolaritiesOnGild": 1
+    }
+  },
+  "gripMapping": {
+    "kitgun": {
+      "secondary": ["Gibber", "Ramble", "Ulnaris", "Lovetap", "Haymaker"],
+      "primary": ["Brash", "Palmaris", "Shrewd", "Steadyslam", "Tremor"],
+      "referenceChamberForDelta": "Rattleguts",
+      "secondaryReferenceGrip": "Ulnaris",
+      "primaryReferenceGrip": "Shrewd"
+    },
+    "zaw": {
+      "oneHanded": ["Peye", "Plague Akwin", "Laka", "Kwath", "Korb"],
+      "twoHanded": ["Seekalla", "Plague Bokwin", "Jayap", "Kroostra", "Shtung"]
+    }
+  },
+  "dispositionOverrides": {
+    "kitgunSecondary": {
+      "Catchmoon": { "current": 1.2, "retired": 0.5 },
+      "Gaze": { "current": 1.2, "retired": 0.9 },
+      "Rattleguts": { "current": 1.2, "retired": 0.75 },
+      "Sporelacer": { "current": 1.2, "retired": 0.55 },
+      "Tombfinger": { "current": 1.2, "retired": 0.7 },
+      "Vermisplicer": { "current": 1.2, "retired": 1.0 }
+    },
+    "kitgunPrimary": {
+      "Catchmoon": { "current": 1.2, "retired": 1.05 },
+      "Gaze": { "current": 1.2, "retired": 1.0 },
+      "Rattleguts": { "current": 1.2, "retired": 1.0 },
+      "Sporelacer": { "current": 1.2, "retired": 1.0 },
+      "Tombfinger": { "current": 1.2, "retired": 1.0 },
+      "Vermisplicer": { "current": 1.2, "retired": 0.9 }
+    },
+    "zaw": {
+      "Balla": { "current": 1.2, "retired": 0.9 },
+      "Cyath": { "current": 1.2, "retired": 0.95 },
+      "Dehtat": { "current": 1.2, "retired": 1.2 },
+      "Dokrahm": { "current": 1.2, "retired": 0.75 },
+      "Kronsh": { "current": 1.2, "retired": 1.3 },
+      "Mewan": { "current": 1.2, "retired": 1.1 },
+      "Ooltha": { "current": 1.2, "retired": 1.25 },
+      "Plague Keewar": { "current": 1.2, "retired": 0.75 },
+      "Plague Kripath": { "current": 1.2, "retired": 0.65 },
+      "Rabvee": { "current": 1.2, "retired": 1.3 },
+      "Sepfahn": { "current": 1.2, "retired": 0.7 }
+    }
+  }
+}

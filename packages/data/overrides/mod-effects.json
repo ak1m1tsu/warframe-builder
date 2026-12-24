@@ -1,0 +1,156 @@
+{
+  "_meta": {
+    "source": "wiki.warframe.com/w/Module:Mods/data (rev 2837467) & Public Export ExportUpgrades_en.json",
+    "verifiedPatch": "U38-41",
+    "notes": "Curated typed StatModifier[] overrides for complex, Galvanized, conditional, Umbral, set, faction/Bane, Archon, and Amalgam mods. Value values are decimal fractions (e.g. 0.15 = +15% per rank)."
+  },
+  "mods": {
+    "Galvanized Aptitude": [
+      { "stat": "statusChance", "operation": "additive", "valuePerRank": 0.072727, "baseValue": 0.072727, "condition": "always" },
+      { "stat": "directDamagePerStatus", "operation": "conditional", "valuePerRank": 0.036364, "baseValue": 0.036364, "condition": "galvanized_stack", "maxStacks": 2, "notes": "On Kill: +40% Direct Damage per Status Type at max rank, stacks up to 2x" }
+    ],
+    "Galvanized Shot": [
+      { "stat": "statusChance", "operation": "additive", "valuePerRank": 0.072727, "baseValue": 0.072727, "condition": "always" },
+      { "stat": "directDamagePerStatus", "operation": "conditional", "valuePerRank": 0.036364, "baseValue": 0.036364, "condition": "galvanized_stack", "maxStacks": 2, "notes": "On Kill: +40% Direct Damage per Status Type at max rank, stacks up to 2x" }
+    ],
+    "Galvanized Savvy": [
+      { "stat": "statusChance", "operation": "additive", "valuePerRank": 0.072727, "baseValue": 0.072727, "condition": "always" },
+      { "stat": "directDamagePerStatus", "operation": "conditional", "valuePerRank": 0.036364, "baseValue": 0.036364, "condition": "galvanized_stack", "maxStacks": 2, "notes": "On Kill: +40% Direct Damage per Status Type at max rank, stacks up to 2x" }
+    ],
+    "Galvanized Chamber": [
+      { "stat": "multishot", "operation": "additive", "valuePerRank": 0.072727, "baseValue": 0.072727, "condition": "always" },
+      { "stat": "multishot", "operation": "conditional", "valuePerRank": 0.027273, "baseValue": 0.027273, "condition": "galvanized_stack", "maxStacks": 5, "notes": "On Kill: +30% Multishot at max rank, stacks up to 5x" }
+    ],
+    "Galvanized Diffusion": [
+      { "stat": "multishot", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" },
+      { "stat": "multishot", "operation": "conditional", "valuePerRank": 0.027273, "baseValue": 0.027273, "condition": "galvanized_stack", "maxStacks": 4, "notes": "On Kill: +30% Multishot at max rank, stacks up to 4x" }
+    ],
+    "Galvanized Hell": [
+      { "stat": "multishot", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" },
+      { "stat": "multishot", "operation": "conditional", "valuePerRank": 0.027273, "baseValue": 0.027273, "condition": "galvanized_stack", "maxStacks": 4, "notes": "On Kill: +30% Multishot at max rank, stacks up to 4x" }
+    ],
+    "Galvanized Scope": [
+      { "stat": "critChance", "operation": "additive", "valuePerRank": 0.109091, "baseValue": 0.109091, "condition": "on_headshot" },
+      { "stat": "critChance", "operation": "conditional", "valuePerRank": 0.036364, "baseValue": 0.036364, "condition": "galvanized_stack", "maxStacks": 5, "notes": "On Headshot Kill: +40% Critical Chance at max rank, stacks up to 5x" }
+    ],
+    "Galvanized Crosshairs": [
+      { "stat": "critChance", "operation": "additive", "valuePerRank": 0.109091, "baseValue": 0.109091, "condition": "on_headshot" },
+      { "stat": "critChance", "operation": "conditional", "valuePerRank": 0.036364, "baseValue": 0.036364, "condition": "galvanized_stack", "maxStacks": 5, "notes": "On Headshot Kill: +40% Critical Chance at max rank, stacks up to 5x" }
+    ],
+    "Galvanized Steel": [
+      { "stat": "critChance", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" },
+      { "stat": "critMultiplier", "operation": "conditional", "valuePerRank": 0.027273, "baseValue": 0.027273, "condition": "galvanized_stack", "maxStacks": 4, "notes": "On Melee Kill: +30% Critical Damage at max rank, stacks up to 4x" }
+    ],
+    "Galvanized Elementalist": [
+      { "stat": "statusDuration", "operation": "additive", "valuePerRank": 0.072727, "baseValue": 0.072727, "condition": "always" },
+      { "stat": "statusChance", "operation": "conditional", "valuePerRank": 0.027273, "baseValue": 0.027273, "condition": "galvanized_stack", "maxStacks": 4, "notes": "On Melee Kill: +30% Status Chance at max rank, stacks up to 4x" }
+    ],
+    "Galvanized Reflex": [
+      { "stat": "heavyAttackEfficiency", "operation": "additive", "valuePerRank": 0.045455, "baseValue": 0.045455, "condition": "always" },
+      { "stat": "initialCombo", "operation": "conditional", "valuePerRank": 1.818, "baseValue": 1.818, "condition": "galvanized_stack", "maxStacks": 4, "notes": "On Melee Kill: +20 Initial Combo at max rank, stacks up to 4x" }
+    ],
+    "Condition Overload": [
+      { "stat": "directDamagePerStatus", "operation": "additive", "valuePerRank": 0.133333, "baseValue": 0.133333, "condition": "on_status", "notes": "+80% Melee Damage per Status Type affecting target at max rank" }
+    ],
+    "Blood Rush": [
+      { "stat": "critChance", "operation": "additive", "valuePerRank": 0.036364, "baseValue": 0.036364, "condition": "combo_multiplier", "maxStacks": 11, "notes": "+40% Critical Chance stacks with Combo Multiplier (12x = +440%)" }
+    ],
+    "Weeping Wounds": [
+      { "stat": "statusChance", "operation": "additive", "valuePerRank": 0.036364, "baseValue": 0.036364, "condition": "combo_multiplier", "maxStacks": 11, "notes": "+40% Status Chance stacks with Combo Multiplier (12x = +440%)" }
+    ],
+    "Umbral Vitality": [
+      { "stat": "health", "operation": "additive", "valuePerRank": 0.090909, "baseValue": 0.090909, "condition": "always" }
+    ],
+    "Umbral Fiber": [
+      { "stat": "armor", "operation": "additive", "valuePerRank": 0.090909, "baseValue": 0.090909, "condition": "always" }
+    ],
+    "Umbral Intensify": [
+      { "stat": "abilityStrength", "operation": "additive", "valuePerRank": 0.04, "baseValue": 0.04, "condition": "always" }
+    ],
+    "Sacrificial Steel": [
+      { "stat": "critChance", "operation": "additive", "valuePerRank": 0.2, "baseValue": 0.2, "condition": "always", "notes": "x2 for Heavy Attacks" },
+      { "stat": "factionDamage", "operation": "multiplicative", "valuePerRank": 0.03, "baseValue": 0.03, "condition": "always", "notes": "Damage to Sentients" }
+    ],
+    "Sacrificial Pressure": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" },
+      { "stat": "factionDamage", "operation": "multiplicative", "valuePerRank": 0.03, "baseValue": 0.03, "condition": "always", "notes": "Damage to Sentients" }
+    ],
+    "Amalgam Serration": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.140909, "baseValue": 0.140909, "condition": "always" },
+      { "stat": "sprintSpeed", "operation": "additive", "valuePerRank": 0.022727, "baseValue": 0.022727, "condition": "always" }
+    ],
+    "Amalgam Organ Shatter": [
+      { "stat": "critMultiplier", "operation": "additive", "valuePerRank": 0.141667, "baseValue": 0.141667, "condition": "always" },
+      { "stat": "heavyWindUp", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" }
+    ],
+    "Archon Continuity": [
+      { "stat": "abilityDuration", "operation": "additive", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }
+    ],
+    "Archon Stretch": [
+      { "stat": "abilityRange", "operation": "additive", "valuePerRank": 0.075, "baseValue": 0.075, "condition": "always" }
+    ],
+    "Archon Vitality": [
+      { "stat": "health", "operation": "additive", "valuePerRank": 0.090909, "baseValue": 0.090909, "condition": "always" }
+    ],
+    "Archon Intensify": [
+      { "stat": "abilityStrength", "operation": "additive", "valuePerRank": 0.027273, "baseValue": 0.027273, "condition": "always" }
+    ],
+    "Archon Flow": [
+      { "stat": "energy", "operation": "additive", "valuePerRank": 0.168182, "baseValue": 0.168182, "condition": "always" }
+    ],
+    "Bane of Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Bane of Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Bane of Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Bane of Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Bane of Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Bane of Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Bane of Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Bane of Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Bane of The Murmur": [{ "stat": "factionMurmur", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Smite Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Smite Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Smite Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Smite Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Smite Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Smite Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Smite Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Smite Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Smite The Murmur": [{ "stat": "factionMurmur", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Expel Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Expel Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Expel Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Expel Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Expel Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Expel Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Expel Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Expel Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Expel The Murmur": [{ "stat": "factionMurmur", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Cleanse Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Cleanse Grineer": [{ "stat": "factionGrineer", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Cleanse Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Cleanse Corpus": [{ "stat": "factionCorpus", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Cleanse Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Cleanse Infested": [{ "stat": "factionInfested", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Cleanse Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Primed Cleanse Corrupted": [{ "stat": "factionCorrupted", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Cleanse The Murmur": [{ "stat": "factionMurmur", "operation": "multiplicative", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }],
+    "Hunter Munitions": [
+      { "stat": "slash", "operation": "conditional", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "on_crit", "notes": "30% chance to apply Slash proc on Critical Hit at max rank" }
+    ],
+    "Vigilante Armaments": [
+      { "stat": "multishot", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" }
+    ],
+    "Augur Secrets": [
+      { "stat": "abilityStrength", "operation": "additive", "valuePerRank": 0.04, "baseValue": 0.04, "condition": "always" }
+    ],
+    "Augur Reach": [
+      { "stat": "abilityRange", "operation": "additive", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }
+    ],
+    "Augur Message": [
+      { "stat": "abilityDuration", "operation": "additive", "valuePerRank": 0.04, "baseValue": 0.04, "condition": "always" }
+    ],
+    "Gladiator Might": [
+      { "stat": "critMultiplier", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" }
+    ]
+  }
+}

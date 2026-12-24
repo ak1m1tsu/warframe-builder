@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "source": "wiki.warframe.com/w/Galvanized_Aptitude (GunCO scaling notes) & community-verified direct vs radial testing",
+    "verifiedPatch": "U38-41",
+    "notes": "Default GunCO behavior is additive direct scaling with radial AoE unaffected. Overrides below specify verified multiplicative or non-scaling weapons."
+  },
+  "defaults": {
+    "directScaling": "additive",
+    "radialAffected": false,
+    "source": "Default Damage/GunCO rule (wiki.warframe.com/w/Galvanized_Aptitude)"
+  },
+  "weapons": {
+    "Felarx": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Felarx (direct projectiles scale multiplicatively with Galvanized Savvy)"
+    },
+    "Laetum": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Laetum (normal projectile form scales multiplicatively with Galvanized Shot; radial unaffected)"
+    },
+    "Nataruk": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Nataruk (projectile direct damage scales multiplicatively with Galvanized Aptitude)"
+    },
+    "Phenmor": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Phenmor (projectile direct damage scales multiplicatively with Galvanized Aptitude)"
+    },
+    "Torid": {
+      "directScaling": "additive",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Torid (direct beam/cloud interaction; AoE radial excluded)"
+    },
+    "Kuva Bramma": {
+      "directScaling": "additive",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Kuva_Bramma (only direct arrow impact affected; cluster/radial explosions excluded)"
+    },
+    "Kuva Zarr": {
+      "directScaling": "additive",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Kuva_Zarr (direct hit affected; radial blast excluded)"
+    },
+    "Tenet Arca Plasmor": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Tenet_Arca_Plasmor (wave projectile scales multiplicatively with Galvanized Savvy)"
+    },
+    "Tenet Detron": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Tenet_Detron (projectile direct hits scale multiplicatively with Galvanized Shot)"
+    },
+    "Epitaph": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Epitaph (charged shot direct hit scales multiplicatively; quick shot AoE excluded)"
+    },
+    "Epitaph Prime": {
+      "directScaling": "multiplicative",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Epitaph_Prime (charged shot direct hit scales multiplicatively; quick shot AoE excluded)"
+    },
+    "Buboniсo": {
+      "directScaling": "additive",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Bubonico (primary direct pellets affected; alt-fire radial excluded)"
+    },
+    "Bubonico": {
+      "directScaling": "additive",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Bubonico (primary direct pellets affected; alt-fire radial excluded)"
+    },
+    "Braton Prime": {
+      "directScaling": "additive",
+      "radialAffected": false,
+      "source": "wiki.warframe.com/w/Braton_Prime (hitscan direct damage additive; Incarnon AoE radial excluded)"
+    }
+  }
+}

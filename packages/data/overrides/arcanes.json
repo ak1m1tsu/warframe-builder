@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "source": "wiki.warframe.com/w/Module:Arcane/data (rev 2833450)",
+    "verifiedPatch": "U38-41",
+    "notes": "Curated typed StatModifier[] effects for commonly built weapon and warframe Arcanes."
+  },
+  "arcanes": {
+    "Primary Merciless": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.005, "baseValue": 0.005, "condition": "arcane_stack", "maxStacks": 12, "notes": "On Kill: +30% Damage at R5, stacks up to 12x (+360%)" },
+      { "stat": "reloadSpeed", "operation": "additive", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }
+    ],
+    "Primary Deadhead": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.02, "baseValue": 0.02, "condition": "arcane_stack", "maxStacks": 3, "notes": "On Headshot Kill: +120% Damage at R5, stacks up to 3x (+360%)" },
+      { "stat": "headshotMultiplier", "operation": "additive", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }
+    ],
+    "Primary Dexterity": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.01, "baseValue": 0.01, "condition": "arcane_stack", "maxStacks": 6, "notes": "On Melee Kill: +60% Damage at R5, stacks up to 6x (+360%)" },
+      { "stat": "comboDuration", "operation": "flat", "valuePerRank": 1.25, "baseValue": 1.25, "condition": "always" }
+    ],
+    "Primary Frostbite": [
+      { "stat": "critMultiplier", "operation": "additive", "valuePerRank": 0.005, "baseValue": 0.005, "condition": "arcane_stack", "maxStacks": 40, "notes": "On Cold Status: +3% Crit Damage and +2.25% Multishot per stack at R5" },
+      { "stat": "multishot", "operation": "additive", "valuePerRank": 0.00375, "baseValue": 0.00375, "condition": "arcane_stack", "maxStacks": 40 }
+    ],
+    "Primary Blight": [
+      { "stat": "critMultiplier", "operation": "additive", "valuePerRank": 0.006, "baseValue": 0.006, "condition": "arcane_stack", "maxStacks": 40 },
+      { "stat": "multishot", "operation": "additive", "valuePerRank": 0.003, "baseValue": 0.003, "condition": "arcane_stack", "maxStacks": 40 }
+    ],
+    "Secondary Merciless": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.005, "baseValue": 0.005, "condition": "arcane_stack", "maxStacks": 12 },
+      { "stat": "reloadSpeed", "operation": "additive", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }
+    ],
+    "Secondary Deadhead": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.02, "baseValue": 0.02, "condition": "arcane_stack", "maxStacks": 3 },
+      { "stat": "headshotMultiplier", "operation": "additive", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always" }
+    ],
+    "Secondary Dexterity": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.01, "baseValue": 0.01, "condition": "arcane_stack", "maxStacks": 6 },
+      { "stat": "comboDuration", "operation": "flat", "valuePerRank": 1.25, "baseValue": 1.25, "condition": "always" }
+    ],
+    "Cascadia Flare": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.002, "baseValue": 0.002, "condition": "arcane_stack", "maxStacks": 40, "notes": "On Heat Status: +12% Damage per stack at R5, stacks up to 40x (+480%)" }
+    ],
+    "Secondary Encumber": [
+      { "stat": "statusChance", "operation": "conditional", "valuePerRank": 0.04, "baseValue": 0.04, "condition": "on_status", "notes": "24% chance at R5 to trigger a second random Status Effect" }
+    ],
+    "Melee Exposure": [
+      { "stat": "corrosive", "operation": "additive", "valuePerRank": 0.01, "baseValue": 0.01, "condition": "arcane_stack", "maxStacks": 4, "notes": "On Ability Cast: +60% Corrosive Damage at R5, stacks up to 4x (+240%)" }
+    ],
+    "Melee Animosity": [
+      { "stat": "critChance", "operation": "additive", "valuePerRank": 0.007, "baseValue": 0.007, "condition": "arcane_stack", "maxStacks": 10, "notes": "On Melee Hit: +42% Crit Chance on next Heavy Attack at R5, stacks up to 10x (+420%)" }
+    ],
+    "Melee Duplicate": [
+      { "stat": "critChance", "operation": "conditional", "valuePerRank": 0.1667, "baseValue": 0.1667, "condition": "on_crit", "notes": "On Base Critical Hits: 100% chance at R5 for strike to hit a second time" }
+    ],
+    "Arcane Avenger": [
+      { "stat": "critChance", "operation": "flat", "valuePerRank": 0.075, "baseValue": 0.075, "condition": "always", "notes": "On Damaged: +45% flat Critical Chance at R5" }
+    ],
+    "Arcane Fury": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.3, "baseValue": 0.3, "condition": "on_crit", "notes": "On Crit: +180% Melee Damage at R5" }
+    ],
+    "Arcane Velocity": [
+      { "stat": "fireRate", "operation": "additive", "valuePerRank": 0.2, "baseValue": 0.2, "condition": "on_crit", "notes": "On Crit: +120% Fire Rate to Pistols at R5" }
+    ],
+    "Arcane Precision": [
+      { "stat": "damage", "operation": "additive", "valuePerRank": 0.5, "baseValue": 0.5, "condition": "on_headshot", "notes": "On Headshot: +300% Secondary Damage at R5" }
+    ],
+    "Molt Augmented": [
+      { "stat": "abilityStrength", "operation": "additive", "valuePerRank": 0.0004, "baseValue": 0.0004, "condition": "arcane_stack", "maxStacks": 250, "notes": "On Kill: +0.24% Ability Strength at R5, stacks up to 250x (+60%)" }
+    ],
+    "Molt Efficiency": [
+      { "stat": "abilityDuration", "operation": "additive", "valuePerRank": 0.06, "baseValue": 0.06, "condition": "always", "notes": "While Shields Active: +36% Ability Duration at R5" }
+    ]
+  }
+}

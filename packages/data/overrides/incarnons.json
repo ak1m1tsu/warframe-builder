@@ -1,0 +1,259 @@
+{
+  "_meta": {
+    "source": "wiki.warframe.com/w/Incarnon (Genesis & Zariman Incarnon evolutions)",
+    "verifiedPatch": "U38-41",
+    "notes": "Curated evolution perk trees for flagship Incarnon weapons so the builder can compute evolution stat modifiers directly."
+  },
+  "weapons": {
+    "Braton Prime": {
+      "chargeRequirement": 20,
+      "incarnonFormAttackIds": ["incarnon-form", "incarnon-form-aoe"],
+      "evolutions": [
+        {
+          "tier": 2,
+          "perks": [
+            {
+              "id": "braton-e2-munitions",
+              "name": "Munitions Grit",
+              "description": "Increase Damage by +32. On Hit: +10% Multishot for 6s (stacks up to 4x).",
+              "modifiers": [
+                { "stat": "damage", "operation": "flat", "baseValue": 32, "condition": "always" }
+              ]
+            },
+            {
+              "id": "braton-e2-daring",
+              "name": "Daring Reverie",
+              "description": "Increase Damage by +18. +30% Damage when Channeled Ability active.",
+              "modifiers": [
+                { "stat": "damage", "operation": "flat", "baseValue": 18, "condition": "always" }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "perks": [
+            {
+              "id": "braton-e3-extended",
+              "name": "Extended Volley",
+              "description": "Increase Magazine Capacity by +15.",
+              "modifiers": [
+                { "stat": "magazineCapacity", "operation": "flat", "baseValue": 15, "condition": "always" }
+              ]
+            },
+            {
+              "id": "braton-e3-merciless",
+              "name": "Merciless Gunfight",
+              "description": "+1.2m Punch Through. +45% Critical Damage.",
+              "modifiers": [
+                { "stat": "punchThrough", "operation": "flat", "baseValue": 1.2, "condition": "always" },
+                { "stat": "critMultiplier", "operation": "additive", "baseValue": 0.45, "condition": "always" }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "perks": [
+            {
+              "id": "braton-e4-critical",
+              "name": "Critical Parallel",
+              "description": "Increase Critical Chance by +16% and Critical Damage Multiplier by +0.6x.",
+              "modifiers": [
+                { "stat": "critChance", "operation": "flat", "baseValue": 0.16, "condition": "always" },
+                { "stat": "critMultiplier", "operation": "flat", "baseValue": 0.6, "condition": "always" }
+              ]
+            },
+            {
+              "id": "braton-e4-survivor",
+              "name": "Survivor's Edge",
+              "description": "Increase Critical Chance by +10% and Status Chance by +10%.",
+              "modifiers": [
+                { "stat": "critChance", "operation": "flat", "baseValue": 0.1, "condition": "always" },
+                { "stat": "statusChance", "operation": "flat", "baseValue": 0.1, "condition": "always" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Torid": {
+      "chargeRequirement": 5,
+      "incarnonFormAttackIds": ["incarnon-form"],
+      "evolutions": [
+        {
+          "tier": 2,
+          "perks": [
+            {
+              "id": "torid-e2-plentiful",
+              "name": "Plentiful Mayhem",
+              "description": "Increase Damage by +37. +14% Fire Rate.",
+              "modifiers": [
+                { "stat": "damage", "operation": "flat", "baseValue": 37, "condition": "always" },
+                { "stat": "fireRate", "operation": "additive", "baseValue": 0.14, "condition": "always" }
+              ]
+            },
+            {
+              "id": "torid-e2-final",
+              "name": "Final Fusillade",
+              "description": "Increase Damage by +41. +1.3x Critical Damage Multiplier when remaining magazine is low.",
+              "modifiers": [
+                { "stat": "damage", "operation": "flat", "baseValue": 41, "condition": "always" }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "perks": [
+            {
+              "id": "torid-e3-swift",
+              "name": "Swift Deliverance",
+              "description": "+50% Projectile Speed.",
+              "modifiers": [
+                { "stat": "projectileSpeed", "operation": "additive", "baseValue": 0.5, "condition": "always" }
+              ]
+            },
+            {
+              "id": "torid-e3-extended",
+              "name": "Extended Volley",
+              "description": "Increase Magazine Capacity by +6.",
+              "modifiers": [
+                { "stat": "magazineCapacity", "operation": "flat", "baseValue": 6, "condition": "always" }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "perks": [
+            {
+              "id": "torid-e4-commodore",
+              "name": "Commodore's Fortune",
+              "description": "Increase Critical Chance by +26%.",
+              "modifiers": [
+                { "stat": "critChance", "operation": "flat", "baseValue": 0.26, "condition": "always" }
+              ]
+            },
+            {
+              "id": "torid-e4-survivor",
+              "name": "Survivor's Edge",
+              "description": "Increase Critical Chance by +18% and Status Chance by +18%.",
+              "modifiers": [
+                { "stat": "critChance", "operation": "flat", "baseValue": 0.18, "condition": "always" },
+                { "stat": "statusChance", "operation": "flat", "baseValue": 0.18, "condition": "always" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Felarx": {
+      "chargeRequirement": 8,
+      "incarnonFormAttackIds": ["incarnon-form"],
+      "evolutions": [
+        {
+          "tier": 2,
+          "perks": [
+            {
+              "id": "felarx-e2-rapid",
+              "name": "Rapid Wrath",
+              "description": "+20% Fire Rate.",
+              "modifiers": [
+                { "stat": "fireRate", "operation": "additive", "baseValue": 0.2, "condition": "always" }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "perks": [
+            {
+              "id": "felarx-e3-mounted",
+              "name": "Mounted Momentum",
+              "description": "+10% Reload Speed and +20% Magazine Capacity per reloaded shell (up to 4x).",
+              "modifiers": [
+                { "stat": "reloadSpeed", "operation": "additive", "baseValue": 0.1, "condition": "on_reload", "maxStacks": 4 }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "perks": [
+            {
+              "id": "felarx-e4-devastating",
+              "name": "Devastating Attrition",
+              "description": "50% chance to deal 2000% damage on non-critical hits.",
+              "modifiers": [
+                { "stat": "damage", "operation": "conditional", "baseValue": 20.0, "condition": "always", "notes": "50% chance on non-crit hits" }
+              ]
+            },
+            {
+              "id": "felarx-e4-elemental",
+              "name": "Elemental Excess",
+              "description": "+20% Status Chance, -10% Critical Chance.",
+              "modifiers": [
+                { "stat": "statusChance", "operation": "flat", "baseValue": 0.2, "condition": "always" },
+                { "stat": "critChance", "operation": "flat", "baseValue": -0.1, "condition": "always" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Laetum": {
+      "chargeRequirement": 12,
+      "incarnonFormAttackIds": ["incarnon-form"],
+      "evolutions": [
+        {
+          "tier": 2,
+          "perks": [
+            {
+              "id": "laetum-e2-rapid",
+              "name": "Rapid Wrath",
+              "description": "+20% Fire Rate.",
+              "modifiers": [
+                { "stat": "fireRate", "operation": "additive", "baseValue": 0.2, "condition": "always" }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "perks": [
+            {
+              "id": "laetum-e3-lethal",
+              "name": "Lethal Rearmament",
+              "description": "On Headshot: +30% Reload Speed for 12s. Stacks up to 3x.",
+              "modifiers": [
+                { "stat": "reloadSpeed", "operation": "additive", "baseValue": 0.3, "condition": "on_headshot", "maxStacks": 3 }
+              ]
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "perks": [
+            {
+              "id": "laetum-e4-devouring",
+              "name": "Devouring Attrition",
+              "description": "50% chance to deal 2000% damage on non-critical hits.",
+              "modifiers": [
+                { "stat": "damage", "operation": "conditional", "baseValue": 20.0, "condition": "always", "notes": "50% chance on non-crit hits" }
+              ]
+            },
+            {
+              "id": "laetum-e4-overwhelming",
+              "name": "Overwhelming Attrition",
+              "description": "On Hit that is neither Critical nor applies Status: +400% Damage for 20s. Stacks up to 3x.",
+              "modifiers": [
+                { "stat": "damage", "operation": "additive", "baseValue": 4.0, "condition": "on_status", "maxStacks": 3 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

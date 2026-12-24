@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "source": "https://wiki.warframe.com/w/Exalted_Weapon & cached Module:Weapons/data/{primary,secondary,melee}",
+    "verifiedPatch": "U38-41",
+    "notes": "Maps Exalted weapon names (extracted from cached Wiki Lua weapon modules) to parent Warframes and specifies how Ability Strength scales their base damage. Regulators/Peacemaker uses additive scaling with base damage mods (+150% at 100% Strength)."
+  },
+  "exalteds": {
+    "Exalted Blade": {
+      "parentWarframe": "Excalibur",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Exalted Prime Blade": {
+      "parentWarframe": "Excalibur Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Exalted Umbra Blade": {
+      "parentWarframe": "Excalibur Umbra",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Regulators": {
+      "parentWarframe": "Mesa",
+      "exaltedStrengthMode": "additive_regulators"
+    },
+    "Regulators Prime": {
+      "parentWarframe": "Mesa Prime",
+      "exaltedStrengthMode": "additive_regulators"
+    },
+    "Artemis Bow": {
+      "parentWarframe": "Ivara",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Artemis Bow Prime": {
+      "parentWarframe": "Ivara Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Desert Wind": {
+      "parentWarframe": "Baruuk",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Desert Wind Prime": {
+      "parentWarframe": "Baruuk Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Iron Staff": {
+      "parentWarframe": "Wukong",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Iron Staff Prime": {
+      "parentWarframe": "Wukong Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Valkyr Talons": {
+      "parentWarframe": "Valkyr",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Valkyr Prime Talons": {
+      "parentWarframe": "Valkyr Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Balefire Charger": {
+      "parentWarframe": "Hildryn",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Balefire Charger Prime": {
+      "parentWarframe": "Hildryn Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Noctua": {
+      "parentWarframe": "Dante",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Dex Pixia": {
+      "parentWarframe": "Titania",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Dex Pixia Prime": {
+      "parentWarframe": "Titania Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Diwata": {
+      "parentWarframe": "Titania",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Diwata Prime": {
+      "parentWarframe": "Titania Prime",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Shadow Claws": {
+      "parentWarframe": "Sevagoth",
+      "exaltedStrengthMode": "multiplicative"
+    },
+    "Shadow Claws Prime": {
+      "parentWarframe": "Sevagoth Prime",
+      "exaltedStrengthMode": "multiplicative"
+    }
+  }
+}

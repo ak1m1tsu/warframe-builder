@@ -1,0 +1,226 @@
+{
+  "_meta": {
+    "source": "https://wiki.warframe.com/w/Archon_Shard",
+    "verifiedPatch": "U38-41",
+    "notes": "All 6 Archon Shard colors (Crimson, Amber, Azure, Topaz, Emerald, Violet) with Normal and Tauforged values. Coalescent shards (Topaz, Emerald, Violet) included."
+  },
+  "archonShards": [
+    {
+      "id": "crimson-ability-strength",
+      "color": "crimson",
+      "label": "+10% (+15%) Ability Strength",
+      "stat": "abilityStrength",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "crimson-ability-duration",
+      "color": "crimson",
+      "label": "+10% (+15%) Ability Duration",
+      "stat": "abilityDuration",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "crimson-primary-status",
+      "color": "crimson",
+      "label": "+25% (+37.5%) Primary Status Chance",
+      "stat": "statusChance",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "primary"
+    },
+    {
+      "id": "crimson-secondary-crit",
+      "color": "crimson",
+      "label": "+25% (+37.5%) Secondary Critical Chance",
+      "stat": "critChance",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "secondary"
+    },
+    {
+      "id": "crimson-melee-crit-damage",
+      "color": "crimson",
+      "label": "+25% (+37.5%) Melee Critical Damage",
+      "stat": "critMultiplier",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "melee"
+    },
+    {
+      "id": "amber-casting-speed",
+      "color": "amber",
+      "label": "+25% (+37.5%) Casting Speed",
+      "stat": "castingSpeed",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "amber-parkour-velocity",
+      "color": "amber",
+      "label": "+15% (+22.5%) Parkour Velocity",
+      "stat": "parkourVelocity",
+      "normalValue": 0.15,
+      "tauforgedValue": 0.225,
+      "unit": "percent",
+      "scope": "warframe"
+    },
+    {
+      "id": "amber-energy-orb-efficiency",
+      "color": "amber",
+      "label": "+50% (+75%) Effectiveness on Energy Orbs",
+      "stat": "energy",
+      "normalValue": 0.5,
+      "tauforgedValue": 0.75,
+      "unit": "percent",
+      "scope": "warframe",
+      "notes": "Increases energy gained from picking up Energy Orbs."
+    },
+    {
+      "id": "azure-health",
+      "color": "azure",
+      "label": "+150 (+225) Health",
+      "stat": "health",
+      "normalValue": 150,
+      "tauforgedValue": 225,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "azure-shield",
+      "color": "azure",
+      "label": "+150 (+225) Shield Capacity",
+      "stat": "shield",
+      "normalValue": 150,
+      "tauforgedValue": 225,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "azure-armor",
+      "color": "azure",
+      "label": "+150 (+225) Armor",
+      "stat": "armor",
+      "normalValue": 150,
+      "tauforgedValue": 225,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "azure-max-energy",
+      "color": "azure",
+      "label": "+50 (+75) Energy Max",
+      "stat": "energy",
+      "normalValue": 50,
+      "tauforgedValue": 75,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
+      "id": "topaz-secondary-crit-per-heat-kill",
+      "color": "topaz",
+      "label": "+1% (+1.5%) Secondary Critical Chance per Heat-affected kill",
+      "stat": "secondaryCritPerHeatKill",
+      "normalValue": 0.01,
+      "tauforgedValue": 0.015,
+      "unit": "percent",
+      "scope": "secondary",
+      "notes": "Stacks up to 50% (75% Tauforged) per shard."
+    },
+    {
+      "id": "topaz-blast-shield-regen",
+      "color": "topaz",
+      "label": "Regenerate +5 (+7.5) Shields on inflicting Blast status",
+      "stat": "shield",
+      "normalValue": 5,
+      "tauforgedValue": 7.5,
+      "unit": "flat",
+      "scope": "warframe",
+      "notes": "Triggers per enemy afflicted with Blast status."
+    },
+    {
+      "id": "topaz-radiation-ability-damage",
+      "color": "topaz",
+      "label": "+10% (+15%) Ability Damage on Radiation-affected enemies",
+      "stat": "abilityStrength",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "enemy_debuff"
+    },
+    {
+      "id": "emerald-corrosive-max-stacks",
+      "color": "emerald",
+      "label": "+2 (+3) max stacks of Corrosive Status",
+      "stat": "corrosiveMaxStacks",
+      "normalValue": 2,
+      "tauforgedValue": 3,
+      "unit": "stacks",
+      "scope": "enemy_debuff",
+      "notes": "Reaching 14 stacks enables 100% armor strip from Corrosive alone."
+    },
+    {
+      "id": "emerald-toxin-status-damage",
+      "color": "emerald",
+      "label": "+30% (+45%) Toxin Status Effect Damage",
+      "stat": "toxin",
+      "normalValue": 0.3,
+      "tauforgedValue": 0.45,
+      "unit": "percent",
+      "scope": "all_weapons"
+    },
+    {
+      "id": "emerald-ability-damage-corrosive",
+      "color": "emerald",
+      "label": "+10% (+15%) Ability Damage on Corrosive-affected enemies",
+      "stat": "abilityStrength",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "enemy_debuff"
+    },
+    {
+      "id": "violet-melee-crit-damage",
+      "color": "violet",
+      "label": "+25% (+37.5%) Melee Critical Damage (doubled over 500 Max Energy)",
+      "stat": "meleeCritDamageDoubleOver500Energy",
+      "normalValue": 0.25,
+      "tauforgedValue": 0.375,
+      "unit": "percent",
+      "scope": "melee",
+      "notes": "Doubles to +50% (+75% Tauforged) when Warframe Max Energy exceeds 500."
+    },
+    {
+      "id": "violet-primary-electricity",
+      "color": "violet",
+      "label": "+30% (+45%) Primary Electricity Damage (+10%/+15% per Crimson/Azure/Violet shard)",
+      "stat": "primaryElectricity",
+      "normalValue": 0.3,
+      "tauforgedValue": 0.45,
+      "unit": "percent",
+      "scope": "primary",
+      "notes": "Scales further by +10% (+15% Tauforged) for each equipped Crimson, Azure, or Violet shard."
+    },
+    {
+      "id": "violet-equilibrium-conversion",
+      "color": "violet",
+      "label": "Health/Energy Orbs convert +20% (+30%) to the other pool",
+      "stat": "energy",
+      "normalValue": 0.2,
+      "tauforgedValue": 0.3,
+      "unit": "percent",
+      "scope": "warframe",
+      "notes": "Health pickups grant Energy and Energy pickups grant Health (Equilibrium effect)."
+    }
+  ]
+}

@@ -339,6 +339,8 @@ export function TopBar() {
                   key={viewId}
                   type="button"
                   onClick={() => setActiveView(viewId)}
+                  aria-label={label}
+                  title={label}
                   className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium transition lg:px-2.5 ${
                     active
                       ? viewId === 'rivens'
@@ -356,7 +358,7 @@ export function TopBar() {
         </div>
 
         {/* Action Controls */}
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {importError && (
             <span
               role="alert"
@@ -390,6 +392,8 @@ export function TopBar() {
             type="button"
             onClick={() => setBuffsOpen(true)}
             disabled={!activeBuild}
+            aria-label={t('topbar.externalBuffs')}
+            title={t('topbar.externalBuffs')}
             className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition disabled:opacity-40 ${
               activeBuffCount > 0
                 ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
@@ -409,6 +413,8 @@ export function TopBar() {
             type="button"
             onClick={() => void handleSave()}
             disabled={!activeBuild}
+            aria-label={savedState === 'saved' ? t('topbar.saved') : t('topbar.save')}
+            title={savedState === 'saved' ? t('topbar.saved') : t('topbar.save')}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface-elevated px-2.5 text-xs font-medium text-slate-200 transition hover:border-orokin/50 hover:text-orokin disabled:opacity-40"
           >
             {savedState === 'saved' ? (
@@ -426,6 +432,8 @@ export function TopBar() {
             <Dialog.Trigger asChild>
               <button
                 type="button"
+                aria-label={t('topbar.savedBuilds')}
+                title={t('topbar.savedBuilds')}
                 className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface-elevated px-2.5 text-xs font-medium text-slate-200 transition hover:border-energy/50 hover:text-energy-bright"
               >
                 <FolderOpen className="h-3.5 w-3.5" />

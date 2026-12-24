@@ -1199,8 +1199,10 @@ export async function s8(S) {
     // Capture LoadoutsPage Buff Flow display text to detect percent/decimal unit mismatch
     const pageBuffFlow = await page.evaluate(() => {
       const sec = [...document.querySelectorAll('section')].find((s) => /Buff Flow/i.test(s.textContent ?? ''));
-      const m = sec?.innerText?.match(/(Roar\s*\+[0-9.]+%[^\n]*)/i);
-      return m ? m[1] : null;
+      const text = sec?.innerText?.replace(/\s+/g, ' ') ?? '';
+      const roar = text.match(/Roar\s*\+\d+(?:\.\d+)?%/i)?.[0] ?? null;
+      const nourish = text.match(/Nourish\s*\+\d+(?:\.\d+)?%/i)?.[0] ?? null;
+      return roar || nourish ? [roar, nourish].filter(Boolean).join(' ') : null;
     });
     S.metric('loadoutsPageBuffFlow', pageBuffFlow);
 
@@ -1215,6 +1217,16 @@ export async function s8(S) {
     S.metric('loadoutModalBuffFlow', { roar: roarModalMatch?.[0], nourish: nourishModalMatch?.[0] });
     S.ck('LoadoutExportModal stacks WF and Primary build cards', lModalText.includes(wfOpt) && lModalText.includes(primOpt), '');
     S.ck('LoadoutExportModal formats Roar/Nourish from decimal to percent (> 10%)', Number(roarModalMatch?.[1] ?? 0) > 10 && Number(nourishModalMatch?.[1] ?? 0) > 10, `roar=${roarModalMatch?.[0]} nourish=${nourishModalMatch?.[0]}`);
+    const roarPageMatch = pageBuffFlow?.match(/Roar\s*\+(\d+(?:\.\d+)?)%/i);
+    const nourishPageMatch = pageBuffFlow?.match(/Nourish\s*\+(\d+(?:\.\d+)?)%/i);
+    S.ck(
+      'LoadoutsPage Buff Flow matches LoadoutExportModal (> 10%)',
+      Number(roarPageMatch?.[1] ?? 0) > 10 &&
+        Number(nourishPageMatch?.[1] ?? 0) > 10 &&
+        roarPageMatch?.[1] === roarModalMatch?.[1] &&
+        nourishPageMatch?.[1] === nourishModalMatch?.[1],
+      `page=${pageBuffFlow} modalRoar=${roarModalMatch?.[0]} modalNourish=${nourishModalMatch?.[0]}`,
+    );
 
     const [lDl] = await Promise.all([
       page.waitForEvent('download', { timeout: 15000 }),

@@ -19,6 +19,7 @@ import { findItemById, generateBuildId } from '../data/loader';
 import { t } from '../i18n';
 import { loadoutToShareUrl } from '../share/codec';
 import { LoadoutExportModal } from './LoadoutExportModal';
+import { getActiveExternalBuffPills } from './exportCardShared';
 
 const BUFF_TOGGLES: readonly { id: string; label: string; accent: string }[] = [
   { id: 'roar', label: 'Roar', accent: 'text-orokin-light border-orokin/45 bg-orokin/15' },
@@ -175,6 +176,11 @@ export function LoadoutsPage() {
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
+
+  const derivedBuffPills = useMemo(
+    () => getActiveExternalBuffPills(loadoutEval?.derivedWeaponBuffs, 'decimal'),
+    [loadoutEval?.derivedWeaponBuffs],
+  );
 
   const combinedDps =
     (loadoutEval?.primary?.weaponStats?.dps.totalEffectiveDps ?? 0) +
@@ -433,17 +439,12 @@ export function LoadoutsPage() {
               <span>{t('loadout.buffFlow')}</span>
             </div>
             <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-slate-200">
-              {loadoutEval?.derivedWeaponBuffs?.roarPercent ? (
-                <span>Roar +{Math.round(loadoutEval.derivedWeaponBuffs.roarPercent)}%</span>
-              ) : null}
-              {loadoutEval?.derivedWeaponBuffs?.nourishViralPercent ? (
-                <span>Nourish +{Math.round(loadoutEval.derivedWeaponBuffs.nourishViralPercent)}%</span>
-              ) : null}
-              {loadoutEval?.derivedWeaponBuffs?.eclipsePercent ? (
-                <span>Eclipse +{Math.round(loadoutEval.derivedWeaponBuffs.eclipsePercent)}%</span>
-              ) : null}
-              {!loadoutEval?.derivedWeaponBuffs ||
-              Object.values(loadoutEval.derivedWeaponBuffs).every((v) => !v || (Array.isArray(v) && v.length === 0)) ? (
+              {derivedBuffPills.map((pill) => (
+                <span key={pill.key}>
+                  {pill.label} {pill.valueText}
+                </span>
+              ))}
+              {derivedBuffPills.length === 0 ? (
                 <span className="text-slate-500">No active buff multipliers flowing yet.</span>
               ) : null}
             </div>

@@ -52,10 +52,7 @@ export function resolvePolarityMatch(
   return sPol === mPol ? 'match' : 'mismatch';
 }
 
-export function getSlotBasePolarity(item: Item, slot: BuildModSlot): Polarity {
-  if (slot.polarityOverride !== undefined) {
-    return slot.polarityOverride;
-  }
+export function getNativeSlotPolarity(item: Item, slot: BuildModSlot): Polarity {
   if (slot.kind === 'aura' || slot.kind === 'stance') {
     return item.auraOrStancePolarity ?? 'none';
   }
@@ -63,6 +60,30 @@ export function getSlotBasePolarity(item: Item, slot: BuildModSlot): Polarity {
     return item.exilusPolarity ?? 'none';
   }
   return item.polarities[slot.slotIndex] ?? 'none';
+}
+
+export function getSlotBasePolarity(item: Item, slot: BuildModSlot): Polarity {
+  if (slot.polarityOverride !== undefined) {
+    return slot.polarityOverride;
+  }
+  return getNativeSlotPolarity(item, slot);
+}
+
+/**
+ * Counts the number of slots whose polarity has been overridden to a polarity
+ * different from the item's native slot polarity (i.e. applied Forma).
+ */
+export function countAppliedForma(item: Item, build: Build): number {
+  let count = 0;
+  for (const slot of build.slots) {
+    if (slot.polarityOverride === undefined) {
+      continue;
+    }
+    if (slot.polarityOverride !== getNativeSlotPolarity(item, slot)) {
+      count += 1;
+    }
+  }
+  return count;
 }
 
 export function getEffectiveModRank(mod: Mod, requestedRank?: number): number {
@@ -171,7 +192,7 @@ export function calculateCapacity(
         polarityMatch: match,
       });
 
-      if (match !== 'match' && match !== 'omni') {
+      if (riven.polarity !== 'none' && match !== 'match' && match !== 'omni') {
         const savings = effectiveDrain - Math.ceil(rawDrain / 2);
         if (savings > 0) {
           formaSavingsCandidates.push(savings);
@@ -200,7 +221,7 @@ export function calculateCapacity(
         polarityMatch: match,
       });
 
-      if (match !== 'match' && match !== 'omni') {
+      if (mod.polarity !== 'none' && match !== 'match' && match !== 'omni') {
         const savings = rawDrain * 2 - bonus;
         if (savings > 0) {
           formaSavingsCandidates.push(savings);
@@ -218,7 +239,7 @@ export function calculateCapacity(
         polarityMatch: match,
       });
 
-      if (match !== 'match' && match !== 'omni') {
+      if (mod.polarity !== 'none' && match !== 'match' && match !== 'omni') {
         const savings = effectiveDrain - Math.ceil(rawDrain / 2);
         if (savings > 0) {
           formaSavingsCandidates.push(savings);

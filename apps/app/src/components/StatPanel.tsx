@@ -849,7 +849,7 @@ function BuildPriceSection() {
     [catalog, modularCatalog, activeBuild],
   );
 
-  const summary = useBuildPriceSummary(activeBuild, activeItem, { autoRefresh: true });
+  const summary = useBuildPriceSummary(activeBuild, activeItem);
 
   if (!activeBuild) return null;
 
@@ -943,21 +943,23 @@ function BuildPriceSection() {
               </span>
             </div>
 
-            {desktopRuntime && (
-              <button
-                type="button"
-                onClick={handleRefresh}
-                disabled={marketIsRefreshing}
-                className="inline-flex h-6 items-center gap-1 rounded-md border border-energy/45 bg-energy/15 px-2 text-[10px] font-semibold text-energy-bright transition hover:bg-energy/25 disabled:opacity-50"
-              >
-                <RefreshCw
-                  className={`h-3 w-3 ${marketIsRefreshing ? 'animate-spin' : ''}`}
-                />
-                <span>
-                  {marketIsRefreshing ? t('price.refreshing') : t('price.refresh')}
-                </span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleRefresh}
+              disabled={marketIsRefreshing}
+              className="inline-flex h-6 items-center gap-1 rounded-md border border-energy/45 bg-energy/15 px-2 text-[10px] font-semibold text-energy-bright transition hover:bg-energy/25 disabled:opacity-50"
+            >
+              <RefreshCw
+                className={`h-3 w-3 ${marketIsRefreshing ? 'animate-spin' : ''}`}
+              />
+              <span>
+                {marketIsRefreshing
+                  ? t('price.refreshing')
+                  : effectiveTimestamp === null
+                    ? t('price.fetch')
+                    : t('price.refresh')}
+              </span>
+            </button>
           </div>
 
           {marketError && (

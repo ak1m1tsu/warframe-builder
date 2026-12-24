@@ -1391,27 +1391,6 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       marketOwnedKeys: Array.from(ownedSet),
       marketHydrated: true,
     });
-
-    const snapshot = await loadPriceSnapshot();
-    if (!snapshot) return;
-
-    const currentPrices = get().marketPrices;
-    const updatedEntries = mergeSnapshotIntoCache(currentPrices, snapshot);
-    if (updatedEntries.length > 0) {
-      const nextPrices: Record<string, CachedPriceEntry> = { ...currentPrices };
-      for (const entry of updatedEntries) {
-        nextPrices[entry.slug] = entry;
-      }
-      set({
-        marketPrices: nextPrices,
-        marketSnapshotGeneratedAt: snapshot.generatedAt,
-      });
-      if (typeof indexedDB !== 'undefined') {
-        await upsertCachedPricesInDb(updatedEntries).catch(() => {});
-      }
-    } else {
-      set({ marketSnapshotGeneratedAt: snapshot.generatedAt });
-    }
   },
 
   async toggleMarketOwned(key) {

@@ -3767,7 +3767,7 @@ dependencies = [
 
 [[package]]
 name = "warframe-builder"
-version = "0.1.1"
+version = "0.2.1"
 dependencies = [
  "base64 0.22.1",
  "reqwest 0.12.28",

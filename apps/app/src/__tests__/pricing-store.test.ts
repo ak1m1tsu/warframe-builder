@@ -181,7 +181,7 @@ describe('useBuilderStore market pricing actions', () => {
     }
   });
 
-  it('hydrates cached DB data and degrades gracefully when snapshot fetch fails offline', async () => {
+  it('hydrates cached DB data without auto-fetching the remote snapshot on startup', async () => {
     const origIndexedDb = globalThis.indexedDB;
     Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: {} });
 
@@ -198,6 +198,7 @@ describe('useBuilderStore market pricing actions', () => {
     const cacheSpy = vi
       .spyOn(dbMod, 'getAllCachedPricesFromDb')
       .mockResolvedValue([cachedEntry]);
+    const snapshotMock = vi.fn().mockRejectedValue(new Error('Network offline'));
     const adapterSpy = vi.spyOn(adapterMod, 'getPlatformAdapter').mockReturnValue({
       kind: 'web',
       fetchAssetUrl: async (p) => p,
@@ -207,9 +208,7 @@ describe('useBuilderStore market pricing actions', () => {
       getAssetCacheStats: async () => ({ fileCount: 0, totalBytes: 0 }),
       clearAssetCache: async () => {},
       prefetchAssetPack: async () => ({ total: 0, downloaded: 0, skipped: 0, failed: 0 }),
-      fetchMarketSnapshot: async () => {
-        throw new Error('Network offline');
-      },
+      fetchMarketSnapshot: snapshotMock,
       fetchLiveMarketPrices: async () => [],
     });
 
@@ -222,7 +221,8 @@ describe('useBuilderStore market pricing actions', () => {
       expect(state.marketError).toBeNull();
       expect(ownedSpy).toHaveBeenCalledTimes(1);
       expect(cacheSpy).toHaveBeenCalledTimes(1);
-      expect(adapterSpy).toHaveBeenCalled();
+      expect(snapshotMock).not.toHaveBeenCalled();
+      expect(adapterSpy).not.toHaveBeenCalled();
     } finally {
       Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: origIndexedDb });
     }

@@ -331,14 +331,28 @@ describe('Market Price UI Surfaces', () => {
     expect(screen.getAllByText('145p').length).toBeGreaterThanOrEqual(2);
   });
 
-  it('StatPanel hides Refresh button on web and shows it on desktop (Tauri)', () => {
-    mockRuntime.isTauri = false;
-    const { rerender } = render(wrapTooltip(<StatPanel />));
-    expect(screen.queryByRole('button', { name: /Refresh/i })).toBeNull();
+  it('StatPanel shows manual Fetch/Refresh button on both web and desktop and does not auto-fetch on mount', () => {
+    const origRefresh = useBuilderStore.getState().refreshMarketPrices;
+    const refreshMock = vi.fn().mockResolvedValue(undefined);
+    useBuilderStore.setState({ refreshMarketPrices: refreshMock });
 
-    mockRuntime.isTauri = true;
-    rerender(wrapTooltip(<StatPanel />));
-    expect(screen.getByRole('button', { name: /Refresh/i })).toBeTruthy();
+    try {
+      mockRuntime.isTauri = false;
+      const { rerender } = render(wrapTooltip(<StatPanel />));
+      expect(refreshMock).not.toHaveBeenCalled();
+      const webButton = screen.getByRole('button', { name: /Refresh/i });
+      fireEvent.click(webButton);
+      expect(refreshMock).toHaveBeenCalledTimes(1);
+      expect(refreshMock).toHaveBeenCalledWith(expect.any(Array), { force: true });
+
+      mockRuntime.isTauri = true;
+      useBuilderStore.setState({ marketPrices: {}, marketSnapshotGeneratedAt: null });
+      rerender(wrapTooltip(<StatPanel />));
+      expect(screen.getByRole('button', { name: /Fetch prices/i })).toBeTruthy();
+      expect(refreshMock).toHaveBeenCalledTimes(1);
+    } finally {
+      useBuilderStore.setState({ refreshMarketPrices: origRefresh });
+    }
   });
 
   it('ModSlotCard renders compact Platinum badges for priced, fallback rank, no_data, and untradeable', () => {
@@ -426,23 +440,38 @@ describe('Market Price UI Surfaces', () => {
     expect(screen.getByText('NT')).toBeTruthy();
   });
 
-  it('BuildCardExportModal keeps "Include build price" unchecked by default and toggles price strip', () => {
-    render(wrapTooltip(<BuildCardExportModal open onOpenChange={() => {}} />));
+  it('BuildCardExportModal keeps "Include build price" unchecked by default, fetches prices when enabled, and toggles price strip', () => {
+    const origRefresh = useBuilderStore.getState().refreshMarketPrices;
+    const refreshMock = vi.fn().mockResolvedValue(undefined);
+    useBuilderStore.setState({ refreshMarketPrices: refreshMock, marketSnapshotGeneratedAt: null });
 
-    const checkbox = screen.getByRole('checkbox', { name: 'Include build price' }) as HTMLInputElement;
-    expect(checkbox.checked).toBe(false);
-    expect(screen.queryByText('Full Build Value:')).toBeNull();
+    try {
+      render(wrapTooltip(<BuildCardExportModal open onOpenChange={() => {}} />));
 
-    fireEvent.click(checkbox);
-    expect(checkbox.checked).toBe(true);
-    expect(screen.getByText(/Full Build Value:/i)).toBeTruthy();
-    expect(screen.getAllByText('145p').length).toBeGreaterThanOrEqual(2);
+      const checkbox = screen.getByRole('checkbox', { name: 'Include build price' }) as HTMLInputElement;
+      expect(checkbox.checked).toBe(false);
+      expect(screen.queryByText('Full Build Value:')).toBeNull();
+      expect(refreshMock).not.toHaveBeenCalled();
 
-    fireEvent.click(checkbox);
-    expect(screen.queryByText(/Full Build Value:/i)).toBeNull();
+      fireEvent.click(checkbox);
+      expect(checkbox.checked).toBe(true);
+      expect(refreshMock).toHaveBeenCalledTimes(1);
+      expect(refreshMock).toHaveBeenCalledWith(expect.any(Array), { force: true });
+      expect(screen.getByText(/Full Build Value:/i)).toBeTruthy();
+      expect(screen.getAllByText('145p').length).toBeGreaterThanOrEqual(2);
+
+      fireEvent.click(checkbox);
+      expect(screen.queryByText(/Full Build Value:/i)).toBeNull();
+    } finally {
+      useBuilderStore.setState({ refreshMarketPrices: origRefresh });
+    }
   });
 
-  it('LoadoutExportModal keeps "Include build price" unchecked by default and toggles loadout price strip', () => {
+  it('LoadoutExportModal keeps "Include build price" unchecked by default, fetches prices when enabled, and toggles loadout price strip', () => {
+    const origRefresh = useBuilderStore.getState().refreshMarketPrices;
+    const refreshMock = vi.fn().mockResolvedValue(undefined);
+    useBuilderStore.setState({ refreshMarketPrices: refreshMock, marketSnapshotGeneratedAt: null });
+
     const build = makePricedWeaponBuild();
     const buildsById: Record<string, Build> = { [build.id]: build };
     const itemsById: Record<string, Item> = {
@@ -458,35 +487,42 @@ describe('Market Price UI Surfaces', () => {
       activeAbilityBuffs: [],
     };
 
-    render(
-      wrapTooltip(
-        <LoadoutExportModal
-          open
-          onOpenChange={() => {}}
-          loadout={loadout}
-          buildsById={buildsById}
-          itemsById={itemsById}
-          modsById={new Map([[pricedMod.id, pricedMod], [fallbackMod.id, fallbackMod], [noDataMod.id, noDataMod]])}
-          rivensById={new Map([[testRiven.id, testRiven]])}
-          arcanesById={new Map([[testArcane.id, testArcane]])}
-          loadoutEval={null}
-          combinedDps={0}
-          enemyTarget={createDefaultEnemyTarget()}
-          localeStrings={{}}
-        />,
-      ),
-    );
+    try {
+      render(
+        wrapTooltip(
+          <LoadoutExportModal
+            open
+            onOpenChange={() => {}}
+            loadout={loadout}
+            buildsById={buildsById}
+            itemsById={itemsById}
+            modsById={new Map([[pricedMod.id, pricedMod], [fallbackMod.id, fallbackMod], [noDataMod.id, noDataMod]])}
+            rivensById={new Map([[testRiven.id, testRiven]])}
+            arcanesById={new Map([[testArcane.id, testArcane]])}
+            loadoutEval={null}
+            combinedDps={0}
+            enemyTarget={createDefaultEnemyTarget()}
+            localeStrings={{}}
+          />,
+        ),
+      );
 
-    const checkbox = screen.getByRole('checkbox', { name: 'Include build price' }) as HTMLInputElement;
-    expect(checkbox.checked).toBe(false);
-    expect(screen.queryByText(/Full Loadout Value:/i)).toBeNull();
+      const checkbox = screen.getByRole('checkbox', { name: 'Include build price' }) as HTMLInputElement;
+      expect(checkbox.checked).toBe(false);
+      expect(screen.queryByText(/Full Loadout Value:/i)).toBeNull();
+      expect(refreshMock).not.toHaveBeenCalled();
 
-    fireEvent.click(checkbox);
-    expect(checkbox.checked).toBe(true);
-    expect(screen.getByText(/Full Loadout Value:/i)).toBeTruthy();
-    expect(screen.getAllByText('145p').length).toBeGreaterThanOrEqual(2);
+      fireEvent.click(checkbox);
+      expect(checkbox.checked).toBe(true);
+      expect(refreshMock).toHaveBeenCalledTimes(1);
+      expect(refreshMock).toHaveBeenCalledWith(expect.any(Array), { force: true });
+      expect(screen.getByText(/Full Loadout Value:/i)).toBeTruthy();
+      expect(screen.getAllByText('145p').length).toBeGreaterThanOrEqual(2);
 
-    fireEvent.click(checkbox);
-    expect(screen.queryByText(/Full Loadout Value:/i)).toBeNull();
+      fireEvent.click(checkbox);
+      expect(screen.queryByText(/Full Loadout Value:/i)).toBeNull();
+    } finally {
+      useBuilderStore.setState({ refreshMarketPrices: origRefresh });
+    }
   });
 });

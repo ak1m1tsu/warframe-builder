@@ -1,11 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Check, Download, Image as ImageIcon, Loader2, X } from 'lucide-react';
-import type { Mod } from '@wf-builder/data';
+import type { Arcane, Mod } from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { t } from '../i18n';
 import { getPlatformAdapter } from '../platform/adapter';
-import { useBuildPriceSummary } from '../pricing/useMarketPrices';
+import { collectBuildMarketRequests } from '../pricing/service';
+import { isTauriRuntime, useBuildPriceSummary } from '../pricing/useMarketPrices';
 import {
   BuildCardSurface,
   collectBuildImagePaths,
@@ -26,8 +27,13 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
   const calculation = useBuilderStore((s) => s.calculation);
   const enemyTarget = useBuilderStore((s) => s.enemyTarget);
   const rivens = useBuilderStore((s) => s.rivens);
+  const marketSlugMap = useBuilderStore((s) => s.marketSlugMap);
+  const marketSnapshotGeneratedAt = useBuilderStore((s) => s.marketSnapshotGeneratedAt);
+  const marketIsRefreshing = useBuilderStore((s) => s.marketIsRefreshing);
+  const refreshMarketPrices = useBuilderStore((s) => s.refreshMarketPrices);
 
   const cardRef = useRef<HTMLDivElement>(null);
+  const fetchedForExportRef = useRef<string | null>(null);
   const [includePrice, setIncludePrice] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState(false);
@@ -59,6 +65,44 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
   );
   const { imageMap, isLoading: isLoadingImages } = useResolvedExportImages(imagePaths, open);
 
+  const buildPriceRequests = useMemo(() => {
+    if (!activeBuild || !catalog || !marketSlugMap) return [];
+    const modsRecord: Record<string, Mod> = {};
+    for (const mod of catalog.mods) modsRecord[mod.id] = mod;
+    const arcanesRecord: Record<string, Arcane> = {};
+    for (const arcane of catalog.arcanes) arcanesRecord[arcane.id] = arcane;
+    return collectBuildMarketRequests(
+      activeBuild,
+      item,
+      modsRecord,
+      arcanesRecord,
+      marketSlugMap,
+    );
+  }, [activeBuild, item, catalog, marketSlugMap]);
+
+  useEffect(() => {
+    if (!open) {
+      fetchedForExportRef.current = null;
+      return;
+    }
+    if (!includePrice || !activeBuild) return;
+    const fetchKey = `${activeBuild.id}:${isTauriRuntime() ? 'tauri' : 'web'}`;
+    if (fetchedForExportRef.current === fetchKey) return;
+    fetchedForExportRef.current = fetchKey;
+
+    const shouldForceWebSnapshot = !isTauriRuntime() && !marketSnapshotGeneratedAt;
+    void refreshMarketPrices(buildPriceRequests, { force: shouldForceWebSnapshot });
+  }, [
+    open,
+    includePrice,
+    activeBuild,
+    buildPriceRequests,
+    marketSnapshotGeneratedAt,
+    refreshMarketPrices,
+  ]);
+
+  const isFetchingPrices = includePrice && marketIsRefreshing;
+
   const handleExportPng = async () => {
     if (!cardRef.current || !activeBuild) return;
     setExporting(true);
@@ -73,6 +117,13 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
     const filename = `${slug}-card.png`;
 
     try {
+      if (includePrice) {
+        const shouldForceWebSnapshot = !isTauriRuntime() && !marketSnapshotGeneratedAt;
+        await refreshMarketPrices(buildPriceRequests, { force: shouldForceWebSnapshot });
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        );
+      }
       const bytes = await renderElementToPngBytes(cardRef.current);
       await getPlatformAdapter().exportBinaryFile(
         filename,
@@ -151,6 +202,12 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
                 />
                 <span>{t('price.includeInExport')}</span>
               </label>
+              {isFetchingPrices && (
+                <span className="inline-flex items-center gap-1.5 text-orokin-light">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <span>{t('price.loadingPrices')}</span>
+                </span>
+              )}
               {isLoadingImages && (
                 <span className="inline-flex items-center gap-1.5 text-energy-bright">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -165,10 +222,10 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
               <button
                 type="button"
                 onClick={() => void handleExportPng()}
-                disabled={exporting || isLoadingImages}
+                disabled={exporting || isLoadingImages || isFetchingPrices}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-orokin/60 bg-orokin/20 px-4 py-1.5 text-xs font-semibold text-orokin-light transition hover:bg-orokin/30 disabled:opacity-50"
               >
-                {exporting || isLoadingImages ? (
+                {exporting || isLoadingImages || isFetchingPrices ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : exported ? (
                   <Check className="h-3.5 w-3.5 text-match" />
@@ -176,13 +233,15 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
                   <Download className="h-3.5 w-3.5" />
                 )}
                 <span>
-                  {isLoadingImages
-                    ? 'Loading artwork...'
-                    : exporting
-                      ? t('exportCard.exporting')
-                      : exported
-                        ? t('exportCard.exported')
-                        : t('exportCard.downloadPng')}
+                  {isFetchingPrices
+                    ? t('price.loadingPrices')
+                    : isLoadingImages
+                      ? 'Loading artwork...'
+                      : exporting
+                        ? t('exportCard.exporting')
+                        : exported
+                          ? t('exportCard.exported')
+                          : t('exportCard.downloadPng')}
                 </span>
               </button>
             </div>

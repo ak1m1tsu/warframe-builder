@@ -4,9 +4,11 @@ import {
   calculateCapacity,
   combineElements,
   computeSetBonuses,
+  countAppliedForma,
   evaluateBuild,
   evaluateDeltaPreview,
   evaluateEnemyDefenses,
+  getNativeSlotPolarity,
   getUmbralSetMultiplier,
   resolvePolarityMatch,
   validateBuildRules,
@@ -296,6 +298,79 @@ describe('capacity & polarities', () => {
     expect(cap.max).toBe(30);
     // Polarizing 1 slot saves 8 (deficit 10), 2 saves 16 (deficit 2), 3 saves 24 (deficit -6)
     expect(cap.formaRequiredEstimate).toBe(3);
+  });
+
+  it('excludes unpolarized (none) mods from formaRequiredEstimate and counts applied Forma accurately', () => {
+    const weapon = makeWeapon({
+      polarities: ['madurai', 'none', 'none'],
+      exilusPolarity: 'none',
+    });
+    const unpolarizedMod = makeMod({
+      id: 'm-none',
+      name: 'Unpolarized Mod',
+      polarity: 'none',
+      baseDrain: 6,
+      maxRank: 10, // raw 16
+    });
+    const maduraiMod = makeMod({
+      id: 'm-madurai',
+      name: 'Madurai Mod',
+      polarity: 'madurai',
+      baseDrain: 6,
+      maxRank: 10, // raw 16, neutral 16, matched 8 (saves 8)
+    });
+
+    const overCapBuild = makeBuild({
+      itemRank: 30,
+      hasReactorOrCatalyst: false, // max 30
+      slots: [
+        { slotIndex: 0, kind: 'main', modId: 'm-none', modRank: 10 }, // 16 (cannot be forma'd)
+        { slotIndex: 1, kind: 'main', modId: 'm-madurai', modRank: 10 }, // 16 (saves 8)
+      ],
+    });
+    const cap = calculateCapacity(weapon, overCapBuild, {
+      'm-none': unpolarizedMod,
+      'm-madurai': maduraiMod,
+    });
+    expect(cap.used).toBe(32);
+    expect(cap.max).toBe(30);
+    expect(cap.formaRequiredEstimate).toBe(1);
+
+    // Only the Madurai mod can save drain; an unpolarized mod alone yields 0 forma candidates
+    const onlyUnpolarized = calculateCapacity(
+      weapon,
+      makeBuild({
+        itemRank: 30,
+        hasReactorOrCatalyst: false,
+        slots: [
+          { slotIndex: 0, kind: 'main', modId: 'm-none-1', modRank: 10 },
+          { slotIndex: 1, kind: 'main', modId: 'm-none-2', modRank: 10 },
+        ],
+      }),
+      {
+        'm-none-1': { ...unpolarizedMod, id: 'm-none-1' },
+        'm-none-2': { ...unpolarizedMod, id: 'm-none-2' },
+      },
+    );
+    expect(onlyUnpolarized.isOverCapacity).toBe(true);
+    expect(onlyUnpolarized.formaRequiredEstimate).toBe(0);
+
+    // Native polarity helper & applied Forma counter
+    expect(getNativeSlotPolarity(weapon, { slotIndex: 0, kind: 'main' })).toBe('madurai');
+    expect(getNativeSlotPolarity(weapon, { slotIndex: 1, kind: 'main' })).toBe('none');
+    expect(
+      countAppliedForma(
+        weapon,
+        makeBuild({
+          slots: [
+            { slotIndex: 0, kind: 'main', polarityOverride: 'madurai' }, // same as native -> 0
+            { slotIndex: 1, kind: 'main', polarityOverride: 'vazarin' }, // changed -> +1
+            { slotIndex: 8, kind: 'exilus', polarityOverride: 'naramon' }, // changed -> +1
+            { slotIndex: 2, kind: 'main' }, // no override -> 0
+          ],
+        }),
+      ),
+    ).toBe(2);
   });
 });
 

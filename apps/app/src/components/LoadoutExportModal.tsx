@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Check, Coins, Download, Flame, Image as ImageIcon, Layers, Loader2, X } from 'lucide-react';
 import type {
@@ -13,8 +13,10 @@ import type {
 } from '@wf-builder/data';
 import type { LoadoutEvaluationResult } from '@wf-builder/engine';
 import { t } from '../i18n';
-import { getPlatformAdapter } from '../platform/adapter';
-import { useLoadoutPriceSummary } from '../pricing/useMarketPrices';
+import { getPlatformAdapter, type LivePriceRequest } from '../platform/adapter';
+import { collectBuildMarketRequests } from '../pricing/service';
+import { isTauriRuntime, useLoadoutPriceSummary } from '../pricing/useMarketPrices';
+import { useBuilderStore } from '../store/useBuilderStore';
 import {
   BuildCardSurface,
   collectBuildImagePaths,
@@ -61,7 +63,13 @@ export function LoadoutExportModal({
   enemyTarget,
   localeStrings,
 }: LoadoutExportModalProps) {
+  const marketSlugMap = useBuilderStore((s) => s.marketSlugMap);
+  const marketSnapshotGeneratedAt = useBuilderStore((s) => s.marketSnapshotGeneratedAt);
+  const marketIsRefreshing = useBuilderStore((s) => s.marketIsRefreshing);
+  const refreshMarketPrices = useBuilderStore((s) => s.refreshMarketPrices);
+
   const sheetRef = useRef<HTMLDivElement>(null);
+  const fetchedForExportRef = useRef<string | null>(null);
   const [includePrice, setIncludePrice] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState(false);
@@ -120,6 +128,54 @@ export function LoadoutExportModal({
 
   const { imageMap, isLoading: isLoadingImages } = useResolvedExportImages(allImagePaths, open);
 
+  const loadoutPriceRequests = useMemo(() => {
+    if (!marketSlugMap || entries.length === 0) return [];
+    const modsRecord: Record<string, Mod> = {};
+    for (const [id, mod] of modsById) modsRecord[id] = mod;
+    const arcanesRecord: Record<string, Arcane> = {};
+    for (const [id, arcane] of arcanesById) arcanesRecord[id] = arcane;
+    const seen = new Set<string>();
+    const combined: LivePriceRequest[] = [];
+    for (const entry of entries) {
+      for (const req of collectBuildMarketRequests(
+        entry.build,
+        entry.item,
+        modsRecord,
+        arcanesRecord,
+        marketSlugMap,
+      )) {
+        const key = `${req.slug}:${req.targetRank ?? ''}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        combined.push(req);
+      }
+    }
+    return combined;
+  }, [entries, modsById, arcanesById, marketSlugMap]);
+
+  useEffect(() => {
+    if (!open) {
+      fetchedForExportRef.current = null;
+      return;
+    }
+    if (!includePrice) return;
+    const fetchKey = `${loadout.id}:${isTauriRuntime() ? 'tauri' : 'web'}`;
+    if (fetchedForExportRef.current === fetchKey) return;
+    fetchedForExportRef.current = fetchKey;
+
+    const shouldForceWebSnapshot = !isTauriRuntime() && !marketSnapshotGeneratedAt;
+    void refreshMarketPrices(loadoutPriceRequests, { force: shouldForceWebSnapshot });
+  }, [
+    open,
+    includePrice,
+    loadout.id,
+    loadoutPriceRequests,
+    marketSnapshotGeneratedAt,
+    refreshMarketPrices,
+  ]);
+
+  const isFetchingPrices = includePrice && marketIsRefreshing;
+
   const derivedBuffPills = useMemo(
     () => getActiveExternalBuffPills(loadoutEval?.derivedWeaponBuffs, 'decimal'),
     [loadoutEval?.derivedWeaponBuffs],
@@ -139,6 +195,13 @@ export function LoadoutExportModal({
     const filename = `${slug}-loadout.png`;
 
     try {
+      if (includePrice) {
+        const shouldForceWebSnapshot = !isTauriRuntime() && !marketSnapshotGeneratedAt;
+        await refreshMarketPrices(loadoutPriceRequests, { force: shouldForceWebSnapshot });
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        );
+      }
       const bytes = await renderElementToPngBytes(sheetRef.current);
       await getPlatformAdapter().exportBinaryFile(
         filename,
@@ -328,6 +391,12 @@ export function LoadoutExportModal({
                 />
                 <span>{t('price.includeInExport')}</span>
               </label>
+              {isFetchingPrices && (
+                <span className="inline-flex items-center gap-1.5 text-orokin-light">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <span>{t('price.loadingPrices')}</span>
+                </span>
+              )}
               {isLoadingImages && entries.length > 0 && (
                 <span className="inline-flex items-center gap-1.5 text-energy-bright">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -342,10 +411,10 @@ export function LoadoutExportModal({
               <button
                 type="button"
                 onClick={() => void handleExportPng()}
-                disabled={exporting || isLoadingImages || entries.length === 0}
+                disabled={exporting || isLoadingImages || isFetchingPrices || entries.length === 0}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-orokin/60 bg-orokin/20 px-4 py-1.5 text-xs font-semibold text-orokin-light transition hover:bg-orokin/30 disabled:opacity-50"
               >
-                {exporting || isLoadingImages ? (
+                {exporting || isLoadingImages || isFetchingPrices ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : exported ? (
                   <Check className="h-3.5 w-3.5 text-match" />
@@ -353,13 +422,15 @@ export function LoadoutExportModal({
                   <Download className="h-3.5 w-3.5" />
                 )}
                 <span>
-                  {isLoadingImages
-                    ? 'Loading artwork...'
-                    : exporting
-                      ? t('exportCard.exporting')
-                      : exported
-                        ? t('exportCard.exported')
-                        : t('exportCard.downloadPng')}
+                  {isFetchingPrices
+                    ? t('price.loadingPrices')
+                    : isLoadingImages
+                      ? 'Loading artwork...'
+                      : exporting
+                        ? t('exportCard.exporting')
+                        : exported
+                          ? t('exportCard.exported')
+                          : t('exportCard.downloadPng')}
                 </span>
               </button>
             </div>

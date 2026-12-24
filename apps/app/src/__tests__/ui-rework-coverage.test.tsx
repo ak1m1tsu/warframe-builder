@@ -794,6 +794,134 @@ describe('exportCardShared helpers & BuildCardSurface & LoadoutExportModal', () 
     expect(fetchSpy).toHaveBeenCalledTimes(5); // 1 ok + 3 fail/retry + 1 deduped in-flight
   });
 
+  it('inlineImageAsDataUrl sniffs PNG/JPEG magic bytes and URL extensions when Content-Type is missing or octet-stream', async () => {
+    const adapter = getPlatformAdapter();
+    vi.spyOn(adapter, 'fetchAssetUrl').mockImplementation(async (url) => url);
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+
+    // PNG bytes with NO Content-Type header (matches content.warframe.com/PublicExport behavior)
+    const pngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00]);
+    const pngPath = `/Lotus/test-no-ct-${Date.now()}.png!00_hash`;
+    fetchSpy.mockResolvedValueOnce(new Response(pngBytes, { status: 200 }));
+    const pngDataUrl = await inlineImageAsDataUrl(pngPath);
+    expect(pngDataUrl?.startsWith('data:image/png;base64,')).toBe(true);
+
+    // JPEG bytes with application/octet-stream Content-Type header
+    const jpgBytes = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10]);
+    const jpgPath = `/Lotus/test-octet-${Date.now()}.jpg!00_hash`;
+    fetchSpy.mockResolvedValueOnce(
+      new Response(jpgBytes, {
+        status: 200,
+        headers: { 'Content-Type': 'application/octet-stream' },
+      }),
+    );
+    const jpgDataUrl = await inlineImageAsDataUrl(jpgPath);
+    expect(jpgDataUrl?.startsWith('data:image/jpeg;base64,')).toBe(true);
+
+    // Non-image bytes with NO Content-Type falls back to URL extension (stripping !<hash>)
+    const extPath = `/Lotus/test-ext-${Date.now()}.webp!00_abc`;
+    fetchSpy.mockResolvedValueOnce(new Response(new Uint8Array([1, 2, 3, 4]), { status: 200 }));
+    const webpDataUrl = await inlineImageAsDataUrl(extPath);
+    expect(webpDataUrl?.startsWith('data:image/webp;base64,')).toBe(true);
+
+    // Self-heals stale data:application/octet-stream URI returned by adapter
+    const stalePath = `/Lotus/test-stale-${Date.now()}.png!00_xyz`;
+    vi.spyOn(adapter, 'fetchAssetUrl').mockResolvedValueOnce(
+      'data:application/octet-stream;base64,iVBORw0KGgoAAAANSUhEUg==',
+    );
+    const healed = await inlineImageAsDataUrl(stalePath);
+    expect(healed).toBe('data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==');
+  });
+
+  it('BuildCardSurface displays accurate applied and estimated Forma counts', () => {
+    const base = createEmptyBuild(primaryRifle, 'Forma Card');
+    // primaryRifle has slot 0 = 'madurai', slots 1..7 = 'none', exilus = 'none'
+    const calcFit = makeWeaponCalculation(50, 60);
+    const { rerender } = render(
+      <BuildCardSurface
+        item={primaryRifle}
+        build={base}
+        calculation={calcFit}
+        enemyTarget={enemyTarget}
+        modsById={new Map()}
+        rivensById={new Map()}
+        arcanesById={new Map()}
+        localeStrings={{}}
+        imageMap={{}}
+      />,
+    );
+    // Unpolarized and within capacity -> 0 Forma (not ~0 Forma)
+    expect(screen.getByText('0 Forma')).toBeTruthy();
+
+    // 2 slots polarized (override differs from native), 1 override matches native -> 2 Forma
+    const polarizedBuild: Build = {
+      ...base,
+      slots: base.slots.map((s) =>
+        s.slotIndex === 0
+          ? { ...s, polarityOverride: 'madurai' } // matches native -> not counted
+          : s.slotIndex === 1
+            ? { ...s, polarityOverride: 'vazarin' } // +1
+            : s.slotIndex === 2
+              ? { ...s, polarityOverride: 'naramon' } // +1
+              : s,
+      ),
+    };
+    rerender(
+      <BuildCardSurface
+        item={primaryRifle}
+        build={polarizedBuild}
+        calculation={calcFit}
+        enemyTarget={enemyTarget}
+        modsById={new Map()}
+        rivensById={new Map()}
+        arcanesById={new Map()}
+        localeStrings={{}}
+        imageMap={{}}
+      />,
+    );
+    expect(screen.getByText('2 Forma')).toBeTruthy();
+
+    // Over capacity with 0 applied and 2 estimated -> ~2 Forma
+    const calcOver: CalculationResult = {
+      ...calcFit,
+      capacity: { ...calcFit.capacity, used: 76, isOverCapacity: true, formaRequiredEstimate: 2 },
+    };
+    rerender(
+      <BuildCardSurface
+        item={primaryRifle}
+        build={base}
+        calculation={calcOver}
+        enemyTarget={enemyTarget}
+        modsById={new Map()}
+        rivensById={new Map()}
+        arcanesById={new Map()}
+        localeStrings={{}}
+        imageMap={{}}
+      />,
+    );
+    expect(screen.getByText('~2 Forma')).toBeTruthy();
+
+    // 2 applied + 1 more estimated -> 2 Forma (+~1)
+    const calcPartial: CalculationResult = {
+      ...calcFit,
+      capacity: { ...calcFit.capacity, used: 68, isOverCapacity: true, formaRequiredEstimate: 1 },
+    };
+    rerender(
+      <BuildCardSurface
+        item={primaryRifle}
+        build={polarizedBuild}
+        calculation={calcPartial}
+        enemyTarget={enemyTarget}
+        modsById={new Map()}
+        rivensById={new Map()}
+        arcanesById={new Map()}
+        localeStrings={{}}
+        imageMap={{}}
+      />,
+    );
+    expect(screen.getByText('2 Forma (+~1)')).toBeTruthy();
+  });
+
   it('getActiveExternalBuffPills handles percent and decimal units and omits zero/empty values', () => {
     expect(getActiveExternalBuffPills(undefined, 'percent')).toEqual([]);
     expect(

@@ -137,7 +137,7 @@ pub async fn get_cached_asset(app: AppHandle, url: String) -> Result<String, Str
         .get(reqwest::header::CONTENT_TYPE)
         .and_then(|v| v.to_str().ok())
         .map(clean_content_type)
-        .filter(|s| !s.is_empty());
+        .filter(|s| !s.is_empty() && s != "application/octet-stream");
 
     let bytes = response
         .bytes()
@@ -260,7 +260,7 @@ pub async fn prefetch_assets(
                 .get(reqwest::header::CONTENT_TYPE)
                 .and_then(|v| v.to_str().ok())
                 .map(clean_content_type)
-                .filter(|s| !s.is_empty());
+                .filter(|s| !s.is_empty() && s != "application/octet-stream");
 
             let bytes = match response.bytes().await {
                 Ok(b) => b,

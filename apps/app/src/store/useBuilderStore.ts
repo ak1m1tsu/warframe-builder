@@ -11,34 +11,36 @@ import {
   type MarketSlugMap,
   type RivenComparisonResult,
 } from '@wf-builder/engine';
-import type {
-  ArchonShardSlot,
-  Build,
-  CalculationResult,
-  ConditionalSettings,
-  DeltaPreview,
-  EnemyDebuffs,
-  EnemyTarget,
-  ExternalBuffs,
-  GameDataBundle,
-  HelminthConfig,
-  IncarnonChoices,
-  Item,
-  Loadout,
-  Mod,
-  ModularCatalog,
-  ModularPartsSelection,
-  Phase2Catalog,
-  Polarity,
-  Riven,
-  ValenceConfig,
-  WeaponItem,
+import {
+  getModMaxStacks,
+  type ArchonShardSlot,
+  type Build,
+  type CalculationResult,
+  type ConditionalSettings,
+  type DeltaPreview,
+  type EnemyDebuffs,
+  type EnemyTarget,
+  type ExternalBuffs,
+  type GameDataBundle,
+  type HelminthConfig,
+  type IncarnonChoices,
+  type Item,
+  type Loadout,
+  type Mod,
+  type ModularCatalog,
+  type ModularPartsSelection,
+  type Phase2Catalog,
+  type Polarity,
+  type Riven,
+  type ValenceConfig,
+  type WeaponItem,
 } from '@wf-builder/data';
 import {
   createDefaultEnemyTarget,
   createEmptyBuild,
   findItemById,
   loadGameData,
+  migrateLegacyBuild,
   normalizeBuildSlots,
   type LoadedGameData,
 } from '../data/loader';
@@ -168,6 +170,7 @@ export interface BuilderState {
   swapSlots: (sourceSlotIndex: number, targetSlotIndex: number) => void;
   removeModFromSlot: (slotIndex: number) => void;
   setSlotModRank: (slotIndex: number, rank: number) => void;
+  setSlotActiveStacks: (slotIndex: number, stacks: number) => void;
 
   // Arcanes
   assignArcane: (slotIndex: number, arcaneId: string | undefined, rank?: number) => void;
@@ -368,6 +371,7 @@ function recomputeDeltaPreview(
     hoveredCandidate.targetSlotIndex,
   );
 
+  const maxStacks = getModMaxStacks(mod);
   const candidateBuild: Build = {
     ...build,
     slots: build.slots.map((slot) => {
@@ -377,10 +381,11 @@ function recomputeDeltaPreview(
           modId: mod.id,
           rivenId: undefined,
           modRank: mod.maxRank,
+          activeStacks: maxStacks > 1 ? maxStacks : undefined,
         };
       }
       if (slot.modId === mod.id) {
-        return { ...slot, modId: undefined, modRank: undefined };
+        return { ...slot, modId: undefined, modRank: undefined, activeStacks: undefined };
       }
       return slot;
     }),
@@ -456,7 +461,9 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
           getAllLoadoutsFromDb(),
         ]);
         if (bRes.status === 'fulfilled') {
-          persistedBuilds = bRes.value.map(normalizeBuildSlots);
+          persistedBuilds = bRes.value.map((b) =>
+            migrateLegacyBuild(normalizeBuildSlots(b), bundle.mods),
+          );
         }
         if (rRes.status === 'fulfilled') persistedRivens = rRes.value;
         if (lRes.status === 'fulfilled') persistedLoadouts = lRes.value;
@@ -486,7 +493,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
           for (const r of loadoutBundle.rivens) rivenMap.set(r.id, r);
         }
         for (const b of loadoutBundle.builds) {
-          buildMap.set(b.id, normalizeBuildSlots(b));
+          buildMap.set(b.id, migrateLegacyBuild(normalizeBuildSlots(b), bundle.mods));
         }
         loadoutMap.set(loadoutBundle.loadout.id, loadoutBundle.loadout);
         activeLoadoutId = loadoutBundle.loadout.id;
@@ -503,7 +510,9 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
         buildBundle?.build ??
         loadoutBundle?.builds[0] ??
         get().activeBuild;
-      let activeBuild = rawActiveBuild ? normalizeBuildSlots(rawActiveBuild) : null;
+      let activeBuild = rawActiveBuild
+        ? migrateLegacyBuild(normalizeBuildSlots(rawActiveBuild), bundle.mods)
+        : null;
 
       if (
         !activeBuild ||
@@ -548,7 +557,10 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   async loadSavedBuilds() {
     try {
       const builds = await getAllBuildsFromDb();
-      set({ savedBuilds: builds.map(normalizeBuildSlots) });
+      const mods = get().catalog?.mods;
+      set({
+        savedBuilds: builds.map((b) => migrateLegacyBuild(normalizeBuildSlots(b), mods)),
+      });
     } catch {
       // Ignore IndexedDB errors in restricted contexts
     }
@@ -645,7 +657,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
 
   setActiveBuild(build) {
     const { catalog, modularCatalog, enemyTarget, rivens } = get();
-    const normalized = normalizeBuildSlots(build);
+    const normalized = migrateLegacyBuild(normalizeBuildSlots(build), catalog?.mods);
     set({
       activeBuild: normalized,
       hoveredCandidate: null,
@@ -658,13 +670,14 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   restoreFromHash(hash) {
+    const mods = get().catalog?.mods;
     const loadoutBundle = decodeLoadoutFromHash(hash);
     if (loadoutBundle) {
       const currentRivens = new Map(get().rivens.map((r) => [r.id, r]));
       for (const r of loadoutBundle.rivens ?? []) currentRivens.set(r.id, r);
       const currentBuilds = new Map(get().savedBuilds.map((b) => [b.id, b]));
       for (const b of loadoutBundle.builds) {
-        currentBuilds.set(b.id, normalizeBuildSlots(b));
+        currentBuilds.set(b.id, migrateLegacyBuild(normalizeBuildSlots(b), mods));
       }
       const currentLoadouts = new Map(get().loadouts.map((l) => [l.id, l]));
       currentLoadouts.set(loadoutBundle.loadout.id, loadoutBundle.loadout);
@@ -686,7 +699,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       for (const r of decoded.rivens) rMap.set(r.id, r);
       set({ rivens: Array.from(rMap.values()) });
     }
-    get().setActiveBuild(normalizeBuildSlots(decoded.build));
+    get().setActiveBuild(migrateLegacyBuild(normalizeBuildSlots(decoded.build), mods));
     return true;
   },
 
@@ -841,6 +854,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
 
     const preferredSlot = targetSlotIndex ?? selectedSlotIndex ?? undefined;
     const resolvedSlot = resolveCandidateSlotIndex(activeBuild, mod, preferredSlot);
+    const maxStacks = getModMaxStacks(mod);
 
     const nextBuild: Build = {
       ...activeBuild,
@@ -852,10 +866,11 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
             modId: mod.id,
             rivenId: undefined,
             modRank: mod.maxRank,
+            activeStacks: maxStacks > 1 ? maxStacks : undefined,
           };
         }
         if (slot.modId === mod.id) {
-          return { ...slot, modId: undefined, modRank: undefined };
+          return { ...slot, modId: undefined, modRank: undefined, activeStacks: undefined };
         }
         return slot;
       }),
@@ -899,11 +914,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
             modId: undefined,
             rivenId: riven.id,
             modRank: riven.rank,
+            activeStacks: undefined,
           };
         }
         // Only one Riven per build
         if (slot.rivenId) {
-          return { ...slot, rivenId: undefined, modRank: undefined };
+          return { ...slot, rivenId: undefined, modRank: undefined, activeStacks: undefined };
         }
         return slot;
       }),
@@ -937,6 +953,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
             modId: targetSlot.modId,
             rivenId: targetSlot.rivenId,
             modRank: targetSlot.modRank,
+            activeStacks: targetSlot.activeStacks,
           };
         }
         if (slot.slotIndex === targetSlotIndex) {
@@ -945,6 +962,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
             modId: sourceSlot.modId,
             rivenId: sourceSlot.rivenId,
             modRank: sourceSlot.modRank,
+            activeStacks: sourceSlot.activeStacks,
           };
         }
         return slot;
@@ -965,7 +983,13 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       updatedAt: Date.now(),
       slots: activeBuild.slots.map((slot) =>
         slot.slotIndex === slotIndex
-          ? { ...slot, modId: undefined, rivenId: undefined, modRank: undefined }
+          ? {
+              ...slot,
+              modId: undefined,
+              rivenId: undefined,
+              modRank: undefined,
+              activeStacks: undefined,
+            }
           : slot,
       ),
     };
@@ -986,6 +1010,29 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       updatedAt: Date.now(),
       slots: activeBuild.slots.map((slot) =>
         slot.slotIndex === slotIndex ? { ...slot, modRank: rank } : slot,
+      ),
+    };
+    set({
+      activeBuild: nextBuild,
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+    });
+  },
+
+  setSlotActiveStacks(slotIndex, stacks) {
+    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    if (!catalog || !activeBuild) return;
+    const slot = activeBuild.slots.find((s) => s.slotIndex === slotIndex);
+    if (!slot?.modId) return;
+    const mod = catalog.mods.find((m) => m.id === slot.modId);
+    if (!mod) return;
+    const maxStacks = getModMaxStacks(mod);
+    if (maxStacks <= 1) return;
+    const clamped = Math.max(0, Math.min(maxStacks, Math.round(stacks)));
+    const nextBuild: Build = {
+      ...activeBuild,
+      updatedAt: Date.now(),
+      slots: activeBuild.slots.map((s) =>
+        s.slotIndex === slotIndex ? { ...s, activeStacks: clamped } : s,
       ),
     };
     set({

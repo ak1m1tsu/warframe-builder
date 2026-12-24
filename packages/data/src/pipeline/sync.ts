@@ -8,6 +8,7 @@ import type {
 } from '../schemas/item.js';
 import type { Mod, ModRarity } from '../schemas/mod.js';
 import type { ModularCatalog, ModularPart } from '../schemas/phase3.js';
+import { populateExclusiveAugmentIds } from './augment-matching.js';
 import { emitBundle } from './emit.js';
 import {
   fetchPublicExport,
@@ -944,6 +945,41 @@ export async function runSync(options: { fresh?: boolean } = {}): Promise<void> 
       parentWf.exaltedWeaponIds.push(weapon.id);
     }
   }
+
+  // Populate variant-aware exclusiveWarframeIds / exclusiveWeaponIds on augment mods
+  const modIncompatTagsByName = new Map<string, string[]>();
+  const modsWiki = wiki.modules['Module:Mods/data'];
+  if (modsWiki) {
+    const parsedMods = parseLuaModule(modsWiki.content, modsWiki.title);
+    const modTbl = isTable(parsedMods) && isTable(parsedMods.Mods) ? parsedMods.Mods : {};
+    for (const [k, raw] of Object.entries(modTbl)) {
+      if (!isTable(raw)) continue;
+      const name = asString(raw.Name, k).trim().toLowerCase().replace(/\s+/g, ' ');
+      const tags = asArray(raw.IncompatibilityTags).map((t) => asString(t)).filter(Boolean);
+      if (name && tags.length > 0) {
+        modIncompatTagsByName.set(name, tags);
+      }
+    }
+  }
+  const weaponCompatTagsByName = new Map<string, string[]>();
+  for (const modTitle of ['Module:Weapons/data/primary', 'Module:Weapons/data/secondary', 'Module:Weapons/data/melee'] as const) {
+    const wWiki = wiki.modules[modTitle];
+    if (!wWiki) continue;
+    const parsedW = parseLuaModule(wWiki.content, wWiki.title);
+    if (!isTable(parsedW)) continue;
+    for (const [k, raw] of Object.entries(parsedW)) {
+      if (!isTable(raw)) continue;
+      const name = asString(raw.Name, k).trim().toLowerCase().replace(/\s+/g, ' ');
+      const tags = asArray(raw.CompatibilityTags).map((t) => asString(t)).filter(Boolean);
+      if (name && tags.length > 0) {
+        weaponCompatTagsByName.set(name, tags);
+      }
+    }
+  }
+  populateExclusiveAugmentIds(mods, warframes, weapons, {
+    modIncompatTagsByName,
+    weaponCompatTagsByName,
+  });
 
   const version = `wf-${pe.indexHash.slice(0, 12)}`;
   const manifest = emitBundle(

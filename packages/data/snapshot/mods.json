@@ -17,7 +17,11 @@
     "effects": [],
     "rawDescription": "Link Augment: Reduces Armor Rating by 60% on enemies targeted by Link.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TrinityLinkAugment.jpg!00_oFOMEXBrKZ1GrmyKuycQcA",
-    "i18nKey": "mod.abating-link.name"
+    "i18nKey": "mod.abating-link.name",
+    "exclusiveWarframeIds": [
+      "trinity",
+      "trinity-prime"
+    ]
   },
   {
     "id": "abundant-mutation",
@@ -37,7 +41,11 @@
     "effects": [],
     "rawDescription": "Passive Augment: Nidus gains an additional 300 max stacks of Mutation. Undying has a 30s cooldown.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NidusPassiveAugment.jpg!00_imrhrwU-it-7R2ss3wjkUQ",
-    "i18nKey": "mod.abundant-mutation.name"
+    "i18nKey": "mod.abundant-mutation.name",
+    "exclusiveWarframeIds": [
+      "nidus",
+      "nidus-prime"
+    ]
   },
   {
     "id": "accelerated-blast",
@@ -162,7 +170,11 @@
     "effects": [],
     "rawDescription": "Whipclaw Augment: Hitting 3 enemies will grant a 35% stacking Damage Bonus to subsequent Whipclaws. Bonus will decay after 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/KhoraWhipclawAugment.jpg!00_g4AzWBqZmQJXpqFeTx-daw",
-    "i18nKey": "mod.accumulating-whipclaw.name"
+    "i18nKey": "mod.accumulating-whipclaw.name",
+    "exclusiveWarframeIds": [
+      "khora",
+      "khora-prime"
+    ]
   },
   {
     "id": "acid-shells",
@@ -179,10 +191,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "corrosive",
+        "operation": "override",
+        "valuePerRank": 0,
+        "baseValue": 0,
+        "condition": "on_kill",
+        "notes": "On-death explosion (non-DPS-formula): enemies explode dealing 450 Corrosive Damage (+45% Enemy Max Health) in a 10m radius at max rank."
+      }
+    ],
     "rawDescription": "Enemies explode on death, dealing 450 <DT_CORROSIVE_COLOR>Corrosive Damage (+45% Enemy Max Health) in a 10m radius.",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/SobekNightwatchMod.jpg!00_z4uOW0mwmQuCbjIxhqC5iQ",
-    "i18nKey": "mod.acid-shells.name"
+    "i18nKey": "mod.acid-shells.name",
+    "exclusiveWeaponIds": [
+      "kuva-sobek",
+      "sobek"
+    ]
   },
   {
     "id": "acidic-spittle",
@@ -310,7 +335,11 @@
     "effects": [],
     "rawDescription": "Aegis Storm Augment: Balefire has an Alternate Fire during Aegis Storm. The blast deals 15% of Hildryn's Max Shield as additional damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HildrynEruptionAugmentCard.jpg!00_7kN-vuddFdGsNVZAW-XUKw",
-    "i18nKey": "mod.aegis-gale.name"
+    "i18nKey": "mod.aegis-gale.name",
+    "exclusiveWarframeIds": [
+      "hildryn",
+      "hildryn-prime"
+    ]
   },
   {
     "id": "aerial-ace",
@@ -496,7 +525,11 @@
     "effects": [],
     "rawDescription": "Spectral Scream Augment: Upon deactivation, Chroma will launch an elemental projectile dealing 100 Damage for each second the ability was active, to a maximum of 500 Damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ChromaSpectralFlameAugment.jpg!00_JwJBUCVLpBuA0ysYMWcLng",
-    "i18nKey": "mod.afterburn.name"
+    "i18nKey": "mod.afterburn.name",
+    "exclusiveWarframeIds": [
+      "chroma",
+      "chroma-prime"
+    ]
   },
   {
     "id": "afterburner",
@@ -636,7 +669,11 @@
     "effects": [],
     "rawDescription": "Airburst Augment: Each enemy hit by Airburst increases secondary damage by 40% for 14s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ZephyrAirburstAugmentCard.jpg!00_AKCuQz-M-pcLTv3OOyZM6A",
-    "i18nKey": "mod.airburst-rounds.name"
+    "i18nKey": "mod.airburst-rounds.name",
+    "exclusiveWarframeIds": [
+      "zephyr",
+      "zephyr-prime"
+    ]
   },
   {
     "id": "amar-s-anguish",
@@ -768,7 +805,10 @@
     ],
     "rawDescription": "+3 Punch Through\r\nDamage from Daggers reduces Armor by 6.<LINE_SEPARATOR>Enemies are revealed by Punch Through.",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/AmalgamArgonak.jpg!00_5hm3aQt2DWyVHZUjp0asLA",
-    "i18nKey": "mod.amalgam-argonak-metal-auger.name"
+    "i18nKey": "mod.amalgam-argonak-metal-auger.name",
+    "exclusiveWeaponIds": [
+      "argonak"
+    ]
   },
   {
     "id": "amalgam-barrel-diffusion",
@@ -817,7 +857,11 @@
     "effects": [],
     "rawDescription": "+75% to Headshot Multiplier\r\n+3% Life Steal on Nikanas<LINE_SEPARATOR>60% chance to pickup used arrows.",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/AmalgamDaikyu.jpg!00_hAuRTLJetOxSnsoZh8EPww",
-    "i18nKey": "mod.amalgam-daikyu-target-acquired.name"
+    "i18nKey": "mod.amalgam-daikyu-target-acquired.name",
+    "exclusiveWeaponIds": [
+      "daikyu",
+      "daikyu-prime"
+    ]
   },
   {
     "id": "amalgam-furax-body-count",
@@ -845,7 +889,12 @@
     ],
     "rawDescription": "+15s Combo Duration\r\n+45% Fire Rate for Secondary Weapons<LINE_SEPARATOR>Melee kills <DT_EXPLOSION_COLOR>Blast and stagger enemies in 15m",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/AmalgamFurax.jpg!00_+8Bfn4WBrAKkAjGkFjSRkQ",
-    "i18nKey": "mod.amalgam-furax-body-count.name"
+    "i18nKey": "mod.amalgam-furax-body-count.name",
+    "exclusiveWeaponIds": [
+      "furax",
+      "furax-wraith",
+      "mk1-furax"
+    ]
   },
   {
     "id": "amalgam-javlok-magazine-warp",
@@ -873,7 +922,10 @@
     ],
     "rawDescription": "+45% Magazine Capacity\r\n+100% Combo Count Chance while Blocking with a Shield",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/AmalgamJavlok.jpg!00_8Il9u6N4-tGLU997wsUXGg",
-    "i18nKey": "mod.amalgam-javlok-magazine-warp.name"
+    "i18nKey": "mod.amalgam-javlok-magazine-warp.name",
+    "exclusiveWeaponIds": [
+      "javlok"
+    ]
   },
   {
     "id": "amalgam-organ-shatter",
@@ -930,7 +982,10 @@
     "effects": [],
     "rawDescription": "+187% Critical Chance (x2 for Heavy Attacks)\r\n+20% Reload Speed on Shotguns<LINE_SEPARATOR>+100% Gore Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/DualSource/AmalgamRipkas.jpg!00_b0ppGr5+AYYr902g6AnDlg",
-    "i18nKey": "mod.amalgam-ripkas-true-steel.name"
+    "i18nKey": "mod.amalgam-ripkas-true-steel.name",
+    "exclusiveWeaponIds": [
+      "ripkas"
+    ]
   },
   {
     "id": "amalgam-serration",
@@ -1023,7 +1078,10 @@
     ],
     "rawDescription": "When Combo Multiplier reaches 8x, Heavy attacks apply a random Status Effect to enemies hit.\r\n+330% Melee Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/ShrineMaidenNaginataAugment.jpg!00_eTEQbUEiJb7q16U0YFDWjQ",
-    "i18nKey": "mod.amanata-pressure.name"
+    "i18nKey": "mod.amanata-pressure.name",
+    "exclusiveWeaponIds": [
+      "amanata"
+    ]
   },
   {
     "id": "ambush",
@@ -1063,7 +1121,11 @@
     "effects": [],
     "rawDescription": "-50% Zoom",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/RubicoLowZoom.jpg!00_g-g7Ena0pdvGRsIWu5H5og",
-    "i18nKey": "mod.ambush-optics.name"
+    "i18nKey": "mod.ambush-optics.name",
+    "exclusiveWeaponIds": [
+      "rubico",
+      "rubico-prime"
+    ]
   },
   {
     "id": "ammo-case",
@@ -1210,7 +1272,11 @@
     "effects": [],
     "rawDescription": "Disable Zephyr's reduced airborne gravity. Increase Ability Strength by 15%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ZephyrDisablePassiveMod.jpg!00_TG5ZEsgNRtMrIdaLWUIRhw",
-    "i18nKey": "mod.anchored-glide.name"
+    "i18nKey": "mod.anchored-glide.name",
+    "exclusiveWarframeIds": [
+      "zephyr",
+      "zephyr-prime"
+    ]
   },
   {
     "id": "ancient-fusion-core-common",
@@ -1446,7 +1512,11 @@
     "effects": [],
     "rawDescription": "Antimatter Drop Augment: Absorbs enemy bullets within 5m, increasing the power of the explosion from Nova's particle of antimatter.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NovaAntimatterAugment.jpg!00_EkXWkUlfO19toFhXoi329A",
-    "i18nKey": "mod.antimatter-absorb.name"
+    "i18nKey": "mod.antimatter-absorb.name",
+    "exclusiveWarframeIds": [
+      "nova",
+      "nova-prime"
+    ]
   },
   {
     "id": "antimatter-mine",
@@ -1466,7 +1536,11 @@
     "effects": [],
     "rawDescription": "Antimatter Drop Augment: Creates a fully charged stationary orb that explodes after 6s or within enemy proximity.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/AntiMatterAugment.jpg!00_KZp6NEMi-h-07iYw4OnbYw",
-    "i18nKey": "mod.antimatter-mine.name"
+    "i18nKey": "mod.antimatter-mine.name",
+    "exclusiveWarframeIds": [
+      "nova",
+      "nova-prime"
+    ]
   },
   {
     "id": "antitoxin",
@@ -1956,7 +2030,11 @@
     "effects": [],
     "rawDescription": "Absorb Augment: Nyx can use weapons during Absorb and its duration is infinite, but it consumes 6.5 <ENERGY> Energy/s and its area of effect is halved.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NyxSelfBulletAttractorAugment.jpg!00_600N8AstfCOesKNGMC+iOQ",
-    "i18nKey": "mod.assimilate.name"
+    "i18nKey": "mod.assimilate.name",
+    "exclusiveWarframeIds": [
+      "nyx",
+      "nyx-prime"
+    ]
   },
   {
     "id": "astral-autopsy",
@@ -2423,7 +2501,11 @@
     "effects": [],
     "rawDescription": "Blocking absorbs 50% of incoming damage, stored as Extra Damage for the next charge attack.\r\n+1 'Truth'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/SilvaAegis.jpg!00_oDMFqjEq4J8WjmEIrH03Gg",
-    "i18nKey": "mod.avenging-truth.name"
+    "i18nKey": "mod.avenging-truth.name",
+    "exclusiveWeaponIds": [
+      "silva-aegis",
+      "silva-aegis-prime"
+    ]
   },
   {
     "id": "aviator",
@@ -2463,7 +2545,11 @@
     "effects": [],
     "rawDescription": "Axios Javelin Augment: A pair of Styanax Specters spawn to throw javelins, creating vortexes on impact. Impale an enemy to increase vortex duration by 5s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/StyanaxImpaleAugment.jpg!00_hUUvur3D36nogjXsugX0Kw",
-    "i18nKey": "mod.axios-javelineers.name"
+    "i18nKey": "mod.axios-javelineers.name",
+    "exclusiveWarframeIds": [
+      "styanax",
+      "styanax-prime"
+    ]
   },
   {
     "id": "balanced-posture",
@@ -2503,7 +2589,11 @@
     "effects": [],
     "rawDescription": "Balefire Augment: Fully charged direct hits restore 250 Shield to Hildryn. Impact with Nullifier Shields will destroy them and restore 750 Shield.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HildrynBalefireAugment.jpg!00_VdVfnxMRu0Y6DXuluhnI0Q",
-    "i18nKey": "mod.balefire-surge.name"
+    "i18nKey": "mod.balefire-surge.name",
+    "exclusiveWarframeIds": [
+      "hildryn",
+      "hildryn-prime"
+    ]
   },
   {
     "id": "ballista-measure",
@@ -2543,7 +2633,11 @@
     "effects": [],
     "rawDescription": "Ballistic Battery Augment: The shot gains a +50% Final Critical Chance bonus, based on the amount charged.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MesaBallisticBatteryAugment.jpg!00_O9lBUaSSqDRYABbo-hFWIA",
-    "i18nKey": "mod.ballistic-bullseye.name"
+    "i18nKey": "mod.ballistic-bullseye.name",
+    "exclusiveWarframeIds": [
+      "mesa",
+      "mesa-prime"
+    ]
   },
   {
     "id": "bane-of-corpus",
@@ -2789,7 +2883,11 @@
     "effects": [],
     "rawDescription": "Lantern Augment: Attracted enemies take 100% more Weapon Damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TitaniaLanternAugment.jpg!00_Fxw6FIxJOHjn7jB8KU6kTQ",
-    "i18nKey": "mod.beguiling-lantern.name"
+    "i18nKey": "mod.beguiling-lantern.name",
+    "exclusiveWarframeIds": [
+      "titania",
+      "titania-prime"
+    ]
   },
   {
     "id": "bell-ringer",
@@ -2858,7 +2956,10 @@
     ],
     "rawDescription": "Restore 300 Health for every 3 Status effects.\r\n+90% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/ParisPrimeStatusHealMod.jpg!00_gRJ3n9ogyq5HcU0N56SFtw",
-    "i18nKey": "mod.bhisaj-bal.name"
+    "i18nKey": "mod.bhisaj-bal.name",
+    "exclusiveWeaponIds": [
+      "paris-prime"
+    ]
   },
   {
     "id": "biotic-rounds",
@@ -2878,7 +2979,10 @@
     "effects": [],
     "rawDescription": "On Weak Point Kill:\r\n+150% <DT_VIRAL_COLOR>Viral and <DT_MAGNETIC_COLOR>Magnetic Damage and Status Chance for 15s",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveTC2024AK47AugmentMod.jpg!00_pWWr-4ndqghbQPPIcfJhJQ",
-    "i18nKey": "mod.biotic-rounds.name"
+    "i18nKey": "mod.biotic-rounds.name",
+    "exclusiveWeaponIds": [
+      "ax-52"
+    ]
   },
   {
     "id": "bite",
@@ -2930,10 +3034,31 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "critChance",
+        "operation": "conditional",
+        "valuePerRank": 0.5,
+        "baseValue": 0.5,
+        "condition": "on_status",
+        "notes": "Linked to buff registry: biting-frost (+200% Critical Chance against frozen enemies at max rank)."
+      },
+      {
+        "stat": "critMultiplier",
+        "operation": "conditional",
+        "valuePerRank": 0.5,
+        "baseValue": 0.5,
+        "condition": "on_status",
+        "notes": "Linked to buff registry: biting-frost (+200% Critical Damage against frozen enemies at max rank)."
+      }
+    ],
     "rawDescription": "Frost gains +200% Critical Chance and +200% Critical Damage against frozen enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/FrostPassiveAugment.jpg!00_uF-bGdautSmeWP0ZDj2c2Q",
-    "i18nKey": "mod.biting-frost.name"
+    "i18nKey": "mod.biting-frost.name",
+    "exclusiveWarframeIds": [
+      "frost",
+      "frost-prime"
+    ]
   },
   {
     "id": "biting-piranha",
@@ -3001,7 +3126,10 @@
     ],
     "rawDescription": "+100% Melee Damage\r\n+1 'Truth'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/JawSword.jpg!00_jqdTR9wlOOW1DLq6eyieAw",
-    "i18nKey": "mod.blade-of-truth.name"
+    "i18nKey": "mod.blade-of-truth.name",
+    "exclusiveWeaponIds": [
+      "jaw-sword"
+    ]
   },
   {
     "id": "blade-storm",
@@ -3116,7 +3244,10 @@
     "effects": [],
     "rawDescription": "Glory On High Augment: Glory on High kills add 10% Melee <DT_FIRE_COLOR>Heat Damage for 25s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory's Fire Rate by 10%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ChoirEruptAugmentCard.jpg!00_XKignhTRju2c33MJ0lc4kw",
-    "i18nKey": "mod.blazing-glory.name"
+    "i18nKey": "mod.blazing-glory.name",
+    "exclusiveWarframeIds": [
+      "jade"
+    ]
   },
   {
     "id": "blazing-pillage",
@@ -3136,7 +3267,11 @@
     "effects": [],
     "rawDescription": "Pillage Augment: Enemies affected by Haven will be set ablaze for 200 <DT_FIRE_COLOR>Heat Damage and restore 50 additional <SHIELD>Shields to Hildryn.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HildrynPillageAugment.jpg!00_lPEGvEflAxH-JDdd-MVybQ",
-    "i18nKey": "mod.blazing-pillage.name"
+    "i18nKey": "mod.blazing-pillage.name",
+    "exclusiveWarframeIds": [
+      "hildryn",
+      "hildryn-prime"
+    ]
   },
   {
     "id": "blazing-steel",
@@ -3232,7 +3367,11 @@
     "effects": [],
     "rawDescription": "Seeking Talons Augment: Tap to perform a 9m AoE around Garuda. Garuda's Talons gain 100% additional Combo Count Chance when hitting targets affected by <DT_SLASH_COLOR>Slash Status.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GarudaSeekingTalonsAugment.jpg!00_mJqniCBL1wDkVbBNSjavjw",
-    "i18nKey": "mod.blending-talons.name"
+    "i18nKey": "mod.blending-talons.name",
+    "exclusiveWarframeIds": [
+      "garuda",
+      "garuda-prime"
+    ]
   },
   {
     "id": "blind-justice",
@@ -3404,7 +3543,11 @@
     "effects": [],
     "rawDescription": "Reave Augment: Reave gains +40% range and enemies are blinded by its fog for 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RevenantReaveAugment.jpg!00_GyF4mnxmnjzzQ24gTF+u+w",
-    "i18nKey": "mod.blinding-reave.name"
+    "i18nKey": "mod.blinding-reave.name",
+    "exclusiveWarframeIds": [
+      "revenant",
+      "revenant-prime"
+    ]
   },
   {
     "id": "blood-for-ammo",
@@ -3484,7 +3627,11 @@
     "effects": [],
     "rawDescription": "Bloodletting Augment: Garuda's equipped weapon is reloaded up to 100%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GarudaBloodlettingAugment.jpg!00_VU6JN+LTx-qPmncf7BHGkw",
-    "i18nKey": "mod.blood-forge.name"
+    "i18nKey": "mod.blood-forge.name",
+    "exclusiveWarframeIds": [
+      "garuda",
+      "garuda-prime"
+    ]
   },
   {
     "id": "blood-rush",
@@ -3788,7 +3935,11 @@
     "effects": [],
     "rawDescription": "On Headshot:\r\n40% chance for Infinite Ammo for 2s",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/GrakataUnlimitedAmmo.jpg!00_jdChYAamQrHwPefZE8Qskg",
-    "i18nKey": "mod.brain-storm.name"
+    "i18nKey": "mod.brain-storm.name",
+    "exclusiveWeaponIds": [
+      "grakata",
+      "prisma-grakata"
+    ]
   },
   {
     "id": "breach-loader",
@@ -3884,7 +4035,12 @@
     ],
     "rawDescription": "+100% Melee Damage\r\n+1 'Purity'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Skana.jpg!00_0kiHrgM5bmfCmugIcVEkZg",
-    "i18nKey": "mod.bright-purity.name"
+    "i18nKey": "mod.bright-purity.name",
+    "exclusiveWeaponIds": [
+      "prisma-skana",
+      "skana",
+      "skana-prime"
+    ]
   },
   {
     "id": "broad-eye",
@@ -3924,7 +4080,10 @@
     "effects": [],
     "rawDescription": "Widow's Brood Augment: Scuttlers are galvanized with Electricity. Hold to direct all Scuttlers at the aimed target, inflicting 2000 <DT_ELECTRICITY_COLOR> Electricity Damage and Status Effect in a radius.",
     "imagePath": "Brood'sOversurgeMod.png",
-    "i18nKey": "mod.brood-s-oversurge.name"
+    "i18nKey": "mod.brood-s-oversurge.name",
+    "exclusiveWarframeIds": [
+      "oraxia"
+    ]
   },
   {
     "id": "brutal-tide",
@@ -4082,7 +4241,10 @@
     "effects": [],
     "rawDescription": "When Hate damages enemies inflicted with <DT_FIRE_COLOR>Heat Status, they become vulnerable to 120% more Status Damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveStalkerScytheAugmentMod.jpg!00_+KBLqyq-pq8Gsn7zfdw2dQ",
-    "i18nKey": "mod.burning-hate.name"
+    "i18nKey": "mod.burning-hate.name",
+    "exclusiveWeaponIds": [
+      "hate"
+    ]
   },
   {
     "id": "burning-wasp",
@@ -4122,7 +4284,10 @@
     "effects": [],
     "rawDescription": "The infested mass accumulates 200% of the damage that goes through it and deals it in 15m radius when it expires. Secondary fire will manually detonate an existing mass.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/InfCrpShockSwarmRifleArbitrationMod.jpg!00_wT7rabvm+opE8+rhJJw9VQ",
-    "i18nKey": "mod.bursting-mass.name"
+    "i18nKey": "mod.bursting-mass.name",
+    "exclusiveWeaponIds": [
+      "mutalist-quanta"
+    ]
   },
   {
     "id": "butcher-s-revelry",
@@ -4306,7 +4471,11 @@
     "effects": [],
     "rawDescription": "Rest & Rage Augment: Killing an affected enemy causes the effect to spread to enemies within 5m for 100% of the remaining duration.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/YinYangTargetAugmentCard.jpg!00_XQMNRfLgsf2a-HO5a5pEGA",
-    "i18nKey": "mod.calm-frenzy.name"
+    "i18nKey": "mod.calm-frenzy.name",
+    "exclusiveWarframeIds": [
+      "equinox",
+      "equinox-prime"
+    ]
   },
   {
     "id": "cannonade",
@@ -4346,7 +4515,11 @@
     "effects": [],
     "rawDescription": "Discharge Augment: Converts 3% of Damage dealt into Shields split between Volt and Squadmates.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VoltOverloadAugment.jpg!00_N3oDaMNpRixbHKOI1+rxjg",
-    "i18nKey": "mod.capacitance.name"
+    "i18nKey": "mod.capacitance.name",
+    "exclusiveWarframeIds": [
+      "volt",
+      "volt-prime"
+    ]
   },
   {
     "id": "carnis-carapace",
@@ -4517,7 +4690,11 @@
     "effects": [],
     "rawDescription": "Cataclysm Augment: Duration increased by 1s for each enemy killed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LimboCataclysmAugment.jpg!00_j45rTJrndW7ebv9MfAIrMQ",
-    "i18nKey": "mod.cataclysmic-continuum.name"
+    "i18nKey": "mod.cataclysmic-continuum.name",
+    "exclusiveWarframeIds": [
+      "limbo",
+      "limbo-prime"
+    ]
   },
   {
     "id": "cataclysmic-gate",
@@ -4537,7 +4714,11 @@
     "effects": [],
     "rawDescription": "Sol Gate Augment : Wisp and 2 spectral images cast a single blast of Sol Gate, leaving an area with 500 <DT_FIRE_COLOR>Heat Damage / Second with guaranteed Heat and Radiation Status Effects for 10s. ",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/WispSunAugmentCard.jpg!00_+V1uuD5Z8vIeStP7YDi6zw",
-    "i18nKey": "mod.cataclysmic-gate.name"
+    "i18nKey": "mod.cataclysmic-gate.name",
+    "exclusiveWarframeIds": [
+      "wisp",
+      "wisp-prime"
+    ]
   },
   {
     "id": "catalyzer-link",
@@ -4597,7 +4778,11 @@
     "effects": [],
     "rawDescription": "Cathode Grace Augment: Eliminating an enemy while Cathode Grace is active will release an additional discharge from Rotorswell with 200% Damage and extend its duration by the same amount.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GyreEnergizedAugment.jpg!00_7eFFmS3ABEkHJt8x0mr-JA",
-    "i18nKey": "mod.cathode-current.name"
+    "i18nKey": "mod.cathode-current.name",
+    "exclusiveWarframeIds": [
+      "gyre",
+      "gyre-prime"
+    ]
   },
   {
     "id": "catapult",
@@ -4617,7 +4802,11 @@
     "effects": [],
     "rawDescription": "Pulverize Augment: <SECONDARY_FIRE> to launch Grendel in your aim direction. Costs 5<ENERGY>. Crouch to slow down.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GrendelPulverizeAugment.jpg!00_Nn+HRwUWAl0PEZfoY2VbMQ",
-    "i18nKey": "mod.catapult.name"
+    "i18nKey": "mod.catapult.name",
+    "exclusiveWarframeIds": [
+      "grendel",
+      "grendel-prime"
+    ]
   },
   {
     "id": "caustic-ruinate",
@@ -4922,7 +5111,11 @@
     "effects": [],
     "rawDescription": "Celestial Twin Augment: Hold to command the twin to perform a slam attack suspending enemies in the air within 20m for 25 Energy.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/WukongTwinAugment.jpg!00_iyWMik21tCVubumqSoo2WA",
-    "i18nKey": "mod.celestial-stomp.name"
+    "i18nKey": "mod.celestial-stomp.name",
+    "exclusiveWarframeIds": [
+      "wukong",
+      "wukong-prime"
+    ]
   },
   {
     "id": "champion-s-blessing",
@@ -4942,7 +5135,11 @@
     "effects": [],
     "rawDescription": "Blessing Augment: Gain Primary and Secondary Critical Chance for 30s for each percent you heal on allies up to 350%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TrinityBlessingAugment.jpg!00_xcOhLYxK+qjNFOYymJkRTA",
-    "i18nKey": "mod.champion-s-blessing.name"
+    "i18nKey": "mod.champion-s-blessing.name",
+    "exclusiveWarframeIds": [
+      "trinity",
+      "trinity-prime"
+    ]
   },
   {
     "id": "chaos-sphere",
@@ -4962,7 +5159,11 @@
     "effects": [],
     "rawDescription": "Chaos Augment: Enemies entering the Effect Range will be inflicted with Chaos. Effect Range lasts for 50% of the ability duration and shrinks over time.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NyxChaosAugment.jpg!00_12JIcZquV0xdZQQGAOIoQQ",
-    "i18nKey": "mod.chaos-sphere.name"
+    "i18nKey": "mod.chaos-sphere.name",
+    "exclusiveWarframeIds": [
+      "nyx",
+      "nyx-prime"
+    ]
   },
   {
     "id": "charged-bullets",
@@ -5121,7 +5322,11 @@
     "effects": [],
     "rawDescription": "Snow Globe Augment: Enemies that enter have a 50% chance to become frozen solid for 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/FrostSnowglobeAugment.jpg!00_tPsxqOnyGfxI5Vo0lP3tXA",
-    "i18nKey": "mod.chilling-globe.name"
+    "i18nKey": "mod.chilling-globe.name",
+    "exclusiveWarframeIds": [
+      "frost",
+      "frost-prime"
+    ]
   },
   {
     "id": "chilling-grasp",
@@ -5202,10 +5407,25 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "statusChance",
+        "operation": "conditional",
+        "valuePerRank": 0.75,
+        "baseValue": 0.75,
+        "condition": "always",
+        "notes": "Exalted Blade Augment: +300% Status Chance at max rank (scales with Ability Strength) and converts damage type to Emissive color."
+      }
+    ],
     "rawDescription": "Exalted Blade Augment: Exalted Blade's Damage Type changes depending on Excalibur's Emissive Color, and Status Chance is increased by 300%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ExcaliburExaltedBladeAugment.jpg!00_wiAgWijGNwPS7GK68g0SZQ",
-    "i18nKey": "mod.chromatic-blade.name"
+    "i18nKey": "mod.chromatic-blade.name",
+    "exclusiveWarframeIds": [
+      "excalibur",
+      "excalibur-prime",
+      "excalibur-umbra",
+      "excalibur-umbra-prime"
+    ]
   },
   {
     "id": "clashing-forest",
@@ -5456,10 +5676,33 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "statusChance",
+        "operation": "conditional",
+        "valuePerRank": 0.025,
+        "baseValue": 0.025,
+        "condition": "on_reload",
+        "maxStacks": 15,
+        "notes": "On Reload: +15% Status Chance per shot landed with current Magazine at max rank (max 15 stacks)."
+      },
+      {
+        "stat": "multishot",
+        "operation": "conditional",
+        "valuePerRank": 0.025,
+        "baseValue": 0.025,
+        "condition": "on_reload",
+        "maxStacks": 15,
+        "notes": "On Reload: +15% Multishot per shot landed with current Magazine at max rank (max 15 stacks)."
+      }
+    ],
     "rawDescription": "On Reload: Next Magazine has Status Chance and Multishot increased by 15% per shot landed with current Magazine. Max 15 stacks.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/SobekNightwaveMod.jpg!00_FHd736CJ-qo+04Aqh9SYvQ",
-    "i18nKey": "mod.clip-delegation.name"
+    "i18nKey": "mod.clip-delegation.name",
+    "exclusiveWeaponIds": [
+      "kuva-sobek",
+      "sobek"
+    ]
   },
   {
     "id": "coaction-drift",
@@ -5499,7 +5742,11 @@
     "effects": [],
     "rawDescription": "Coil Horizon Augment: Gyratory Sphere can be recalled. Enemies in its radius suffer 500 <DT_ELECTRICITY_COLOR> Electricity Damage and chain other enemies. Enemies pulled into detonation suffer additional discharges.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GyreSphereAugment.jpg!00_25RqtIFO+4XE1BRBqFQAig",
-    "i18nKey": "mod.coil-recharge.name"
+    "i18nKey": "mod.coil-recharge.name",
+    "exclusiveWarframeIds": [
+      "gyre",
+      "gyre-prime"
+    ]
   },
   {
     "id": "coiling-viper",
@@ -5559,7 +5806,11 @@
     "effects": [],
     "rawDescription": "Snow Globe Augment: Snow Globe is now attached to Frost with a smaller radius while increasing your mobility. Kills on frozen enemies increase the Globe health by 4% per kill.",
     "imagePath": "ColdFrontMod.png",
-    "i18nKey": "mod.cold-front.name"
+    "i18nKey": "mod.cold-front.name",
+    "exclusiveWarframeIds": [
+      "frost",
+      "frost-prime"
+    ]
   },
   {
     "id": "cold-snap",
@@ -5647,7 +5898,12 @@
     "effects": [],
     "rawDescription": "If 5 pellets are headshots, increase reload speed by +120% for 3s.",
     "imagePath": "CombatReloadMod.png",
-    "i18nKey": "mod.combat-reload.name"
+    "i18nKey": "mod.combat-reload.name",
+    "exclusiveWeaponIds": [
+      "sancti-tigris",
+      "tigris",
+      "tigris-prime"
+    ]
   },
   {
     "id": "combo-fury",
@@ -5860,7 +6116,11 @@
     "effects": [],
     "rawDescription": "Artemis Bow Augment: Fires a single arrow with +25% Base Critical Chance on full charge, additional +50% Chance and explodes in a 7m radius on Weak Points. Removes Punch Through.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/IvaraArtemisBowAugment.jpg!00_lUd8nc01az2btHF0uJYRbg",
-    "i18nKey": "mod.concentrated-arrow.name"
+    "i18nKey": "mod.concentrated-arrow.name",
+    "exclusiveWarframeIds": [
+      "ivara",
+      "ivara-prime"
+    ]
   },
   {
     "id": "concussion-rounds",
@@ -5986,7 +6246,11 @@
     "effects": [],
     "rawDescription": "Arcsphere Augment: Projectiles that pass through Arcsphere have guaranteed <DT_ELECTRICITY_COLOR>Electricity Status Effect and +75% <DT_ELECTRICITY_COLOR>Electricity Damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GyrePulseAugmentCard.jpg!00_62yVM3VFoTaTPVwitCykoQ",
-    "i18nKey": "mod.conductive-sphere.name"
+    "i18nKey": "mod.conductive-sphere.name",
+    "exclusiveWarframeIds": [
+      "gyre",
+      "gyre-prime"
+    ]
   },
   {
     "id": "conductor",
@@ -6006,7 +6270,11 @@
     "effects": [],
     "rawDescription": "Resonator Augment: Reactivate the ability to command Resonator to move to your aim point at 150% Speed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/OctaviaResonatorAugment.jpg!00_YbahSXy6hAtQNdwQZeJfSw",
-    "i18nKey": "mod.conductor.name"
+    "i18nKey": "mod.conductor.name",
+    "exclusiveWarframeIds": [
+      "octavia",
+      "octavia-prime"
+    ]
   },
   {
     "id": "conic-nozzle",
@@ -6074,7 +6342,11 @@
     "effects": [],
     "rawDescription": "Toxic Lash Augment: Create 5m toxic clouds, dealing 300 <DT_POISON_COLOR>Toxin Damage/s for 12s with every kill. Damage is twice as strong for Melee kills.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SarynContagionAugment.jpg!00_jVip-mlzqd6g1BTZsmpu+Q",
-    "i18nKey": "mod.contagion-cloud.name"
+    "i18nKey": "mod.contagion-cloud.name",
+    "exclusiveWarframeIds": [
+      "saryn",
+      "saryn-prime"
+    ]
   },
   {
     "id": "contagious-bond",
@@ -6270,7 +6542,11 @@
     "effects": [],
     "rawDescription": "Disable Nezha's passive ability. Increase Ability Strength by 15%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NezhaDisablePassiveMod.jpg!00_670yV6gJlSieorQNik3yhQ",
-    "i18nKey": "mod.controlled-slide.name"
+    "i18nKey": "mod.controlled-slide.name",
+    "exclusiveWarframeIds": [
+      "nezha",
+      "nezha-prime"
+    ]
   },
   {
     "id": "convulsion",
@@ -6359,7 +6635,11 @@
     "effects": [],
     "rawDescription": "Tempest Barrage Augment: Each projectile has a 100% chance of inflicting a <DT_CORROSIVE_COLOR>Corrosive Status Effect. Tempest Barrage gains 100% Ability Strength.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HydroidTempestBarrageAugment.jpg!00_auc318Q+gt3U7aQKmPpbKA",
-    "i18nKey": "mod.corroding-barrage.name"
+    "i18nKey": "mod.corroding-barrage.name",
+    "exclusiveWarframeIds": [
+      "hydroid",
+      "hydroid-prime"
+    ]
   },
   {
     "id": "corrosive-projection",
@@ -6427,7 +6707,11 @@
     "effects": [],
     "rawDescription": "Polarize Augment: Enemy weapons are jammed and robotics are disabled for 4s when hit by Polarize.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MagShieldPolarizeAugment.jpg!00_BS+CdEdm3C8PzGe5EDWcog",
-    "i18nKey": "mod.counter-pulse.name"
+    "i18nKey": "mod.counter-pulse.name",
+    "exclusiveWarframeIds": [
+      "mag",
+      "mag-prime"
+    ]
   },
   {
     "id": "counterbalance",
@@ -6715,7 +6999,11 @@
     "effects": [],
     "rawDescription": "Terrify Augment: Affected enemies have 60% reduced Movement Speed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TerrorTotemAugment.jpg!00_1xRz0DlpRqrGnICoiUGRKA",
-    "i18nKey": "mod.creeping-terrify.name"
+    "i18nKey": "mod.creeping-terrify.name",
+    "exclusiveWarframeIds": [
+      "nekros",
+      "nekros-prime"
+    ]
   },
   {
     "id": "crescent-charge",
@@ -6987,7 +7275,11 @@
     "effects": [],
     "rawDescription": "Each kill increases Critical Chance and Critical Damage by 30% up to 300%. Reduce by 30% when fewer than 3 enemies are struck by the grenade explosion.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveCatabolystAugmentMod.jpg!00_Qn8uY6xTHYyq0sGms5KO8Q",
-    "i18nKey": "mod.critical-mutation.name"
+    "i18nKey": "mod.critical-mutation.name",
+    "exclusiveWeaponIds": [
+      "catabolyst",
+      "coda-catabolyst"
+    ]
   },
   {
     "id": "critical-precision",
@@ -7007,7 +7299,11 @@
     "effects": [],
     "rawDescription": "Burst Fire Only: Headshots increase Critical Chance by 10% up to 500%. Missing with all shots in a burst removes up to 100% of this bonus Critical Chance.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveTiberonAugmentMod.jpg!00_+H3F-7EdkbNPezd2A4lD2w",
-    "i18nKey": "mod.critical-precision.name"
+    "i18nKey": "mod.critical-precision.name",
+    "exclusiveWeaponIds": [
+      "tiberon",
+      "tiberon-prime"
+    ]
   },
   {
     "id": "critical-surge",
@@ -7024,10 +7320,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "critChance",
+        "operation": "conditional",
+        "valuePerRank": 0.025,
+        "baseValue": 0.025,
+        "condition": "always",
+        "notes": "Linked to buff registry: critical-surge (+10% Primary Critical Chance per meter traveled × Ability Strength at max rank, max 250%)."
+      }
+    ],
     "rawDescription": "Breach Surge Augment: Teleporting to a Reservoir costs 50% Energy and grants 10% Critical Chance to Primary Weapons per meter traveled for 9s. Maximum 250% Critical Chance.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/WispBreachSurgeAugment.jpg!00_ux5Jr1c4Ce6I+q5jYnd2IQ",
-    "i18nKey": "mod.critical-surge.name"
+    "i18nKey": "mod.critical-surge.name",
+    "exclusiveWarframeIds": [
+      "wisp",
+      "wisp-prime"
+    ]
   },
   {
     "id": "crossing-snakes",
@@ -7259,7 +7568,11 @@
     "effects": [],
     "rawDescription": "Undertow Augment: Allies can stand in the pool to regain 30% Health every 1.5s. Hydroid will restore 10% Health.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HydroidLiquifyAugment.jpg!00_wBHKzxisSBZr+zxkM4pvgg",
-    "i18nKey": "mod.curative-undertow.name"
+    "i18nKey": "mod.curative-undertow.name",
+    "exclusiveWarframeIds": [
+      "hydroid",
+      "hydroid-prime"
+    ]
   },
   {
     "id": "cutting-edge",
@@ -7347,7 +7660,11 @@
     "effects": [],
     "rawDescription": "Decoy Augment: Decoy can be cast on enemies. Enemies who attack that decoy receive 5 random Status Effects, and the reflected damage is increased by 350%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LokiDecoyTwoAugment.jpg!00_y+tp33VSKVlnpobeZzFnrA",
-    "i18nKey": "mod.damage-decoy.name"
+    "i18nKey": "mod.damage-decoy.name",
+    "exclusiveWarframeIds": [
+      "loki",
+      "loki-prime"
+    ]
   },
   {
     "id": "damzav-vati",
@@ -7375,7 +7692,10 @@
     ],
     "rawDescription": "+240% <DT_VIRAL_COLOR>Viral",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/AkbroncoPrimeViralMod.jpg!00_4A3KTADtjE9L-cjvp5f-PA",
-    "i18nKey": "mod.damzav-vati.name"
+    "i18nKey": "mod.damzav-vati.name",
+    "exclusiveWeaponIds": [
+      "akbronco-prime"
+    ]
   },
   {
     "id": "dark-propagation",
@@ -7395,7 +7715,11 @@
     "effects": [],
     "rawDescription": "Sow Augment: Enemies killed while inflicted with Sow spread its effect in a 15m radius. Shadow's Death Harvest also inflicts Sow.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SevagothSowAugment.jpg!00_4heQuho87yMimfIIFS7WYA",
-    "i18nKey": "mod.dark-propagation.name"
+    "i18nKey": "mod.dark-propagation.name",
+    "exclusiveWarframeIds": [
+      "sevagoth",
+      "sevagoth-prime"
+    ]
   },
   {
     "id": "dead-eye",
@@ -7456,7 +7780,11 @@
     "effects": [],
     "rawDescription": "On Dodge, gain 400% Headshot Critical Chance for your next 2 shots.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/MagnusNightwaveMod.jpg!00_tbquLldAHHMgQceoYgMSPw",
-    "i18nKey": "mod.deadly-maneuvers.name"
+    "i18nKey": "mod.deadly-maneuvers.name",
+    "exclusiveWeaponIds": [
+      "magnus",
+      "magnus-prime"
+    ]
   },
   {
     "id": "deadly-sequence",
@@ -7484,7 +7812,11 @@
     ],
     "rawDescription": "+200% Critical Chance\r\n+1 'Sequence'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Grinlok.jpg!00_be7evbxeb1XrEtz6Pn-6Pw",
-    "i18nKey": "mod.deadly-sequence.name"
+    "i18nKey": "mod.deadly-sequence.name",
+    "exclusiveWeaponIds": [
+      "grinlok",
+      "prisma-grinlok"
+    ]
   },
   {
     "id": "death-blossom",
@@ -7544,7 +7876,11 @@
     "effects": [],
     "rawDescription": "Decoy Augment: 50% of damage Loki takes is transferred to Decoy, and vice versa.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/DecoyAugment.jpg!00_TaU6Y49b7graDQcecRFv+w",
-    "i18nKey": "mod.deceptive-bond.name"
+    "i18nKey": "mod.deceptive-bond.name",
+    "exclusiveWarframeIds": [
+      "loki",
+      "loki-prime"
+    ]
   },
   {
     "id": "decisive-judgement",
@@ -7702,7 +8038,11 @@
     "effects": [],
     "rawDescription": "Reckoning Augment: Health Orbs become unusable by enemies for 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/OberonReckoningPvPAugment.jpg!00_R-b4-kH9aDBJW+cmASoSzg",
-    "i18nKey": "mod.defiled-reckoning.name"
+    "i18nKey": "mod.defiled-reckoning.name",
+    "exclusiveWarframeIds": [
+      "oberon",
+      "oberon-prime"
+    ]
   },
   {
     "id": "defiled-snapdragon",
@@ -7797,7 +8137,11 @@
     "effects": [],
     "rawDescription": "Desiccation Augment: Killing a blinded enemy with a Finisher has a 100% chance to summon a Swarm Kavat that will spread Scarab Swarm. Maximum Swarm Kavats +2.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/InarosDesiccationAugment.jpg!00_wsrsAONvE3mVxPDcgiRHgA",
-    "i18nKey": "mod.desiccation-s-curse.name"
+    "i18nKey": "mod.desiccation-s-curse.name",
+    "exclusiveWarframeIds": [
+      "inaros",
+      "inaros-prime"
+    ]
   },
   {
     "id": "despoil",
@@ -7817,7 +8161,11 @@
     "effects": [],
     "rawDescription": "Desecrate Augment: No longer consumes Energy, but consumes 10 Health per corpse instead.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NekrosDesecrateAugment.jpg!00_CkpCEabBDQTX0DGJQG3hmw",
-    "i18nKey": "mod.despoil.name"
+    "i18nKey": "mod.despoil.name",
+    "exclusiveWarframeIds": [
+      "nekros",
+      "nekros-prime"
+    ]
   },
   {
     "id": "detect-vulnerability",
@@ -7938,7 +8286,11 @@
     "effects": [],
     "rawDescription": "+100% Accuracy when Aiming",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/SupraAimAccuracy.jpg!00_XVy4jM-pPoRFqh4MvSs7Jw",
-    "i18nKey": "mod.directed-convergence.name"
+    "i18nKey": "mod.directed-convergence.name",
+    "exclusiveWeaponIds": [
+      "supra",
+      "supra-vandal"
+    ]
   },
   {
     "id": "disabling-conditioning",
@@ -7986,7 +8338,11 @@
     "effects": [],
     "rawDescription": "Secondary Fire mode has a 40% chance to disarm enemies.\r\n+1 'Purity'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Panthera.jpg!00_p3ueNc1cdXnU8pwmhCoAbg",
-    "i18nKey": "mod.disarming-purity.name"
+    "i18nKey": "mod.disarming-purity.name",
+    "exclusiveWeaponIds": [
+      "panthera",
+      "panthera-prime"
+    ]
   },
   {
     "id": "discharge-strike",
@@ -8006,7 +8362,11 @@
     "effects": [],
     "rawDescription": "Soul Punch Augment: Depletes up to 25 Energy from the target.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/SoulPunchAugment.jpg!00_LVdQrP7rUrM20BVG2ylKEw",
-    "i18nKey": "mod.discharge-strike.name"
+    "i18nKey": "mod.discharge-strike.name",
+    "exclusiveWarframeIds": [
+      "nekros",
+      "nekros-prime"
+    ]
   },
   {
     "id": "dispatch-overdrive",
@@ -8075,7 +8435,11 @@
     "effects": [],
     "rawDescription": "Divine Spears Augment: Status Effects spread to all speared enemies. Spear explosions scale by 1.5x of remaining <DT_SLASH_COLOR>Slash, <DT_POISON_COLOR>Toxin and <DT_FIRE_COLOR>Heat Status Effects. Base Radius is 14m.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NezhaSpearAugmentTwo.jpg!00_spzwLzt7-lraGn9c137+kg",
-    "i18nKey": "mod.divine-retribution.name"
+    "i18nKey": "mod.divine-retribution.name",
+    "exclusiveWarframeIds": [
+      "nezha",
+      "nezha-prime"
+    ]
   },
   {
     "id": "divebomb-vortex",
@@ -8095,7 +8459,11 @@
     "effects": [],
     "rawDescription": "Dive Bomb Augment - Enemies within 12 meters of the point of impact are dragged into it.",
     "imagePath": "DivebombVortexMod.png",
-    "i18nKey": "mod.divebomb-vortex.name"
+    "i18nKey": "mod.divebomb-vortex.name",
+    "exclusiveWarframeIds": [
+      "zephyr",
+      "zephyr-prime"
+    ]
   },
   {
     "id": "diversified-denial",
@@ -8163,7 +8531,11 @@
     ],
     "rawDescription": "Shots from less than 8m stun enemies and open them to finishers.\r\n+200% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/BroncoNightwaveMod.jpg!00_gEEEnLrw2mLyxJVvkMV+hw",
-    "i18nKey": "mod.dizzying-rounds.name"
+    "i18nKey": "mod.dizzying-rounds.name",
+    "exclusiveWeaponIds": [
+      "bronco",
+      "bronco-prime"
+    ]
   },
   {
     "id": "double-tap",
@@ -8183,7 +8555,12 @@
     "effects": [],
     "rawDescription": "ON HIT:\r\n20% Bonus Damage on next Shot for 2s.\r\nStacks up to 20x outside of Conclave.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/LatronThree.jpg!00_5--t81+-x0AR5KcHQbEdTw",
-    "i18nKey": "mod.double-tap.name"
+    "i18nKey": "mod.double-tap.name",
+    "exclusiveWeaponIds": [
+      "latron",
+      "latron-prime",
+      "latron-wraith"
+    ]
   },
   {
     "id": "double-barrel-drift",
@@ -8258,7 +8635,10 @@
     ],
     "rawDescription": "+100% chance of Energy Drain explosion\r\n-60% Magazine Capacity\r\n-60% Ammo Maximum",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Pistol/DespairEnergyDrainAoE.jpg!00_biFI1nqSvjfoq6zND4jN5A",
-    "i18nKey": "mod.draining-gloom.name"
+    "i18nKey": "mod.draining-gloom.name",
+    "exclusiveWeaponIds": [
+      "despair"
+    ]
   },
   {
     "id": "dreadful-killshot",
@@ -8278,7 +8658,10 @@
     "effects": [],
     "rawDescription": "Increased Damage and Status Chance by +20% for every 75 Warframe Health. Capped at 360%",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveBasmuAugmentMod.jpg!00_w4ZMIvS-3NTzxSjo7ukSMA",
-    "i18nKey": "mod.dreadful-killshot.name"
+    "i18nKey": "mod.dreadful-killshot.name",
+    "exclusiveWeaponIds": [
+      "basmu"
+    ]
   },
   {
     "id": "dread-ward",
@@ -8298,7 +8681,11 @@
     "effects": [],
     "rawDescription": "Dread Mirror Augment: Become unkillable for 8s when Dread Mirror kills a target by ripping its life force.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GarudaDreadMirrorAugment.jpg!00_g3DDDY5gAeV2-xpMCfZHiQ",
-    "i18nKey": "mod.dread-ward.name"
+    "i18nKey": "mod.dread-ward.name",
+    "exclusiveWarframeIds": [
+      "garuda",
+      "garuda-prime"
+    ]
   },
   {
     "id": "dreamer-s-bond",
@@ -8442,7 +8829,11 @@
     "effects": [],
     "rawDescription": "Metamorphosis Augment: Equinox's other half breaks free for 10s, dealing 300% Damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/YinYangSwitchAugmentCard.jpg!00_srcCdWzXQK1QfrNXtt6HxQ",
-    "i18nKey": "mod.duality.name"
+    "i18nKey": "mod.duality.name",
+    "exclusiveWarframeIds": [
+      "equinox",
+      "equinox-prime"
+    ]
   },
   {
     "id": "duplex-bond",
@@ -8550,7 +8941,10 @@
     ],
     "rawDescription": "Only consume ammo when dealing damage.\r\n+150% Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/CrpSplitLaserArbitrationMod.jpg!00_menTZZ5FHY0aIG86Ico5Kw",
-    "i18nKey": "mod.efficient-beams.name"
+    "i18nKey": "mod.efficient-beams.name",
+    "exclusiveWeaponIds": [
+      "convectrix"
+    ]
   },
   {
     "id": "efficient-transferral",
@@ -8687,7 +9081,10 @@
     "effects": [],
     "rawDescription": "While blocking, redirect 50% of damage taken by allies within 12m to yourself.",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/AckBruntNightwatchMod.jpg!00_M0Znl0RLPap0OQWulfForg",
-    "i18nKey": "mod.electromagnetic-shielding.name"
+    "i18nKey": "mod.electromagnetic-shielding.name",
+    "exclusiveWeaponIds": [
+      "ack-brunt"
+    ]
   },
   {
     "id": "elemental-focus",
@@ -8727,7 +9124,11 @@
     "effects": [],
     "rawDescription": "Sandstorm Augment: Sandstorm gains 50% Ability Range and has a 100% chance of inflicting Status Effects based on the Damage Types on the equipped Melee Weapon.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/InarosSandstormAugment.jpg!00_izZ5cFkFrZ9pz7OtFJyXlQ",
-    "i18nKey": "mod.elemental-sandstorm.name"
+    "i18nKey": "mod.elemental-sandstorm.name",
+    "exclusiveWarframeIds": [
+      "inaros",
+      "inaros-prime"
+    ]
   },
   {
     "id": "eleventh-storm",
@@ -8787,7 +9188,11 @@
     "effects": [],
     "rawDescription": "Elude Augment: Every attack Baruuk Eludes increases his Melee Attack Speed and Melee Critical Damage by 5% up to 6 stacks. Stacks last 6s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BaruukDodgeAugment.jpg!00_QGKTO+psMupiwJdz1tA1hg",
-    "i18nKey": "mod.elusive-retribution.name"
+    "i18nKey": "mod.elusive-retribution.name",
+    "exclusiveWarframeIds": [
+      "baruuk",
+      "baruuk-prime"
+    ]
   },
   {
     "id": "embedded-catalyzer",
@@ -8867,7 +9272,11 @@
     "effects": [],
     "rawDescription": "Quiver Augment: Dashwire grants allies 100% Critical Damage. Cloak arrow has a 100% chance to prevent Status Effects.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/IvaraQuiverAugment.jpg!00_fATYa+1qAm17WxTQRP24XQ",
-    "i18nKey": "mod.empowered-quiver.name"
+    "i18nKey": "mod.empowered-quiver.name",
+    "exclusiveWarframeIds": [
+      "ivara",
+      "ivara-prime"
+    ]
   },
   {
     "id": "endless-lullaby",
@@ -8887,7 +9296,11 @@
     "effects": [],
     "rawDescription": "Lull Augment: Performing a finisher on or killing a sleeping enemy will retrigger Lull for 100% of the remaining duration.\r\nPassive: +50% Lull Duration.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BaruukLullAugment.jpg!00_hdGJNZmZOvuSpMCwWrumhA",
-    "i18nKey": "mod.endless-lullaby.name"
+    "i18nKey": "mod.endless-lullaby.name",
+    "exclusiveWarframeIds": [
+      "baruuk",
+      "baruuk-prime"
+    ]
   },
   {
     "id": "endoparasitic-vector",
@@ -9239,7 +9652,11 @@
     "effects": [],
     "rawDescription": "Mend & Maim Augment: 100% of charge is conserved when switching between forms.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/EquinoxMendMaimAugment.jpg!00_r-FzyiQl-flqKzXkpJxtOg",
-    "i18nKey": "mod.energy-transfer.name"
+    "i18nKey": "mod.energy-transfer.name",
+    "exclusiveWarframeIds": [
+      "equinox",
+      "equinox-prime"
+    ]
   },
   {
     "id": "enhanced-durability",
@@ -9312,10 +9729,31 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "damage",
+        "operation": "conditional",
+        "valuePerRank": 0.875,
+        "baseValue": 0.875,
+        "condition": "always",
+        "notes": "Hysteria Augment: +350% Damage at max rank (15s duration, matching cooldown)."
+      },
+      {
+        "stat": "critChance",
+        "operation": "conditional",
+        "valuePerRank": 0.875,
+        "baseValue": 0.875,
+        "condition": "always",
+        "notes": "Hysteria Augment: +350% Critical Chance at max rank (15s duration, matching cooldown)."
+      }
+    ],
     "rawDescription": "Hysteria Augment: Damage increased by 350%, Critical Chance increased by 350%. Hysteria lasts for 15s, and receives a matching cooldown.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ValkyrHysteriaTwoAugment.jpg!00_ql5J0My+GwcfU50T1UGbvw",
-    "i18nKey": "mod.enraged.name"
+    "i18nKey": "mod.enraged.name",
+    "exclusiveWarframeIds": [
+      "valkyr",
+      "valkyr-prime"
+    ]
   },
   {
     "id": "entropy-burst",
@@ -9332,10 +9770,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "statusChance",
+        "operation": "flat",
+        "valuePerRank": 0.05,
+        "baseValue": 0.05,
+        "condition": "always",
+        "notes": "+20 Final Status Chance (flat additive) and +1 'Entropy' at max rank."
+      }
+    ],
     "rawDescription": "+20 Final Status Chance\r\n+1 'Entropy'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Supra.jpg!00_hGKLuUcDcXWeR3vJnCgf-Q",
-    "i18nKey": "mod.entropy-burst.name"
+    "i18nKey": "mod.entropy-burst.name",
+    "exclusiveWeaponIds": [
+      "supra",
+      "supra-vandal"
+    ]
   },
   {
     "id": "entropy-detonation",
@@ -9355,7 +9806,11 @@
     "effects": [],
     "rawDescription": "Lethal ground attacks cause enemies to explode dealing +1,000\r\n(+20% Enemy Max Health) <DT_EXPLOSION_COLOR>Blast Damage\r\nin a 10m radius.\r\n+1 'Entropy'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Obex.jpg!00_qirw91m65YTEq4jrI+oA3g",
-    "i18nKey": "mod.entropy-detonation.name"
+    "i18nKey": "mod.entropy-detonation.name",
+    "exclusiveWeaponIds": [
+      "obex",
+      "prisma-obex"
+    ]
   },
   {
     "id": "entropy-flight",
@@ -9383,7 +9838,11 @@
     ],
     "rawDescription": "+140% Projectile Speed\r\n+1 'Entropy'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Kestrel.jpg!00_h6hcy2t2hCsl1M4RgOj1Zw",
-    "i18nKey": "mod.entropy-flight.name"
+    "i18nKey": "mod.entropy-flight.name",
+    "exclusiveWeaponIds": [
+      "kestrel",
+      "kestrel-prime"
+    ]
   },
   {
     "id": "entropy-spike",
@@ -9403,7 +9862,10 @@
     "effects": [],
     "rawDescription": "+20% Chance to Explode (Use with Caution)\r\n+1 'Entropy'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Bolto.jpg!00_-0gjF49LLJ3aqm2NR-AQfA",
-    "i18nKey": "mod.entropy-spike.name"
+    "i18nKey": "mod.entropy-spike.name",
+    "exclusiveWeaponIds": [
+      "bolto"
+    ]
   },
   {
     "id": "enveloping-cloud",
@@ -9423,7 +9885,11 @@
     "effects": [],
     "rawDescription": "Cloud Walker Augment: Allies within 4m of the cloud become invisible to enemies for 14s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MonkeyCloudWalkerAugment.jpg!00_Md4hlk+sbYlqdJVNnz1yNg",
-    "i18nKey": "mod.enveloping-cloud.name"
+    "i18nKey": "mod.enveloping-cloud.name",
+    "exclusiveWarframeIds": [
+      "wukong",
+      "wukong-prime"
+    ]
   },
   {
     "id": "equilibrium",
@@ -9492,7 +9958,10 @@
     ],
     "rawDescription": "+200% Magazine Capacity\r\n+1 'Blight'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Embolist.jpg!00_QILvBizAM9KeheX3I-RjNA",
-    "i18nKey": "mod.eroding-blight.name"
+    "i18nKey": "mod.eroding-blight.name",
+    "exclusiveWeaponIds": [
+      "embolist"
+    ]
   },
   {
     "id": "escape-velocity",
@@ -9512,7 +9981,11 @@
     "effects": [],
     "rawDescription": "Worm Hole Augment: Allies that travel through wormhole gain a 50% Speed bonus for 7s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NovaWormholeAugments.jpg!00_1MElkye1fnrVXaSIpTgUBg",
-    "i18nKey": "mod.escape-velocity.name"
+    "i18nKey": "mod.escape-velocity.name",
+    "exclusiveWarframeIds": [
+      "nova",
+      "nova-prime"
+    ]
   },
   {
     "id": "essence-siphon",
@@ -9572,7 +10045,11 @@
     "effects": [],
     "rawDescription": "Warcry Augment: While active, Warcry's duration is increased by 2s for each Melee Kill.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ValkyrWarcryAugment.jpg!00_vtTzq+WdnSX6PZcMiwgBgA",
-    "i18nKey": "mod.eternal-war.name"
+    "i18nKey": "mod.eternal-war.name",
+    "exclusiveWarframeIds": [
+      "valkyr",
+      "valkyr-prime"
+    ]
   },
   {
     "id": "evasive-denial",
@@ -9632,7 +10109,11 @@
     "effects": [],
     "rawDescription": "Elemental Ward Augment: Allies that leave the radius will retain the effect for 100% of the remaining duration.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ChromaLuckAugment1.jpg!00_xysocEdAYP+xFmnW9ZdBmw",
-    "i18nKey": "mod.everlasting-ward.name"
+    "i18nKey": "mod.everlasting-ward.name",
+    "exclusiveWarframeIds": [
+      "chroma",
+      "chroma-prime"
+    ]
   },
   {
     "id": "evir-ti",
@@ -9672,7 +10153,10 @@
     "effects": [],
     "rawDescription": "Stance: Summon a sword of pure light and immense power.",
     "imagePath": "ExaltedBladeStanceMod.png",
-    "i18nKey": "mod.exalted-blade.name"
+    "i18nKey": "mod.exalted-blade.name",
+    "exclusiveWeaponIds": [
+      "exalted-blade"
+    ]
   },
   {
     "id": "eximus-advantage",
@@ -9692,7 +10176,11 @@
     "effects": [],
     "rawDescription": "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs.",
     "imagePath": "EximusAdvantageMod.png",
-    "i18nKey": "mod.eximus-advantage.name"
+    "i18nKey": "mod.eximus-advantage.name",
+    "exclusiveWeaponIds": [
+      "zylok",
+      "zylok-prime"
+    ]
   },
   {
     "id": "exothermic",
@@ -9712,7 +10200,11 @@
     "effects": [],
     "rawDescription": "Inferno Augment: Enemies killed while under the effect of Inferno have a 15% chance to drop an energy orb.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/EmberInfernoAugment.jpg!00_at7+iRMgtnU1sS5kfJ5vyA",
-    "i18nKey": "mod.exothermic.name"
+    "i18nKey": "mod.exothermic.name",
+    "exclusiveWarframeIds": [
+      "ember",
+      "ember-prime"
+    ]
   },
   {
     "id": "expel-corpus",
@@ -9909,7 +10401,11 @@
     "effects": [],
     "rawDescription": "Sleight of Hand Augment: Ammo and Orbs pickups are turned into proximity mines that deal 1000 Damage with a 100% Status Chance.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MirageObjectChangeAugment.jpg!00_WMtPzwgx1pe8cuUdu+OUtQ",
-    "i18nKey": "mod.explosive-legerdemain.name"
+    "i18nKey": "mod.explosive-legerdemain.name",
+    "exclusiveWarframeIds": [
+      "mirage",
+      "mirage-prime"
+    ]
   },
   {
     "id": "exposing-harpoon",
@@ -9929,7 +10425,10 @@
     "effects": [],
     "rawDescription": "Pulling an enemy will give +300% Critical Chance for 15s.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/GrnHarpoonGunArbitrationMod.jpg!00_RhnTu0x6qZjGKCWB0pY2ag",
-    "i18nKey": "mod.exposing-harpoon.name"
+    "i18nKey": "mod.exposing-harpoon.name",
+    "exclusiveWeaponIds": [
+      "harpak"
+    ]
   },
   {
     "id": "extend",
@@ -9989,7 +10488,11 @@
     "effects": [],
     "rawDescription": "Stance: Shrink down and take flight, while razorflies attack nearby enemies and amplify the damage they take.",
     "imagePath": "RazorwingMod.png",
-    "i18nKey": "mod.razorwing.name"
+    "i18nKey": "mod.razorwing.name",
+    "exclusiveWeaponIds": [
+      "diwata",
+      "diwata-prime"
+    ]
   },
   {
     "id": "failsafe",
@@ -10210,7 +10713,11 @@
     "effects": [],
     "rawDescription": "Teleport Augment: Teleport will perform a Finisher on the target, dealing 200% Extra Damage. 50% of Energy cost is refunded on a kill.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/AshTeleportAugment1.jpg!00_EEVlgB2lGleHUapcifuU-Q",
-    "i18nKey": "mod.fatal-teleport.name"
+    "i18nKey": "mod.fatal-teleport.name",
+    "exclusiveWarframeIds": [
+      "ash",
+      "ash-prime"
+    ]
   },
   {
     "id": "fateful-truth",
@@ -10442,7 +10949,11 @@
     "effects": [],
     "rawDescription": "On 4 Hits within 0.05s:\r\n+100% Damage for 0.2s",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/HindFinalTap.jpg!00_Ldg881+7AWx1sEFklgBUiA",
-    "i18nKey": "mod.final-tap.name"
+    "i18nKey": "mod.final-tap.name",
+    "exclusiveWeaponIds": [
+      "hind",
+      "kuva-hind"
+    ]
   },
   {
     "id": "finishing-touch",
@@ -10519,10 +11030,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "heat",
+        "operation": "conditional",
+        "valuePerRank": 0.25,
+        "baseValue": 0.25,
+        "condition": "always",
+        "notes": "Linked to buff registry: fireball-frenzy (+100% combining Heat × Ability Strength at max rank; Hold to cast)."
+      }
+    ],
     "rawDescription": "Fireball Augment: Hold to cast will grant all allies within 15m an additional 100% <DT_FIRE_COLOR>Heat Damage to their attacks for 40s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/EmberFireballAugment2.jpg!00_RYnW6VUTIGfN5qxPDiRV4Q",
-    "i18nKey": "mod.fireball-frenzy.name"
+    "i18nKey": "mod.fireball-frenzy.name",
+    "exclusiveWarframeIds": [
+      "ember",
+      "ember-prime"
+    ]
   },
   {
     "id": "fired-up",
@@ -13712,7 +14236,11 @@
     "effects": [],
     "rawDescription": "Status Chance fluctuates between +150% and +250% over 5s while the beam is fired.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/FluxRifleCorpusArenaMod.jpg!00_RyiqQkxiT6VnNoOOQzZhZQ",
-    "i18nKey": "mod.flux-overdrive.name"
+    "i18nKey": "mod.flux-overdrive.name",
+    "exclusiveWeaponIds": [
+      "flux-rifle",
+      "tenet-flux-rifle"
+    ]
   },
   {
     "id": "focus-energy",
@@ -13845,7 +14373,12 @@
     ],
     "rawDescription": "When Aiming:\r\n+80% Projectile Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/TetraFasterProjectiles.jpg!00_FWylXvaO3QKP7Rw4nAgkog",
-    "i18nKey": "mod.focused-acceleration.name"
+    "i18nKey": "mod.focused-acceleration.name",
+    "exclusiveWeaponIds": [
+      "prisma-tetra",
+      "tenet-tetra",
+      "tetra"
+    ]
   },
   {
     "id": "focused-defense",
@@ -13925,7 +14458,11 @@
     "effects": [],
     "rawDescription": "Flak now bounces up to 4x and travels 60% faster.",
     "imagePath": "/Lotus/Interface/Cards/Images/Shotgun/DrakgoonNightwatchMod.jpg!00_1ezMt5JvOPbx9J7dSjeJkw",
-    "i18nKey": "mod.fomorian-accelerant.name"
+    "i18nKey": "mod.fomorian-accelerant.name",
+    "exclusiveWeaponIds": [
+      "drakgoon",
+      "kuva-drakgoon"
+    ]
   },
   {
     "id": "form-up",
@@ -14053,7 +14590,11 @@
     "effects": [],
     "rawDescription": "Crush Augment: Crush gains +50% casting speed. The armor of surviving enemies decreases by 75% and they are unable to move for 7s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MagCrushAugment.jpg!00_c2ltCyJ0B9Z7vOLGVW2EPw",
-    "i18nKey": "mod.fracturing-crush.name"
+    "i18nKey": "mod.fracturing-crush.name",
+    "exclusiveWarframeIds": [
+      "mag",
+      "mag-prime"
+    ]
   },
   {
     "id": "fracturing-wind",
@@ -14125,10 +14666,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "cold",
+        "operation": "conditional",
+        "valuePerRank": 0.25,
+        "baseValue": 0.25,
+        "condition": "always",
+        "notes": "Linked to buff registry: freeze-force (+100% combining Cold × Ability Strength at max rank; Hold to cast)."
+      }
+    ],
     "rawDescription": "Freeze Augment: Hold to cast will grant all allies within 15m an additional 100% <DT_FREEZE_COLOR>Cold Damage to their attacks for 40s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/FrostFreezeAugment2.jpg!00_H9bzjd-BBBvxQ9In2sFdIA",
-    "i18nKey": "mod.freeze-force.name"
+    "i18nKey": "mod.freeze-force.name",
+    "exclusiveWarframeIds": [
+      "frost",
+      "frost-prime"
+    ]
   },
   {
     "id": "frenzied-posture",
@@ -14377,7 +14931,11 @@
     "effects": [],
     "rawDescription": "Tornado Augment: Creates 8 additional tornadoes. All tornadoes are 50% their original size and won't pick up enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ZephyrTornadoAugment.jpg!00_WyrIXO0hHNa+L0JN3HEckA",
-    "i18nKey": "mod.funnel-clouds.name"
+    "i18nKey": "mod.funnel-clouds.name",
+    "exclusiveWarframeIds": [
+      "zephyr",
+      "zephyr-prime"
+    ]
   },
   {
     "id": "furious-javelin",
@@ -14394,10 +14952,25 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "damage",
+        "operation": "conditional",
+        "valuePerRank": 0.0375,
+        "baseValue": 0.0375,
+        "condition": "always",
+        "notes": "Linked to buff registry: furious-javelin (+15% Melee Damage per enemy hit × Ability Strength at max rank)."
+      }
+    ],
     "rawDescription": "Radial Javelin Augment: Each enemy hit will increase Excalibur's Melee Damage by 15% for 16s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ExcaliburJavelinAugment2.jpg!00_FnG564xnkoIP8WAWZxWI1w",
-    "i18nKey": "mod.furious-javelin.name"
+    "i18nKey": "mod.furious-javelin.name",
+    "exclusiveWarframeIds": [
+      "excalibur",
+      "excalibur-prime",
+      "excalibur-umbra",
+      "excalibur-umbra-prime"
+    ]
   },
   {
     "id": "furor",
@@ -14474,7 +15047,10 @@
     "effects": [],
     "rawDescription": "Crucible Blast Augment: Becomes a channeled ability consuming 20 <ENERGY> Energy/s that ramps up. While active Chyrinka Pillars trigger chain reactions and their duration is frozen. Mobility is greatly reduced.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ConcreteLaserAugmentCard.jpg!00_37NPvyquKHA3yOJPVnEWLQ",
-    "i18nKey": "mod.fused-crucible.name"
+    "i18nKey": "mod.fused-crucible.name",
+    "exclusiveWarframeIds": [
+      "qorvex"
+    ]
   },
   {
     "id": "fused-reservoir",
@@ -14494,7 +15070,11 @@
     "effects": [],
     "rawDescription": "Reservoirs Augment: Adds a fourth reservoir that gives the effects of all three. Costs 200% more Energy.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/WispReservoirAugmentCard.jpg!00_Fddvvrnx-mcYXxqkwZvZEA",
-    "i18nKey": "mod.fused-reservoir.name"
+    "i18nKey": "mod.fused-reservoir.name",
+    "exclusiveWarframeIds": [
+      "wisp",
+      "wisp-prime"
+    ]
   },
   {
     "id": "fusion-core",
@@ -15026,7 +15606,11 @@
     "effects": [],
     "rawDescription": "Sound Quake Augment: Channel <DT_GAS_COLOR> Gas Damage and Status Effect leaks with a 2.75x Damage Multiplier that increases every second on enemies in your sight.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BansheeEarthquakeAugment1.jpg!00_yPfSbHsBsqOq1IK7ZTcc-A",
-    "i18nKey": "mod.gaseous-quake.name"
+    "i18nKey": "mod.gaseous-quake.name",
+    "exclusiveWarframeIds": [
+      "banshee",
+      "banshee-prime"
+    ]
   },
   {
     "id": "gastro",
@@ -15046,7 +15630,11 @@
     "effects": [],
     "rawDescription": "Regurgitate Augment: Regurgitated enemies bounce up to 3 times, creating gas clouds that last 8s and inflict nearby enemies with <DT_GAS_COLOR> Gas Status Effect.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GrendelRegurgitateAugment.jpg!00_WlBuOR5ctlfTkihO+wBrtw",
-    "i18nKey": "mod.gastro.name"
+    "i18nKey": "mod.gastro.name",
+    "exclusiveWarframeIds": [
+      "grendel",
+      "grendel-prime"
+    ]
   },
   {
     "id": "gastroparesis",
@@ -15066,7 +15654,11 @@
     "effects": [],
     "rawDescription": "Passive Augment: Each enemy consumed adds 15% <DT_GAS_COLOR> Extra Gas Damage to Primary and Secondary Weapons",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GrendelPassiveAugment.jpg!00_PGvgDn5v4NtdYcBhVdAPvA",
-    "i18nKey": "mod.gastroparesis.name"
+    "i18nKey": "mod.gastroparesis.name",
+    "exclusiveWarframeIds": [
+      "grendel",
+      "grendel-prime"
+    ]
   },
   {
     "id": "gemini-cross",
@@ -15127,14 +15719,18 @@
       {
         "stat": "fireRate",
         "operation": "additive",
-        "baseValue": 0.2,
         "valuePerRank": 0.2,
-        "condition": "always"
+        "baseValue": 0.2,
+        "condition": "always",
+        "notes": "+80% Fire Rate and +1 'Truth' at max rank. Burston Prime exclusive."
       }
     ],
     "rawDescription": "+80% Fire Rate\r\n+1 'Truth'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/BurstonPrime.jpg!00_PF2qV1iKuYnRudodTki4Qw",
-    "i18nKey": "mod.gilded-truth.name"
+    "i18nKey": "mod.gilded-truth.name",
+    "exclusiveWeaponIds": [
+      "burston-prime"
+    ]
   },
   {
     "id": "glacial-edge",
@@ -15362,7 +15958,11 @@
     ],
     "rawDescription": "+100% Status Chance\r\n+1 'Blight'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/DarkDagger.jpg!00_dNhQRCo9thn3v9bDzFZ9OA",
-    "i18nKey": "mod.gleaming-blight.name"
+    "i18nKey": "mod.gleaming-blight.name",
+    "exclusiveWeaponIds": [
+      "dark-dagger",
+      "rakta-dark-dagger"
+    ]
   },
   {
     "id": "gleaming-talon",
@@ -15422,7 +16022,12 @@
     "effects": [],
     "rawDescription": "On Kill:\r\n+30% Fire Rate for 3s",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/FasterRoFonKillGorgon.jpg!00_neAaSFTBOrRf3FmHZky4ow",
-    "i18nKey": "mod.gorgon-frenzy.name"
+    "i18nKey": "mod.gorgon-frenzy.name",
+    "exclusiveWeaponIds": [
+      "gorgon",
+      "gorgon-wraith",
+      "prisma-gorgon"
+    ]
   },
   {
     "id": "gourmand",
@@ -15442,7 +16047,11 @@
     "effects": [],
     "rawDescription": "Feast Augment: Instead of Energy, consumes 200 Health on cast. Glutton grants an additional 150 Armor per enemy.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GrendelDevourAugment.jpg!00_uEnxJu5d+JUZCNujTNhzhQ",
-    "i18nKey": "mod.gourmand.name"
+    "i18nKey": "mod.gourmand.name",
+    "exclusiveWarframeIds": [
+      "grendel",
+      "grendel-prime"
+    ]
   },
   {
     "id": "granum-s-nemesis",
@@ -15482,7 +16091,11 @@
     "effects": [],
     "rawDescription": "Pull Augment: Adds 100% chance to pull pickups towards Mag.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MagPullAugment3.jpg!00_2aQ-kxOOmvsgL51UkZgsRQ",
-    "i18nKey": "mod.greedy-pull.name"
+    "i18nKey": "mod.greedy-pull.name",
+    "exclusiveWarframeIds": [
+      "mag",
+      "mag-prime"
+    ]
   },
   {
     "id": "grim-fury",
@@ -15522,7 +16135,11 @@
     "effects": [],
     "rawDescription": "+60% Accuracy when Aiming",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/MoreAccuracyGrinlok.jpg!00_p+VHSnB8RkzaBDgfGWAgHA",
-    "i18nKey": "mod.grinloked.name"
+    "i18nKey": "mod.grinloked.name",
+    "exclusiveWeaponIds": [
+      "grinlok",
+      "prisma-grinlok"
+    ]
   },
   {
     "id": "growing-power",
@@ -15582,7 +16199,11 @@
     "effects": [],
     "rawDescription": "Vex Armor Augment: Chroma reduces the damage his squadmates within <AFFINITY_SHARE>Affinity Range take by 75%. Squad kills restore 5% of his Health over 3s and increases Vex Armor duration by 1s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ChromaScalesAugmentTwo.jpg!00_L1SUe3t1wcaT8vUiyTdG-g",
-    "i18nKey": "mod.guardian-armor.name"
+    "i18nKey": "mod.guardian-armor.name",
+    "exclusiveWarframeIds": [
+      "chroma",
+      "chroma-prime"
+    ]
   },
   {
     "id": "guardian-derision",
@@ -15622,7 +16243,11 @@
     "effects": [],
     "rawDescription": "Effigy Augment: Cast and hold to make Effigy move to your aim point. Deals 4000 Damage/s and restores 5 Energy for each enemy in its path. Roars on arrival, stunning nearby enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ChromaEffigyAugment.jpg!00_O6fFpFgpt8yojMvUsHWACw",
-    "i18nKey": "mod.guided-effigy.name"
+    "i18nKey": "mod.guided-effigy.name",
+    "exclusiveWarframeIds": [
+      "chroma",
+      "chroma-prime"
+    ]
   },
   {
     "id": "guided-ordnance",
@@ -15711,7 +16336,11 @@
     "effects": [],
     "rawDescription": "Hall of Mirrors Augment: The damage of your doppelgangers is increased by 5% every time you kill an enemy.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MirageIllusionAugment1.jpg!00_C0feA6FcnM7lRy4ezdcpLg",
-    "i18nKey": "mod.hall-of-malevolence.name"
+    "i18nKey": "mod.hall-of-malevolence.name",
+    "exclusiveWarframeIds": [
+      "mirage",
+      "mirage-prime"
+    ]
   },
   {
     "id": "hallowed-eruption",
@@ -15731,7 +16360,11 @@
     "effects": [],
     "rawDescription": "Hallowed Ground Augment: Reactivate to deal all Remaining Damage and <DT_RADIATION_COLOR>Radiation Status.\r\nPassive: +200% Hallowed Ground Duration.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/OberonHallowedGroundAugment.jpg!00_NnMGzwkpQifXa4oVk7pHqg",
-    "i18nKey": "mod.hallowed-eruption.name"
+    "i18nKey": "mod.hallowed-eruption.name",
+    "exclusiveWarframeIds": [
+      "oberon",
+      "oberon-prime"
+    ]
   },
   {
     "id": "hallowed-reckoning",
@@ -15751,7 +16384,11 @@
     "effects": [],
     "rawDescription": "Reckoning Augment: Reckoning gains +40% range. A 3m radius around each affected enemy grants bonus armor to allies and deals 300 damage per second to enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/OberonReckoningAugment.jpg!00_JcwICDn+6sezMjJp-tMCQA",
-    "i18nKey": "mod.hallowed-reckoning.name"
+    "i18nKey": "mod.hallowed-reckoning.name",
+    "exclusiveWarframeIds": [
+      "oberon",
+      "oberon-prime"
+    ]
   },
   {
     "id": "hammer-shot",
@@ -15984,7 +16621,10 @@
     "effects": [],
     "rawDescription": "Each hit increases Critical Chance by 1.2%. Resets upon reloading or holstering.",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/SomaPrimeCritChanceMod.jpg!00_p3zurDJ++L1sXItreeg8JA",
-    "i18nKey": "mod.hata-satya.name"
+    "i18nKey": "mod.hata-satya.name",
+    "exclusiveWeaponIds": [
+      "soma-prime"
+    ]
   },
   {
     "id": "hawk-eye",
@@ -16044,7 +16684,11 @@
     "effects": [],
     "rawDescription": "Fire Blast Augment: Each enemy hit heals by 25 to 50 depending on current Immolation level. With Ember, over healing grants you Overguard.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/EmberFireBlastAugment2.jpg!00_H8fJB+iYpoGY+QepzwFm2Q",
-    "i18nKey": "mod.healing-flame.name"
+    "i18nKey": "mod.healing-flame.name",
+    "exclusiveWarframeIds": [
+      "ember",
+      "ember-prime"
+    ]
   },
   {
     "id": "healing-return",
@@ -16124,7 +16768,11 @@
     "effects": [],
     "rawDescription": "Nourish Augment: Clear Status Effects and gain 5s of Status Immunity for each victim in Grendel's stomach.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GrendelNourishAugmentCard.jpg!00_3LH4rWTjZvASKpum86RmWg",
-    "i18nKey": "mod.hearty-nourishment.name"
+    "i18nKey": "mod.hearty-nourishment.name",
+    "exclusiveWarframeIds": [
+      "grendel",
+      "grendel-prime"
+    ]
   },
   {
     "id": "heated-charge",
@@ -16400,7 +17048,10 @@
     ],
     "rawDescription": "Alternate Fire applies a random Status Effect to enemies hit.\r\n+450% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/ShrineMaidenGunbrellaAugment.jpg!00_IharexDDgVFSk1YfVwYaYw",
-    "i18nKey": "mod.higasa-serration.name"
+    "i18nKey": "mod.higasa-serration.name",
+    "exclusiveWeaponIds": [
+      "higasa"
+    ]
   },
   {
     "id": "high-noon",
@@ -16836,7 +17487,10 @@
     "effects": [],
     "rawDescription": "Increase Finisher Damage by 120% against prone enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/RipkasEventMod.jpg!00_R4jokM9TKyLlniMoI36A2A",
-    "i18nKey": "mod.hunter-s-bonesaw.name"
+    "i18nKey": "mod.hunter-s-bonesaw.name",
+    "exclusiveWeaponIds": [
+      "ripkas"
+    ]
   },
   {
     "id": "hush",
@@ -16876,7 +17530,11 @@
     "effects": [],
     "rawDescription": "Invisibility Augment: Weapon noise is reduced by 100% while invisible.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LokiInvisibilityAugment.jpg!00_q+iP30aXnN-eOWdYwGBbIA",
-    "i18nKey": "mod.hushed-invisibility.name"
+    "i18nKey": "mod.hushed-invisibility.name",
+    "exclusiveWarframeIds": [
+      "loki",
+      "loki-prime"
+    ]
   },
   {
     "id": "hydraulic-barrel",
@@ -17076,7 +17734,10 @@
     "effects": [],
     "rawDescription": "Stance: Valkyr is imbued with energy and becomes a ball of vicious rage, capable of unleashing a torrent of deadly claw attacks on unsuspecting foes.",
     "imagePath": "HysteriaStanceMod.png",
-    "i18nKey": "mod.hysteria.name"
+    "i18nKey": "mod.hysteria.name",
+    "exclusiveWeaponIds": [
+      "valkyr-talons"
+    ]
   },
   {
     "id": "hysterical-assault",
@@ -17096,7 +17757,11 @@
     "effects": [],
     "rawDescription": "Hysteria Augment: Attack with Valkyr's Talons to leap onto targeted enemies up to 50m away. Gain +50% Parkour Velocity and +50% Sprint Speed for 5s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ValkyrHysteriaAugment.jpg!00_E4sy6TiSJnIwaqItu6dQaA",
-    "i18nKey": "mod.hysterical-assault.name"
+    "i18nKey": "mod.hysterical-assault.name",
+    "exclusiveWarframeIds": [
+      "valkyr",
+      "valkyr-prime"
+    ]
   },
   {
     "id": "hysterical-fixation",
@@ -17211,7 +17876,11 @@
     "effects": [],
     "rawDescription": "Ice Wave Augment: Create a frozen trail for 12 seconds. Enemies that touch it are inflicted with <DT_FREEZE_COLOR>Cold Status every second.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/FrostIceWaveAugment.jpg!00_xe3Q3nu+9tVF0G1OFAzw+g",
-    "i18nKey": "mod.ice-wave-impedance.name"
+    "i18nKey": "mod.ice-wave-impedance.name",
+    "exclusiveWarframeIds": [
+      "frost",
+      "frost-prime"
+    ]
   },
   {
     "id": "icy-avalanche",
@@ -17231,7 +17900,11 @@
     "effects": [],
     "rawDescription": "Avalanche Augment: Allies within Affinity Range are coated in ice that grants 60 Overguard per enemy hit. Overguard increases by 20% of your Armor once per enemy.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/FrostAvalancheAugment.jpg!00_WumBrLCeUYR3Ty-frwa8pQ",
-    "i18nKey": "mod.icy-avalanche.name"
+    "i18nKey": "mod.icy-avalanche.name",
+    "exclusiveWarframeIds": [
+      "frost",
+      "frost-prime"
+    ]
   },
   {
     "id": "immolated-radiance",
@@ -17251,7 +17924,11 @@
     "effects": [],
     "rawDescription": "Immolation Augment: Allies within Affinity range will receive 50% of Immolation's Damage Reduction.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/EmberImmolationAugment.jpg!00_W3tjvibotFU-9808Ni4tZA",
-    "i18nKey": "mod.immolated-radiance.name"
+    "i18nKey": "mod.immolated-radiance.name",
+    "exclusiveWarframeIds": [
+      "ember",
+      "ember-prime"
+    ]
   },
   {
     "id": "immunity-resistance",
@@ -17532,7 +18209,10 @@
     "effects": [],
     "rawDescription": "Infernalis Augment: Release Fireballs for 1500 <DT_FIRE_COLOR> Heat Damage with larger volleys when grabbing Vythelas' Runes during flight. Hits from Fireballs slowly charge Brimstone.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/UrielFireballAugmentCard.jpg!00_7RLZW5Wre2izuAzxI3zDkQ",
-    "i18nKey": "mod.infernum.name"
+    "i18nKey": "mod.infernum.name",
+    "exclusiveWarframeIds": [
+      "uriel"
+    ]
   },
   {
     "id": "infiltrate",
@@ -17552,7 +18232,11 @@
     "effects": [],
     "rawDescription": "Prowl Augment: Ivara is able to bypass laser barriers and gains 25% Movement Speed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RangerStealAugment.jpg!00_y05B36Gx8rLIdGTfd2O7Bg",
-    "i18nKey": "mod.infiltrate.name"
+    "i18nKey": "mod.infiltrate.name",
+    "exclusiveWarframeIds": [
+      "ivara",
+      "ivara-prime"
+    ]
   },
   {
     "id": "insatiable",
@@ -17572,7 +18256,11 @@
     "effects": [],
     "rawDescription": "Ravenous Augment: Nidus has a chance for additional Mutation stacks while in the infestation. The base 60% chance increases with power strength, and multiple stacks are possible above 100%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NidusRavenousAugment.jpg!00_0X4Hc5zh9WN1P+3M0lXIKQ",
-    "i18nKey": "mod.insatiable.name"
+    "i18nKey": "mod.insatiable.name",
+    "exclusiveWarframeIds": [
+      "nidus",
+      "nidus-prime"
+    ]
   },
   {
     "id": "instant-secure",
@@ -17682,7 +18370,11 @@
     "effects": [],
     "rawDescription": "Final Stand Augment: Each javelin that damages an enemy grants 60 Overguard to Styanax and 30 Overguard to his allies within Affinity Range.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/StyanaxArmyAugment.jpg!00_7Noe71Y-lzGbeGg-8N5B0Q",
-    "i18nKey": "mod.intrepid-stand.name"
+    "i18nKey": "mod.intrepid-stand.name",
+    "exclusiveWarframeIds": [
+      "styanax",
+      "styanax-prime"
+    ]
   },
   {
     "id": "intruder",
@@ -17838,7 +18530,11 @@
     "effects": [],
     "rawDescription": "Iron Skin Augment: Recasting Iron Skin will cause it to detonate, dealing 100% of its remaining Health as <DT_PUNCTURE_COLOR>Puncture Damage, and knocking down enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RhinoIronSkinAugment.jpg!00_Ru2kQNNFOkD38wbzJKN4qg",
-    "i18nKey": "mod.iron-shrapnel.name"
+    "i18nKey": "mod.iron-shrapnel.name",
+    "exclusiveWarframeIds": [
+      "rhino",
+      "rhino-prime"
+    ]
   },
   {
     "id": "iron-vault",
@@ -17858,7 +18554,11 @@
     "effects": [],
     "rawDescription": "Iron Jab Augment: Aiming Iron Jab at the ground launches Wukong into the air. Executing a slam attack increases range by 15m and applies 300% extra damage.",
     "imagePath": "IronVaultMod.png",
-    "i18nKey": "mod.iron-vault.name"
+    "i18nKey": "mod.iron-vault.name",
+    "exclusiveWarframeIds": [
+      "wukong",
+      "wukong-prime"
+    ]
   },
   {
     "id": "ironclad-charge",
@@ -17878,7 +18578,11 @@
     "effects": [],
     "rawDescription": "Rhino Charge Augment: Each enemy hit increases Rhino's Armor Rating by 50% for 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RhinoChargeAugment2.jpg!00_WzDYn5UrQBWWTAieexDwmg",
-    "i18nKey": "mod.ironclad-charge.name"
+    "i18nKey": "mod.ironclad-charge.name",
+    "exclusiveWarframeIds": [
+      "rhino",
+      "rhino-prime"
+    ]
   },
   {
     "id": "ironclad-flight",
@@ -17898,7 +18602,11 @@
     "effects": [],
     "rawDescription": "Disable vacuum in Razorwing. Reduced Damage by 40% while Airborne.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TitaniaDisablePassiveMod.jpg!00_ztbPjNOYeCP7VhqQHa4RxQ",
-    "i18nKey": "mod.ironclad-flight.name"
+    "i18nKey": "mod.ironclad-flight.name",
+    "exclusiveWarframeIds": [
+      "titania",
+      "titania-prime"
+    ]
   },
   {
     "id": "ironclad-matrix",
@@ -17938,7 +18646,11 @@
     "effects": [],
     "rawDescription": "Radial Disarm Augment: Enemies will be affected by <DT_RADIATION_COLOR>Radiation Status for 9s",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LokiDisarmAugment.jpg!00_qg4FGej+3YbKD3cb-Ty7BQ",
-    "i18nKey": "mod.irradiating-disarm.name"
+    "i18nKey": "mod.irradiating-disarm.name",
+    "exclusiveWarframeIds": [
+      "loki",
+      "loki-prime"
+    ]
   },
   {
     "id": "jade-s-judgment",
@@ -17958,7 +18670,10 @@
     "effects": [],
     "rawDescription": "Light's Judgment Augment: Enemies damaged by the well have a 5% chance per hit to spawn a Jade Light above them, damaging them for 3s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ChoirPoolAugmentCard.jpg!00_-ohXH7EnWFdzsdhn1gqWMw",
-    "i18nKey": "mod.jade-s-judgment.name"
+    "i18nKey": "mod.jade-s-judgment.name",
+    "exclusiveWarframeIds": [
+      "jade"
+    ]
   },
   {
     "id": "jagged-edge",
@@ -18047,7 +18762,11 @@
     "effects": [],
     "rawDescription": "Turbulence Augment: Turbulence increases Movement Speed by 40% and Projectile Speed by 100% for Zephyr and her allies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ZephyrTurbulenceAugment.jpg!00_tVTXMtjN4JxfMz3DGcqY5Q",
-    "i18nKey": "mod.jet-stream.name"
+    "i18nKey": "mod.jet-stream.name",
+    "exclusiveWarframeIds": [
+      "zephyr",
+      "zephyr-prime"
+    ]
   },
   {
     "id": "jolt",
@@ -18241,7 +18960,11 @@
     ],
     "rawDescription": "+100% Melee Damage\r\n+1 'Justice'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/DualCleavers.jpg!00_aNIkaUhL620IYRIHJgFBIA",
-    "i18nKey": "mod.justice-blades.name"
+    "i18nKey": "mod.justice-blades.name",
+    "exclusiveWeaponIds": [
+      "dual-cleavers",
+      "prisma-dual-cleavers"
+    ]
   },
   {
     "id": "kaal-zidi",
@@ -18481,7 +19204,11 @@
     "effects": [],
     "rawDescription": "Speed Augment: Running into an opponent increases the duration of Speed by 4s.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/VoltSpeedPvPAugment.jpg!00_ko43pIk-OFb4r-zpzLuKiA",
-    "i18nKey": "mod.kinetic-collision.name"
+    "i18nKey": "mod.kinetic-collision.name",
+    "exclusiveWarframeIds": [
+      "volt",
+      "volt-prime"
+    ]
   },
   {
     "id": "kinetic-diversion",
@@ -18541,7 +19268,12 @@
     "effects": [],
     "rawDescription": "Shots now bounce up to 6x and travel 30% further.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/TetraCorpusArenaMod.jpg!00_7y9MtO3MOa9SL0koPvQGeg",
-    "i18nKey": "mod.kinetic-ricochet.name"
+    "i18nKey": "mod.kinetic-ricochet.name",
+    "exclusiveWeaponIds": [
+      "prisma-tetra",
+      "tenet-tetra",
+      "tetra"
+    ]
   },
   {
     "id": "landslide",
@@ -18561,7 +19293,11 @@
     "effects": [],
     "rawDescription": "Stance: Bash enemies with an explosive sliding punch, repeat up to three times for a combo attack. Each hit in the three-punch combo increases the radius of the attack. Energy cost is reduced with each hit of Landslide. Install mods on the Landslide Fists to boost stats.",
     "imagePath": "LandslideStanceMod.png",
-    "i18nKey": "mod.landslide.name"
+    "i18nKey": "mod.landslide.name",
+    "exclusiveWeaponIds": [
+      "landslide-fists",
+      "landslide-fists-prime"
+    ]
   },
   {
     "id": "larva-burst",
@@ -18581,7 +19317,11 @@
     "effects": [],
     "rawDescription": "Larva Augment: Reactivate Larva to detonate and deal 600 <DT_POISON_COLOR>Toxin Damage in a 8m radius. This damage and Status Effect stacks for every enemy grabbed by the Larva.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NidusLarvaAugment.jpg!00_gCIgPTQO1evnIiHHjsYQ+g",
-    "i18nKey": "mod.larva-burst.name"
+    "i18nKey": "mod.larva-burst.name",
+    "exclusiveWarframeIds": [
+      "nidus",
+      "nidus-prime"
+    ]
   },
   {
     "id": "laser-deflection",
@@ -18701,7 +19441,11 @@
     "effects": [],
     "rawDescription": "Covenant Augment: Headshot kills increase Critical Chance bonus duration by 3s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HarrowCovenantAugment.jpg!00_9B1I6ZwzRiUcFrK2yh77Jg",
-    "i18nKey": "mod.lasting-covenant.name"
+    "i18nKey": "mod.lasting-covenant.name",
+    "exclusiveWarframeIds": [
+      "harrow",
+      "harrow-prime"
+    ]
   },
   {
     "id": "lasting-purity",
@@ -18721,7 +19465,11 @@
     "effects": [],
     "rawDescription": "+60% Damage when Aiming\r\n+1 'Purity'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Vulkar.jpg!00_+qLKLuKAFlsDof4tgzCP+w",
-    "i18nKey": "mod.lasting-purity.name"
+    "i18nKey": "mod.lasting-purity.name",
+    "exclusiveWeaponIds": [
+      "vulkar",
+      "vulkar-wraith"
+    ]
   },
   {
     "id": "lasting-sting",
@@ -18769,7 +19517,10 @@
     "effects": [],
     "rawDescription": "On Weak Point Hit:\r\n+300% <DT_GAS_COLOR>Gas Damage and Status Chance for 6s",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveLasSilencedPistolAugmentMod.jpg!00_gc6lI-llM+AF2pPIANz1mg",
-    "i18nKey": "mod.leaded-gas.name"
+    "i18nKey": "mod.leaded-gas.name",
+    "exclusiveWeaponIds": [
+      "vesper-77"
+    ]
   },
   {
     "id": "legendary-core",
@@ -18981,7 +19732,11 @@
     "effects": [],
     "rawDescription": "Transmutation Probe Augment: Probe returns to cast position after reaching max range, and remains nearby for 15s. Recall Probe by recasting. Recast again to end.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/AlchemistTransmuteAugmentCard.jpg!00_8BTWPioVPXFUUAAdbP3v0w",
-    "i18nKey": "mod.lingering-transmutation.name"
+    "i18nKey": "mod.lingering-transmutation.name",
+    "exclusiveWarframeIds": [
+      "lavos",
+      "lavos-prime"
+    ]
   },
   {
     "id": "link-fiber",
@@ -19340,7 +20095,11 @@
     "effects": [],
     "rawDescription": "Merulina Augment: Yareli no longer rides Merulina. Instead, Merulina follows her and casts Sea Snare on nearby enemies. 2s cooldown.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/YareliBoardAugmentTwo.jpg!00_bqQtOBPMOyT90HXI0Hqm5w",
-    "i18nKey": "mod.loyal-merulina.name"
+    "i18nKey": "mod.loyal-merulina.name",
+    "exclusiveWarframeIds": [
+      "yareli",
+      "yareli-prime"
+    ]
   },
   {
     "id": "loyal-retriever",
@@ -19408,7 +20167,11 @@
     "effects": [],
     "rawDescription": "Mach Rush Augment: Impact shockwave leaves behind a vacuum that sucks in enemies within 8m.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GaussMachRushAugment.jpg!00_jUPB84Ku3NADMZDZw63IdQ",
-    "i18nKey": "mod.mach-crash.name"
+    "i18nKey": "mod.mach-crash.name",
+    "exclusiveWarframeIds": [
+      "gauss",
+      "gauss-prime"
+    ]
   },
   {
     "id": "mad-stack",
@@ -19906,7 +20669,11 @@
     "effects": [],
     "rawDescription": "Magnetize Augment: Recast on the target to detonate. Enemies hit have a 50% chance to be disarmed.\r\nPassive: +45% Magnetize Range.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MagMagnetizeAugmentt.jpg!00_x3ferizvlb8M75hBQ2mTfA",
-    "i18nKey": "mod.magnetized-discharge.name"
+    "i18nKey": "mod.magnetized-discharge.name",
+    "exclusiveWarframeIds": [
+      "mag",
+      "mag-prime"
+    ]
   },
   {
     "id": "magnum-force",
@@ -20323,7 +21090,11 @@
     ],
     "rawDescription": "When Aiming:\r\n-60% Fire Rate\r\n+30% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/TiberonLowRoFAiming.jpg!00_2xqo5B0Pmk2YvfirjcYoVw",
-    "i18nKey": "mod.measured-burst.name"
+    "i18nKey": "mod.measured-burst.name",
+    "exclusiveWeaponIds": [
+      "tiberon",
+      "tiberon-prime"
+    ]
   },
   {
     "id": "mecha-empowered",
@@ -20584,7 +21355,11 @@
     "effects": [],
     "rawDescription": "Splinter Storm Augment: For each target affected, Splinter Storm heals 15 Health/s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GaraShatterStormAugment.jpg!00_nbrMGxWxURkMuvbMFJSS4w",
-    "i18nKey": "mod.mending-splinters.name"
+    "i18nKey": "mod.mending-splinters.name",
+    "exclusiveWarframeIds": [
+      "gara",
+      "gara-prime"
+    ]
   },
   {
     "id": "mentor-s-legacy",
@@ -20659,7 +21434,11 @@
     "effects": [],
     "rawDescription": "Merulina Augment: Enemies eliminated during Sea Snares heal 20% of Merulina's health. Upon healing, gain +200% Reload Speed and Fire Rate on Secondary weapons for 20s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/YareliBoardAugment.jpg!00_0EbaDEuZyr8BVQjPS-C2Kw",
-    "i18nKey": "mod.merulina-guardian.name"
+    "i18nKey": "mod.merulina-guardian.name",
+    "exclusiveWarframeIds": [
+      "yareli",
+      "yareli-prime"
+    ]
   },
   {
     "id": "mesa-s-waltz",
@@ -20679,7 +21458,11 @@
     "effects": [],
     "rawDescription": "Peacemaker Augment: Mesa can move at 50% Speed while using Peacemaker.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MesaPeacemakerAugment.jpg!00_0z2M1UWvoYqf6RtOlbnCng",
-    "i18nKey": "mod.mesa-s-waltz.name"
+    "i18nKey": "mod.mesa-s-waltz.name",
+    "exclusiveWarframeIds": [
+      "mesa",
+      "mesa-prime"
+    ]
   },
   {
     "id": "mesmer-shield",
@@ -20699,7 +21482,11 @@
     "effects": [],
     "rawDescription": "Mesmer Skin Augment: Revenant receives +50% Mesmer Skin Strength and allies within Affinity Range are granted a maximum of 5 charges.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RevenantSentientAugment.jpg!00_M8Mm7G3DFZHQdqEP+fRsLA",
-    "i18nKey": "mod.mesmer-shield.name"
+    "i18nKey": "mod.mesmer-shield.name",
+    "exclusiveWarframeIds": [
+      "revenant",
+      "revenant-prime"
+    ]
   },
   {
     "id": "metal-auger",
@@ -20791,7 +21578,12 @@
     ],
     "rawDescription": "+90% Magazine Capacity\r\n+90% Ammo Maximum\r\nInflicting 20 cumulative attacks on an enemy will petrify them for 5s.",
     "imagePath": "MetamorphicMagazineMod.png",
-    "i18nKey": "mod.metamorphic-magazine.name"
+    "i18nKey": "mod.metamorphic-magazine.name",
+    "exclusiveWeaponIds": [
+      "gorgon",
+      "gorgon-wraith",
+      "prisma-gorgon"
+    ]
   },
   {
     "id": "metem-erun",
@@ -20899,7 +21691,11 @@
     "effects": [],
     "rawDescription": "+105% Headshot Damage\r\n-45% Bodyshot Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/GrnSniperRifleArbitrationMod.jpg!00_heSUzqk7dFmjbxI+5y8kww",
-    "i18nKey": "mod.meticulous-aim.name"
+    "i18nKey": "mod.meticulous-aim.name",
+    "exclusiveWeaponIds": [
+      "vulkar",
+      "vulkar-wraith"
+    ]
   },
   {
     "id": "mind-freak",
@@ -20919,7 +21715,11 @@
     "effects": [],
     "rawDescription": "Mind Control Augment: Controlled target inflicts +1000% Damage and gains +25% Movement and Attack Speed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NyxMindControlAugment.jpg!00_tfWi9L3Eyvs4j6a896Vobw",
-    "i18nKey": "mod.mind-freak.name"
+    "i18nKey": "mod.mind-freak.name",
+    "exclusiveWarframeIds": [
+      "nyx",
+      "nyx-prime"
+    ]
   },
   {
     "id": "mischief",
@@ -21027,7 +21827,11 @@
     "effects": [],
     "rawDescription": "Molecular Prime Augment: Enemies hit by Null Stars are primed. When killed, primed enemies will restore a Null Star charge and have a 100% chance of restoring two.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NovaMolecularPrimeAugment.jpg!00_I750SY4rJH8Y-rwOz62nmw",
-    "i18nKey": "mod.molecular-fission.name"
+    "i18nKey": "mod.molecular-fission.name",
+    "exclusiveWarframeIds": [
+      "nova",
+      "nova-prime"
+    ]
   },
   {
     "id": "molten-impact",
@@ -21271,7 +22075,11 @@
     "effects": [],
     "rawDescription": "Shooting Gallery Augment: After 6 kill assists by a player with Shooting Gallery, Mesa's next shot will blind enemies within 12m for 6s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MesaShootingGalleryAugment.jpg!00_0iuaLYaYbfYuZmgaEX4uaw",
-    "i18nKey": "mod.muzzle-flash.name"
+    "i18nKey": "mod.muzzle-flash.name",
+    "exclusiveWarframeIds": [
+      "mesa",
+      "mesa-prime"
+    ]
   },
   {
     "id": "mystic-bond",
@@ -21331,7 +22139,12 @@
     "effects": [],
     "rawDescription": "Grenades leave a burning patch on impact.\r\n+30 Final Status Chance",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/GrenadeLauncherProjectileMod.jpg!00_GGILOHE3nOMDakYet-jYug",
-    "i18nKey": "mod.napalm-grenades.name"
+    "i18nKey": "mod.napalm-grenades.name",
+    "exclusiveWeaponIds": [
+      "carmine-penta",
+      "penta",
+      "secura-penta"
+    ]
   },
   {
     "id": "naramon-transmute-core",
@@ -22109,7 +22922,11 @@
     "effects": [],
     "rawDescription": "Reloading drains up to half your Health based on ammo created, increasing Critical Chance and Critical Damage by +20% for every 20 Health drained. Capped at 360%.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveHemaAugmentMod.jpg!00_kiZ1RGuL+d3V+4W4py8TzA",
-    "i18nKey": "mod.necrophagic-vigor.name"
+    "i18nKey": "mod.necrophagic-vigor.name",
+    "exclusiveWeaponIds": [
+      "coda-hema",
+      "hema"
+    ]
   },
   {
     "id": "negate",
@@ -22149,7 +22966,11 @@
     "effects": [],
     "rawDescription": "Scarab Shell Augment: When Inaros takes fatal damage, he consumes Scarab Shell to heal with a brief invulnerability that ends with a deadly <DT_SLASH_COLOR>Slash Status Effect. Cooldown 30s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/InarosSwarmAugment.jpg!00_uP4BkFg36v+wQ+dEgi7AAQ",
-    "i18nKey": "mod.negation-armor.name"
+    "i18nKey": "mod.negation-armor.name",
+    "exclusiveWarframeIds": [
+      "inaros",
+      "inaros-prime"
+    ]
   },
   {
     "id": "negation-swarm",
@@ -22169,7 +22990,11 @@
     "effects": [],
     "rawDescription": "Scarab Swarm Augment: Scarab Armor protects Inaros from Status Effects, consuming 3% Bonus Armor for each effect resisted.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/InarosSwarmAugment.jpg!00_uP4BkFg36v+wQ+dEgi7AAQ",
-    "i18nKey": "mod.negation-swarm.name"
+    "i18nKey": "mod.negation-swarm.name",
+    "exclusiveWarframeIds": [
+      "inaros",
+      "inaros-prime"
+    ]
   },
   {
     "id": "netra",
@@ -22249,7 +23074,10 @@
     "effects": [],
     "rawDescription": "Each Miter blade has a +90% chance to immediately destroy a Nullifier field.\r\n+1 'Justice'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Miter.jpg!00_nw8QaGWj-koBrNesiVAg3Q",
-    "i18nKey": "mod.neutralizing-justice.name"
+    "i18nKey": "mod.neutralizing-justice.name",
+    "exclusiveWeaponIds": [
+      "miter"
+    ]
   },
   {
     "id": "neutron-star",
@@ -22269,7 +23097,11 @@
     "effects": [],
     "rawDescription": "Null Star Augment: Particles deal 240 <DT_FIRE_COLOR>Heat Damage with guaranteed Status effect in 8m. On recast, remaining particles seek out enemies with doubled search radius.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NovaNullStarAugment1.jpg!00_QVhpaHTIz7xKSTJCIx492A",
-    "i18nKey": "mod.neutron-star.name"
+    "i18nKey": "mod.neutron-star.name",
+    "exclusiveWarframeIds": [
+      "nova",
+      "nova-prime"
+    ]
   },
   {
     "id": "night-stalker",
@@ -22309,7 +23141,11 @@
     "effects": [],
     "rawDescription": "Rockets disperse napalm, inflicting 30% damage over 6s across 90% of the explosion area.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/OgrisNightwatchMod.jpg!00_sY5KDT4EfOKKWDAoTrl0xA",
-    "i18nKey": "mod.nightwatch-napalm.name"
+    "i18nKey": "mod.nightwatch-napalm.name",
+    "exclusiveWeaponIds": [
+      "kuva-ogris",
+      "ogris"
+    ]
   },
   {
     "id": "nira-s-anguish",
@@ -22514,7 +23350,10 @@
     "effects": [],
     "rawDescription": "Noctua Augment: Alternate Fire releases Paragrimms that swarm 8m around the point of aim for 15s, silencing enemies and stealing their Energy for allies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/PagemasterBookAugment1Card.jpg!00_hfqk3KY9ox7Sfz6PTvqKdw",
-    "i18nKey": "mod.noctua-swarm.name"
+    "i18nKey": "mod.noctua-swarm.name",
+    "exclusiveWarframeIds": [
+      "dante"
+    ]
   },
   {
     "id": "north-wind",
@@ -22603,7 +23442,10 @@
     "effects": [],
     "rawDescription": "Omikuji Augment: Reduce Omikuji's Cooldown by 4s when you kill an enemy with the weapon affected by Koumei's Passive.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/KoumeiFortuneAugmentCard.jpg!00_DDKQHc58B0Jt-PhuvF-jtA",
-    "i18nKey": "mod.omikuji-s-fortune.name"
+    "i18nKey": "mod.omikuji-s-fortune.name",
+    "exclusiveWarframeIds": [
+      "koumei"
+    ]
   },
   {
     "id": "omn-evi",
@@ -22723,7 +23565,11 @@
     "effects": [],
     "rawDescription": "Petrify Augment: Petrified enemies are scanned into the Codex and have a 25% chance to drop additional loot when killed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BrawlerGazeAugmentCard.jpg!00_9yhO+s4S1+kQpBjnRHC+AA",
-    "i18nKey": "mod.ore-gaze.name"
+    "i18nKey": "mod.ore-gaze.name",
+    "exclusiveWarframeIds": [
+      "atlas",
+      "atlas-prime"
+    ]
   },
   {
     "id": "organ-shatter",
@@ -22962,7 +23808,10 @@
     "effects": [],
     "rawDescription": "Rifle kills add 120% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 50% of the current Magazine.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveLasGooAKAugmentMod.jpg!00_RAYa8bk1+cpHel94KKV4wQ",
-    "i18nKey": "mod.overpressured-rounds.name"
+    "i18nKey": "mod.overpressured-rounds.name",
+    "exclusiveWeaponIds": [
+      "efv-5-jupiter"
+    ]
   },
   {
     "id": "overview",
@@ -23002,7 +23851,11 @@
     "effects": [],
     "rawDescription": "Psychic Bolts Augment: Throw an additional 3 force bolts with guaranteed <DT_RADIATION_COLOR>Radiation Status Effect. Enemies struck are confused for 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NyxPsychicBoltsAugment1.jpg!00_cw4a+q4zrzz6fWrSdkaY4Q",
-    "i18nKey": "mod.pacifying-bolts.name"
+    "i18nKey": "mod.pacifying-bolts.name",
+    "exclusiveWarframeIds": [
+      "nyx",
+      "nyx-prime"
+    ]
   },
   {
     "id": "pack-leader",
@@ -23043,7 +23896,11 @@
     "effects": [],
     "rawDescription": "On Weak Point hits with Primary Fire:\r\n+60% Weak Point Damage for 5s. Stacks up to 10x.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveTnJetTurbinePistolAugmentMod.jpg!00_hmLUQch5v7iJtOQ0Pksvvg",
-    "i18nKey": "mod.pain-points.name"
+    "i18nKey": "mod.pain-points.name",
+    "exclusiveWeaponIds": [
+      "athodai",
+      "athodai-prime"
+    ]
   },
   {
     "id": "pain-threshold",
@@ -23151,7 +24008,11 @@
     "effects": [],
     "rawDescription": "Parasitic Link Augment: Nidus and any ally he's bound to gain 4% Max Health per Mutation during Parasitic Link.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NidusLinkAugment.jpg!00_YSa9gdmfr6-b9xgf6F3EbQ",
-    "i18nKey": "mod.parasitic-vitality.name"
+    "i18nKey": "mod.parasitic-vitality.name",
+    "exclusiveWarframeIds": [
+      "nidus",
+      "nidus-prime"
+    ]
   },
   {
     "id": "parry",
@@ -23212,7 +24073,11 @@
     "effects": [],
     "rawDescription": "Mallet Augment: Create an additional Mallet with 20% reduced range.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/OctaviaMalletAugment.jpg!00_INIJvKHctE9R0i05wXq5Qw",
-    "i18nKey": "mod.partitioned-mallet.name"
+    "i18nKey": "mod.partitioned-mallet.name",
+    "exclusiveWarframeIds": [
+      "octavia",
+      "octavia-prime"
+    ]
   },
   {
     "id": "patagium",
@@ -23252,7 +24117,11 @@
     "effects": [],
     "rawDescription": "Landslide Augment: Leave a trail for 12s that petrifies enemies for 6s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BrawlerLandslideAugmentCard.jpg!00_ltTUgVyekGVvcrVlIZ2ALQ",
-    "i18nKey": "mod.path-of-statues.name"
+    "i18nKey": "mod.path-of-statues.name",
+    "exclusiveWarframeIds": [
+      "atlas",
+      "atlas-prime"
+    ]
   },
   {
     "id": "pathogen-rounds",
@@ -23301,7 +24170,11 @@
     "effects": [],
     "rawDescription": "Pacify & Provoke Augment: Pacify converts damage done to allies into an aura that slows enemies by 40%. Provoke converts damage done to enemies into 15% extra Ability Strength.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/YinYangAuraAugmentCard.jpg!00_l7T4x0R2hQLQQB4yL17Lhw",
-    "i18nKey": "mod.peaceful-provocation.name"
+    "i18nKey": "mod.peaceful-provocation.name",
+    "exclusiveWarframeIds": [
+      "equinox",
+      "equinox-prime"
+    ]
   },
   {
     "id": "peculiar-audience",
@@ -23489,7 +24362,11 @@
     "effects": [],
     "rawDescription": "Renewal Augment: Taking fatal damage while under the effects of Renewal will instead Heal you or allies to 50% Health. This effect triggers only once for each ally every 60s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/OberonRenewalAugment1.jpg!00_7P3PjwPwDjDbSb70y+SYdA",
-    "i18nKey": "mod.phoenix-renewal.name"
+    "i18nKey": "mod.phoenix-renewal.name",
+    "exclusiveWarframeIds": [
+      "oberon",
+      "oberon-prime"
+    ]
   },
   {
     "id": "photon-overcharge",
@@ -23517,7 +24394,12 @@
     ],
     "rawDescription": "+90% Critical Damage\r\nOn Kill or Assist: Slain enemies have a 2% chance to drop an Energy Orb per <DT_FREEZE_COLOR>Cold Status affecting them.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/GlaxionNightwaveMod.jpg!00_KCOzaEUjdHFa1Vh-7f1KYg",
-    "i18nKey": "mod.photon-overcharge.name"
+    "i18nKey": "mod.photon-overcharge.name",
+    "exclusiveWeaponIds": [
+      "glaxion",
+      "glaxion-vandal",
+      "tenet-glaxion"
+    ]
   },
   {
     "id": "photon-repeater",
@@ -23537,7 +24419,11 @@
     "effects": [],
     "rawDescription": "Photon Strike Augment: If Photon Strike hits at least 5 enemies, the next cast will cost no Energy and fire two additional strikes.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VaubanOrbitalStrikeAugment.jpg!00_62SaNA9WBZRttPdOKOK25g",
-    "i18nKey": "mod.photon-repeater.name"
+    "i18nKey": "mod.photon-repeater.name",
+    "exclusiveWarframeIds": [
+      "vauban",
+      "vauban-prime"
+    ]
   },
   {
     "id": "physique",
@@ -23654,7 +24540,11 @@
     "effects": [],
     "rawDescription": "Navigator Augment: Each hit increases the projectile's Critical Chance by 50% up to a max of 250%.\r\n+3 Projectile Punch Through. ",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/IvaraNavigatorAugment.jpg!00_d8+aCjObbsEAYKiWOkjhPw",
-    "i18nKey": "mod.piercing-navigator.name"
+    "i18nKey": "mod.piercing-navigator.name",
+    "exclusiveWarframeIds": [
+      "ivara",
+      "ivara-prime"
+    ]
   },
   {
     "id": "piercing-roar",
@@ -23674,7 +24564,11 @@
     "effects": [],
     "rawDescription": "Roar Augment: Roar gains +40% range. Enemies within 25m are knocked down and suffer 5 stacks of <DT_PUNCTURE_COLOR>Puncture Status.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RhinoRoarAugment.jpg!00_fLeafM1j2ZxBsjAgjTn6ew",
-    "i18nKey": "mod.piercing-roar.name"
+    "i18nKey": "mod.piercing-roar.name",
+    "exclusiveWarframeIds": [
+      "rhino",
+      "rhino-prime"
+    ]
   },
   {
     "id": "piercing-step",
@@ -23714,7 +24608,11 @@
     "effects": [],
     "rawDescription": "Strangledome Augment: Enemies held in Strangledome have a 65% chance of dropping additional loot.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/KhoraStrangledomeAugment.jpg!00_wRp4ZvuAuMNPiB7MUwxSYg",
-    "i18nKey": "mod.pilfering-strangledome.name"
+    "i18nKey": "mod.pilfering-strangledome.name",
+    "exclusiveWarframeIds": [
+      "khora",
+      "khora-prime"
+    ]
   },
   {
     "id": "pilfering-swarm",
@@ -23734,7 +24632,11 @@
     "effects": [],
     "rawDescription": "Tentacle Swarm Augment: Enemies held by tentacles have a 100% chance at additional drops.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HydroidTentacleSwarmAugment.jpg!00_ZL2cFk3JjUa+7psTQGvGgw",
-    "i18nKey": "mod.pilfering-swarm.name"
+    "i18nKey": "mod.pilfering-swarm.name",
+    "exclusiveWarframeIds": [
+      "hydroid",
+      "hydroid-prime"
+    ]
   },
   {
     "id": "equilibrium-pinnacle-pack",
@@ -24130,7 +25032,11 @@
     "effects": [],
     "rawDescription": "Well of Life Augment: On death, marked enemies will drop 4 Health Orbs with a 100% chance of dropping an Energy Orb.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TrinityWellOfLifeAugment1.jpg!00_pIG1KKdpOMy6n+17CGll3Q",
-    "i18nKey": "mod.pool-of-life.name"
+    "i18nKey": "mod.pool-of-life.name",
+    "exclusiveWarframeIds": [
+      "trinity",
+      "trinity-prime"
+    ]
   },
   {
     "id": "pop-top",
@@ -24307,7 +25213,11 @@
     "effects": [],
     "rawDescription": "Quiver Augment: Quiver fires three arrows and consumes 20 more Energy.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/QuiverAugment.jpg!00_aPzef0iq5Enpc2xgVTXiFw",
-    "i18nKey": "mod.power-of-three.name"
+    "i18nKey": "mod.power-of-three.name",
+    "exclusiveWarframeIds": [
+      "ivara",
+      "ivara-prime"
+    ]
   },
   {
     "id": "precision-conditioning",
@@ -24384,7 +25294,11 @@
     ],
     "rawDescription": "+100% Accuracy\r\n+50% Projectile Speed",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/TonkorAccuracySmallerMag.jpg!00_PrE26bqu00NMb9-J4ZTx4w",
-    "i18nKey": "mod.precision-munition.name"
+    "i18nKey": "mod.precision-munition.name",
+    "exclusiveWeaponIds": [
+      "kuva-tonkor",
+      "tonkor"
+    ]
   },
   {
     "id": "precision-strike",
@@ -24404,7 +25318,11 @@
     "effects": [],
     "rawDescription": "Hitting an enemy directly with the grenade increases Reload Speed by 150% for 5s.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/GrnGrenadeLauncherArbitrationMod.jpg!00_waRHfYCJnPEAS+-4KJ+aeg",
-    "i18nKey": "mod.precision-strike.name"
+    "i18nKey": "mod.precision-strike.name",
+    "exclusiveWeaponIds": [
+      "kuva-tonkor",
+      "tonkor"
+    ]
   },
   {
     "id": "predator",
@@ -24513,7 +25431,11 @@
     "effects": [],
     "rawDescription": "Shroud of Dynar Augment: Increase an enemy's Damage Vulnerability by 50%. Using Fang of Raksh on that enemy increases its spread radius by 150%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VorunaShroudAugment.jpg!00_MnTA-mpekoBt2oOSL7oNvA",
-    "i18nKey": "mod.prey-of-dynar.name"
+    "i18nKey": "mod.prey-of-dynar.name",
+    "exclusiveWarframeIds": [
+      "voruna",
+      "voruna-prime"
+    ]
   },
   {
     "id": "primal-fury",
@@ -24533,7 +25455,11 @@
     "effects": [],
     "rawDescription": "Stance: Summon the iron staff and unleash fury.",
     "imagePath": "PrimalFuryStanceMod.png",
-    "i18nKey": "mod.primal-fury.name"
+    "i18nKey": "mod.primal-fury.name",
+    "exclusiveWeaponIds": [
+      "iron-staff",
+      "iron-staff-prime"
+    ]
   },
   {
     "id": "primal-rage",
@@ -24553,7 +25479,11 @@
     "effects": [],
     "rawDescription": "Primal Fury Augment: Killing an enemy increases Critical Chance by 15%. The increase decays by 1%/s",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MonkeyStaffAugment.jpg!00_TVcf1xcOxsfYtnzqLQtFsA",
-    "i18nKey": "mod.primal-rage.name"
+    "i18nKey": "mod.primal-rage.name",
+    "exclusiveWarframeIds": [
+      "wukong",
+      "wukong-prime"
+    ]
   },
   {
     "id": "primary-acuity",
@@ -26483,7 +27413,11 @@
     "effects": [],
     "rawDescription": "Prism Augment: Prism follows above Mirage. Duration changed to 4s.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/MiragePrismAugment.jpg!00_+DCxQoG7nfbDAbMji0pFdg",
-    "i18nKey": "mod.prism-guard.name"
+    "i18nKey": "mod.prism-guard.name",
+    "exclusiveWarframeIds": [
+      "mirage",
+      "mirage-prime"
+    ]
   },
   {
     "id": "prismatic-companion",
@@ -26503,7 +27437,11 @@
     "effects": [],
     "rawDescription": "Prismatic Gem Augment: The gem now attaches to your free-moving companion. \r\nPassive : +50% Prismatic Gem Duration.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GeodeCrystalAugmentCard.jpg!00_Wbqmq3PcJ+sxr9Iy8xvfAw",
-    "i18nKey": "mod.prismatic-companion.name"
+    "i18nKey": "mod.prismatic-companion.name",
+    "exclusiveWarframeIds": [
+      "citrine",
+      "citrine-prime"
+    ]
   },
   {
     "id": "prize-kill",
@@ -26563,7 +27501,11 @@
     "effects": [],
     "rawDescription": "Paralysis Augment: Affected enemies are pulled towards Valkyr and the stun duration is increased by 5s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ValkyrParalysisAugment1.jpg!00_cIQ336Ls8MpN4yaBAP2A2g",
-    "i18nKey": "mod.prolonged-paralysis.name"
+    "i18nKey": "mod.prolonged-paralysis.name",
+    "exclusiveWarframeIds": [
+      "valkyr",
+      "valkyr-prime"
+    ]
   },
   {
     "id": "prosperous-retriever",
@@ -26729,7 +27671,10 @@
     "effects": [],
     "rawDescription": "Adds +90% <DT_ELECTRICITY_COLOR>Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveLasGooPistolAugmentMod.jpg!00_WpGQcHP5pbDKQ9azNUeA+A",
-    "i18nKey": "mod.prototype-shock-coils.name"
+    "i18nKey": "mod.prototype-shock-coils.name",
+    "exclusiveWeaponIds": [
+      "efv-8-mars"
+    ]
   },
   {
     "id": "provoked",
@@ -26798,7 +27743,13 @@
     "effects": [],
     "rawDescription": "Slash Dash Augment: Allies in the path of Slash Dash have 4 debuffs removed and 70% Shields restored.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/ExcaliburSlashDashPvPAugment.jpg!00_i46bRhmBlqrbArnFK5yqEw",
-    "i18nKey": "mod.purging-slash.name"
+    "i18nKey": "mod.purging-slash.name",
+    "exclusiveWarframeIds": [
+      "excalibur",
+      "excalibur-prime",
+      "excalibur-umbra",
+      "excalibur-umbra-prime"
+    ]
   },
   {
     "id": "purifying-flames",
@@ -26818,7 +27769,11 @@
     "effects": [],
     "rawDescription": "Fire Blast Augment: Allies hit by the expanding ring of fire are cured of Status Effects and granted 4s of Status Immunity.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/EmberFireBlastPvPAugment.jpg!00_83zXRRX0Tkk40Lqo4bwH5A",
-    "i18nKey": "mod.purifying-flames.name"
+    "i18nKey": "mod.purifying-flames.name",
+    "exclusiveWarframeIds": [
+      "ember",
+      "ember-prime"
+    ]
   },
   {
     "id": "push-pull",
@@ -26838,7 +27793,11 @@
     "effects": [],
     "rawDescription": "Metamorphosis Augment: Switching to Day-form staggers enemies within 6m and knocks them down when switching to Night-form.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/EquinoxSwitchAugment.jpg!00_Oh2nA5EkgiRs3l8FjQa3WQ",
-    "i18nKey": "mod.push-pull.name"
+    "i18nKey": "mod.push-pull.name",
+    "exclusiveWarframeIds": [
+      "equinox",
+      "equinox-prime"
+    ]
   },
   {
     "id": "pyroclastic-flow",
@@ -26858,7 +27817,11 @@
     "effects": [],
     "rawDescription": "Fire Walker Augment: Accumulate 250% of the damage Fire Walker deals, unleashing it in a trail of fire that lasts 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NezhaFirewalkerAugment.jpg!00_Nwm93XD+-vvfw4ToZP98bw",
-    "i18nKey": "mod.pyroclastic-flow.name"
+    "i18nKey": "mod.pyroclastic-flow.name",
+    "exclusiveWarframeIds": [
+      "nezha",
+      "nezha-prime"
+    ]
   },
   {
     "id": "quaking-hand",
@@ -27147,7 +28110,13 @@
     "effects": [],
     "rawDescription": "Radial Blind Augment: Blinded enemies take 300% more Finisher Damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ExcaliburRadialBlindAugment.jpg!00_-mvau4vHqLMzHl5qu8kpsQ",
-    "i18nKey": "mod.radiant-finish.name"
+    "i18nKey": "mod.radiant-finish.name",
+    "exclusiveWarframeIds": [
+      "excalibur",
+      "excalibur-prime",
+      "excalibur-umbra",
+      "excalibur-umbra-prime"
+    ]
   },
   {
     "id": "radiated-reload",
@@ -27297,7 +28266,10 @@
     "effects": [],
     "rawDescription": "Rakhali's Cavalry Augment: Dagath mounts her warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 15% and add 0.5% Life Steal for Dagath and her allies for 30s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/DagathHorseAugmentCard.jpg!00_bjU4RiuEaDn1ejDaeJjH0Q",
-    "i18nKey": "mod.rakhali-s-charge.name"
+    "i18nKey": "mod.rakhali-s-charge.name",
+    "exclusiveWarframeIds": [
+      "dagath"
+    ]
   },
   {
     "id": "range-advantage",
@@ -27317,7 +28289,11 @@
     "effects": [],
     "rawDescription": "+300% damage if no enemies are within 10m.",
     "imagePath": "RangeAdvantageMod.png",
-    "i18nKey": "mod.range-advantage.name"
+    "i18nKey": "mod.range-advantage.name",
+    "exclusiveWeaponIds": [
+      "akjagara",
+      "akjagara-prime"
+    ]
   },
   {
     "id": "rapid-resilience",
@@ -27386,7 +28362,11 @@
     "effects": [],
     "rawDescription": "Stance: When the Death Well fills, Sevagoth's Shadow form is ready to be released. Tear the enemy asunder with a collection of melee-focused abilties.",
     "imagePath": "RavenousWraithMod.png",
-    "i18nKey": "mod.ravenous-wraith.name"
+    "i18nKey": "mod.ravenous-wraith.name",
+    "exclusiveWeaponIds": [
+      "shadow-claws",
+      "shadow-claws-prime"
+    ]
   },
   {
     "id": "razor-mortar",
@@ -27406,7 +28386,11 @@
     "effects": [],
     "rawDescription": "Razor Gyre Augment: Groups enemies together, while Lethal Progeny's Ortholysts focus fire on those enemies with +70% <DT_ELECTRICITY_COLOR>Electricity Damage and Fire Rate for 6s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SentientWhirlwindAugmentCard.jpg!00_aWt8l+u+YqQA8e2WIcYsPQ",
-    "i18nKey": "mod.razor-mortar.name"
+    "i18nKey": "mod.razor-mortar.name",
+    "exclusiveWarframeIds": [
+      "caliban",
+      "caliban-prime"
+    ]
   },
   {
     "id": "razor-munitions",
@@ -27475,7 +28459,11 @@
     "effects": [],
     "rawDescription": "Razorwing Augment: Flight Speed increased by 25% and Fire Rate increased by 25% for 8s when using abilities. Stacks up to 4x.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TitaniaFlightAugment.jpg!00_njB1Wacp8C8p9E1sZwfHOA",
-    "i18nKey": "mod.razorwing-blitz.name"
+    "i18nKey": "mod.razorwing-blitz.name",
+    "exclusiveWarframeIds": [
+      "titania",
+      "titania-prime"
+    ]
   },
   {
     "id": "reach",
@@ -27521,10 +28509,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "statusChance",
+        "operation": "conditional",
+        "valuePerRank": 0.625,
+        "baseValue": 0.625,
+        "condition": "always",
+        "notes": "Desert Wind Augment: +250% Status Chance at max rank (scales with Ability Strength) and adapts damage type to enemy weaknesses."
+      }
+    ],
     "rawDescription": "Serene Storm Augment: Desert Wind is granted +250% Status Chance and changes its damage type to match enemy weaknesses.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BaruukSereneStormAugment.jpg!00_6wlF2jM7wVrytUzgnoxCHw",
-    "i18nKey": "mod.reactive-storm.name"
+    "i18nKey": "mod.reactive-storm.name",
+    "exclusiveWarframeIds": [
+      "baruuk",
+      "baruuk-prime"
+    ]
   },
   {
     "id": "ready-steel",
@@ -27564,7 +28565,11 @@
     "effects": [],
     "rawDescription": "Blazing Chakram Augment: Each enemy hit increases the ring's Damage by 2x and the chance for enemies to drop Health Orbs on death by +0.25x.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NezhaBlazingChakramAugment.jpg!00_hAE4fSj-AN0blZULgiIwEA",
-    "i18nKey": "mod.reaping-chakram.name"
+    "i18nKey": "mod.reaping-chakram.name",
+    "exclusiveWarframeIds": [
+      "nezha",
+      "nezha-prime"
+    ]
   },
   {
     "id": "reaping-spiral",
@@ -27644,7 +28649,11 @@
     "effects": [],
     "rawDescription": "Electric Shield Augment: Allies that pass through have 35% Shields restored.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/VoltShieldPvPAugment.jpg!00_hf6LEBS0Q49mVzP2Xr+aMA",
-    "i18nKey": "mod.recharge-barrier.name"
+    "i18nKey": "mod.recharge-barrier.name",
+    "exclusiveWarframeIds": [
+      "volt",
+      "volt-prime"
+    ]
   },
   {
     "id": "recrystalize",
@@ -27664,7 +28673,11 @@
     "effects": [],
     "rawDescription": "Crystallize Augment: Enemies killed by crystalline growths stagger and spread the crystals to enemies within 16m.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/CitrineGeodeGrowthsAugment.jpg!00_ddZ+JPgrFCXJ-yyN2tZJlg",
-    "i18nKey": "mod.recrystalize.name"
+    "i18nKey": "mod.recrystalize.name",
+    "exclusiveWarframeIds": [
+      "citrine",
+      "citrine-prime"
+    ]
   },
   {
     "id": "recover",
@@ -27753,7 +28766,11 @@
     "effects": [],
     "rawDescription": "Redline Augment: Accumulate up to 35 energy bolts, 1/s and 2 per enemy run over. TAP to launch a quarter of bolts at enemies. HOLD to launch them all, ending Redline.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RunnerRedlineAugmentCard.jpg!00_2WmNWnN1zWG5hc0nZVGcKg",
-    "i18nKey": "mod.redline-barrage.name"
+    "i18nKey": "mod.redline-barrage.name",
+    "exclusiveWarframeIds": [
+      "gauss",
+      "gauss-prime"
+    ]
   },
   {
     "id": "reflect",
@@ -27952,7 +28969,11 @@
     "effects": [],
     "rawDescription": "Molt Augment: After casting Molt, Saryn regenerates 50 Health/s for 10s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SarynMoultAugment.jpg!00_u-bGVOJFsNL+YGTigizDxA",
-    "i18nKey": "mod.regenerative-molt.name"
+    "i18nKey": "mod.regenerative-molt.name",
+    "exclusiveWarframeIds": [
+      "saryn",
+      "saryn-prime"
+    ]
   },
   {
     "id": "reinforced-bond",
@@ -27992,7 +29013,11 @@
     "effects": [],
     "rawDescription": "Rhino Stomp Augment: Iron Skin Health is replenished by 4% for each enemy affected.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RhinoStompAugment.jpg!00_T5KMuCHcRVXhAo5xzVZ2Uw",
-    "i18nKey": "mod.reinforcing-stomp.name"
+    "i18nKey": "mod.reinforcing-stomp.name",
+    "exclusiveWarframeIds": [
+      "rhino",
+      "rhino-prime"
+    ]
   },
   {
     "id": "rejuvenation",
@@ -28167,7 +29192,11 @@
     "effects": [],
     "rawDescription": "Dispensary Augment: Dispensary also creates pick ups that heal companions for 20% of their maximum health and reduce their incapacitation timer by 12 sec.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ProteaDispensaryAugmentCard.jpg!00_ACg9G9zxQCzubEgnmsfy3w",
-    "i18nKey": "mod.repair-dispensary.name"
+    "i18nKey": "mod.repair-dispensary.name",
+    "exclusiveWarframeIds": [
+      "protea",
+      "protea-prime"
+    ]
   },
   {
     "id": "repair-kit",
@@ -28227,7 +29256,11 @@
     "effects": [],
     "rawDescription": "Bastille Augment: Killing an enemy in Bastille extends the duration by 2s. Vortex's duration is increased by 70% of its Maximum Duration for each additional Vortex thrown into it.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VaubanBastilleAugment.jpg!00_ucpRQ60D7gpM+rcMdqRc2w",
-    "i18nKey": "mod.enduring-bastille.name"
+    "i18nKey": "mod.enduring-bastille.name",
+    "exclusiveWarframeIds": [
+      "vauban",
+      "vauban-prime"
+    ]
   },
   {
     "id": "repo-audit",
@@ -28267,7 +29300,10 @@
     "effects": [],
     "rawDescription": "Reroot Augment: Collecting Reroot orbs summons additional Sprodlings inflicting 250 <DT_POISON_COLOR> Toxin Damage with increased Critical Chance each hit.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NokkoRerootAugmentCard.jpg!00_K5T0ne3MisP2lvzacz8MjQ",
-    "i18nKey": "mod.reroot-rampage.name"
+    "i18nKey": "mod.reroot-rampage.name",
+    "exclusiveWarframeIds": [
+      "nokko"
+    ]
   },
   {
     "id": "resilient-focus",
@@ -28327,7 +29363,11 @@
     "effects": [],
     "rawDescription": "Sonar Augment: Killing an enemy by shooting their weak spot will trigger another Sonar for 100% of remaining duration.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BansheeSonarAugmentCard.jpg!00_-TPbnqSw2bWTKuqtF4NcCA",
-    "i18nKey": "mod.resonance.name"
+    "i18nKey": "mod.resonance.name",
+    "exclusiveWarframeIds": [
+      "banshee",
+      "banshee-prime"
+    ]
   },
   {
     "id": "resonating-quake",
@@ -28347,7 +29387,11 @@
     "effects": [],
     "rawDescription": "Sound Quake Augment: Forgoes channeling to create a shockwave that deals 20x Damage at the epicenter, gradually weakening as it expands out.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BansheeEarthquakeAugment1.jpg!00_yPfSbHsBsqOq1IK7ZTcc-A",
-    "i18nKey": "mod.resonating-quake.name"
+    "i18nKey": "mod.resonating-quake.name",
+    "exclusiveWarframeIds": [
+      "banshee",
+      "banshee-prime"
+    ]
   },
   {
     "id": "resourceful-retriever",
@@ -28467,7 +29511,11 @@
     "effects": [],
     "rawDescription": "Spores Augment: Infected enemies within 40m appear on the minimap. +40 Enemy Radar.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SarynSporeAugment.jpg!00_dvKrtTmZokzfCfkDH7uDXw",
-    "i18nKey": "mod.revealing-spores.name"
+    "i18nKey": "mod.revealing-spores.name",
+    "exclusiveWarframeIds": [
+      "saryn",
+      "saryn-prime"
+    ]
   },
   {
     "id": "revenge",
@@ -28507,7 +29555,11 @@
     "effects": [],
     "rawDescription": "Rotorswell Augment: 35% of damage received is redirected toward the instigator as <DT_ELECTRICITY_COLOR> Electricity Damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GyreOverchargedAugmentCard.jpg!00_G89vc+1KgwjfanFqp8F43g",
-    "i18nKey": "mod.reverse-rotorswell.name"
+    "i18nKey": "mod.reverse-rotorswell.name",
+    "exclusiveWarframeIds": [
+      "gyre",
+      "gyre-prime"
+    ]
   },
   {
     "id": "revo-reducer",
@@ -28547,7 +29599,10 @@
     "effects": [],
     "rawDescription": "Passive Augment: Gain 100 Overguard when using an Ability on the Backbeat. Amount doubles up to 1600 per Beat, but resets if the Beat is missed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TemplePassiveAugment1Card.jpg!00_QjSizO35DYLn2U5dFMxB4A",
-    "i18nKey": "mod.rhythm-guard.name"
+    "i18nKey": "mod.rhythm-guard.name",
+    "exclusiveWarframeIds": [
+      "temple"
+    ]
   },
   {
     "id": "rifle-ammo-mutation",
@@ -28685,7 +29740,11 @@
     "effects": [],
     "rawDescription": "Banish Augment: Allies banished to the rift will have 25% of their Maximum Health restored every second.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LimboBanishAugment.jpg!00_F4aDwJsy09q8tMIHJ2qesw",
-    "i18nKey": "mod.rift-haven.name"
+    "i18nKey": "mod.rift-haven.name",
+    "exclusiveWarframeIds": [
+      "limbo",
+      "limbo-prime"
+    ]
   },
   {
     "id": "rift-strike",
@@ -28705,7 +29764,10 @@
     "effects": [],
     "rawDescription": "Heavy attacks now step through the rift to attack enemies up to 25m away",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/TwinBasolkNightwatchMod.jpg!00_XLC+IBSwMkmUmpqDBBGlBg",
-    "i18nKey": "mod.rift-strike.name"
+    "i18nKey": "mod.rift-strike.name",
+    "exclusiveWeaponIds": [
+      "twin-basolk"
+    ]
   },
   {
     "id": "rift-torrent",
@@ -28725,7 +29787,11 @@
     "effects": [],
     "rawDescription": "Rift Surge Augment: Limbo deals 30% Extra Damage for each enemy affected by Rift Surge while in the rift.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LimboRiftWalkAugment.jpg!00_KqeTdwElYluNtUPTPWyvrw",
-    "i18nKey": "mod.rift-torrent.name"
+    "i18nKey": "mod.rift-torrent.name",
+    "exclusiveWarframeIds": [
+      "limbo",
+      "limbo-prime"
+    ]
   },
   {
     "id": "rime-rounds",
@@ -28920,7 +29986,11 @@
     "effects": [],
     "rawDescription": "Blade Storm Augment: Blade Storm attacks increase your Ability Combo Counter by 4.\r\nPassive: +10s Combo Duration",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/AshBladestormAugment.jpg!00_qYanPZKYML2dvzzPVXoZEQ",
-    "i18nKey": "mod.rising-storm.name"
+    "i18nKey": "mod.rising-storm.name",
+    "exclusiveWarframeIds": [
+      "ash",
+      "ash-prime"
+    ]
   },
   {
     "id": "rousing-plunder",
@@ -28940,7 +30010,11 @@
     "effects": [],
     "rawDescription": "Plunder Augment: Plunder gains 50% max <DT_CORROSIVE_COLOR>Corrosive Damage and Armor, and heals allies within Affinity range for 50 Health.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HydroidLiquifyAugment.jpg!00_wBHKzxisSBZr+zxkM4pvgg",
-    "i18nKey": "mod.rousing-plunder.name"
+    "i18nKey": "mod.rousing-plunder.name",
+    "exclusiveWarframeIds": [
+      "hydroid",
+      "hydroid-prime"
+    ]
   },
   {
     "id": "rolling-guard",
@@ -28980,7 +30054,11 @@
     "effects": [],
     "rawDescription": "Passive Augment: When above 1400 Rubble, Landslide costs no Energy, deals 2x Damage, and travels 2x faster.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/AtlasPassiveAugment.jpg!00_hdu0f3pjF2CsGw5I0bhG6A",
-    "i18nKey": "mod.rubble-heap.name"
+    "i18nKey": "mod.rubble-heap.name",
+    "exclusiveWarframeIds": [
+      "atlas",
+      "atlas-prime"
+    ]
   },
   {
     "id": "rubedo-lined-barrel",
@@ -29049,7 +30127,11 @@
     "effects": [],
     "rawDescription": "Rumblers Augment: Atlas becomes a Rumbler with Rock Armor that grants Overguard and absorbs up to 300% of damage to Max Health.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/AtlasRumberAugment.jpg!00_idQegxuXS0p4p5g1hUw+YQ",
-    "i18nKey": "mod.rumbled.name"
+    "i18nKey": "mod.rumbled.name",
+    "exclusiveWarframeIds": [
+      "atlas",
+      "atlas-prime"
+    ]
   },
   {
     "id": "runtime",
@@ -29283,7 +30365,11 @@
     "effects": [],
     "rawDescription": "Warding Halo Augment: Can now be cast on allies with 50% effectiveness.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NezhaWardingHaloAugment.jpg!00_JVYyaOcdM7NRM50tY4U+jA",
-    "i18nKey": "mod.safeguard.name"
+    "i18nKey": "mod.safeguard.name",
+    "exclusiveWarframeIds": [
+      "nezha",
+      "nezha-prime"
+    ]
   },
   {
     "id": "safeguard-switch",
@@ -29303,7 +30389,11 @@
     "effects": [],
     "rawDescription": "Switch Teleport Augment: Switch with an enemy for 3s invulnerability. Switch with an ally to give ally 6s invulnerability. Switch also removes negative status effects on Loki and allies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LokiSwitchAugment1.jpg!00_nIHnL74NMsWocWIf2qEr+g",
-    "i18nKey": "mod.safeguard-switch.name"
+    "i18nKey": "mod.safeguard-switch.name",
+    "exclusiveWarframeIds": [
+      "loki",
+      "loki-prime"
+    ]
   },
   {
     "id": "sanctuary",
@@ -29343,7 +30433,11 @@
     "effects": [],
     "rawDescription": "Pull Augment: Steals up to 25 Energy from the target.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/MagPullPvPAugment.jpg!00_n+iPAsJTrTwm8jnMRU7rQQ",
-    "i18nKey": "mod.sapping-reach.name"
+    "i18nKey": "mod.sapping-reach.name",
+    "exclusiveWarframeIds": [
+      "mag",
+      "mag-prime"
+    ]
   },
   {
     "id": "savage-silence",
@@ -29363,7 +30457,11 @@
     "effects": [],
     "rawDescription": "Silence Augment: Silence staggers enemies and Finisher damage is increased by 300%",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BansheeSilenceAugment1.jpg!00_dTni4uCJlK8V2CQIbhpf7g",
-    "i18nKey": "mod.savage-silence.name"
+    "i18nKey": "mod.savage-silence.name",
+    "exclusiveWarframeIds": [
+      "banshee",
+      "banshee-prime"
+    ]
   },
   {
     "id": "savagery",
@@ -29403,7 +30501,11 @@
     "effects": [],
     "rawDescription": "Decoy Augment: If Loki takes fatal damage, Decoy absorbs the damage and swaps locations. Also increases Casting Speed of Decoy by 50%",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LokiDecoyAugment.jpg!00_QnwpS4+Rk3e6+I-8LNKfHw",
-    "i18nKey": "mod.savior-decoy.name"
+    "i18nKey": "mod.savior-decoy.name",
+    "exclusiveWarframeIds": [
+      "loki",
+      "loki-prime"
+    ]
   },
   {
     "id": "sawtooth-clip",
@@ -29624,14 +30726,19 @@
       {
         "stat": "multishot",
         "operation": "additive",
-        "baseValue": 0.5,
         "valuePerRank": 0.5,
-        "condition": "always"
+        "baseValue": 0.5,
+        "condition": "always",
+        "notes": "+200% Multishot and +1 'Justice' at max rank. Incompatible with Vaykor Hek (SYNDICATEMODBLOCKED)."
       }
     ],
     "rawDescription": "+200% Multishot\r\n+1 'Justice'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Hek.jpg!00_D7-UuCCvVRgWGPA4ReUZYA",
-    "i18nKey": "mod.scattered-justice.name"
+    "i18nKey": "mod.scattered-justice.name",
+    "exclusiveWeaponIds": [
+      "hek",
+      "kuva-hek"
+    ]
   },
   {
     "id": "scattering-inferno",
@@ -29989,7 +31096,11 @@
     "effects": [],
     "rawDescription": "Shuriken Augment: Hits expose weaknesses on enemies, reducing their Armor by 70% for 8s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/AshShurikenAugment.jpg!00_iHF5QRXKkvHuKeR25KOiGg",
-    "i18nKey": "mod.seeking-shuriken.name"
+    "i18nKey": "mod.seeking-shuriken.name",
+    "exclusiveWarframeIds": [
+      "ash",
+      "ash-prime"
+    ]
   },
   {
     "id": "seismic-bond",
@@ -30355,7 +31466,10 @@
     "effects": [],
     "rawDescription": "Discharge from Alt-Fire now has infinite Body Punch Through but no longer explodes on contact. Each enemy hit will refill one charge, and reaching a full charge will increase the Critical Chance and Critical Damage of the next discharge by 300%.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveBattacorAugmentMod.jpg!00_DvKFPihG39rEKOFKvlwPBg",
-    "i18nKey": "mod.sentient-barrage.name"
+    "i18nKey": "mod.sentient-barrage.name",
+    "exclusiveWeaponIds": [
+      "battacor"
+    ]
   },
   {
     "id": "sentient-incision",
@@ -30375,7 +31489,11 @@
     "effects": [],
     "rawDescription": "+120% additional damage matching the target's weakness. Does not combine with other damage types.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveVenatoAugmentMod.jpg!00_916Tjjw9OC4ay0H42D3LdA",
-    "i18nKey": "mod.sentient-incision.name"
+    "i18nKey": "mod.sentient-incision.name",
+    "exclusiveWeaponIds": [
+      "venato",
+      "venato-prime"
+    ]
   },
   {
     "id": "sentient-scalpel",
@@ -30415,7 +31533,10 @@
     "effects": [],
     "rawDescription": "Each target eliminated refills 20% of Ocucor's magazine. Status Chance and Critical Chance are increased by 60% for each Tendril active.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveOcucorAugmentMod.jpg!00_ej51QKD+oO-jB0zmgg9-rg",
-    "i18nKey": "mod.sentient-surge.name"
+    "i18nKey": "mod.sentient-surge.name",
+    "exclusiveWeaponIds": [
+      "ocucor"
+    ]
   },
   {
     "id": "sentient-training",
@@ -30490,7 +31611,11 @@
     "effects": [],
     "rawDescription": "+20m Beam Range\r\n+1 'Sequence'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Spectra.jpg!00_DBA4ePMc8qUehQB1-EmGeQ",
-    "i18nKey": "mod.sequence-burn.name"
+    "i18nKey": "mod.sequence-burn.name",
+    "exclusiveWeaponIds": [
+      "spectra",
+      "spectra-vandal"
+    ]
   },
   {
     "id": "serene-storm",
@@ -30510,7 +31635,11 @@
     "effects": [],
     "rawDescription": "Stance: With his Restraint eroded, Baruuk commands the Desert Wind to deliver powerful radial strikes with his fists and feet. Each moment commanding the storm restores his Restraint.",
     "imagePath": "SereneStormStanceMod.png",
-    "i18nKey": "mod.serene-storm.name"
+    "i18nKey": "mod.serene-storm.name",
+    "exclusiveWeaponIds": [
+      "desert-wind",
+      "desert-wind-prime"
+    ]
   },
   {
     "id": "serrated-edges",
@@ -30616,10 +31745,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "critChance",
+        "operation": "conditional",
+        "valuePerRank": 0.125,
+        "baseValue": 0.125,
+        "condition": "on_status",
+        "notes": "Linked to buff registry: shadow-haze (+50% flat Critical Chance × Ability Strength on enemies inflicted with Death Harvest at max rank)."
+      }
+    ],
     "rawDescription": "Reap Augment: Increase Critical Chance by 50% on enemies inflicted with Death Harvest. A new Shadow emerges from those enemies when they perish. Limit of 3 Shadows.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SevagothReapAugment.jpg!00_kwwuqqWC6ZjYR6XrG8-Qow",
-    "i18nKey": "mod.shadow-haze.name"
+    "i18nKey": "mod.shadow-haze.name",
+    "exclusiveWarframeIds": [
+      "sevagoth",
+      "sevagoth-prime"
+    ]
   },
   {
     "id": "sharpened-blade",
@@ -30739,7 +31881,11 @@
     "effects": [],
     "rawDescription": "Stance: Lash out with stream of shattered glass, or hold for an arcing strike. Stats are boosted by the equipped mods on Shattered Lash.",
     "imagePath": "ShatteredLashStanceMod.png",
-    "i18nKey": "mod.shattered-lash.name"
+    "i18nKey": "mod.shattered-lash.name",
+    "exclusiveWeaponIds": [
+      "shattered-lash",
+      "shattered-lash-prime"
+    ]
   },
   {
     "id": "shattered-storm",
@@ -30759,7 +31905,11 @@
     "effects": [],
     "rawDescription": "Shattered Lash Augment: When Gara breaks her Mass Vitrify ring with Shattered Lash, enemies struck by the glass suffer Splinter Storm at 100% Strength.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GlassShankAugment.jpg!00_95UwO2mcY-16m98D1VJhFA",
-    "i18nKey": "mod.shattered-storm.name"
+    "i18nKey": "mod.shattered-storm.name",
+    "exclusiveWarframeIds": [
+      "gara",
+      "gara-prime"
+    ]
   },
   {
     "id": "shattering-impact",
@@ -30800,14 +31950,19 @@
       {
         "stat": "statusChance",
         "operation": "additive",
-        "baseValue": 0.225,
         "valuePerRank": 0.225,
-        "condition": "always"
+        "baseValue": 0.225,
+        "condition": "always",
+        "notes": "+90% Status Chance and +1 'Justice' at max rank."
       }
     ],
     "rawDescription": "+90% Status Chance\r\n+1 'Justice'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Sobek.jpg!00_2sdrEuLcFEVtK6x6ucKB+w",
-    "i18nKey": "mod.shattering-justice.name"
+    "i18nKey": "mod.shattering-justice.name",
+    "exclusiveWeaponIds": [
+      "kuva-sobek",
+      "sobek"
+    ]
   },
   {
     "id": "shattering-storm",
@@ -31011,7 +32166,11 @@
     "effects": [],
     "rawDescription": "Polarize Augment: Increases the time for the target's Shields to regenerate by 9s.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/MagShieldPolarizePvPAugment.jpg!00_tCm3Nf1F3XDJznqE4F-YSQ",
-    "i18nKey": "mod.shield-overload.name"
+    "i18nKey": "mod.shield-overload.name",
+    "exclusiveWarframeIds": [
+      "mag",
+      "mag-prime"
+    ]
   },
   {
     "id": "shield-transference",
@@ -31031,7 +32190,11 @@
     "effects": [],
     "rawDescription": "Shield Polarize Augment - Mag gains 50% overshields from depleted enemy shields.",
     "imagePath": "ShieldTransferenceMod.png",
-    "i18nKey": "mod.shield-transference.name"
+    "i18nKey": "mod.shield-transference.name",
+    "exclusiveWarframeIds": [
+      "mag",
+      "mag-prime"
+    ]
   },
   {
     "id": "shield-of-shadows",
@@ -31051,7 +32214,11 @@
     "effects": [],
     "rawDescription": "Shadows of the Dead Augment: Each Shadow within 50m take 6% of the Damage done to Nekros in his stead.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NekrosCloneTheDeadAugment.jpg!00_bEYLULKW+t6BQ4jPj10BfA",
-    "i18nKey": "mod.shield-of-shadows.name"
+    "i18nKey": "mod.shield-of-shadows.name",
+    "exclusiveWarframeIds": [
+      "nekros",
+      "nekros-prime"
+    ]
   },
   {
     "id": "shimmering-blight",
@@ -31163,10 +32330,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "electricity",
+        "operation": "conditional",
+        "valuePerRank": 0.25,
+        "baseValue": 0.25,
+        "condition": "always",
+        "notes": "Linked to buff registry: shock-trooper (+100% combining Electricity × Ability Strength at max rank; Hold to cast)."
+      }
+    ],
     "rawDescription": "Shock Augment: Hold to cast will grant all allies within 15m an additional 100% <DT_ELECTRICITY_COLOR>Electricity Damage to their attacks for 40s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VoltShockAugment3.jpg!00_yR-ogr8hlMLJyQ-typEaKw",
-    "i18nKey": "mod.shock-trooper.name"
+    "i18nKey": "mod.shock-trooper.name",
+    "exclusiveWarframeIds": [
+      "volt",
+      "volt-prime"
+    ]
   },
   {
     "id": "shocking-speed",
@@ -31186,7 +32366,11 @@
     "effects": [],
     "rawDescription": "Speed Augment: While moving under the effects of Speed, enemies within 3m will take 300 <DT_ELECTRICITY_COLOR>Electricity Damage with guaranteed Status effect.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VoltSpeedAugment.jpg!00_FOuBous1xXw48NUjbDCecg",
-    "i18nKey": "mod.shocking-speed.name"
+    "i18nKey": "mod.shocking-speed.name",
+    "exclusiveWarframeIds": [
+      "volt",
+      "volt-prime"
+    ]
   },
   {
     "id": "shocking-claws",
@@ -31507,7 +32691,11 @@
     ],
     "rawDescription": "+200% Multishot\r\n-66% Damage",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Pistol/MarelokMultishot.jpg!00_2WWKmKo8vGB+68mnaWBbFQ",
-    "i18nKey": "mod.shrapnel-rounds.name"
+    "i18nKey": "mod.shrapnel-rounds.name",
+    "exclusiveWeaponIds": [
+      "marelok",
+      "vaykor-marelok"
+    ]
   },
   {
     "id": "shrapnel-shot",
@@ -31632,7 +32820,13 @@
     "effects": [],
     "rawDescription": "Radial Blind Augment: Blinded enemies are marked on the Minimap for 12s.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/ExcaliburRadialBlindPvPAugment.jpg!00_XMlXMQaExSZowY63Or5MGg",
-    "i18nKey": "mod.signal-flare.name"
+    "i18nKey": "mod.signal-flare.name",
+    "exclusiveWarframeIds": [
+      "excalibur",
+      "excalibur-prime",
+      "excalibur-umbra",
+      "excalibur-umbra-prime"
+    ]
   },
   {
     "id": "sil-tabol",
@@ -31692,7 +32886,11 @@
     "effects": [],
     "rawDescription": "Absorb Augment: Create a ring every 3s that drags in enemies at 15m/s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NyxSelfBulletAttractorPvPAugment.jpg!00_0ecdVhDaFRu74OHX3EJ2kw",
-    "i18nKey": "mod.singularity.name"
+    "i18nKey": "mod.singularity.name",
+    "exclusiveWarframeIds": [
+      "nyx",
+      "nyx-prime"
+    ]
   },
   {
     "id": "sinister-reach",
@@ -31752,7 +32950,11 @@
     "effects": [],
     "rawDescription": "On Headshot:\r\n40% chance for Infinite Ammo for 2s",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Pistol/ViperUnlimitedAmmo.jpg!00_afgSlBHu5jygdzZzdY5oHQ",
-    "i18nKey": "mod.skull-shots.name"
+    "i18nKey": "mod.skull-shots.name",
+    "exclusiveWeaponIds": [
+      "viper",
+      "viper-wraith"
+    ]
   },
   {
     "id": "slay-board",
@@ -31995,10 +33197,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "radiation",
+        "operation": "conditional",
+        "valuePerRank": 0.25,
+        "baseValue": 0.25,
+        "condition": "always",
+        "notes": "Linked to buff registry: smite-infusion (+100% standalone Radiation × Ability Strength at max rank; Hold to cast)."
+      }
+    ],
     "rawDescription": "Smite Augment: Hold to cast will grant all allies within 15m an additional 100% <DT_RADIATION_COLOR>Radiation Damage to their attacks for 40s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/OberonSmiteAugment1.jpg!00_tomo6NEjiPhhpsOGjf+W1w",
-    "i18nKey": "mod.smite-infusion.name"
+    "i18nKey": "mod.smite-infusion.name",
+    "exclusiveWarframeIds": [
+      "oberon",
+      "oberon-prime"
+    ]
   },
   {
     "id": "smoke-shadow",
@@ -32018,7 +33233,11 @@
     "effects": [],
     "rawDescription": "Smoke Screen Augment: Conceals allies within 15m and grants 150% Critical Chance while invisible.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/AshSmokeScreenAugment2.jpg!00_a0MekvgtASmVyWsMIRDZFw",
-    "i18nKey": "mod.smoke-shadow.name"
+    "i18nKey": "mod.smoke-shadow.name",
+    "exclusiveWarframeIds": [
+      "ash",
+      "ash-prime"
+    ]
   },
   {
     "id": "snap-shot",
@@ -32179,7 +33398,11 @@
     "effects": [],
     "rawDescription": "Sonic Boom Augment: Gain armor for each enemy hit by Sonic Boom for 20s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BansheePushAugment.jpg!00_XVswEOeSDmTtbpQPApbbhA",
-    "i18nKey": "mod.sonic-siphon.name"
+    "i18nKey": "mod.sonic-siphon.name",
+    "exclusiveWarframeIds": [
+      "banshee",
+      "banshee-prime"
+    ]
   },
   {
     "id": "soul-survivor",
@@ -32199,7 +33422,11 @@
     "effects": [],
     "rawDescription": "Soul Punch Augment: Use on a downed ally to revive them with 30% Health.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NekrosSoulPunchAugment1.jpg!00_K3eSNt1wZSVaR2fsHwtWXA",
-    "i18nKey": "mod.soul-survivor.name"
+    "i18nKey": "mod.soul-survivor.name",
+    "exclusiveWarframeIds": [
+      "nekros",
+      "nekros-prime"
+    ]
   },
   {
     "id": "sovereign-outcast",
@@ -32337,7 +33564,10 @@
     "effects": [],
     "rawDescription": "Grave Spirit Augment: Immediately assume Spectral Form. 100% chance for weapons and abilities to apply Doom. Kills outside of Spectral Form decrease its cooldown by 1s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/DagathApparitionAugment.jpg!00_iRgikUG-RdqyDs+Q3qOdpQ",
-    "i18nKey": "mod.spectral-spirit.name"
+    "i18nKey": "mod.spectral-spirit.name",
+    "exclusiveWarframeIds": [
+      "dagath"
+    ]
   },
   {
     "id": "spectrosiphon",
@@ -32357,7 +33587,11 @@
     "effects": [],
     "rawDescription": "Spectrorage Augment: Enemies that die within Spectrorage have a 50% chance to drop an Energy Orb.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/GaraSpectrorageAugment.jpg!00_106sqvL4hzUbX8PI5cajvQ",
-    "i18nKey": "mod.spectrosiphon.name"
+    "i18nKey": "mod.spectrosiphon.name",
+    "exclusiveWarframeIds": [
+      "gara",
+      "gara-prime"
+    ]
   },
   {
     "id": "speed-drift",
@@ -32441,7 +33675,11 @@
     "effects": [],
     "rawDescription": "Spellbind Augment: Hitting at least 4 enemies with Spellbind grants Titania 50<ENERGY>. The next cast has +40% Ability Range.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TitaniaSpellbindAugment.jpg!00_og9-9iOIH9XEVTra6oqr0Q",
-    "i18nKey": "mod.spellbound-harvest.name"
+    "i18nKey": "mod.spellbound-harvest.name",
+    "exclusiveWarframeIds": [
+      "titania",
+      "titania-prime"
+    ]
   },
   {
     "id": "spinning-needle",
@@ -32573,7 +33811,11 @@
     "effects": [],
     "rawDescription": "Orbs that strike targets will explode immediately with 90% Bonus Damage and a 18% chance of Singularity that pulls in more targets. Orbs do not bounce or combine. ",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveCephPrimaryAugmentMod.jpg!00_W09shkFd9n9xYDfq-6zVYw",
-    "i18nKey": "mod.spontaneous-singularity.name"
+    "i18nKey": "mod.spontaneous-singularity.name",
+    "exclusiveWeaponIds": [
+      "simulor",
+      "synoid-simulor"
+    ]
   },
   {
     "id": "spring-loaded-blade",
@@ -32613,7 +33855,11 @@
     "effects": [],
     "rawDescription": "Increase damage by +40%\r\nif the target is over 15m away.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/DaikyuMoreDamageOverDistanceMod.jpg!00_3mxK13CAGO1FyIWzRS27gQ",
-    "i18nKey": "mod.spring-loaded-broadhead.name"
+    "i18nKey": "mod.spring-loaded-broadhead.name",
+    "exclusiveWeaponIds": [
+      "daikyu",
+      "daikyu-prime"
+    ]
   },
   {
     "id": "spring-loaded-chamber",
@@ -32734,7 +33980,11 @@
     "effects": [],
     "rawDescription": "Shatter Shield Augment: Reflected bullets have a chance to stagger enemies. The base 50% chance increases with power strength.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MesaRicochetArmourAugment.jpg!00_vyo3LPuFRRcYwb59fsIbEw",
-    "i18nKey": "mod.staggering-shield.name"
+    "i18nKey": "mod.staggering-shield.name",
+    "exclusiveWarframeIds": [
+      "mesa",
+      "mesa-prime"
+    ]
   },
   {
     "id": "stalk",
@@ -32882,7 +34132,10 @@
     ],
     "rawDescription": "+50% Projectile Speed\r\n-50% Blast Radius",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Pistol/StaticorFasterProj.jpg!00_+QZ08qxu2MU1OEo47eeZfQ",
-    "i18nKey": "mod.static-alacrity.name"
+    "i18nKey": "mod.static-alacrity.name",
+    "exclusiveWeaponIds": [
+      "staticor"
+    ]
   },
   {
     "id": "static-discharge",
@@ -32902,7 +34155,11 @@
     "effects": [],
     "rawDescription": "Heavy Attacks electrify nearby enemies for <DT_ELECTRICITY_COLOR>Electricity Damage equal to 80% of weapon damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/ProvaCorpusArenaMod.jpg!00_n9ibcK+-UTYC1p9wHWlhgg",
-    "i18nKey": "mod.static-discharge.name"
+    "i18nKey": "mod.static-discharge.name",
+    "exclusiveWeaponIds": [
+      "prova",
+      "prova-vandal"
+    ]
   },
   {
     "id": "steady-hands",
@@ -33032,7 +34289,11 @@
     "effects": [],
     "rawDescription": "+40 Magazine Capacity\r\n+1 'Truth'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Viper.jpg!00_TUjpBfkso7uty3BBouc5lA",
-    "i18nKey": "mod.stinging-truth.name"
+    "i18nKey": "mod.stinging-truth.name",
+    "exclusiveWeaponIds": [
+      "viper",
+      "viper-wraith"
+    ]
   },
   {
     "id": "stockpiled-blight",
@@ -33060,7 +34321,11 @@
     ],
     "rawDescription": "+200% Magazine Capacity\r\n+1 'Blight'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Kunai.jpg!00_9rS3dKK92+-eSfdS1V92PA",
-    "i18nKey": "mod.stockpiled-blight.name"
+    "i18nKey": "mod.stockpiled-blight.name",
+    "exclusiveWeaponIds": [
+      "kunai",
+      "mk1-kunai"
+    ]
   },
   {
     "id": "stormbringer",
@@ -33378,7 +34643,12 @@
     "effects": [],
     "rawDescription": "On 2 Hits within 0.2s:\r\n+30% Fire Rate for 2s",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/SybarisIncreaseRoF.jpg!00_gUv1Ezmukgg6bTS4cpUG+g",
-    "i18nKey": "mod.sudden-justice.name"
+    "i18nKey": "mod.sudden-justice.name",
+    "exclusiveWeaponIds": [
+      "dex-sybaris",
+      "sybaris",
+      "sybaris-prime"
+    ]
   },
   {
     "id": "summoner-s-wrath",
@@ -33572,7 +34842,11 @@
     "effects": [],
     "rawDescription": "Aquablades Augment: Activate Aquablades when the ability is in use or cooldown to throw one blade. Blades gain 10% damage when any Aquablade hits an enemy. No cost to throw with Merulina.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/YareliDisksAugment.jpg!00_IUx6ZjnCsU2XCByNQf4L4g",
-    "i18nKey": "mod.surging-blades.name"
+    "i18nKey": "mod.surging-blades.name",
+    "exclusiveWarframeIds": [
+      "yareli",
+      "yareli-prime"
+    ]
   },
   {
     "id": "surging-dash",
@@ -33592,7 +34866,13 @@
     "effects": [],
     "rawDescription": "Slash Dash Augment: Each enemy hit during Slash Dash further increases your Melee Counter by 8.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ExcaliburSlashDashAugment.jpg!00_kDpcA7TmyStrBQIztOsjfA",
-    "i18nKey": "mod.surging-dash.name"
+    "i18nKey": "mod.surging-dash.name",
+    "exclusiveWarframeIds": [
+      "excalibur",
+      "excalibur-prime",
+      "excalibur-umbra",
+      "excalibur-umbra-prime"
+    ]
   },
   {
     "id": "surplus-diverters",
@@ -33680,7 +34960,11 @@
     "effects": [],
     "rawDescription": "Ophidian Bite Augment: Reduce Ability Cooldowns by 4s when at least 4 enemies are hit. Ophidian Bite is granted 30% additional Ability Range.",
     "imagePath": "SwiftBiteMod.png",
-    "i18nKey": "mod.swift-bite.name"
+    "i18nKey": "mod.swift-bite.name",
+    "exclusiveWarframeIds": [
+      "lavos",
+      "lavos-prime"
+    ]
   },
   {
     "id": "swift-deth",
@@ -33768,7 +35052,11 @@
     ],
     "rawDescription": "Rip Line Augment: Rip Lines has no Energy cost while Airborne.\r\n+20% Parkour Velocity",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ValkyrRipLineAugment.jpg!00_wqNNx+ZJBw4EU415vg8APA",
-    "i18nKey": "mod.swing-line.name"
+    "i18nKey": "mod.swing-line.name",
+    "exclusiveWarframeIds": [
+      "valkyr",
+      "valkyr-prime"
+    ]
   },
   {
     "id": "swipe",
@@ -34288,7 +35576,11 @@
     "effects": [],
     "rawDescription": "Tail Wind Augment: Casting Tail Wind resets Zephyr's bullet jump. Each enemy hit increases Tail Wind Damage by 100%. Damage resets upon being on the ground for 2s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ZephyDivebombAugment1.jpg!00_aqksspdDJqoOX5lFz6O5rg",
-    "i18nKey": "mod.target-fixation.name"
+    "i18nKey": "mod.target-fixation.name",
+    "exclusiveWarframeIds": [
+      "zephyr",
+      "zephyr-prime"
+    ]
   },
   {
     "id": "targeting-receptor",
@@ -34348,7 +35640,11 @@
     "effects": [],
     "rawDescription": "Smoke Screen Augment: Blinds enemies within 4m for 3s.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/SmokescreenPvPAugmentCard.jpg!00_jTbs7j-eBGf3sT9z2OGswQ",
-    "i18nKey": "mod.tear-gas.name"
+    "i18nKey": "mod.tear-gas.name",
+    "exclusiveWarframeIds": [
+      "ash",
+      "ash-prime"
+    ]
   },
   {
     "id": "tectonic-fracture",
@@ -34368,7 +35664,11 @@
     "effects": [],
     "rawDescription": "Tectonics Augment: Create up to 3 walls with 100% Health. Walls can no longer be turned into boulders.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BrawlerBarrierAugmentCard.jpg!00_-iu40Vn6D8u6leIQZGf3Tg",
-    "i18nKey": "mod.tectonic-fracture.name"
+    "i18nKey": "mod.tectonic-fracture.name",
+    "exclusiveWarframeIds": [
+      "atlas",
+      "atlas-prime"
+    ]
   },
   {
     "id": "teeming-virulence",
@@ -34388,7 +35688,11 @@
     "effects": [],
     "rawDescription": "Virulence Augment: Hitting 4 enemies with Virulence grants 200% Primary Weapon Critical Chance for 15s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/NidusVirulenceAugment.jpg!00_32Do-h8Kg4biHQtjuARcqg",
-    "i18nKey": "mod.teeming-virulence.name"
+    "i18nKey": "mod.teeming-virulence.name",
+    "exclusiveWarframeIds": [
+      "nidus",
+      "nidus-prime"
+    ]
   },
   {
     "id": "tek-assault",
@@ -34496,7 +35800,11 @@
     "effects": [],
     "rawDescription": "Teleport Augment: Using Teleport increases Parkour Velocity by 30% for 12s. Executing a target with Teleport extends Smoke Screen's duration by 5s. Teleport Mercy Kills fully refresh the duration.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/AshTeleportAugment1.jpg!00_EEVlgB2lGleHUapcifuU-Q",
-    "i18nKey": "mod.teleport-rush.name"
+    "i18nKey": "mod.teleport-rush.name",
+    "exclusiveWarframeIds": [
+      "ash",
+      "ash-prime"
+    ]
   },
   {
     "id": "tempered-blade",
@@ -34653,7 +35961,11 @@
     "effects": [],
     "rawDescription": "Blaze Artillery Augment : When Temporal Anchor is activated, one existing Artillery unit will attach to Protea, halting its duration countdown. Max combo count is 20x.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ProteaBFGAugment.jpg!00_tOqCHrGT7tdEXRdGoXgQfw",
-    "i18nKey": "mod.temporal-artillery.name"
+    "i18nKey": "mod.temporal-artillery.name",
+    "exclusiveWarframeIds": [
+      "protea",
+      "protea-prime"
+    ]
   },
   {
     "id": "temporal-erosion",
@@ -34673,7 +35985,11 @@
     "effects": [],
     "rawDescription": "Temporal Anchor Augment: While Temporal Anchor is active, each strike of Grenade Fan and Blaze Artillery strips 10% Armor from enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ProteaAnchorAugment.jpg!00_zVGSv11JsxsqnDHSe9PkOA",
-    "i18nKey": "mod.temporal-erosion.name"
+    "i18nKey": "mod.temporal-erosion.name",
+    "exclusiveWarframeIds": [
+      "protea",
+      "protea-prime"
+    ]
   },
   {
     "id": "tenacious-bond",
@@ -34761,7 +36077,11 @@
     "effects": [],
     "rawDescription": "Tesla Nervos Augment: Enemy health when a Nervos is first attached is converted into a 8m burst of <DT_ELECTRICITY_COLOR>Electricity when killed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VaubanTeslaAugment2.jpg!00_UfSh82P6rkkcEcvpfgwf9Q",
-    "i18nKey": "mod.tesla-bank.name"
+    "i18nKey": "mod.tesla-bank.name",
+    "exclusiveWarframeIds": [
+      "vauban",
+      "vauban-prime"
+    ]
   },
   {
     "id": "tether",
@@ -34801,7 +36121,12 @@
     "effects": [],
     "rawDescription": "Grenades tether up to 5 enemies from 9m away.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/PentaCorpusArenaMod.jpg!00_HQGn-7-TjcyRi+uaoRmS4A",
-    "i18nKey": "mod.tether-grenades.name"
+    "i18nKey": "mod.tether-grenades.name",
+    "exclusiveWeaponIds": [
+      "carmine-penta",
+      "penta",
+      "secura-penta"
+    ]
   },
   {
     "id": "tharros-lethality",
@@ -34821,7 +36146,11 @@
     "effects": [],
     "rawDescription": "Tharros Strike Augment: Increases Critical Damage by 100% on enemies you hit. Critical Damage bonus is doubled for Spearguns.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HopliteBashAugmentCard.jpg!00_De6ZnfY984wqtHcVldQ7-w",
-    "i18nKey": "mod.tharros-lethality.name"
+    "i18nKey": "mod.tharros-lethality.name",
+    "exclusiveWarframeIds": [
+      "styanax",
+      "styanax-prime"
+    ]
   },
   {
     "id": "the-relentless-lost",
@@ -34841,7 +36170,11 @@
     "effects": [],
     "rawDescription": "The Lost Augment: The Lost gains 35% Ability Strength and 15% Ability Efficiency when cast. The effect stacks up to 3x. Casting the same ability back-to-back resets the effect.",
     "imagePath": "TheRelentlessLostMod.png",
-    "i18nKey": "mod.the-relentless-lost.name"
+    "i18nKey": "mod.the-relentless-lost.name",
+    "exclusiveWarframeIds": [
+      "xaku",
+      "xaku-prime"
+    ]
   },
   {
     "id": "thermagnetic-shells",
@@ -34861,7 +36194,12 @@
     "effects": [],
     "rawDescription": "Enemies explode on death, dealing 80 <DT_MAGNETIC_COLOR>Magnetic Damage (+40% Enemy Max Health) in a 6m radius.",
     "imagePath": "/Lotus/Interface/Cards/Images/Pistol/CorpusArenaDetronMod.jpg!00_-ps2LzmIef8F0cjAK6hJIg",
-    "i18nKey": "mod.thermagnetic-shells.name"
+    "i18nKey": "mod.thermagnetic-shells.name",
+    "exclusiveWeaponIds": [
+      "detron",
+      "mara-detron",
+      "tenet-detron"
+    ]
   },
   {
     "id": "thermal-transfer",
@@ -34878,10 +36216,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "blast",
+        "operation": "conditional",
+        "valuePerRank": 0.1875,
+        "baseValue": 0.1875,
+        "condition": "always",
+        "notes": "Linked to buff registry: thermal-transfer (+75% standalone Cold, Heat, or Blast × Ability Strength at max rank; defaults to Blast)."
+      }
+    ],
     "rawDescription": "Thermal Sunder Augment: Allies in range gain 75% bonus Elemental Damage for 30s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RunnerTransferAugment.jpg!00_3No2o7eSe7OOwsZG5FgmtA",
-    "i18nKey": "mod.thermal-transfer.name"
+    "i18nKey": "mod.thermal-transfer.name",
+    "exclusiveWarframeIds": [
+      "gauss",
+      "gauss-prime"
+    ]
   },
   {
     "id": "thermite-rounds",
@@ -34957,7 +36308,11 @@
     "effects": [],
     "rawDescription": "Enthrall Augment: Gain +25% Primary Weapon Damage for each active Thrall.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/RevenantEnthrallAugment.jpg!00_68WnY-u8jrc-iE6oDBuIrA",
-    "i18nKey": "mod.thrall-pact.name"
+    "i18nKey": "mod.thrall-pact.name",
+    "exclusiveWarframeIds": [
+      "revenant",
+      "revenant-prime"
+    ]
   },
   {
     "id": "thrash-landing",
@@ -35065,7 +36420,10 @@
     ],
     "rawDescription": "+100% chance charged Projectiles explode\r\n-60% Magazine Capacity",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/ExplodingMiter.jpg!00_Bf7g8fiOzdei97niGF6eaQ",
-    "i18nKey": "mod.thundermiter.name"
+    "i18nKey": "mod.thundermiter.name",
+    "exclusiveWeaponIds": [
+      "miter"
+    ]
   },
   {
     "id": "tidal-impunity",
@@ -35085,7 +36443,11 @@
     "effects": [],
     "rawDescription": "Tidal Surge Augment: Clears Status Effects and grants 12s of Status Immunity for yourself and allies that come in contact with it. Reduces Tidal Surge's Energy cost to 15.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HydroidTidalSurgeAugment.jpg!00_pa+ueujkt+xN1SsVuSXsNA",
-    "i18nKey": "mod.tidal-impunity.name"
+    "i18nKey": "mod.tidal-impunity.name",
+    "exclusiveWarframeIds": [
+      "hydroid",
+      "hydroid-prime"
+    ]
   },
   {
     "id": "titanic-rumbler",
@@ -35105,7 +36467,11 @@
     "effects": [],
     "rawDescription": "Rumblers Augment: Create a single rumbler with 300% Health and 400% Damage.\r\nReactivating will cause him to slam the floor and knockdown enemies in 15m.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BrawlerSummonAugmentCard.jpg!00_D8YodfEKdKHIZNEx2XJ-uQ",
-    "i18nKey": "mod.titanic-rumbler.name"
+    "i18nKey": "mod.titanic-rumbler.name",
+    "exclusiveWarframeIds": [
+      "atlas",
+      "atlas-prime"
+    ]
   },
   {
     "id": "total-eclipse",
@@ -35125,7 +36491,11 @@
     "effects": [],
     "rawDescription": "Eclipse Augment: While active, allies within 15m benefit from Eclipse.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/MirageEclipseAugment.jpg!00_SkFh-omDxUxSb8ybD+AlpA",
-    "i18nKey": "mod.total-eclipse.name"
+    "i18nKey": "mod.total-eclipse.name",
+    "exclusiveWarframeIds": [
+      "mirage",
+      "mirage-prime"
+    ]
   },
   {
     "id": "toxic-barrage",
@@ -35188,7 +36558,11 @@
     ],
     "rawDescription": "+100% <DT_POISON_COLOR>Toxin\r\n+1 'Blight'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Mire.jpg!00_a8PyUg8aqTGfwajwax4+Yw",
-    "i18nKey": "mod.toxic-blight.name"
+    "i18nKey": "mod.toxic-blight.name",
+    "exclusiveWeaponIds": [
+      "coda-mire",
+      "mire"
+    ]
   },
   {
     "id": "toxic-flight",
@@ -35236,7 +36610,10 @@
     ],
     "rawDescription": "+200% Status Duration\r\n+1 'Sequence'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Acrid.jpg!00_gtuPxBO2CiMR5z3OkBBWZw",
-    "i18nKey": "mod.toxic-sequence.name"
+    "i18nKey": "mod.toxic-sequence.name",
+    "exclusiveWeaponIds": [
+      "acrid"
+    ]
   },
   {
     "id": "toxin-resistance",
@@ -35411,7 +36788,11 @@
     "effects": [],
     "rawDescription": "Electric Shield Augment: Allies can pick up Electric Shield. 300% of damage absorbed will be added to Volt's Static Discharge.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VoltElectricShieldAugment.jpg!00_hiOrlW-3wsylAHAOptyjvg",
-    "i18nKey": "mod.transistor-shield.name"
+    "i18nKey": "mod.transistor-shield.name",
+    "exclusiveWarframeIds": [
+      "volt",
+      "volt-prime"
+    ]
   },
   {
     "id": "tribunal",
@@ -35431,7 +36812,11 @@
     "effects": [],
     "rawDescription": "Condemn Augment: Other players will trigger 100% of the effects of Penance and Thurible when attacking chained enemies.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HarrowCondemnAugment.jpg!00_brNHxR4zBpv1-lh2gOFm8w",
-    "i18nKey": "mod.tribunal.name"
+    "i18nKey": "mod.tribunal.name",
+    "exclusiveWarframeIds": [
+      "harrow",
+      "harrow-prime"
+    ]
   },
   {
     "id": "trick-mag",
@@ -35480,7 +36865,11 @@
     "effects": [],
     "rawDescription": "On 2 Hits within 0.02s:\r\n+40% Damage for 0.2s",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Rifle/MoreDamageonMultiHitRifleMod.jpg!00_-mRlk7gd4IS4ykIpqsPV5A",
-    "i18nKey": "mod.triple-tap.name"
+    "i18nKey": "mod.triple-tap.name",
+    "exclusiveWeaponIds": [
+      "burston",
+      "burston-prime"
+    ]
   },
   {
     "id": "trojan-tracker",
@@ -35756,7 +37145,11 @@
     "effects": [],
     "rawDescription": "Ulfrun's Descent Augment: During Ulfrun's attack, enemies that die from <DT_SLASH_COLOR>Slash Status within 20m restore Voruna's charges.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/VorunaHowlAugment.jpg!00_2Wn-jhIgMwKOO2MO-y7osA",
-    "i18nKey": "mod.ulfrun-s-endurance.name"
+    "i18nKey": "mod.ulfrun-s-endurance.name",
+    "exclusiveWarframeIds": [
+      "voruna",
+      "voruna-prime"
+    ]
   },
   {
     "id": "umbral-fiber",
@@ -35872,7 +37265,11 @@
     "effects": [],
     "rawDescription": "Passive Augment: on Melee Kill, Inaros sacrifices 2% Max Health to gain 20% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SandmanPassiveAugmentCard.jpg!00_xawDtTgg4kYABLXfouHBTA",
-    "i18nKey": "mod.undying-rampage.name"
+    "i18nKey": "mod.undying-rampage.name",
+    "exclusiveWarframeIds": [
+      "inaros",
+      "inaros-prime"
+    ]
   },
   {
     "id": "undying-will",
@@ -35932,7 +37329,10 @@
     "effects": [],
     "rawDescription": "Become invisible for 5 seconds when you strike 3 or more enemies with a single projectile. Deal 175% more Critical Damage with Dread while invisible.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveStalkerBowAugmentMod.jpg!00_xMEiPRUhBM21nX5LsjOS+Q",
-    "i18nKey": "mod.unseen-dread.name"
+    "i18nKey": "mod.unseen-dread.name",
+    "exclusiveWeaponIds": [
+      "dread"
+    ]
   },
   {
     "id": "untime-rift",
@@ -35952,7 +37352,11 @@
     "effects": [],
     "rawDescription": "The Vast Untime Augment: Creates a Rift that connects to enemies suffering from <DT_RADIANT_COLOR> Void Status Effect within 15m, doubling debuffs applied by The Vast Untime and maintaining <DT_RADIANT_COLOR> Void Status.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/BrokenDestructAugmentCard.jpg!00_fw99csecDM7WoxDbYNt2oA",
-    "i18nKey": "mod.untime-rift.name"
+    "i18nKey": "mod.untime-rift.name",
+    "exclusiveWarframeIds": [
+      "xaku",
+      "xaku-prime"
+    ]
   },
   {
     "id": "untraceable",
@@ -36012,7 +37416,11 @@
     "effects": [],
     "rawDescription": "Passive Augment: Casting an Ability imbued with extra Elemental Damage applies that Element as a 200% bonus to your weapons with guaranteed Status for 20s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/LavosPassiveAugment.jpg!00_oAzKDQ1drvp0CKaQuOuOJg",
-    "i18nKey": "mod.valence-formation.name"
+    "i18nKey": "mod.valence-formation.name",
+    "exclusiveWarframeIds": [
+      "lavos",
+      "lavos-prime"
+    ]
   },
   {
     "id": "vampire-leech",
@@ -36032,7 +37440,11 @@
     "effects": [],
     "rawDescription": "Energy Vampire Augment: Excess Energy replenishes Shields by 225%.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/TrinityEnergyVampireAugmnet.jpg!00_7I74-ECxt2MxQ+f8hINPvg",
-    "i18nKey": "mod.vampire-leech.name"
+    "i18nKey": "mod.vampire-leech.name",
+    "exclusiveWarframeIds": [
+      "trinity",
+      "trinity-prime"
+    ]
   },
   {
     "id": "vampiric-grasp",
@@ -36052,7 +37464,11 @@
     "effects": [],
     "rawDescription": "Grasp Of Lohk Augment: When a stolen weapon deals damage to an enemy affected by The Lost: Gaze or The Vast Untime, Xaku heals by 25.",
     "imagePath": "VampiricGraspMod.png",
-    "i18nKey": "mod.vampiric-grasp.name"
+    "i18nKey": "mod.vampiric-grasp.name",
+    "exclusiveWarframeIds": [
+      "xaku",
+      "xaku-prime"
+    ]
   },
   {
     "id": "vanquished-prey",
@@ -36212,7 +37628,10 @@
     "effects": [],
     "rawDescription": "Kumihimo Augment: <LOWER_IS_BETTER>6 kills with weapons affected by Koumei's Passive give a loaded die that always rolls 6. Hold to cast empowered Kumihimo and consume all dice.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/KoumeiStringsAugmentCard.jpg!00_WYys0C3eJE3D8xrwioDX7A",
-    "i18nKey": "mod.kumihimo-loading.name"
+    "i18nKey": "mod.kumihimo-loading.name",
+    "exclusiveWarframeIds": [
+      "koumei"
+    ]
   },
   {
     "id": "melee-riven-mod",
@@ -36332,7 +37751,11 @@
     "effects": [],
     "rawDescription": "On hit, gain +0.6% Ability Strength up to 60% maximum. Consumed on your next Ability cast.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveVeloxAugmentMod.jpg!00_ZVDBsExBHap-8AHKGUKRnQ",
-    "i18nKey": "mod.velox-conclusion.name"
+    "i18nKey": "mod.velox-conclusion.name",
+    "exclusiveWeaponIds": [
+      "velox",
+      "velox-prime"
+    ]
   },
   {
     "id": "venari-bodyguard",
@@ -36352,7 +37775,11 @@
     "effects": [],
     "rawDescription": "Venari Augment: Venari dies in Khora's place. Recovery timer increased to 150s. Killing enemies decreases the timer by 4s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/KhoraVenariAugment.jpg!00_NBIe95A+Sle8rHgv0A2fjQ",
-    "i18nKey": "mod.venari-bodyguard.name"
+    "i18nKey": "mod.venari-bodyguard.name",
+    "exclusiveWarframeIds": [
+      "khora",
+      "khora-prime"
+    ]
   },
   {
     "id": "venerdo-hoverdrive",
@@ -36409,10 +37836,23 @@
     "isAura": false,
     "isStance": false,
     "isExilus": false,
-    "effects": [],
+    "effects": [
+      {
+        "stat": "corrosive",
+        "operation": "conditional",
+        "valuePerRank": 0.25,
+        "baseValue": 0.25,
+        "condition": "always",
+        "notes": "Linked to buff registry: venom-dose (+100% standalone Corrosive × Ability Strength at max rank; Hold to cast)."
+      }
+    ],
     "rawDescription": "Spores Augment: Hold to cast will grant all allies within 15m an additional 100% <DT_CORROSIVE_COLOR>Corrosive Damage to their attacks for 40s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/SarynVenomAugment2.jpg!00_3h4ut-PiixMxbwsgafCZ0A",
-    "i18nKey": "mod.venom-dose.name"
+    "i18nKey": "mod.venom-dose.name",
+    "exclusiveWarframeIds": [
+      "saryn",
+      "saryn-prime"
+    ]
   },
   {
     "id": "venom-teeth",
@@ -36536,7 +37976,11 @@
     "effects": [],
     "rawDescription": "Vex Armor Augment: Taking 150 Damage will trigger a 9m burst. Shield damage will cause a <DT_PUNCTURE_COLOR>Puncture Status effect while Health damage will cause a <DT_EXPLOSION_COLOR>Blast Status effect.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ChromaVexArmorAugment.jpg!00_6DKoJUPRAME8HkSZqp8z-w",
-    "i18nKey": "mod.vexing-retaliation.name"
+    "i18nKey": "mod.vexing-retaliation.name",
+    "exclusiveWarframeIds": [
+      "chroma",
+      "chroma-prime"
+    ]
   },
   {
     "id": "vicious-approach",
@@ -36679,7 +38123,11 @@
     "effects": [],
     "rawDescription": "Tempest Barrage Augment: Each projectile has a 100% chance of inflicting a <DT_VIRAL_COLOR>Viral Status Effect.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HydroidTempestBarrageAugment.jpg!00_auc318Q+gt3U7aQKmPpbKA",
-    "i18nKey": "mod.viral-tempest.name"
+    "i18nKey": "mod.viral-tempest.name",
+    "exclusiveWarframeIds": [
+      "hydroid",
+      "hydroid-prime"
+    ]
   },
   {
     "id": "vigilante-armaments",
@@ -36981,7 +38429,10 @@
     "effects": [],
     "rawDescription": "Damage is accumulated up to 30,000. Use Alt-fire to launch an explosive vile sac dealing and resetting the accumulated damage.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveEmbolistAugmentMod.jpg!00_8F2TegMBFZvUa6WWD1JKWw",
-    "i18nKey": "mod.vile-discharge.name"
+    "i18nKey": "mod.vile-discharge.name",
+    "exclusiveWeaponIds": [
+      "embolist"
+    ]
   },
   {
     "id": "vile-precision",
@@ -37270,7 +38721,11 @@
     "effects": [],
     "rawDescription": "Recompense Augment: Daggers whirl in a ring around Kullervo for 25s, slashing nearby foes and dealing <DT_EXPLOSION_COLOR>Blast Damage and Status Effect before returning to the ring.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/PaxBladesAugmentCard.jpg!00_fUMShFy8qob8k9mjCowIJQ",
-    "i18nKey": "mod.volatile-recompense.name"
+    "i18nKey": "mod.volatile-recompense.name",
+    "exclusiveWarframeIds": [
+      "kullervo",
+      "kullervo-prime"
+    ]
   },
   {
     "id": "volatile-variant",
@@ -37290,7 +38745,11 @@
     "effects": [],
     "rawDescription": "Shots have +3 Punch Through and barbs explode instantly. Barbs that strike enemies directly have +4m radius and +50% Status Chance.",
     "imagePath": "/Lotus/Interface/Cards/Images/Nightwave/NightwaveSporothrixAugmentMod.jpg!00_pTuqihIZxRgdSCBmOEb3Cg",
-    "i18nKey": "mod.volatile-variant.name"
+    "i18nKey": "mod.volatile-variant.name",
+    "exclusiveWeaponIds": [
+      "coda-sporothrix",
+      "sporothrix"
+    ]
   },
   {
     "id": "volcanic-edge",
@@ -37345,7 +38804,10 @@
     "effects": [],
     "rawDescription": "Killing a flying enemy creates a lightning trap from their remains, lasting 8s\r\n+1 'Sequence'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Lanka.jpg!00_Ed+5+z6+aCDAfSCRKqYYQA",
-    "i18nKey": "mod.voltage-sequence.name"
+    "i18nKey": "mod.voltage-sequence.name",
+    "exclusiveWeaponIds": [
+      "lanka"
+    ]
   },
   {
     "id": "voltaic-lance",
@@ -37480,7 +38942,10 @@
     "effects": [],
     "rawDescription": "Enemies explode on death, dealing 300 <DT_EXPLOSION_COLOR>Blast Damage (+60% Enemy Max Health) in a 6m radius.",
     "imagePath": "/Lotus/Interface/Cards/Images/Melee/JatKittagNightwatchMod.jpg!00_SxyZ1aWebAcvPvq9MFx45w",
-    "i18nKey": "mod.vulcan-blitz.name"
+    "i18nKey": "mod.vulcan-blitz.name",
+    "exclusiveWeaponIds": [
+      "jat-kittag"
+    ]
   },
   {
     "id": "vulpine-mask",
@@ -37520,7 +38985,11 @@
     "effects": [],
     "rawDescription": "Warding Halo Augment: 50% of the casting cost returned based on how much protection is left.",
     "imagePath": "/Lotus/Interface/Cards/Images/PvP/Augments/WardingHaloAugment.jpg!00_mRhqGNHY-NNpqEdEjojz4g",
-    "i18nKey": "mod.ward-recovery.name"
+    "i18nKey": "mod.ward-recovery.name",
+    "exclusiveWarframeIds": [
+      "nezha",
+      "nezha-prime"
+    ]
   },
   {
     "id": "warding-thurible",
@@ -37540,7 +39009,11 @@
     "effects": [],
     "rawDescription": "Thurible Augment: Allies in range take 50% less Damage while channeling Thurible and grant 1.0 additional Energy charge whenever damaged.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/HarrowThuribleAugment.jpg!00_R4oPk3lZEXemi4GccMwHTg",
-    "i18nKey": "mod.warding-thurible.name"
+    "i18nKey": "mod.warding-thurible.name",
+    "exclusiveWarframeIds": [
+      "harrow",
+      "harrow-prime"
+    ]
   },
   {
     "id": "warhead",
@@ -37620,7 +39093,10 @@
     "effects": [],
     "rawDescription": "Passive Augment: Umbra's Ability Strength increases by +15% but he no longer fights independently alongside his Operator.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/ExcaliburUmbraPassiveAugment.jpg!00_htMYXYDDVFrDrdjfDGT-ZQ",
-    "i18nKey": "mod.warrior-s-rest.name"
+    "i18nKey": "mod.warrior-s-rest.name",
+    "exclusiveWarframeIds": [
+      "excalibur-umbra"
+    ]
   },
   {
     "id": "waveband-disruptor",
@@ -37690,7 +39166,11 @@
     "effects": [],
     "rawDescription": "Stance: Send enemies reeling with a deafening whipcrack. Stats are boosted by the equipped mods on Whipclaw.",
     "imagePath": "WhipclawStanceMod.png",
-    "i18nKey": "mod.whipclaw.name"
+    "i18nKey": "mod.whipclaw.name",
+    "exclusiveWeaponIds": [
+      "whipclaw",
+      "whipclaw-prime"
+    ]
   },
   {
     "id": "whiplash-mine",
@@ -37759,7 +39239,11 @@
     "effects": [],
     "rawDescription": "Secondary Fire will shoot with +400% Fire Rate until the magazine is empty. Killing 2 or more enemies will refund 100% of the ammo.",
     "imagePath": "/Lotus/Interface/Cards/Images/Rifle/GrnAssaultRifleArbitrationMod.jpg!00_TOlqTO+DEmBRW6GN3Rh33g",
-    "i18nKey": "mod.wild-frenzy.name"
+    "i18nKey": "mod.wild-frenzy.name",
+    "exclusiveWeaponIds": [
+      "grakata",
+      "prisma-grakata"
+    ]
   },
   {
     "id": "wildfire",
@@ -37814,7 +39298,12 @@
     "effects": [],
     "rawDescription": "+20% Life Steal\r\n+1 'Purity'",
     "imagePath": "/Lotus/Interface/Cards/Images/Syndicate/Furis.jpg!00_NU3FulSSq-iNCPRc1pwm1Q",
-    "i18nKey": "mod.winds-of-purity.name"
+    "i18nKey": "mod.winds-of-purity.name",
+    "exclusiveWeaponIds": [
+      "dex-furis",
+      "furis",
+      "mk1-furis"
+    ]
   },
   {
     "id": "wise-razor",
@@ -37967,7 +39456,11 @@
     "effects": [],
     "rawDescription": "Storm of Ukko Augment: Wrathful Advance moves the storm of daggers to the teleportation location and increases its duration by 6s.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/KullervoFieldAugment.jpg!00_CeZPc4aoRukZ6w+mNWVpYw",
-    "i18nKey": "mod.wrath-of-ukko.name"
+    "i18nKey": "mod.wrath-of-ukko.name",
+    "exclusiveWarframeIds": [
+      "kullervo",
+      "kullervo-prime"
+    ]
   },
   {
     "id": "wrecking-wall",
@@ -37987,7 +39480,10 @@
     "effects": [],
     "rawDescription": "Containment Wall Augment: Strip 50% of armor and shields from struck enemies. Hitting 5 or more enemies will restart the duration of any Chyrinka Pillars and empower them.",
     "imagePath": "/Lotus/Interface/Cards/Images/AbilityAugments/QorvexConcreteWallAugment.jpg!00_3wnk9w5-2yiIuK-rnWJRlg",
-    "i18nKey": "mod.wrecking-wall.name"
+    "i18nKey": "mod.wrecking-wall.name",
+    "exclusiveWarframeIds": [
+      "qorvex"
+    ]
   },
   {
     "id": "xata",
@@ -38067,7 +39563,10 @@
     "effects": [],
     "rawDescription": "+75% Ammo Efficiency while Airborne",
     "imagePath": "/Lotus/Interface/Cards/Images/Unique/AkstilettoPrimeAmmoEfficiencyMod.jpg!00_Qu3zMTCzPgSbEu-KoC85VA",
-    "i18nKey": "mod.zazvat-kar.name"
+    "i18nKey": "mod.zazvat-kar.name",
+    "exclusiveWeaponIds": [
+      "akstiletto-prime"
+    ]
   },
   {
     "id": "zodiac-shred",

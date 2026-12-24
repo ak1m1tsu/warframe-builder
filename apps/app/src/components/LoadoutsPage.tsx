@@ -16,7 +16,25 @@ import {
   Trash2,
 } from 'lucide-react';
 import { evaluateLoadout } from '@wf-builder/engine';
-import type { Build, Item, Loadout, Mod } from '@wf-builder/data';
+import {
+  BUFF_GROUP_LABELS,
+  BUFF_REGISTRY,
+  DEFAULT_CRITICAL_SURGE_METERS,
+  DEFAULT_FURIOUS_JAVELIN_ENEMIES,
+  DEFAULT_THERMAL_TRANSFER_ELEMENT,
+  getBuffDef,
+  isAugmentBuff,
+  normalizeBaseItemName,
+  normalizeBuffId,
+  resolveBuffScaledValue,
+  type BuffGroup,
+  type Build,
+  type Item,
+  type Loadout,
+  type Mod,
+  type SharedBuffDef,
+  type ThermalTransferElement,
+} from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { useLoadoutPriceSummary } from '../pricing/useMarketPrices';
 import { findItemById, generateBuildId } from '../data/loader';
@@ -25,12 +43,33 @@ import { loadoutToShareUrl } from '../share/codec';
 import { LoadoutExportModal } from './LoadoutExportModal';
 import { getActiveExternalBuffPills } from './exportCardShared';
 
-const BUFF_TOGGLES: readonly { id: string; label: string; accent: string }[] = [
-  { id: 'roar', label: 'Roar', accent: 'text-orokin-light border-orokin/45 bg-orokin/15' },
-  { id: 'nourish', label: 'Nourish', accent: 'text-dmg-viral border-dmg-viral/45 bg-dmg-viral/15' },
-  { id: 'eclipse', label: 'Eclipse', accent: 'text-amber-300 border-amber-400/45 bg-amber-500/15' },
-  { id: 'xata', label: "Xata's Whisper", accent: 'text-energy-bright border-energy/45 bg-energy/15' },
-];
+const BUFF_GROUP_ACCENT: Record<BuffGroup, string> = {
+  multipliers: 'text-orokin-light border-orokin/45 bg-orokin/15',
+  combining_elemental: 'text-energy-bright border-energy/45 bg-energy/15',
+  standalone_elemental: 'text-dmg-viral border-dmg-viral/45 bg-dmg-viral/15',
+  fire_rate_crit: 'text-amber-300 border-amber-400/45 bg-amber-500/15',
+};
+
+function isBuffActiveInLoadout(
+  def: SharedBuffDef,
+  activeAbilityBuffs: readonly string[],
+  autoEnabled: boolean,
+): boolean {
+  let explicitOn = false;
+  let explicitOff = false;
+  for (const raw of activeAbilityBuffs) {
+    if (raw.startsWith('!')) {
+      if (normalizeBuffId(raw.slice(1)) === def.id) {
+        explicitOff = true;
+      }
+    } else if (normalizeBuffId(raw) === def.id) {
+      explicitOn = true;
+    }
+  }
+  if (explicitOff) return false;
+  if (explicitOn) return true;
+  return autoEnabled;
+}
 
 function createEmptyLoadout(name = 'New Loadout'): Loadout {
   return {
@@ -153,14 +192,99 @@ export function LoadoutsPage() {
     }
   }, [catalog, draft, buildsById, itemsById, rivens, enemyTarget, phase2Catalog]);
 
-  const toggleBuff = (buffId: string) => {
+  const equippedWarframeAugmentNames = useMemo(() => {
+    const names = new Set<string>();
+    const wfBuild = draft.warframeBuildId ? buildsById[draft.warframeBuildId] : undefined;
+    if (!wfBuild) return names;
+    for (const slot of wfBuild.slots) {
+      if (!slot.modId) continue;
+      const mod = modsById.get(slot.modId);
+      if (mod) names.add(mod.name.trim().toLowerCase());
+    }
+    return names;
+  }, [draft.warframeBuildId, buildsById, modsById]);
+
+  const isBuffAutoEnabled = (def: SharedBuffDef): boolean =>
+    Boolean(
+      def.augmentModName &&
+        equippedWarframeAugmentNames.has(def.augmentModName.trim().toLowerCase()),
+    );
+
+  const warframeStrength =
+    loadoutEval?.warframe?.warframeStats?.abilityStats.strength ?? 1;
+
+  const { warframeAugmentBuffs, squadExternalBuffs } = useMemo(() => {
+    const wfBaseName = warframeItem ? normalizeBaseItemName(warframeItem.name) : '';
+    const wfSection: SharedBuffDef[] = [];
+    const squadSection: SharedBuffDef[] = [];
+    for (const def of BUFF_REGISTRY) {
+      const matchesWarframe =
+        Boolean(wfBaseName) && normalizeBaseItemName(def.sourceWarframe) === wfBaseName;
+      if (matchesWarframe || isAugmentBuff(def)) {
+        wfSection.push(def);
+      } else {
+        squadSection.push(def);
+      }
+    }
+    return { warframeAugmentBuffs: wfSection, squadExternalBuffs: squadSection };
+  }, [warframeItem]);
+
+  const toggleBuff = (def: SharedBuffDef) => {
+    const autoEnabled = isBuffAutoEnabled(def);
     setDraft((prev) => {
-      const set = new Set(prev.activeAbilityBuffs);
-      if (set.has(buffId)) set.delete(buffId);
-      else set.add(buffId);
-      return { ...prev, activeAbilityBuffs: Array.from(set) };
+      const filtered = prev.activeAbilityBuffs.filter((entry) => {
+        const clean = entry.startsWith('!') ? entry.slice(1) : entry;
+        return normalizeBuffId(clean) !== def.id;
+      });
+      const currentlyActive = isBuffActiveInLoadout(
+        def,
+        prev.activeAbilityBuffs,
+        autoEnabled,
+      );
+      if (currentlyActive) {
+        if (autoEnabled) {
+          filtered.push(`!${def.id}`);
+        }
+      } else if (!autoEnabled) {
+        filtered.push(def.id);
+      }
+      return { ...prev, activeAbilityBuffs: filtered };
     });
   };
+
+  const updateExtraBuffParams = (
+    patch: Partial<NonNullable<NonNullable<Loadout['extraExternalBuffs']>['params']>>,
+  ) => {
+    setDraft((prev) => ({
+      ...prev,
+      extraExternalBuffs: {
+        ...(prev.extraExternalBuffs ?? {}),
+        params: {
+          ...(prev.extraExternalBuffs?.params ?? {}),
+          ...patch,
+        },
+      },
+    }));
+  };
+
+  const isThermalActive = (() => {
+    const def = getBuffDef('thermal-transfer');
+    return def
+      ? isBuffActiveInLoadout(def, draft.activeAbilityBuffs, isBuffAutoEnabled(def))
+      : false;
+  })();
+  const isFuriousActive = (() => {
+    const def = getBuffDef('furious-javelin');
+    return def
+      ? isBuffActiveInLoadout(def, draft.activeAbilityBuffs, isBuffAutoEnabled(def))
+      : false;
+  })();
+  const isCriticalSurgeActive = (() => {
+    const def = getBuffDef('critical-surge');
+    return def
+      ? isBuffActiveInLoadout(def, draft.activeAbilityBuffs, isBuffAutoEnabled(def))
+      : false;
+  })();
 
   const handleSave = async () => {
     const saved = await saveLoadout(draft);
@@ -252,14 +376,16 @@ export function LoadoutsPage() {
                   </button>
                 </div>
                 <div className="mt-1 flex flex-wrap gap-1 text-[10px] text-slate-400">
-                  {l.activeAbilityBuffs.map((b) => (
-                    <span
-                      key={b}
-                      className="rounded bg-void px-1.5 py-0.5 capitalize text-orokin-light"
-                    >
-                      {b}
-                    </span>
-                  ))}
+                  {l.activeAbilityBuffs
+                    .filter((b) => !b.startsWith('!'))
+                    .map((b) => (
+                      <span
+                        key={b}
+                        className="rounded bg-void px-1.5 py-0.5 capitalize text-orokin-light"
+                      >
+                        {getBuffDef(b)?.label ?? b}
+                      </span>
+                    ))}
                 </div>
               </div>
             ))
@@ -410,31 +536,188 @@ export function LoadoutsPage() {
           </div>
         )}
 
-        {/* Active Warframe / Helminth Buff Toggles */}
-        <div className="space-y-2 border-t border-border-subtle pt-3">
+        {/* Active Warframe / Augment & Squad Buff Toggles */}
+        <div className="space-y-3 border-t border-border-subtle pt-3">
           <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
             <Flame className="h-3.5 w-3.5 text-amber-400" />
             <span>{t('loadout.activeBuffs')}</span>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {BUFF_TOGGLES.map((buff) => {
-              const active = draft.activeAbilityBuffs.includes(buff.id);
-              return (
-                <button
-                  key={buff.id}
-                  type="button"
-                  onClick={() => toggleBuff(buff.id)}
-                  className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-                    active
-                      ? buff.accent
-                      : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
-                  }`}
-                >
-                  {buff.label}
-                </button>
-              );
-            })}
+
+          {/* Group 1: Warframe / Augment Buffs */}
+          <div className="space-y-1.5 rounded-lg border border-border-subtle bg-void/40 p-2.5">
+            <div className="text-[10px] font-semibold tracking-wider text-orokin uppercase">
+              {t('loadout.warframeAugmentBuffs')}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {warframeAugmentBuffs.map((def) => {
+                const autoEnabled = isBuffAutoEnabled(def);
+                const active = isBuffActiveInLoadout(
+                  def,
+                  draft.activeAbilityBuffs,
+                  autoEnabled,
+                );
+                return (
+                  <button
+                    key={def.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleBuff(def)}
+                    title={def.notes}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+                      active
+                        ? BUFF_GROUP_ACCENT[def.group]
+                        : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
+                    }`}
+                  >
+                    <span>{def.label}</span>
+                    {autoEnabled && (
+                      <span className="rounded bg-match/20 px-1 py-0.2 text-[9px] font-bold tracking-wider text-match uppercase">
+                        {t('loadout.autoBadge')}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
+
+          {/* Group 2: Squad / External Buffs */}
+          <div className="space-y-2 rounded-lg border border-border-subtle bg-void/40 p-2.5">
+            <div className="text-[10px] font-semibold tracking-wider text-slate-300 uppercase">
+              {t('loadout.squadExternalBuffs')}
+            </div>
+            {(['multipliers', 'combining_elemental', 'standalone_elemental', 'fire_rate_crit'] as const).map(
+              (group) => {
+                const defs = squadExternalBuffs.filter((d) => d.group === group);
+                if (defs.length === 0) return null;
+                return (
+                  <div key={group} className="space-y-1">
+                    <div className="text-[9.5px] font-medium tracking-wider text-slate-500 uppercase">
+                      {BUFF_GROUP_LABELS[group]}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {defs.map((def) => {
+                        const active = isBuffActiveInLoadout(
+                          def,
+                          draft.activeAbilityBuffs,
+                          false,
+                        );
+                        return (
+                          <button
+                            key={def.id}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => toggleBuff(def)}
+                            title={def.notes}
+                            className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+                              active
+                                ? BUFF_GROUP_ACCENT[def.group]
+                                : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
+                            }`}
+                          >
+                            {def.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              },
+            )}
+          </div>
+
+          {/* Inline variable buff parameter controls */}
+          {(isThermalActive || isFuriousActive || isCriticalSurgeActive) && (
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-energy/25 bg-energy/5 px-3 py-2 text-xs">
+              {isThermalActive && (
+                <label className="flex items-center gap-1.5 text-slate-300">
+                  <span className="font-semibold text-energy-bright">Thermal Transfer:</span>
+                  <select
+                    aria-label="Thermal Transfer element"
+                    value={
+                      draft.extraExternalBuffs?.params?.thermalTransferElement ??
+                      DEFAULT_THERMAL_TRANSFER_ELEMENT
+                    }
+                    onChange={(e) =>
+                      updateExtraBuffParams({
+                        thermalTransferElement: e.target.value as ThermalTransferElement,
+                      })
+                    }
+                    className="h-7 rounded border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-orokin focus:outline-none"
+                  >
+                    {(['cold', 'heat', 'blast'] as const).map((el) => (
+                      <option key={el} value={el}>
+                        {t(`dmg.${el}`)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              {isFuriousActive && (
+                <label className="flex items-center gap-1.5 text-slate-300">
+                  <span className="font-semibold text-orokin-light">Furious Javelin:</span>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    step={1}
+                    aria-label="Furious Javelin enemies hit"
+                    value={
+                      draft.extraExternalBuffs?.params?.furiousJavelinEnemies ??
+                      DEFAULT_FURIOUS_JAVELIN_ENEMIES
+                    }
+                    onChange={(e) =>
+                      updateExtraBuffParams({
+                        furiousJavelinEnemies: Math.max(
+                          0,
+                          Math.min(100, Math.round(Number(e.target.value) || 0)),
+                        ),
+                      })
+                    }
+                    className="h-7 w-14 rounded border border-border-subtle bg-void px-1.5 text-center font-mono text-xs text-slate-100 focus:border-orokin focus:outline-none"
+                  />
+                  <span className="text-[11px] text-slate-400">{t('buffs.enemiesHit')}</span>
+                </label>
+              )}
+
+              {isCriticalSurgeActive && (
+                <label className="flex items-center gap-1.5 text-slate-300">
+                  <span className="font-semibold text-amber-300">Critical Surge:</span>
+                  <input
+                    type="number"
+                    min={0}
+                    max={200}
+                    step={1}
+                    aria-label="Critical Surge meters traveled"
+                    value={
+                      draft.extraExternalBuffs?.params?.criticalSurgeMeters ??
+                      DEFAULT_CRITICAL_SURGE_METERS
+                    }
+                    onChange={(e) =>
+                      updateExtraBuffParams({
+                        criticalSurgeMeters: Math.max(
+                          0,
+                          Math.min(200, Number(e.target.value) || 0),
+                        ),
+                      })
+                    }
+                    className="h-7 w-14 rounded border border-border-subtle bg-void px-1.5 text-center font-mono text-xs text-slate-100 focus:border-orokin focus:outline-none"
+                  />
+                  <span className="font-mono text-[11px] text-slate-400">
+                    m (
+                    {Math.round(
+                      resolveBuffScaledValue(getBuffDef('critical-surge')!, {
+                        abilityStrength: warframeStrength,
+                        params: draft.extraExternalBuffs?.params,
+                      }) * 100,
+                    )}
+                    % / 250% cap)
+                  </span>
+                </label>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Live Buff Flow & Combined Effective DPS */}

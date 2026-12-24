@@ -943,13 +943,27 @@ describe('exportCardShared helpers & BuildCardSurface & LoadoutExportModal', () 
     ]);
 
     const decPills = getActiveExternalBuffPills(
-      { roarPercent: 0.5, nourishViralPercent: 0.045, multishotPercent: 0.6 },
+      {
+        roarPercent: 0.5,
+        nourishViralPercent: 0.045,
+        multishotPercent: 0.6,
+        additiveCritChance: 2.0,
+        critDamageAdditive: 2.0,
+        reloadSpeedPercent: 0.3,
+        combiningElementalBuffs: { electricity: 1.0 },
+        standaloneElementalBuffs: { corrosive: 1.0 },
+      },
       'decimal',
     );
     expect(decPills.map((p) => `${p.label} ${p.valueText}`)).toEqual([
       'Roar +50%',
       'Nourish +4.5%',
+      'Add CC +200%',
+      'Add CD +200%',
+      'Reload +30%',
       'Multishot +60%',
+      'Comb. Elec +100%',
+      'Corrosive +100%',
     ]);
   });
 
@@ -965,7 +979,7 @@ describe('exportCardShared helpers & BuildCardSurface & LoadoutExportModal', () 
             : s,
       ),
       arcanes: [{ slotIndex: 0, arcaneId: weaponArcane.id, rank: 5 }],
-      standaloneBuffs: { roarPercent: 30, nourishViralPercent: 45 },
+      standaloneBuffs: { roarPercent: 0.3, nourishViralPercent: 0.45 },
     };
 
     const { container, rerender } = render(

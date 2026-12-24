@@ -71,15 +71,29 @@ export function TopBar() {
   const activeBuffCount = useMemo(() => {
     const b = activeBuild?.standaloneBuffs;
     if (!b) return 0;
-    return [
+    const scalarCount = [
       b.roarPercent,
       b.nourishViralPercent,
       b.eclipsePercent,
       b.flatCritChance,
+      b.additiveCritChance,
+      b.critDamageAdditive,
       b.baseDamagePercent,
       b.fireRatePercent,
+      b.reloadSpeedPercent,
       b.multishotPercent,
     ].filter((v) => typeof v === 'number' && v !== 0).length;
+    const combiningCount = b.combiningElementalBuffs
+      ? Object.values(b.combiningElementalBuffs).filter(
+          (v) => typeof v === 'number' && v !== 0,
+        ).length
+      : 0;
+    const standaloneCount = b.standaloneElementalBuffs
+      ? Object.values(b.standaloneElementalBuffs).filter(
+          (v) => typeof v === 'number' && v !== 0,
+        ).length
+      : 0;
+    return scalarCount + combiningCount + standaloneCount;
   }, [activeBuild?.standaloneBuffs]);
 
   const currentItem = useMemo<Item | undefined>(() => {

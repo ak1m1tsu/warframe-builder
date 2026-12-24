@@ -151,6 +151,66 @@
     ],
     "Gladiator Might": [
       { "stat": "critMultiplier", "operation": "additive", "valuePerRank": 0.1, "baseValue": 0.1, "condition": "always" }
+    ],
+    "Shock Trooper": [
+      { "stat": "electricity", "operation": "conditional", "valuePerRank": 0.25, "baseValue": 0.25, "condition": "always", "notes": "Linked to buff registry: shock-trooper (+100% combining Electricity × Ability Strength at max rank; Hold to cast)." }
+    ],
+    "Smite Infusion": [
+      { "stat": "radiation", "operation": "conditional", "valuePerRank": 0.25, "baseValue": 0.25, "condition": "always", "notes": "Linked to buff registry: smite-infusion (+100% standalone Radiation × Ability Strength at max rank; Hold to cast)." }
+    ],
+    "Freeze Force": [
+      { "stat": "cold", "operation": "conditional", "valuePerRank": 0.25, "baseValue": 0.25, "condition": "always", "notes": "Linked to buff registry: freeze-force (+100% combining Cold × Ability Strength at max rank; Hold to cast)." }
+    ],
+    "Fireball Frenzy": [
+      { "stat": "heat", "operation": "conditional", "valuePerRank": 0.25, "baseValue": 0.25, "condition": "always", "notes": "Linked to buff registry: fireball-frenzy (+100% combining Heat × Ability Strength at max rank; Hold to cast)." }
+    ],
+    "Venom Dose": [
+      { "stat": "corrosive", "operation": "conditional", "valuePerRank": 0.25, "baseValue": 0.25, "condition": "always", "notes": "Linked to buff registry: venom-dose (+100% standalone Corrosive × Ability Strength at max rank; Hold to cast)." }
+    ],
+    "Thermal Transfer": [
+      { "stat": "blast", "operation": "conditional", "valuePerRank": 0.1875, "baseValue": 0.1875, "condition": "always", "notes": "Linked to buff registry: thermal-transfer (+75% standalone Cold, Heat, or Blast × Ability Strength at max rank; defaults to Blast)." }
+    ],
+    "Biting Frost": [
+      { "stat": "critChance", "operation": "conditional", "valuePerRank": 0.5, "baseValue": 0.5, "condition": "on_status", "notes": "Linked to buff registry: biting-frost (+200% Critical Chance against frozen enemies at max rank)." },
+      { "stat": "critMultiplier", "operation": "conditional", "valuePerRank": 0.5, "baseValue": 0.5, "condition": "on_status", "notes": "Linked to buff registry: biting-frost (+200% Critical Damage against frozen enemies at max rank)." }
+    ],
+    "Furious Javelin": [
+      { "stat": "damage", "operation": "conditional", "valuePerRank": 0.0375, "baseValue": 0.0375, "condition": "always", "notes": "Linked to buff registry: furious-javelin (+15% Melee Damage per enemy hit × Ability Strength at max rank)." }
+    ],
+    "Critical Surge": [
+      { "stat": "critChance", "operation": "conditional", "valuePerRank": 0.025, "baseValue": 0.025, "condition": "always", "notes": "Linked to buff registry: critical-surge (+10% Primary Critical Chance per meter traveled × Ability Strength at max rank, max 250%)." }
+    ],
+    "Shadow Haze": [
+      { "stat": "critChance", "operation": "conditional", "valuePerRank": 0.125, "baseValue": 0.125, "condition": "on_status", "notes": "Linked to buff registry: shadow-haze (+50% flat Critical Chance × Ability Strength on enemies inflicted with Death Harvest at max rank)." }
+    ],
+    "Chromatic Blade": [
+      { "stat": "statusChance", "operation": "conditional", "valuePerRank": 0.75, "baseValue": 0.75, "condition": "always", "notes": "Exalted Blade Augment: +300% Status Chance at max rank (scales with Ability Strength) and converts damage type to Emissive color." }
+    ],
+    "Reactive Storm": [
+      { "stat": "statusChance", "operation": "conditional", "valuePerRank": 0.625, "baseValue": 0.625, "condition": "always", "notes": "Desert Wind Augment: +250% Status Chance at max rank (scales with Ability Strength) and adapts damage type to enemy weaknesses." }
+    ],
+    "Enraged": [
+      { "stat": "damage", "operation": "conditional", "valuePerRank": 0.875, "baseValue": 0.875, "condition": "always", "notes": "Hysteria Augment: +350% Damage at max rank (15s duration, matching cooldown)." },
+      { "stat": "critChance", "operation": "conditional", "valuePerRank": 0.875, "baseValue": 0.875, "condition": "always", "notes": "Hysteria Augment: +350% Critical Chance at max rank (15s duration, matching cooldown)." }
+    ],
+    "Clip Delegation": [
+      { "stat": "statusChance", "operation": "conditional", "valuePerRank": 0.025, "baseValue": 0.025, "condition": "on_reload", "maxStacks": 15, "notes": "On Reload: +15% Status Chance per shot landed with current Magazine at max rank (max 15 stacks)." },
+      { "stat": "multishot", "operation": "conditional", "valuePerRank": 0.025, "baseValue": 0.025, "condition": "on_reload", "maxStacks": 15, "notes": "On Reload: +15% Multishot per shot landed with current Magazine at max rank (max 15 stacks)." }
+    ],
+    "Acid Shells": [
+      { "stat": "corrosive", "operation": "override", "valuePerRank": 0, "baseValue": 0, "condition": "on_kill", "notes": "On-death explosion (non-DPS-formula): enemies explode dealing 450 Corrosive Damage (+45% Enemy Max Health) in a 10m radius at max rank." }
+    ],
+    "Shattering Justice": [
+      { "stat": "statusChance", "operation": "additive", "valuePerRank": 0.225, "baseValue": 0.225, "condition": "always", "notes": "+90% Status Chance and +1 'Justice' at max rank." }
+    ],
+    "Scattered Justice": [
+      { "stat": "multishot", "operation": "additive", "valuePerRank": 0.5, "baseValue": 0.5, "condition": "always", "notes": "+200% Multishot and +1 'Justice' at max rank. Incompatible with Vaykor Hek (SYNDICATEMODBLOCKED)." }
+    ],
+    "Entropy Burst": [
+      { "stat": "statusChance", "operation": "flat", "valuePerRank": 0.05, "baseValue": 0.05, "condition": "always", "notes": "+20 Final Status Chance (flat additive) and +1 'Entropy' at max rank." }
+    ],
+    "Gilded Truth": [
+      { "stat": "fireRate", "operation": "additive", "valuePerRank": 0.2, "baseValue": 0.2, "condition": "always", "notes": "+80% Fire Rate and +1 'Truth' at max rank. Burston Prime exclusive." }
     ]
   }
 }

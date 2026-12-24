@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Check, Coins, Download, Flame, Image as ImageIcon, Layers, Loader2, X } from 'lucide-react';
-import type {
-  Arcane,
-  Build,
-  CalculationResult,
-  EnemyTarget,
-  Item,
-  Loadout,
-  Mod,
-  Riven,
+import {
+  getBuffDef,
+  type Arcane,
+  type Build,
+  type CalculationResult,
+  type EnemyTarget,
+  type Item,
+  type Loadout,
+  type Mod,
+  type Riven,
 } from '@wf-builder/data';
 import type { LoadoutEvaluationResult } from '@wf-builder/engine';
 import { t } from '../i18n';
@@ -286,20 +287,23 @@ export function LoadoutExportModal({
                   </div>
 
                   {/* Active Ability Buffs & Derived Buff Flow Pills */}
-                  {(loadout.activeAbilityBuffs.length > 0 || derivedBuffPills.length > 0) && (
+                  {(loadout.activeAbilityBuffs.some((id) => !id.startsWith('!')) ||
+                    derivedBuffPills.length > 0) && (
                     <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-orokin/20 pt-2.5">
                       <span className="inline-flex items-center gap-1 pr-1 text-[9px] font-bold tracking-wider text-amber-300 uppercase">
                         <Flame className="h-3 w-3" />
                         <span>Buff Flow</span>
                       </span>
-                      {loadout.activeAbilityBuffs.map((buffId) => (
-                        <span
-                          key={`active-${buffId}`}
-                          className="rounded-full border border-orokin/35 bg-orokin/10 px-2 py-0.5 text-[9.5px] font-semibold capitalize text-orokin-light"
-                        >
-                          {buffId}
-                        </span>
-                      ))}
+                      {loadout.activeAbilityBuffs
+                        .filter((buffId) => !buffId.startsWith('!'))
+                        .map((buffId) => (
+                          <span
+                            key={`active-${buffId}`}
+                            className="rounded-full border border-orokin/35 bg-orokin/10 px-2 py-0.5 text-[9.5px] font-semibold capitalize text-orokin-light"
+                          >
+                            {getBuffDef(buffId)?.label ?? buffId}
+                          </span>
+                        ))}
                       {derivedBuffPills.map((pill) => (
                         <span
                           key={`derived-${pill.key}`}

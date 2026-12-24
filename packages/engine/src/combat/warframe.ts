@@ -1,3 +1,9 @@
+import {
+  applySharedBuffToExternalBuffs,
+  getBuffDef,
+  mergeExternalBuffs,
+  normalizeBuffId,
+} from '@wf-builder/data';
 import type {
   Arcane,
   Build,
@@ -16,6 +22,8 @@ import { computeSetBonuses } from '../modding/rules.js';
 import {
   aggregateArchonShards,
   applyBuffType,
+  isCategoryScopedBuff,
+  resolveActiveWarframeBuffIds,
   resolveHelminthAbilities,
   type WarframePhase2Options,
 } from '../warframe/loadout.js';
@@ -165,7 +173,11 @@ export function evaluateWarframe(
       if (isAdaptation && effect.stat === 'damageReduction') {
         continue;
       }
-      const stackMult = resolveConditionMultiplier(effect, conditional);
+      const stackMult = resolveConditionMultiplier(
+        effect,
+        conditional,
+        slot.activeStacks,
+      );
       if (stackMult === 0) {
         continue;
       }
@@ -315,68 +327,78 @@ export function evaluateWarframe(
     isAlreadyScaled: true,
   });
 
-  // Derive weapon buffs from Helminth ability, active ability buffs, and shards
-  const derivedWeaponBuffs: ExternalBuffs = { ...shardAgg.weaponBuffs };
-  const activeBuffIds = phase2Options?.activeAbilityBuffs ?? [];
+  // Derive weapon buffs from Helminth ability, active ability buffs, auto-enabled augment buffs, and shards
+  const derivedWeaponBuffs: ExternalBuffs = mergeExternalBuffs(
+    undefined,
+    shardAgg.weaponBuffs,
+  );
   const buffDefs = phase2Options?.warframeBuffsById;
+  const buffParams = extBuffs?.params ?? build.standaloneBuffs?.params;
+  const { activeBuffIds, disabledBuffIds } = resolveActiveWarframeBuffIds(
+    equippedMods,
+    phase2Options?.activeAbilityBuffs,
+  );
+  const appliedNormalizedIds = new Set<string>();
 
-  const DEFAULT_ABILITY_BUFFS: Record<
-    string,
-    { buffType: 'roar' | 'nourish' | 'eclipse' | 'vex_armor' | 'xata'; baseValue: number; scalesWithStrength: boolean }
-  > = {
-    roar: { buffType: 'roar', baseValue: 0.5, scalesWithStrength: true },
-    roar_helminth: { buffType: 'roar', baseValue: 0.3, scalesWithStrength: true },
-    nourish: { buffType: 'nourish', baseValue: 0.75, scalesWithStrength: true },
-    nourish_helminth: { buffType: 'nourish', baseValue: 0.45, scalesWithStrength: true },
-    eclipse: { buffType: 'eclipse', baseValue: 2.0, scalesWithStrength: true },
-    eclipse_helminth: { buffType: 'eclipse', baseValue: 0.3, scalesWithStrength: true },
-    vex_armor: { buffType: 'vex_armor', baseValue: 2.75, scalesWithStrength: true },
-    xata: { buffType: 'xata', baseValue: 0.26, scalesWithStrength: true },
-    xatas_whisper: { buffType: 'xata', baseValue: 0.26, scalesWithStrength: true },
-  };
-
-  // Auto-apply subsumed Helminth buff if it provides a weapon buff
+  // Auto-apply subsumed Helminth buff if it provides a weapon buff (unless explicitly suppressed with '!id')
   if (subsumedHelminth?.buffType && subsumedHelminth.baseBuffValue !== undefined) {
-    const val = subsumedHelminth.scalesWithStrength
-      ? subsumedHelminth.baseBuffValue * abilityStats.strength
-      : subsumedHelminth.baseBuffValue;
-    applyBuffType(derivedWeaponBuffs, subsumedHelminth.buffType, val);
+    const normId = normalizeBuffId(subsumedHelminth.buffType);
+    if (!disabledBuffIds.has(normId)) {
+      const val = subsumedHelminth.scalesWithStrength
+        ? subsumedHelminth.baseBuffValue * abilityStats.strength
+        : subsumedHelminth.baseBuffValue;
+      applyBuffType(derivedWeaponBuffs, subsumedHelminth.buffType, val);
+      appliedNormalizedIds.add(normId);
+    }
   } else if (build.helminth) {
     const hid = build.helminth.abilityId.toLowerCase();
-    const helminthFallback =
-      hid.includes('roar')
-        ? DEFAULT_ABILITY_BUFFS.roar_helminth
-        : hid.includes('nourish')
-          ? DEFAULT_ABILITY_BUFFS.nourish_helminth
-          : hid.includes('eclipse')
-            ? DEFAULT_ABILITY_BUFFS.eclipse_helminth
-            : hid.includes('xata')
-              ? DEFAULT_ABILITY_BUFFS.xata
-              : undefined;
-    if (helminthFallback) {
-      const val = helminthFallback.scalesWithStrength
-        ? helminthFallback.baseValue * abilityStats.strength
-        : helminthFallback.baseValue;
-      applyBuffType(derivedWeaponBuffs, helminthFallback.buffType, val);
+    const helminthBuffId = hid.includes('roar')
+      ? 'roar'
+      : hid.includes('nourish')
+        ? 'nourish'
+        : hid.includes('eclipse')
+          ? 'eclipse'
+          : hid.includes('xata')
+            ? 'xatas-whisper'
+            : undefined;
+    if (helminthBuffId && !disabledBuffIds.has(helminthBuffId)) {
+      applySharedBuffToExternalBuffs(derivedWeaponBuffs, helminthBuffId, {
+        abilityStrength: abilityStats.strength,
+        isHelminth: true,
+        params: buffParams,
+      });
+      appliedNormalizedIds.add(helminthBuffId);
     }
   }
 
-  // Apply explicitly enabled active ability buffs
+  // Apply explicitly enabled ability buffs and auto-enabled augment-linked buffs
   for (const buffId of activeBuffIds) {
-    const def = buffDefs?.[buffId];
-    if (def) {
-      const val = def.scalesWithStrength
-        ? def.baseValue * abilityStats.strength
-        : def.baseValue;
-      applyBuffType(derivedWeaponBuffs, def.buffType, val);
+    const normId = normalizeBuffId(buffId);
+    if (appliedNormalizedIds.has(normId) || disabledBuffIds.has(normId)) {
       continue;
     }
-    const fallback = DEFAULT_ABILITY_BUFFS[buffId.toLowerCase()];
-    if (fallback) {
-      const val = fallback.scalesWithStrength
-        ? fallback.baseValue * abilityStats.strength
-        : fallback.baseValue;
-      applyBuffType(derivedWeaponBuffs, fallback.buffType, val);
+
+    const customDef = buffDefs?.[buffId];
+    if (customDef) {
+      const val = customDef.scalesWithStrength
+        ? customDef.baseValue * abilityStats.strength
+        : customDef.baseValue;
+      applyBuffType(derivedWeaponBuffs, customDef.buffType, val);
+      appliedNormalizedIds.add(normId);
+      continue;
+    }
+
+    const sharedDef = getBuffDef(buffId);
+    if (sharedDef) {
+      if (phase2Options?.deferCategoryScopedBuffs && isCategoryScopedBuff(sharedDef)) {
+        continue;
+      }
+      applySharedBuffToExternalBuffs(derivedWeaponBuffs, buffId, {
+        abilityStrength: abilityStats.strength,
+        isHelminth: buffId.toLowerCase().includes('helminth'),
+        params: buffParams,
+      });
+      appliedNormalizedIds.add(sharedDef.id);
     }
   }
 

@@ -315,8 +315,8 @@ describe('useBuilderStore Phase 2 actions', () => {
   });
 
   it('supports Helminth, Archon Shards, and Standalone Buffs mutations', () => {
-    useBuilderStore.getState().setStandaloneBuffs({ roarPercent: 50 });
-    expect(useBuilderStore.getState().activeBuild?.standaloneBuffs?.roarPercent).toBe(50);
+    useBuilderStore.getState().setStandaloneBuffs({ roarPercent: 0.5 });
+    expect(useBuilderStore.getState().activeBuild?.standaloneBuffs?.roarPercent).toBe(0.5);
 
     useBuilderStore.getState().selectItem(testWarframe.id);
     useBuilderStore.getState().setHelminth({ replacedSlot: 1, abilityId: 'roar' });

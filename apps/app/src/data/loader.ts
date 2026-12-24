@@ -1,20 +1,21 @@
-import type {
-  Arcane,
-  Build,
-  BuildArcaneSlot,
-  BuildModSlot,
-  BundleManifest,
-  Damage30Config,
-  EnemyTarget,
-  Faction,
-  GameDataBundle,
-  Item,
-  LocaleBundle,
-  Mod,
-  ModularCatalog,
-  Phase2Catalog,
-  WarframeItem,
-  WeaponItem,
+import {
+  getModMaxStacks,
+  type Arcane,
+  type Build,
+  type BuildArcaneSlot,
+  type BuildModSlot,
+  type BundleManifest,
+  type Damage30Config,
+  type EnemyTarget,
+  type Faction,
+  type GameDataBundle,
+  type Item,
+  type LocaleBundle,
+  type Mod,
+  type ModularCatalog,
+  type Phase2Catalog,
+  type WarframeItem,
+  type WeaponItem,
 } from '@wf-builder/data';
 import modularSnapshotJson from '@wf-builder/data/snapshot/modular.json';
 
@@ -123,6 +124,56 @@ export function findItemById(bundle: GameDataBundle, itemId: string): Item | und
   );
 }
 
+export function migrateLegacyBuild(
+  build: Build,
+  mods?: readonly Mod[] | Map<string, Mod> | Record<string, Mod>,
+): Build {
+  const cond = build.conditionalSettings;
+  if (!cond || !('galvanizedStacks' in cond)) {
+    return build;
+  }
+
+  const legacyStacks = cond.galvanizedStacks;
+  const { galvanizedStacks: _removed, ...restCond } = cond;
+
+  let nextSlots = build.slots;
+  if (legacyStacks !== undefined && mods) {
+    const getMod = (id: string): Mod | undefined => {
+      if (mods instanceof Map) return mods.get(id);
+      if (Array.isArray(mods)) return mods.find((m) => m.id === id);
+      return (mods as Record<string, Mod>)[id];
+    };
+
+    let changed = false;
+    nextSlots = build.slots.map((slot) => {
+      if (!slot.modId || slot.activeStacks !== undefined) {
+        return slot;
+      }
+      const mod = getMod(slot.modId);
+      if (!mod) return slot;
+      const hasGalvanizedStack = mod.effects.some((e) => e.condition === 'galvanized_stack');
+      const maxStacks = getModMaxStacks(mod);
+      if (hasGalvanizedStack && maxStacks > 1) {
+        changed = true;
+        return {
+          ...slot,
+          activeStacks: Math.max(0, Math.min(maxStacks, legacyStacks)),
+        };
+      }
+      return slot;
+    });
+    if (!changed) {
+      nextSlots = build.slots;
+    }
+  }
+
+  return {
+    ...build,
+    slots: nextSlots,
+    conditionalSettings: restCond,
+  };
+}
+
 export function normalizeBuildSlots(build: Build): Build {
   if (build.itemCategory !== 'primary' && build.itemCategory !== 'secondary') {
     return build;
@@ -189,7 +240,6 @@ export function createEmptyBuild(item: Item, name?: string): Build {
         : undefined,
     conditionalSettings: {
       activeStatusCount: 0,
-      galvanizedStacks: 0,
       meleeComboMultiplier: 1,
       headshotRate: 0,
       includeConditionalMods: true,

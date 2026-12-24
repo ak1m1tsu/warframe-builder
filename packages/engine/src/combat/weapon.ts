@@ -1,3 +1,4 @@
+import { mergeExternalBuffs } from '@wf-builder/data';
 import type {
   Build,
   BuildWarning,
@@ -68,38 +69,6 @@ function sumDamageMap(map: DamageMap | undefined): number {
     }
   }
   return total;
-}
-
-function mergeExternalBuffs(
-  a: ExternalBuffs | undefined,
-  b: ExternalBuffs | undefined,
-): ExternalBuffs {
-  if (!a && !b) {
-    return {};
-  }
-  if (!a) {
-    return b ?? {};
-  }
-  if (!b) {
-    return a;
-  }
-  return {
-    roarPercent: (a.roarPercent ?? 0) + (b.roarPercent ?? 0),
-    nourishViralPercent: (a.nourishViralPercent ?? 0) + (b.nourishViralPercent ?? 0),
-    eclipsePercent: (a.eclipsePercent ?? 0) + (b.eclipsePercent ?? 0),
-    flatCritChance: (a.flatCritChance ?? 0) + (b.flatCritChance ?? 0),
-    additiveCritChance: (a.additiveCritChance ?? 0) + (b.additiveCritChance ?? 0),
-    critDamageAdditive: (a.critDamageAdditive ?? 0) + (b.critDamageAdditive ?? 0),
-    baseDamagePercent: (a.baseDamagePercent ?? 0) + (b.baseDamagePercent ?? 0),
-    fireRatePercent: (a.fireRatePercent ?? 0) + (b.fireRatePercent ?? 0),
-    reloadSpeedPercent: (a.reloadSpeedPercent ?? 0) + (b.reloadSpeedPercent ?? 0),
-    multishotPercent: (a.multishotPercent ?? 0) + (b.multishotPercent ?? 0),
-    abilityStrengthFlat: (a.abilityStrengthFlat ?? 0) + (b.abilityStrengthFlat ?? 0),
-    damageReductionSources: [
-      ...(a.damageReductionSources ?? []),
-      ...(b.damageReductionSources ?? []),
-    ],
-  };
 }
 
 export function selectActiveAttack(weapon: WeaponItem, build: Build): WeaponAttack {
@@ -265,6 +234,7 @@ function buildScaledDamageMap(
   physicalBonuses: Partial<Record<'impact' | 'puncture' | 'slash', number>>,
   elementalModEntries: OrderedElementMod[],
   standaloneExtraEntries: ElementalContribution[],
+  combiningBuffEntries: ElementalContribution[] = [],
 ): {
   damageMap: DamageMap;
   elementalOrder: WeaponCalculationResult['elementalOrder'];
@@ -305,6 +275,14 @@ function buildScaledDamageMap(
       }
     : undefined;
 
+  const combiningBuffContributions: ElementalContribution[] = combiningBuffEntries.map(
+    (entry) => ({
+      ...entry,
+      value: scaledBaseTotal * entry.value,
+      standalone: false,
+    }),
+  );
+
   const standaloneCombinedContributions: ElementalContribution[] = [
     ...split.innateCombined.map((entry) => ({
       source: entry.source,
@@ -325,6 +303,7 @@ function buildScaledDamageMap(
     innateBaseContributions,
     valenceBaseContribution,
     standaloneCombinedContributions,
+    combiningBuffContributions,
   );
 }
 
@@ -493,7 +472,11 @@ export function evaluateWeapon(
         equippedMods.push(mod);
         const rank = getEffectiveModRank(mod, slot.modRank);
         for (const modEffect of mod.effects) {
-          const stackMult = resolveConditionMultiplier(modEffect, conditional);
+          const stackMult = resolveConditionMultiplier(
+            modEffect,
+            conditional,
+            slot.activeStacks,
+          );
           if (stackMult === 0) {
             continue;
           }
@@ -601,6 +584,16 @@ export function evaluateWeapon(
     }
   }
 
+  // Include combining elemental buffs (Fireball Frenzy / Shock Trooper) for Heat / Electricity DoT scaling
+  if (externalBuffs.combiningElementalBuffs) {
+    for (const el of ['heat', 'electricity'] as const) {
+      const val = externalBuffs.combiningElementalBuffs[el];
+      if (val !== undefined && val > 0) {
+        elementalModBonuses[el] = (elementalModBonuses[el] ?? 0) + val;
+      }
+    }
+  }
+
   // Base damage multiplier + External buffs
   const meleeAttackMult = meleeState.isMelee
     ? meleeState.isHeavyAttack
@@ -684,7 +677,24 @@ export function evaluateWeapon(
     }
   }
 
-  // Standalone Nourish Viral bonus
+  // Combining elemental buffs (Shock Trooper, Freeze Force, Fireball Frenzy)
+  const combiningBuffExtras: ElementalContribution[] = [];
+  if (externalBuffs.combiningElementalBuffs) {
+    for (const el of ['heat', 'cold', 'electricity'] as const) {
+      const val = externalBuffs.combiningElementalBuffs[el];
+      if (val !== undefined && val > 0) {
+        combiningBuffExtras.push({
+          source: `buff:combining:${el}`,
+          damageType: el,
+          value: val,
+          standalone: false,
+        });
+      }
+    }
+  }
+
+  // Standalone / non-combining elemental buffs (Nourish Viral, Venom Dose, Smite Infusion,
+  // Thermal Transfer, Toxic Lash, Xata's Whisper)
   const standaloneExtras: ElementalContribution[] = [];
   if (externalBuffs.nourishViralPercent && externalBuffs.nourishViralPercent > 0) {
     standaloneExtras.push({
@@ -694,8 +704,30 @@ export function evaluateWeapon(
       standalone: true,
     });
   }
+  if (externalBuffs.standaloneElementalBuffs) {
+    for (const el of [
+      'heat',
+      'cold',
+      'viral',
+      'toxin',
+      'void',
+      'corrosive',
+      'radiation',
+      'blast',
+    ] as const) {
+      const val = externalBuffs.standaloneElementalBuffs[el];
+      if (val !== undefined && val > 0) {
+        standaloneExtras.push({
+          source: `buff:standalone:${el}`,
+          damageType: el,
+          value: val,
+          standalone: true,
+        });
+      }
+    }
+  }
 
-  // Build final Direct & Radial damage maps with authentic slot 1->8 + Valence-last combining
+  // Build final Direct & Radial damage maps with authentic slot 1->8 + innate + Valence + combining-buff ordering
   const directCombined = buildScaledDamageMap(
     adjustedDirectBaseMap,
     build.valence,
@@ -703,6 +735,7 @@ export function evaluateWeapon(
     physicalBonuses,
     elementalModEntries,
     standaloneExtras,
+    combiningBuffExtras,
   );
 
   const radialCombined =
@@ -714,6 +747,7 @@ export function evaluateWeapon(
           physicalBonuses,
           elementalModEntries,
           standaloneExtras,
+          combiningBuffExtras,
         )
       : undefined;
 

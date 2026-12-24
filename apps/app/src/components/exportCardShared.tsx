@@ -436,8 +436,11 @@ const EXTERNAL_BUFF_DEFS: readonly {
     | 'nourishViralPercent'
     | 'eclipsePercent'
     | 'flatCritChance'
+    | 'additiveCritChance'
+    | 'critDamageAdditive'
     | 'baseDamagePercent'
     | 'fireRatePercent'
+    | 'reloadSpeedPercent'
     | 'multishotPercent'
   >;
   label: string;
@@ -464,6 +467,16 @@ const EXTERNAL_BUFF_DEFS: readonly {
     className: 'border-energy/45 bg-energy/15 text-energy-bright',
   },
   {
+    key: 'additiveCritChance',
+    label: 'Add CC',
+    className: 'border-sky-300/45 bg-sky-400/15 text-sky-200',
+  },
+  {
+    key: 'critDamageAdditive',
+    label: 'Add CD',
+    className: 'border-orange-400/45 bg-orange-500/15 text-orange-300',
+  },
+  {
     key: 'baseDamagePercent',
     label: 'Base Dmg',
     className: 'border-slate-400/40 bg-slate-500/15 text-slate-200',
@@ -474,35 +487,105 @@ const EXTERNAL_BUFF_DEFS: readonly {
     className: 'border-sky-400/45 bg-sky-500/15 text-sky-300',
   },
   {
+    key: 'reloadSpeedPercent',
+    label: 'Reload',
+    className: 'border-cyan-400/45 bg-cyan-500/15 text-cyan-300',
+  },
+  {
     key: 'multishotPercent',
     label: 'Multishot',
     className: 'border-match/45 bg-match/15 text-match',
   },
 ];
 
+const COMBINING_ELEMENT_PILL_DEFS: readonly {
+  el: 'heat' | 'cold' | 'electricity';
+  label: string;
+  className: string;
+}[] = [
+  { el: 'heat', label: 'Comb. Heat', className: 'border-dmg-heat/45 bg-dmg-heat/15 text-dmg-heat' },
+  { el: 'cold', label: 'Comb. Cold', className: 'border-dmg-cold/45 bg-dmg-cold/15 text-dmg-cold' },
+  {
+    el: 'electricity',
+    label: 'Comb. Elec',
+    className: 'border-dmg-electricity/45 bg-dmg-electricity/15 text-dmg-electricity',
+  },
+];
+
+const STANDALONE_ELEMENT_PILL_DEFS: readonly {
+  el: 'heat' | 'cold' | 'viral' | 'toxin' | 'void' | 'corrosive' | 'radiation' | 'blast';
+  label: string;
+  className: string;
+}[] = [
+  { el: 'heat', label: 'Heat', className: 'border-dmg-heat/45 bg-dmg-heat/15 text-dmg-heat' },
+  { el: 'cold', label: 'Cold', className: 'border-dmg-cold/45 bg-dmg-cold/15 text-dmg-cold' },
+  { el: 'viral', label: 'Viral', className: 'border-dmg-viral/45 bg-dmg-viral/15 text-dmg-viral' },
+  { el: 'toxin', label: 'Toxin', className: 'border-dmg-toxin/45 bg-dmg-toxin/15 text-dmg-toxin' },
+  { el: 'void', label: 'Void', className: 'border-dmg-void/45 bg-dmg-void/15 text-dmg-void' },
+  {
+    el: 'corrosive',
+    label: 'Corrosive',
+    className: 'border-dmg-corrosive/45 bg-dmg-corrosive/15 text-dmg-corrosive',
+  },
+  {
+    el: 'radiation',
+    label: 'Radiation',
+    className: 'border-dmg-radiation/45 bg-dmg-radiation/15 text-dmg-radiation',
+  },
+  { el: 'blast', label: 'Blast', className: 'border-dmg-blast/45 bg-dmg-blast/15 text-dmg-blast' },
+];
+
+function formatPillPercent(raw: number, unit: 'percent' | 'decimal'): string {
+  const pct = unit === 'decimal' ? raw * 100 : raw;
+  const rounded = Math.abs(pct) < 10 ? Number(pct.toFixed(1)) : Math.round(pct);
+  const sign = rounded > 0 ? '+' : '';
+  return `${sign}${rounded}%`;
+}
+
 /**
  * Extracts active (non-zero) buff pills from `ExternalBuffs`.
- * Use `unit = 'percent'` for UI-entered values (e.g. `standaloneBuffs`),
- * or `unit = 'decimal'` for engine-derived multipliers (e.g. `derivedWeaponBuffs`).
+ * All `ExternalBuffs` fields are stored as decimal fractions (`0.3` = +30%),
+ * so `unit` defaults to `'decimal'`. Pass `'percent'` only for raw percent inputs.
  */
 export function getActiveExternalBuffPills(
   buffs: ExternalBuffs | undefined,
-  unit: 'percent' | 'decimal' = 'percent',
+  unit: 'percent' | 'decimal' = 'decimal',
 ): ExternalBuffPill[] {
   if (!buffs) return [];
   const pills: ExternalBuffPill[] = [];
   for (const def of EXTERNAL_BUFF_DEFS) {
     const raw = buffs[def.key];
     if (typeof raw !== 'number' || !Number.isFinite(raw) || raw === 0) continue;
-    const pct = unit === 'decimal' ? raw * 100 : raw;
-    const rounded = Math.abs(pct) < 10 ? Number(pct.toFixed(1)) : Math.round(pct);
-    const sign = rounded > 0 ? '+' : '';
     pills.push({
       key: def.key,
       label: def.label,
-      valueText: `${sign}${rounded}%`,
+      valueText: formatPillPercent(raw, unit),
       className: def.className,
     });
+  }
+  if (buffs.combiningElementalBuffs) {
+    for (const def of COMBINING_ELEMENT_PILL_DEFS) {
+      const raw = buffs.combiningElementalBuffs[def.el];
+      if (typeof raw !== 'number' || !Number.isFinite(raw) || raw === 0) continue;
+      pills.push({
+        key: `combining-${def.el}`,
+        label: def.label,
+        valueText: formatPillPercent(raw, unit),
+        className: def.className,
+      });
+    }
+  }
+  if (buffs.standaloneElementalBuffs) {
+    for (const def of STANDALONE_ELEMENT_PILL_DEFS) {
+      const raw = buffs.standaloneElementalBuffs[def.el];
+      if (typeof raw !== 'number' || !Number.isFinite(raw) || raw === 0) continue;
+      pills.push({
+        key: `standalone-${def.el}`,
+        label: def.label,
+        valueText: formatPillPercent(raw, unit),
+        className: def.className,
+      });
+    }
   }
   return pills;
 }
@@ -563,7 +646,7 @@ export function BuildCardSurface({
     .filter((s) => s.kind === 'main')
     .sort((a, b) => a.slotIndex - b.slotIndex);
 
-  const activeBuffPills = getActiveExternalBuffPills(build.standaloneBuffs, 'percent');
+  const activeBuffPills = getActiveExternalBuffPills(build.standaloneBuffs, 'decimal');
 
   const renderSlotChip = (slotIndex: number, fallbackLabel: string) => {
     const slot = build.slots.find((s) => s.slotIndex === slotIndex);

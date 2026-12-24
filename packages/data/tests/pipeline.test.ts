@@ -410,4 +410,137 @@ describe('@wf-builder/data snapshot & pipeline', () => {
     expect(v2j?.damageDelta).toBe(-4);
     expect(v2j?.attackSpeedDelta).toBe(0.083);
   });
+
+  it('populates variant-aware exclusiveWarframeIds and exclusiveWeaponIds on augment mods', () => {
+    const mods = readSnapshotJson<Mod[]>('mods.json');
+    const byName = new Map(mods.map((m) => [m.name, m]));
+
+    // Warframe base-name augments match base + Prime variants
+    expect(byName.get('Shock Trooper')?.exclusiveWarframeIds).toEqual(
+      expect.arrayContaining(['volt', 'volt-prime']),
+    );
+    expect(byName.get('Venom Dose')?.exclusiveWarframeIds).toEqual(
+      expect.arrayContaining(['saryn', 'saryn-prime']),
+    );
+    expect(byName.get('Chromatic Blade')?.exclusiveWarframeIds).toEqual(
+      expect.arrayContaining(['excalibur', 'excalibur-prime', 'excalibur-umbra']),
+    );
+
+    // Specific variant Warframe augment matches ONLY that exact variant
+    expect(byName.get("Warrior's Rest")?.exclusiveWarframeIds).toEqual(['excalibur-umbra']);
+
+    // Weapon base-name augments match base + Kuva/Vandal variants
+    expect(byName.get('Acid Shells')?.exclusiveWeaponIds).toEqual(
+      expect.arrayContaining(['sobek', 'kuva-sobek']),
+    );
+    expect(byName.get('Clip Delegation')?.exclusiveWeaponIds).toEqual(
+      expect.arrayContaining(['sobek', 'kuva-sobek']),
+    );
+    expect(byName.get('Shattering Justice')?.exclusiveWeaponIds).toEqual(
+      expect.arrayContaining(['sobek', 'kuva-sobek']),
+    );
+    expect(byName.get('Entropy Burst')?.exclusiveWeaponIds).toEqual(
+      expect.arrayContaining(['supra', 'supra-vandal']),
+    );
+
+    // Scattered Justice matches Hek and Kuva Hek, NOT Vaykor Hek (SYNDICATEMODBLOCKED)
+    const scattered = byName.get('Scattered Justice');
+    expect(scattered?.exclusiveWeaponIds).toEqual(expect.arrayContaining(['hek', 'kuva-hek']));
+    expect(scattered?.exclusiveWeaponIds).not.toContain('vaykor-hek');
+
+    // Variant-specific weapon augment matches ONLY Burston Prime
+    const gilded = byName.get('Gilded Truth');
+    expect(gilded?.exclusiveWeaponIds).toEqual(['burston-prime']);
+    expect(gilded?.exclusiveWeaponIds).not.toContain('burston');
+
+    // Generic mods must never get exclusive item IDs
+    for (const name of ['Serration', 'Vitality', 'Hornet Strike', 'Pressure Point']) {
+      const m = byName.get(name);
+      expect(m, `Expected generic mod "${name}"`).toBeDefined();
+      expect(m!.exclusiveWarframeIds).toBeUndefined();
+      expect(m!.exclusiveWeaponIds).toBeUndefined();
+    }
+  });
+
+  it('includes curated StatModifier[] effects on high-impact Warframe, Exalted, and weapon augments', () => {
+    const mods = readSnapshotJson<Mod[]>('mods.json');
+    const byName = new Map(mods.map((m) => [m.name, m]));
+
+    // Elemental weapon-buff Warframe augments (rank 3: baseValue + valuePerRank * 3)
+    const elementalBuffCases: Array<[string, string, number]> = [
+      ['Shock Trooper', 'electricity', 1.0],
+      ['Smite Infusion', 'radiation', 1.0],
+      ['Freeze Force', 'cold', 1.0],
+      ['Fireball Frenzy', 'heat', 1.0],
+      ['Venom Dose', 'corrosive', 1.0],
+      ['Thermal Transfer', 'blast', 0.75],
+    ];
+    for (const [name, stat, expectedMax] of elementalBuffCases) {
+      const eff = byName.get(name)?.effects.find((e) => e.stat === stat);
+      expect(eff, `Expected ${stat} effect on ${name}`).toBeDefined();
+      expect(eff!.baseValue! + eff!.valuePerRank! * 3).toBeCloseTo(expectedMax, 4);
+      expect(eff!.notes).toMatch(/buff registry/i);
+    }
+
+    // Notable Warframe / Exalted stat augments
+    const bitingFrost = byName.get('Biting Frost')!;
+    expect(bitingFrost.effects.find((e) => e.stat === 'critChance')?.valuePerRank).toBeCloseTo(0.5, 4);
+    expect(bitingFrost.effects.find((e) => e.stat === 'critMultiplier')?.valuePerRank).toBeCloseTo(0.5, 4);
+
+    const furiousJavelin = byName.get('Furious Javelin')!;
+    expect(furiousJavelin.effects[0]?.stat).toBe('damage');
+    expect(furiousJavelin.effects[0]!.baseValue! + furiousJavelin.effects[0]!.valuePerRank! * 3).toBeCloseTo(0.15, 4);
+
+    const criticalSurge = byName.get('Critical Surge')!;
+    expect(criticalSurge.effects[0]?.stat).toBe('critChance');
+    expect(criticalSurge.effects[0]!.baseValue! + criticalSurge.effects[0]!.valuePerRank! * 3).toBeCloseTo(0.1, 4);
+
+    const shadowHaze = byName.get('Shadow Haze')!;
+    expect(shadowHaze.effects[0]?.stat).toBe('critChance');
+    expect(shadowHaze.effects[0]!.baseValue! + shadowHaze.effects[0]!.valuePerRank! * 3).toBeCloseTo(0.5, 4);
+
+    const chromaticBlade = byName.get('Chromatic Blade')!;
+    expect(chromaticBlade.effects[0]?.stat).toBe('statusChance');
+    expect(chromaticBlade.effects[0]!.baseValue! + chromaticBlade.effects[0]!.valuePerRank! * 3).toBeCloseTo(3.0, 4);
+
+    const reactiveStorm = byName.get('Reactive Storm')!;
+    expect(reactiveStorm.effects[0]?.stat).toBe('statusChance');
+    expect(reactiveStorm.effects[0]!.baseValue! + reactiveStorm.effects[0]!.valuePerRank! * 3).toBeCloseTo(2.5, 4);
+
+    const enraged = byName.get('Enraged')!;
+    expect(enraged.effects.find((e) => e.stat === 'damage')?.valuePerRank).toBeCloseTo(0.875, 4);
+    expect(enraged.effects.find((e) => e.stat === 'critChance')?.valuePerRank).toBeCloseTo(0.875, 4);
+
+    // Clip Delegation: stacking maxStacks: 15 on both statusChance and multishot
+    const clipDelegation = byName.get('Clip Delegation')!;
+    const cdStatus = clipDelegation.effects.find((e) => e.stat === 'statusChance');
+    const cdMulti = clipDelegation.effects.find((e) => e.stat === 'multishot');
+    expect(cdStatus?.condition).toBe('on_reload');
+    expect(cdStatus?.maxStacks).toBe(15);
+    expect(cdStatus!.baseValue! + cdStatus!.valuePerRank! * 5).toBeCloseTo(0.15, 4);
+    expect(cdMulti?.condition).toBe('on_reload');
+    expect(cdMulti?.maxStacks).toBe(15);
+    expect(cdMulti!.baseValue! + cdMulti!.valuePerRank! * 5).toBeCloseTo(0.15, 4);
+
+    // Acid Shells: note-only override (zero value, does not pollute direct DPS)
+    const acidShells = byName.get('Acid Shells')!;
+    expect(acidShells.effects[0]?.operation).toBe('override');
+    expect(acidShells.effects[0]?.baseValue).toBe(0);
+    expect(acidShells.effects[0]?.valuePerRank).toBe(0);
+    expect(acidShells.effects[0]?.notes).toMatch(/Corrosive/i);
+
+    // Entropy Burst: flat +0.20 final status chance at rank 3
+    const entropyBurst = byName.get('Entropy Burst')!;
+    expect(entropyBurst.effects[0]?.stat).toBe('statusChance');
+    expect(entropyBurst.effects[0]?.operation).toBe('flat');
+    expect(entropyBurst.effects[0]!.baseValue! + entropyBurst.effects[0]!.valuePerRank! * 3).toBeCloseTo(0.2, 4);
+
+    // Existing Syndicate weapon augments preserved
+    expect(byName.get('Shattering Justice')?.effects[0]?.stat).toBe('statusChance');
+    expect(byName.get('Shattering Justice')?.effects[0]?.valuePerRank).toBeCloseTo(0.225, 4);
+    expect(byName.get('Scattered Justice')?.effects[0]?.stat).toBe('multishot');
+    expect(byName.get('Scattered Justice')?.effects[0]?.valuePerRank).toBeCloseTo(0.5, 4);
+    expect(byName.get('Gilded Truth')?.effects[0]?.stat).toBe('fireRate');
+    expect(byName.get('Gilded Truth')?.effects[0]?.valuePerRank).toBeCloseTo(0.2, 4);
+  });
 });

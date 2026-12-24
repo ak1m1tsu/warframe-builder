@@ -2,14 +2,15 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import * as Slider from '@radix-ui/react-slider';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { BarChart3, GripVertical, Sparkles, X } from 'lucide-react';
-import type {
-  BuildModSlot,
-  CapacitySlotDrain,
-  Mod,
-  ModRarity,
-  Polarity,
-  Riven,
+import { BarChart3, GripVertical, Minus, Plus, Sparkles, X } from 'lucide-react';
+import {
+  getModMaxStacks,
+  type BuildModSlot,
+  type CapacitySlotDrain,
+  type Mod,
+  type ModRarity,
+  type Polarity,
+  type Riven,
 } from '@wf-builder/data';
 import type { PriceStatus } from '@wf-builder/engine';
 import { getLocalizedName, t } from '../i18n';
@@ -59,6 +60,8 @@ interface ModSlotCardProps {
   onCyclePolarity: () => void;
   onRemove: () => void;
   onRankChange: (rank: number) => void;
+  onActiveStacksChange?: (stacks: number) => void;
+  includeConditionalMods?: boolean;
   onCompareRiven?: () => void;
   label: string;
   orderNumber?: number;
@@ -168,6 +171,8 @@ export function ModSlotCard({
   onCyclePolarity,
   onRemove,
   onRankChange,
+  onActiveStacksChange,
+  includeConditionalMods = true,
   onCompareRiven,
   label,
   orderNumber,
@@ -202,6 +207,9 @@ export function ModSlotCard({
     : undefined;
 
   const currentRank = slot.modRank ?? mod?.maxRank ?? riven?.rank ?? 0;
+  const maxStacks = mod ? getModMaxStacks(mod) : 0;
+  const activeStacks =
+    maxStacks > 1 ? Math.max(0, Math.min(maxStacks, slot.activeStacks ?? maxStacks)) : 0;
   const drainValue = drainInfo?.effectiveDrain;
   const matchKind = drainInfo?.polarityMatch ?? 'neutral';
 
@@ -502,6 +510,62 @@ export function ModSlotCard({
                 <span className="w-7 text-right font-mono text-[10px] tabular-nums text-orokin-light">
                   {currentRank}/{mod.maxRank}
                 </span>
+              </div>
+            )}
+
+            {/* Per-mod active stack stepper */}
+            {maxStacks > 1 && onActiveStacksChange && (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                title={
+                  includeConditionalMods
+                    ? t('grid.stacksLabel', { current: activeStacks, max: maxStacks })
+                    : t('grid.stacksDisabledHint')
+                }
+                aria-label={
+                  includeConditionalMods
+                    ? t('grid.stacksLabel', { current: activeStacks, max: maxStacks })
+                    : t('grid.stacksDisabledHint')
+                }
+                className={`flex items-center justify-between gap-1 rounded border border-border-subtle bg-void/80 px-1 py-0.5 text-[10px] transition ${
+                  includeConditionalMods ? '' : 'opacity-45'
+                }`}
+              >
+                <span className="truncate pl-0.5 text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+                  {t('grid.stacksShort')}
+                </span>
+                <div className="flex items-center gap-0.5">
+                  <button
+                    type="button"
+                    disabled={activeStacks <= 0}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onActiveStacksChange(Math.max(0, activeStacks - 1));
+                    }}
+                    aria-label={t('grid.decreaseStacks')}
+                    className="flex h-4 w-4 items-center justify-center rounded border border-border-subtle bg-surface text-slate-300 transition hover:border-energy/60 hover:text-energy-bright disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Minus className="h-2.5 w-2.5" />
+                  </button>
+                  <span
+                    data-testid={`slot-${slot.slotIndex}-stacks`}
+                    className="min-w-[2.2rem] text-center font-mono text-[10px] font-semibold tabular-nums text-energy-bright"
+                  >
+                    {activeStacks}/{maxStacks}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={activeStacks >= maxStacks}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onActiveStacksChange(Math.min(maxStacks, activeStacks + 1));
+                    }}
+                    aria-label={t('grid.increaseStacks')}
+                    className="flex h-4 w-4 items-center justify-center rounded border border-border-subtle bg-surface text-slate-300 transition hover:border-energy/60 hover:text-energy-bright disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Plus className="h-2.5 w-2.5" />
+                  </button>
+                </div>
               </div>
             )}
           </div>

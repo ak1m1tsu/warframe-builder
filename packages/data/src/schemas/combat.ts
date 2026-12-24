@@ -39,6 +39,44 @@ export const DamageReductionSourceSchema = z.object({
 });
 export type DamageReductionSource = z.infer<typeof DamageReductionSourceSchema>;
 
+export const CombiningElementalBuffsSchema = z.object({
+  heat: z.number().optional(),
+  cold: z.number().optional(),
+  electricity: z.number().optional(),
+});
+export type CombiningElementalBuffs = z.infer<typeof CombiningElementalBuffsSchema>;
+
+export const StandaloneElementalBuffsSchema = z.object({
+  heat: z.number().optional(),
+  cold: z.number().optional(),
+  viral: z.number().optional(),
+  toxin: z.number().optional(),
+  void: z.number().optional(),
+  corrosive: z.number().optional(),
+  radiation: z.number().optional(),
+  blast: z.number().optional(),
+});
+export type StandaloneElementalBuffs = z.infer<typeof StandaloneElementalBuffsSchema>;
+
+export const ThermalTransferElementSchema = z.enum(['cold', 'heat', 'blast']);
+export type ThermalTransferElement = z.infer<typeof ThermalTransferElementSchema>;
+
+export const ExternalBuffParamsSchema = z.object({
+  /** Ability Strength percentage (e.g. 100 = 100% Strength) for standalone preset buffs. */
+  abilityStrengthPercent: z.number().min(10).max(1000).optional(),
+  /** Enabled preset buff IDs from BUFF_REGISTRY on standalone weapon builds. */
+  activePresetIds: z.array(z.string()).optional(),
+  /** Preset buff IDs toggled into their diminished Helminth version. */
+  helminthPresetIds: z.array(z.string()).optional(),
+  /** Selected element for Gauss's Thermal Transfer augment. */
+  thermalTransferElement: ThermalTransferElementSchema.optional(),
+  /** Enemies hit for Excalibur's Furious Javelin augment (default 5). */
+  furiousJavelinEnemies: z.number().int().min(0).max(100).optional(),
+  /** Meters traveled for Wisp's Critical Surge augment (default 25, bonus capped at 250%). */
+  criticalSurgeMeters: z.number().min(0).max(200).optional(),
+});
+export type ExternalBuffParams = z.infer<typeof ExternalBuffParamsSchema>;
+
 export const ExternalBuffsSchema = z.object({
   roarPercent: z.number().optional(),
   nourishViralPercent: z.number().optional(),
@@ -51,6 +89,9 @@ export const ExternalBuffsSchema = z.object({
   reloadSpeedPercent: z.number().optional(),
   multishotPercent: z.number().optional(),
   abilityStrengthFlat: z.number().optional(),
+  combiningElementalBuffs: CombiningElementalBuffsSchema.optional(),
+  standaloneElementalBuffs: StandaloneElementalBuffsSchema.optional(),
+  params: ExternalBuffParamsSchema.optional(),
   damageReductionSources: z.array(DamageReductionSourceSchema).optional(),
 });
 export type ExternalBuffs = z.infer<typeof ExternalBuffsSchema>;

@@ -32,6 +32,8 @@ function ModSlotCardWithPrice({
   onCyclePolarity: () => void;
   onRemove: () => void;
   onRankChange: (rank: number) => void;
+  onActiveStacksChange?: (stacks: number) => void;
+  includeConditionalMods?: boolean;
   onCompareRiven?: () => void;
   label: string;
   orderNumber?: number;
@@ -190,6 +192,7 @@ export function ModGrid() {
   const cycleSlotPolarity = useBuilderStore((s) => s.cycleSlotPolarity);
   const removeModFromSlot = useBuilderStore((s) => s.removeModFromSlot);
   const setSlotModRank = useBuilderStore((s) => s.setSlotModRank);
+  const setSlotActiveStacks = useBuilderStore((s) => s.setSlotActiveStacks);
   const assignArcane = useBuilderStore((s) => s.assignArcane);
   const setArcaneRank = useBuilderStore((s) => s.setArcaneRank);
   const runRivenComparison = useBuilderStore((s) => s.runRivenComparison);
@@ -276,6 +279,8 @@ export function ModGrid() {
               onCyclePolarity={() => cycleSlotPolarity(auraOrStanceSlot.slotIndex)}
               onRemove={() => removeModFromSlot(auraOrStanceSlot.slotIndex)}
               onRankChange={(r) => setSlotModRank(auraOrStanceSlot.slotIndex, r)}
+              onActiveStacksChange={(st) => setSlotActiveStacks(auraOrStanceSlot.slotIndex, st)}
+              includeConditionalMods={activeBuild.conditionalSettings.includeConditionalMods}
               label={
                 auraOrStanceSlot.kind === 'stance' ? t('grid.stance') : t('grid.aura')
               }
@@ -301,6 +306,8 @@ export function ModGrid() {
               onCyclePolarity={() => cycleSlotPolarity(exilusSlot.slotIndex)}
               onRemove={() => removeModFromSlot(exilusSlot.slotIndex)}
               onRankChange={(r) => setSlotModRank(exilusSlot.slotIndex, r)}
+              onActiveStacksChange={(st) => setSlotActiveStacks(exilusSlot.slotIndex, st)}
+              includeConditionalMods={activeBuild.conditionalSettings.includeConditionalMods}
               label={t('grid.exilus')}
             />
           )}
@@ -333,6 +340,8 @@ export function ModGrid() {
               onCyclePolarity={() => cycleSlotPolarity(slot.slotIndex)}
               onRemove={() => removeModFromSlot(slot.slotIndex)}
               onRankChange={(r) => setSlotModRank(slot.slotIndex, r)}
+              onActiveStacksChange={(st) => setSlotActiveStacks(slot.slotIndex, st)}
+              includeConditionalMods={activeBuild.conditionalSettings.includeConditionalMods}
               onCompareRiven={
                 slot.rivenId
                   ? () => void runRivenComparison(slot.slotIndex, slot.rivenId)

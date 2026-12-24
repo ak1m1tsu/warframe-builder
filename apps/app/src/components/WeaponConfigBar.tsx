@@ -205,23 +205,6 @@ export function WeaponConfigBar() {
           />
         </label>
 
-        {/* Galvanized Stacks */}
-        <label className="flex items-center gap-2">
-          <span className="text-slate-400">{t('config.galvanizedStacks')}</span>
-          <input
-            type="number"
-            min={0}
-            max={5}
-            value={cond.galvanizedStacks}
-            onChange={(e) =>
-              setConditionalSettings({
-                galvanizedStacks: Math.max(0, Math.min(5, Number(e.target.value) || 0)),
-              })
-            }
-            className="h-7 w-14 rounded-md border border-border-subtle bg-void px-2 text-center font-mono tabular-nums text-slate-100 focus:border-energy focus:outline-none"
-          />
-        </label>
-
         {/* Melee Combo Multiplier + Tennokai + Follow Through */}
         {isMelee && (
           <>

@@ -12,6 +12,7 @@ export const BuildModSlotSchema = z.object({
   modId: z.string().optional(),
   rivenId: z.string().optional(),
   modRank: z.number().int().nonnegative().optional(),
+  activeStacks: z.number().int().nonnegative().optional(),
 });
 export type BuildModSlot = z.infer<typeof BuildModSlotSchema>;
 
@@ -46,7 +47,8 @@ export type IncarnonChoices = z.infer<typeof IncarnonChoicesSchema>;
 
 export const ConditionalSettingsSchema = z.object({
   activeStatusCount: z.number().int().min(0).max(20).default(0),
-  galvanizedStacks: z.number().int().min(0).max(5).default(0),
+  /** @deprecated Legacy global stack count; migrated to per-slot `activeStacks` on load. */
+  galvanizedStacks: z.number().int().min(0).max(5).optional(),
   meleeComboMultiplier: z.number().min(1).max(12).default(1),
   headshotRate: z.number().min(0).max(1).default(0),
   includeConditionalMods: z.boolean().default(true),

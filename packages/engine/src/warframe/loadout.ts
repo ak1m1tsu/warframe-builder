@@ -1,3 +1,11 @@
+import {
+  applySharedBuffToExternalBuffs,
+  getBuffDef,
+  getBuffForAugmentModName,
+  mergeExternalBuffs,
+  normalizeBuffId,
+  type SharedBuffDef,
+} from '@wf-builder/data';
 import type {
   AbilityDefinition,
   Arcane,
@@ -10,6 +18,7 @@ import type {
   EnemyTarget,
   ExternalBuffs,
   HelminthAbility,
+  ItemCategory,
   Loadout,
   Mod,
   Phase2Catalog,
@@ -27,6 +36,74 @@ export interface WarframePhase2Options {
   archonShardBonusesById?: Record<string, ArchonShardBonus>;
   warframeBuffsById?: Record<string, WarframeBuffDef>;
   activeAbilityBuffs?: string[];
+  /**
+   * When true (used by `evaluateLoadout`), buffs whose value or applicability depends
+   * on weapon category (`Toxic Lash`, `Furious Javelin`, `Critical Surge`) are deferred
+   * so the loadout evaluator can apply them per weapon slot.
+   */
+  deferCategoryScopedBuffs?: boolean;
+}
+
+export function isCategoryScopedBuff(def: SharedBuffDef): boolean {
+  return (def.scope !== undefined && def.scope !== 'all') || def.meleeBaseValue !== undefined;
+}
+
+/**
+ * Resolves effective active Warframe ability/augment buff IDs.
+ * - Entries starting with `!` (e.g. `!shock-trooper`) act as explicit opt-out tombstones
+ *   so auto-enabled augment buffs (or Helminth buffs) can be toggled off without schema changes.
+ * - Equipped augment mods whose `name` maps in `BUFF_REGISTRY` auto-enable unless suppressed.
+ */
+export function resolveActiveWarframeBuffIds(
+  equippedMods: Mod[],
+  rawActiveAbilityBuffs: string[] = [],
+): {
+  activeBuffIds: string[];
+  disabledBuffIds: Set<string>;
+} {
+  const disabledBuffIds = new Set<string>();
+  const activeBuffIds: string[] = [];
+  const seenNormalized = new Set<string>();
+
+  for (const raw of rawActiveAbilityBuffs) {
+    if (raw.startsWith('!')) {
+      disabledBuffIds.add(normalizeBuffId(raw.slice(1)));
+      continue;
+    }
+    const norm = normalizeBuffId(raw);
+    if (!seenNormalized.has(norm)) {
+      seenNormalized.add(norm);
+      activeBuffIds.push(raw);
+    }
+  }
+
+  for (const mod of equippedMods) {
+    const augDef = getBuffForAugmentModName(mod.name);
+    if (!augDef) {
+      continue;
+    }
+    if (!disabledBuffIds.has(augDef.id) && !seenNormalized.has(augDef.id)) {
+      seenNormalized.add(augDef.id);
+      activeBuffIds.push(augDef.id);
+    }
+  }
+
+  return { activeBuffIds, disabledBuffIds };
+}
+
+function inferExaltedWeaponCategory(exItem: WeaponItem): ItemCategory {
+  if (exItem.attacks.some((a) => Boolean(a.melee))) {
+    return 'melee';
+  }
+  const sub = exItem.subCategory.toLowerCase();
+  if (
+    sub.includes('pistol') ||
+    sub.includes('secondary') ||
+    exItem.exaltedStrengthMode === 'additive_regulators'
+  ) {
+    return 'secondary';
+  }
+  return 'primary';
 }
 
 export interface ArchonShardAggregate {
@@ -221,34 +298,7 @@ export function aggregateArchonShards(
   return result;
 }
 
-function mergeBuffs(a: ExternalBuffs | undefined, b: ExternalBuffs | undefined): ExternalBuffs {
-  if (!a && !b) {
-    return {};
-  }
-  if (!a) {
-    return { ...b };
-  }
-  if (!b) {
-    return { ...a };
-  }
-  return {
-    roarPercent: (a.roarPercent ?? 0) + (b.roarPercent ?? 0),
-    nourishViralPercent: (a.nourishViralPercent ?? 0) + (b.nourishViralPercent ?? 0),
-    eclipsePercent: (a.eclipsePercent ?? 0) + (b.eclipsePercent ?? 0),
-    flatCritChance: (a.flatCritChance ?? 0) + (b.flatCritChance ?? 0),
-    additiveCritChance: (a.additiveCritChance ?? 0) + (b.additiveCritChance ?? 0),
-    critDamageAdditive: (a.critDamageAdditive ?? 0) + (b.critDamageAdditive ?? 0),
-    baseDamagePercent: (a.baseDamagePercent ?? 0) + (b.baseDamagePercent ?? 0),
-    fireRatePercent: (a.fireRatePercent ?? 0) + (b.fireRatePercent ?? 0),
-    reloadSpeedPercent: (a.reloadSpeedPercent ?? 0) + (b.reloadSpeedPercent ?? 0),
-    multishotPercent: (a.multishotPercent ?? 0) + (b.multishotPercent ?? 0),
-    abilityStrengthFlat: (a.abilityStrengthFlat ?? 0) + (b.abilityStrengthFlat ?? 0),
-    damageReductionSources: [
-      ...(a.damageReductionSources ?? []),
-      ...(b.damageReductionSources ?? []),
-    ],
-  };
-}
+const mergeBuffs = mergeExternalBuffs;
 
 function applyBuffType(
   target: ExternalBuffs,
@@ -266,8 +316,13 @@ function applyBuffType(
       target.eclipsePercent = (target.eclipsePercent ?? 0) + value;
       break;
     case 'vex_armor':
-    case 'xata':
       target.baseDamagePercent = (target.baseDamagePercent ?? 0) + value;
+      break;
+    case 'xata':
+      target.standaloneElementalBuffs = {
+        ...target.standaloneElementalBuffs,
+        void: (target.standaloneElementalBuffs?.void ?? 0) + value,
+      };
       break;
     default:
       break;
@@ -368,11 +423,35 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
   let corrosiveMaxStacks = damage30.corrosiveMaxStacksDefault;
   let meleeShardBuffs: ExternalBuffs = {};
   let secondaryShardBuffs: ExternalBuffs = {};
+  let activeWarframeBuffIds: string[] = [];
+  let disabledWarframeBuffIds = new Set<string>();
+  let buffParams = loadout.extraExternalBuffs?.params;
 
   if (loadout.warframeBuildId) {
     const wfBuild = buildsById[loadout.warframeBuildId];
     const wfItem = wfBuild ? itemsById[wfBuild.itemId] : undefined;
     if (wfBuild && wfItem && wfItem.category === 'warframe') {
+      buffParams =
+        wfBuild.standaloneBuffs?.params || loadout.extraExternalBuffs?.params
+          ? {
+              ...wfBuild.standaloneBuffs?.params,
+              ...loadout.extraExternalBuffs?.params,
+            }
+          : undefined;
+
+      const equippedWfMods: Mod[] = [];
+      for (const slot of wfBuild.slots) {
+        if (slot.modId && modsById[slot.modId]) {
+          equippedWfMods.push(modsById[slot.modId]!);
+        }
+      }
+      const resolvedIds = resolveActiveWarframeBuffIds(
+        equippedWfMods,
+        loadout.activeAbilityBuffs,
+      );
+      activeWarframeBuffIds = resolvedIds.activeBuffIds;
+      disabledWarframeBuffIds = resolvedIds.disabledBuffIds;
+
       const wfStats = evaluateWarframe(
         wfItem,
         wfBuild,
@@ -384,6 +463,7 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
           archonShardBonusesById,
           warframeBuffsById,
           activeAbilityBuffs: loadout.activeAbilityBuffs,
+          deferCategoryScopedBuffs: true,
         },
       );
 
@@ -425,6 +505,28 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
     }
   }
 
+  const resolveScopedBuffsForCategory = (category: ItemCategory): ExternalBuffs => {
+    const out: ExternalBuffs = {};
+    const seen = new Set<string>();
+    for (const rawId of activeWarframeBuffIds) {
+      const def = getBuffDef(rawId);
+      if (!def || !isCategoryScopedBuff(def)) {
+        continue;
+      }
+      if (seen.has(def.id) || disabledWarframeBuffIds.has(def.id)) {
+        continue;
+      }
+      seen.add(def.id);
+      applySharedBuffToExternalBuffs(out, rawId, {
+        abilityStrength,
+        isHelminth: rawId.toLowerCase().includes('helminth'),
+        weaponCategory: category,
+        params: buffParams,
+      });
+    }
+    return out;
+  };
+
   // Apply Emerald Corrosive max stacks cap to the enemy target if present
   const adjustedEnemy: EnemyTarget | undefined = enemy
     ? {
@@ -438,6 +540,7 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
 
   const evalWeaponSlot = (
     buildId: string | undefined,
+    slotCategory: ItemCategory,
     extraBuffs?: ExternalBuffs,
   ): CalculationResult | undefined => {
     if (!buildId) {
@@ -448,6 +551,7 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
     if (!wBuild || !wItem || wItem.category === 'warframe') {
       return undefined;
     }
+    const scopedBuffs = resolveScopedBuffsForCategory(slotCategory);
     return evaluateBuild({
       item: wItem,
       build: wBuild,
@@ -456,13 +560,20 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
       rivensById,
       enemy: adjustedEnemy,
       damage30,
-      extraExternalBuffs: mergeBuffs(derivedWeaponBuffs, extraBuffs),
+      extraExternalBuffs: mergeBuffs(
+        mergeBuffs(derivedWeaponBuffs, scopedBuffs),
+        extraBuffs,
+      ),
     });
   };
 
-  const primary = evalWeaponSlot(loadout.primaryBuildId);
-  const secondary = evalWeaponSlot(loadout.secondaryBuildId, secondaryShardBuffs);
-  const melee = evalWeaponSlot(loadout.meleeBuildId, meleeShardBuffs);
+  const primary = evalWeaponSlot(loadout.primaryBuildId, 'primary');
+  const secondary = evalWeaponSlot(
+    loadout.secondaryBuildId,
+    'secondary',
+    secondaryShardBuffs,
+  );
+  const melee = evalWeaponSlot(loadout.meleeBuildId, 'melee', meleeShardBuffs);
 
   const exalted: Record<string, CalculationResult> = {};
   if (loadout.exaltedBuildIds) {
@@ -473,6 +584,8 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
         continue;
       }
 
+      const inferredCategory = inferExaltedWeaponCategory(exItem);
+      const scopedBuffs = resolveScopedBuffsForCategory(inferredCategory);
       const mode = exItem.exaltedStrengthMode ?? 'multiplicative';
       if (mode === 'additive_regulators') {
         // Mesa's Regulators: +150% * Ability Strength additive with base damage mods (Hornet Strike)
@@ -487,7 +600,10 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
           rivensById,
           enemy: adjustedEnemy,
           damage30,
-          extraExternalBuffs: mergeBuffs(derivedWeaponBuffs, regulatorsBuff),
+          extraExternalBuffs: mergeBuffs(
+            mergeBuffs(derivedWeaponBuffs, scopedBuffs),
+            regulatorsBuff,
+          ),
         });
       } else {
         // Standard Exalted (e.g. Exalted Blade): multiplicative base damage scaling
@@ -500,7 +616,7 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
           rivensById,
           enemy: adjustedEnemy,
           damage30,
-          extraExternalBuffs: derivedWeaponBuffs,
+          extraExternalBuffs: mergeBuffs(derivedWeaponBuffs, scopedBuffs),
         });
       }
     }

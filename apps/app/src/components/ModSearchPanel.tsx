@@ -2,7 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDraggable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { Search, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
-import type { Mod, ModRarity, Polarity, Riven } from '@wf-builder/data';
+import {
+  isAugmentMod,
+  normalizeBaseItemName,
+  type Mod,
+  type ModRarity,
+  type Polarity,
+  type Riven,
+} from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { getLocalizedName, t } from '../i18n';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
@@ -40,6 +47,11 @@ interface DraggableModRowProps {
   onHoverEnd: () => void;
 }
 
+function isDisplayAugmentMod(mod: Mod): boolean {
+  if (mod.isStance || mod.isAura) return false;
+  return isAugmentMod(mod);
+}
+
 function DraggableModRow({
   mod,
   localeStrings,
@@ -58,6 +70,7 @@ function DraggableModRow({
     : undefined;
 
   const maxDrain = mod.baseDrain + mod.maxRank;
+  const isAugment = isDisplayAugmentMod(mod);
 
   return (
     <div
@@ -77,6 +90,11 @@ function DraggableModRow({
           <span className="truncate text-xs font-semibold text-slate-100">
             {getLocalizedName(mod, localeStrings)}
           </span>
+          {isAugment && (
+            <span className="shrink-0 rounded border border-energy/40 bg-energy/15 px-1 py-0.5 text-[9px] font-semibold text-energy-bright uppercase">
+              {t('search.augment')}
+            </span>
+          )}
           {isEquipped && (
             <span className="shrink-0 rounded bg-orokin/20 px-1 py-0.5 text-[9px] font-semibold text-orokin-light uppercase">
               {t('search.equipped')}
@@ -131,11 +149,27 @@ function normalizeMeleeSubCategory(value: string): string {
   return normalized;
 }
 
-export function isModCompatible(mod: Mod, itemCategory: string, subCategory: string): boolean {
-  const cat = mod.category.toLowerCase();
+export function isModCompatible(
+  mod: Mod,
+  itemCategory: string,
+  subCategory: string,
+  item?: { id: string; name: string },
+): boolean {
+  const cat = mod.category.trim().toLowerCase().replace(/\s+/g, ' ');
   const targetCat = itemCategory.toLowerCase();
   const targetSub = subCategory.toLowerCase();
   const compatTypes = mod.compatibleWeaponTypes.map((wt) => wt.toLowerCase());
+
+  if (mod.exclusiveWarframeIds && mod.exclusiveWarframeIds.length > 0) {
+    return Boolean(
+      item && targetCat === 'warframe' && mod.exclusiveWarframeIds.includes(item.id),
+    );
+  }
+  if (mod.exclusiveWeaponIds && mod.exclusiveWeaponIds.length > 0) {
+    return Boolean(
+      item && targetCat !== 'warframe' && mod.exclusiveWeaponIds.includes(item.id),
+    );
+  }
 
   if (mod.isAura || cat === 'aura') {
     return targetCat === 'warframe';
@@ -148,6 +182,18 @@ export function isModCompatible(mod: Mod, itemCategory: string, subCategory: str
     if (!normalizedTargetSub) return false;
     if (normalizeMeleeSubCategory(cat) === normalizedTargetSub) return true;
     return compatTypes.some((wt) => normalizeMeleeSubCategory(wt) === normalizedTargetSub);
+  }
+
+  // Fallback name-based variant matching for item-exclusive/augment mods when IDs are not populated
+  if (item && isAugmentMod(mod)) {
+    const itemNameNorm = item.name.trim().toLowerCase().replace(/\s+/g, ' ');
+    const itemBaseNorm = normalizeBaseItemName(item.name);
+    const catBaseNorm = normalizeBaseItemName(cat);
+    if (catBaseNorm === cat) {
+      if (itemBaseNorm === cat) return true;
+    } else if (itemNameNorm === cat) {
+      return true;
+    }
   }
 
   if (cat === targetCat) return true;
@@ -271,7 +317,9 @@ export function ModSearchPanel() {
 
   const [query, setQuery] = useState('');
   const [polarityFilter, setPolarityFilter] = useState<'all' | Polarity>('all');
-  const [kindFilter, setKindFilter] = useState<'all' | 'exilus' | 'aura_stance' | 'umbra'>('all');
+  const [kindFilter, setKindFilter] = useState<
+    'all' | 'augment' | 'exilus' | 'aura_stance' | 'umbra'
+  >('all');
   const searchRef = useRef<HTMLInputElement>(null);
 
   // Keyboard shortcut `/` focuses search input
@@ -323,8 +371,9 @@ export function ModSearchPanel() {
     if (!catalog || !item) return [];
     const q = query.trim().toLowerCase();
     return catalog.mods.filter((mod) => {
-      if (!isModCompatible(mod, item.category, item.subCategory)) return false;
+      if (!isModCompatible(mod, item.category, item.subCategory, item)) return false;
       if (polarityFilter !== 'all' && mod.polarity !== polarityFilter) return false;
+      if (kindFilter === 'augment' && !isDisplayAugmentMod(mod)) return false;
       if (kindFilter === 'exilus' && !mod.isExilus) return false;
       if (kindFilter === 'aura_stance' && !mod.isAura && !mod.isStance) return false;
       if (kindFilter === 'umbra' && !mod.isUmbra) return false;
@@ -392,6 +441,7 @@ export function ModSearchPanel() {
           {(
             [
               ['all', t('search.all')],
+              ['augment', t('search.augment')],
               ['exilus', t('grid.exilus')],
               ['aura_stance', `${t('grid.aura')}/${t('grid.stance')}`],
               ['umbra', t('polarity.umbra')],

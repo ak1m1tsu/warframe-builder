@@ -129,14 +129,16 @@ function addDamage(map: DamageMap, type: DamageType, value: number): void {
  * Authentic Warframe elemental combining algorithm:
  * 1. Ordered mod contributions (slot 1 -> 8, i.e., slotIndex 0..7)
  * 2. Innate weapon single base elements (applied last)
- * 3. Kuva/Tenet/Coda Valence base element (applied very last)
+ * 3. Kuva/Tenet/Coda Valence base element (applied after innate elements)
+ * 4. Combining elemental buffs (Shock Trooper, Freeze Force, Fireball Frenzy)
  *
  * First-seen priority rule for base elements:
  * - Track unique base elements in the order they are first encountered.
  * - Accumulate all contributions of each base element into its total.
  * - Pair [e0 + e1] and [e2 + e3]; leave any unpaired element standalone.
  * - Innate combined elements and explicitly standalone contributions (e.g.
- *   Nourish Viral or innate Radiation) remain independent and never re-combine.
+ *   Nourish Viral, Venom Dose Corrosive, Xata's Whisper Void, etc.) remain
+ *   independent and never re-combine.
  */
 export function combineElements(
   physicalAndOther: DamageMap,
@@ -144,6 +146,7 @@ export function combineElements(
   innateBaseContributions: ElementalContribution[],
   valenceBaseContribution: ElementalContribution | undefined,
   standaloneCombinedContributions: ElementalContribution[] = [],
+  combiningBuffContributions: ElementalContribution[] = [],
 ): ElementalCombinationResult {
   const damageMap: DamageMap = {};
   for (const [key, val] of Object.entries(physicalAndOther)) {
@@ -188,12 +191,17 @@ export function combineElements(
     ingestBase(contrib);
   }
 
-  // 3. Valence base element (very last)
+  // 3. Valence base element (after innate weapon base elements)
   if (valenceBaseContribution) {
     ingestBase(valenceBaseContribution);
   }
 
-  // 4. Pair up encountered base elements in first-seen priority order
+  // 4. Combining elemental Warframe / Augment buffs (before pairing)
+  for (const contrib of combiningBuffContributions) {
+    ingestBase(contrib);
+  }
+
+  // 5. Pair up encountered base elements in first-seen priority order
   for (let i = 0; i < baseOrder.length; i += 2) {
     const first = baseOrder[i];
     const second = baseOrder[i + 1];
@@ -209,7 +217,7 @@ export function combineElements(
     }
   }
 
-  // 5. Add independent innate / standalone combined elements
+  // 6. Add independent innate / standalone combined & non-combining elements
   for (const contrib of standaloneCombinedContributions) {
     if (contrib.value <= 0) {
       continue;

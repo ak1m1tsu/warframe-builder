@@ -81,6 +81,12 @@ export const WarframeBuffDefSchema = z.object({
   buffType: z.enum(['roar', 'nourish', 'eclipse', 'vex_armor', 'xata', 'other']),
   baseValue: z.number(),
   scalesWithStrength: z.boolean(),
+  helminthValue: z.number().optional(),
+  sourceWarframe: z.string().optional(),
+  augmentModName: z.string().optional(),
+  elementMode: z.enum(['none', 'combining', 'standalone']).optional(),
+  element: z.string().optional(),
+  scope: z.enum(['all', 'primary', 'melee']).optional(),
   _meta: OverrideMetaSchema,
 });
 export type WarframeBuffDef = z.infer<typeof WarframeBuffDefSchema>;

@@ -9,7 +9,6 @@ export default tseslint.config(
       '**/target/**',
       'packages/data/.cache/**',
       'packages/data/snapshot/**',
-      'apps/app/dev-dist/**',
       'e2e/**',
     ],
   },

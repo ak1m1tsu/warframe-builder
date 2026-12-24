@@ -5,7 +5,7 @@
 help:
 	@echo "Warframe Builder — short commands:"
 	@echo "  make i / install        Install npm workspace dependencies"
-	@echo "  make dev                Run Web PWA dev server"
+	@echo "  make dev                Run Vite frontend dev server (used by Tauri)"
 	@echo "  make desktop            Run Tauri v2 desktop app in dev mode"
 	@echo "  make b / build          Build all workspaces (data, engine, app)"
 	@echo "  make build-desktop      Build Tauri v2 desktop installers"

@@ -1,12 +1,10 @@
 # Warframe Builder
 
-[![Deploy Web](https://github.com/ak1m1tsu/warframe-builder/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/ak1m1tsu/warframe-builder/actions/workflows/deploy-web.yml)
 [![Release Desktop](https://github.com/ak1m1tsu/warframe-builder/actions/workflows/release-desktop.yml/badge.svg)](https://github.com/ak1m1tsu/warframe-builder/actions/workflows/release-desktop.yml)
 [![Data Sync](https://github.com/ak1m1tsu/warframe-builder/actions/workflows/data-sync.yml/badge.svg)](https://github.com/ak1m1tsu/warframe-builder/actions/workflows/data-sync.yml)
 
-An offline-first, cross-platform **Warframe build planner & theorycrafting app** built as a Web PWA and Tauri v2 Desktop app.
+An offline-first, cross-platform **Warframe build planner & theorycrafting desktop app** built with Tauri v2.
 
-- **Web App (PWA):** [https://ak1m1tsu.github.io/warframe-builder/](https://ak1m1tsu.github.io/warframe-builder/)
 - **Desktop Releases (Windows / macOS / Linux):** [GitHub Releases](https://github.com/ak1m1tsu/warframe-builder/releases)
 
 ---
@@ -29,8 +27,8 @@ An offline-first, cross-platform **Warframe build planner & theorycrafting app**
 - Dark Warframe-inspired UI built with React 19, Tailwind CSS v4, Radix UI, `@dnd-kit`, and Zustand
 - 2×4 drag-and-drop mod grid with Aura/Stance, Exilus, Arcane slots, keyboard-friendly search (`/`), and live **Hover / Swap Delta Preview**
 - Dedicated **Linked Loadouts** and **"My Rivens"** library views with **Dexie.js** (IndexedDB) persistence
-- Share builds & full loadouts via compressed URL hashes (`#b=...`, `#l=...`), JSON import/export, and high-DPI **PNG Build Summary Card** export (`html-to-image` + Tauri native save dialog)
-- Offline-first caching via Workbox Service Worker (Web) and native disk cache (Tauri Desktop), plus **"Download all for offline"** asset pack manager
+- Share builds & full loadouts via compressed share codes (`#b=...`, `#l=...`), JSON import/export, and high-DPI **PNG Build Summary Card** export (`html-to-image` + Tauri native save dialog)
+- Offline-first caching via native disk cache (Tauri Desktop), plus **"Download all for offline"** asset pack manager
 
 ---
 
@@ -40,7 +38,7 @@ An offline-first, cross-platform **Warframe build planner & theorycrafting app**
 | :--- | :--- | :--- |
 | `@wf-builder/data` | `packages/data` | Zod schemas, live Wiki Lua + Public Export ingestion pipeline, cited overrides, and versioned JSON snapshot |
 | `@wf-builder/engine` | `packages/engine` | 100% pure deterministic Warframe math engine, Forma/Riven solvers, and golden fixtures |
-| `@wf-builder/app` | `apps/app` | React + Vite + Tailwind v4 PWA frontend & Web Worker wrapper |
+| `@wf-builder/app` | `apps/app` | React + Vite + Tailwind v4 frontend & Web Worker wrapper |
 | Desktop Shell | `apps/app/src-tauri` | Tauri v2 Rust wrapper with native disk asset cache & file dialogs |
 
 ---
@@ -63,11 +61,11 @@ Game data is ingested from two official/community sources and validated against 
 # Install workspace dependencies
 npm install
 
-# Run the Web PWA dev server
-npm run dev
-
-# Run the Tauri v2 desktop app in dev mode
+# Run the Tauri v2 desktop app in dev mode (primary)
 npm run tauri:dev
+
+# Run the Vite frontend dev server (invoked automatically by Tauri)
+npm run dev
 ```
 
 ### Workspace Scripts
@@ -88,7 +86,7 @@ npm run release:version 0.2.0  # Bump version across package.json, tauri.conf.js
 Short aliases are available via `Makefile` (run `make` or `make help` to list all):
 
 ```bash
-make dev            # Web PWA dev server
+make dev            # Vite frontend dev server (used by Tauri)
 make desktop        # Tauri v2 desktop dev mode
 make check          # lint + typecheck + validate + test
 make b / make t     # build / test
@@ -111,7 +109,7 @@ Automated releases run via `.github/workflows/release-desktop.yml`:
    git add -A
    git commit -m "chore(release): v0.2.0"
    ```
-3. Tag and push to trigger cross-platform desktop builds (`windows-latest`, `macos-latest`, `ubuntu-latest`) plus offline Web PWA and data snapshot ZIP archives:
+3. Tag and push to trigger cross-platform desktop builds (`windows-latest`, `macos-latest`, `ubuntu-latest`):
    ```bash
    git tag -a v0.2.0 -m "Warframe Builder v0.2.0"
    git push origin main --tags

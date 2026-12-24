@@ -1,0 +1,28 @@
+{
+  "name": "warframe-builder",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -b",
+    "build": "npm run build -w @wf-builder/data && npm run build -w @wf-builder/engine && npm run build -w @wf-builder/app",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "data:sync": "npm run sync -w @wf-builder/data",
+    "data:validate": "npm run validate -w @wf-builder/data",
+    "dev": "npm run dev -w @wf-builder/app",
+    "tauri:dev": "npm run tauri:dev -w @wf-builder/app",
+    "tauri:build": "npm run tauri:build -w @wf-builder/app"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "eslint": "^9.22.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.0.9"
+  }
+}

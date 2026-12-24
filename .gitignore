@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+apps/app/src-tauri/target/
+packages/data/.cache/
+packages/data/dist/
+.env
+.env.*
+coverage/

@@ -83,6 +83,19 @@ npm run tauri:build     # Build Tauri v2 desktop installers
 npm run release:version 0.2.0  # Bump version across package.json, tauri.conf.json, and Cargo.toml
 ```
 
+### Makefile Shortcuts
+
+Short aliases are available via `Makefile` (run `make` or `make help` to list all):
+
+```bash
+make dev            # Web PWA dev server
+make desktop        # Tauri v2 desktop dev mode
+make check          # lint + typecheck + validate + test
+make b / make t     # build / test
+make data           # sync game data bundle
+make release V=0.2.0
+```
+
 ---
 
 ## Releasing

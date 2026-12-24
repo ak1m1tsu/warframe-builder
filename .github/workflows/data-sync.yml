@@ -1,0 +1,58 @@
+name: Data Sync
+
+on:
+  schedule:
+    - cron: '0 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Warframe data
+        run: npm run data:sync
+
+      - name: Validate data snapshot and bundles
+        run: npm run data:validate
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Upload data bundles artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-bundles
+          path: packages/data/dist/bundles/**
+          if-no-files-found: warn
+
+      - name: Commit updated data snapshot
+        run: |
+          if [ -n "$(git status --porcelain packages/data/snapshot/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add packages/data/snapshot/
+            git commit -m "chore(data): sync Warframe data snapshot [skip ci]"
+            git push
+          else
+            echo "No changes in packages/data/snapshot/; skipping commit."
+          fi

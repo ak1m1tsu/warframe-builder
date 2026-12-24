@@ -144,6 +144,8 @@ export const WeaponCalculationResultSchema = z.object({
   fireRate: z.number(),
   magazineSize: z.number().optional(),
   reloadTime: z.number().optional(),
+  ammoEfficiency: z.number().optional(),
+  ammoEfficiencyCapped: z.boolean().optional(),
   gunCoApplied: z.object({
     mode: z.enum(['additive', 'multiplicative', 'none']),
     directBonus: z.number(),

@@ -318,12 +318,12 @@ describe('@wf-builder/data snapshot & pipeline', () => {
     expect(catalog.rivenBaseStats.comboMultipliers['2+0'].pos).toBe(0.99);
     expect(catalog.rivenBaseStats.comboMultipliers['2+1']).toEqual({
       pos: 1.2375,
-      neg: -0.495,
+      neg: 0.495,
     });
     expect(catalog.rivenBaseStats.comboMultipliers['3+0'].pos).toBe(0.75);
     expect(catalog.rivenBaseStats.comboMultipliers['3+1']).toEqual({
       pos: 0.9375,
-      neg: -0.75,
+      neg: 0.75,
     });
     expect(catalog.rivenBaseStats.rollVariance).toEqual({ min: 0.9, max: 1.1 });
   });

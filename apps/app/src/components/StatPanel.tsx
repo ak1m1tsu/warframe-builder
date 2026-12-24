@@ -65,6 +65,15 @@ function formatElementSource(source: string): string {
   if (source.startsWith('arcane:')) {
     return `Arcane: ${source.slice('arcane:'.length)}`;
   }
+  if (source.startsWith('tau_combine:')) {
+    const body = source.slice('tau_combine:'.length);
+    const arrowIdx = body.indexOf('->');
+    const lhs = arrowIdx >= 0 ? body.slice(0, arrowIdx) : body;
+    const rhs = arrowIdx >= 0 ? body.slice(arrowIdx + 2) : '';
+    const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+    const parts = lhs.split('+').map(cap).join(' + ');
+    return rhs ? `${parts} → ${cap(rhs)}` : parts;
+  }
   if (source === 'buff:nourish') {
     return 'Nourish';
   }
@@ -190,6 +199,15 @@ export function StatPanel() {
               <MetricRow
                 label={t('stats.reload')}
                 value={`${weaponStats.reloadTime.toFixed(2)}s`}
+              />
+            )}
+            {weaponStats.ammoEfficiency !== undefined && (
+              <MetricRow
+                label={t('stats.ammoEfficiency')}
+                value={`${(weaponStats.ammoEfficiency * 100).toFixed(0)}%${
+                  weaponStats.ammoEfficiencyCapped ? ` (${t('stats.ammoEfficiencyCap')})` : ''
+                }`}
+                accent={weaponStats.ammoEfficiencyCapped ? 'text-orokin-light' : 'text-slate-100'}
               />
             )}
           </div>

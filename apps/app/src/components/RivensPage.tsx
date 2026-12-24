@@ -3,14 +3,24 @@ import {
   AlertCircle,
   BarChart3,
   CheckCircle2,
+  Dices,
   Loader2,
+  Lock,
+  Merge,
   Plus,
   Save,
   Sparkles,
   Trash2,
+  Unlock,
+  Wand2,
 } from 'lucide-react';
 import {
+  UNIFORM_RIVEN_DISPOSITION,
+  applyRivenSplice,
+  canToggleManualLock,
   computeRivenBounds,
+  findAvailableSplices,
+  generateRivenName,
   validateRiven,
   type RivenComparisonResult,
 } from '@wf-builder/engine';
@@ -35,32 +45,58 @@ const RIVEN_POLARITIES: readonly Polarity[] = [
   'unairu',
 ] as const;
 
-const STAT_OPTIONS: readonly { key: StatKey; label: string }[] = [
+const STAT_OPTIONS: readonly { key: StatKey; label: string; scope?: 'all' | 'ranged' | 'melee' }[] = [
   { key: 'damage', label: 'Damage' },
-  { key: 'multishot', label: 'Multishot' },
+  { key: 'multishot', label: 'Multishot', scope: 'ranged' },
   { key: 'critChance', label: 'Critical Chance' },
   { key: 'critMultiplier', label: 'Critical Damage' },
   { key: 'statusChance', label: 'Status Chance' },
   { key: 'statusDuration', label: 'Status Duration' },
-  { key: 'fireRate', label: 'Fire Rate' },
-  { key: 'attackSpeed', label: 'Attack Speed' },
+  { key: 'statusDamage', label: 'Status Damage (Spliced)' },
+  { key: 'weakpointDamage', label: 'Weakpoint Damage (Spliced)', scope: 'ranged' },
+  { key: 'weakpointCritChance', label: 'Weakpoint Crit Chance (Spliced)', scope: 'ranged' },
+  { key: 'ammoEfficiency', label: 'Ammo Efficiency (Spliced, 75% cap)', scope: 'ranged' },
+  { key: 'magazineReloadWhileHolstered', label: 'Mag Reload While Holstered (Spliced)', scope: 'ranged' },
+  { key: 'fireRate', label: 'Fire Rate', scope: 'ranged' },
+  { key: 'attackSpeed', label: 'Attack Speed', scope: 'melee' },
+  { key: 'heavyAttackDamage', label: 'Heavy Attack Damage (Spliced)', scope: 'melee' },
+  { key: 'heavyWindUp', label: 'Heavy Attack Windup Speed (Spliced)', scope: 'melee' },
+  { key: 'parryAngle', label: 'Parry Angle (Spliced)', scope: 'melee' },
+  { key: 'slamDamage', label: 'Slam Damage (Spliced)', scope: 'melee' },
   { key: 'heat', label: 'Heat' },
   { key: 'cold', label: 'Cold' },
   { key: 'electricity', label: 'Electricity' },
   { key: 'toxin', label: 'Toxin' },
+  { key: 'blast', label: 'Blast (Spliced)' },
+  { key: 'corrosive', label: 'Corrosive (Spliced)' },
+  { key: 'gas', label: 'Gas (Spliced)' },
+  { key: 'magnetic', label: 'Magnetic (Spliced)' },
+  { key: 'radiation', label: 'Radiation (Spliced)' },
+  { key: 'viral', label: 'Viral (Spliced)' },
   { key: 'impact', label: 'Impact' },
   { key: 'puncture', label: 'Puncture' },
   { key: 'slash', label: 'Slash' },
-  { key: 'reloadSpeed', label: 'Reload Speed' },
-  { key: 'magazineCapacity', label: 'Magazine Capacity' },
-  { key: 'punchThrough', label: 'Punch Through' },
-  { key: 'meleeRange', label: 'Range' },
-  { key: 'initialCombo', label: 'Initial Combo' },
-  { key: 'comboDuration', label: 'Combo Duration' },
+  { key: 'reloadSpeed', label: 'Reload Speed', scope: 'ranged' },
+  { key: 'magazineCapacity', label: 'Magazine Capacity', scope: 'ranged' },
+  { key: 'ammoMaximum', label: 'Ammo Maximum', scope: 'ranged' },
+  { key: 'projectileSpeed', label: 'Projectile Speed', scope: 'ranged' },
+  { key: 'punchThrough', label: 'Punch Through', scope: 'ranged' },
+  { key: 'zoom', label: 'Zoom', scope: 'ranged' },
+  { key: 'weaponRecoil', label: 'Weapon Recoil', scope: 'ranged' },
+  { key: 'meleeRange', label: 'Range', scope: 'melee' },
+  { key: 'initialCombo', label: 'Initial Combo', scope: 'melee' },
+  { key: 'comboDuration', label: 'Combo Duration', scope: 'melee' },
+  { key: 'heavyAttackEfficiency', label: 'Heavy Attack Efficiency', scope: 'melee' },
+  { key: 'additionalComboCount', label: 'Additional Combo Count', scope: 'melee' },
   { key: 'factionGrineer', label: 'Damage vs Grineer' },
   { key: 'factionCorpus', label: 'Damage vs Corpus' },
   { key: 'factionInfested', label: 'Damage vs Infested' },
+  { key: 'factionCorrupted', label: 'Damage vs Orokin / Corrupted (Spliced)' },
+  { key: 'factionTechrot', label: 'Damage vs Techrot (Spliced)' },
+  { key: 'factionScaldra', label: 'Damage vs Scaldra (Spliced)' },
 ];
+
+const STAT_LABEL_MAP = new Map<StatKey, string>(STAT_OPTIONS.map((o) => [o.key, o.label]));
 
 function inferRivenClass(subCategory: string, category: string): RivenWeaponClass {
   const sc = subCategory.toLowerCase();
@@ -75,20 +111,28 @@ function inferRivenClass(subCategory: string, category: string): RivenWeaponClas
 }
 
 function createDraftRiven(weaponFamily: string): Riven {
+  const stats: RivenStatEntry[] = [
+    { stat: 'damage', value: 1.9, isNegative: false },
+    { stat: 'critChance', value: 1.75, isNegative: false },
+  ];
   return {
     id: generateBuildId(),
-    name: `${weaponFamily} Crita-Visi`,
+    name: generateRivenName(weaponFamily, stats),
     weaponFamily,
     polarity: 'madurai',
     rank: 8,
     drain: 18,
     masteryReq: 8,
     rerolls: 0,
-    stats: [
-      { stat: 'damage', value: 1.5, isNegative: false },
-      { stat: 'critChance', value: 1.4, isNegative: false },
-    ],
+    stats,
   };
+}
+
+function formatStatVal(value: number): string {
+  const sign = value > 0 ? '+' : '';
+  return Math.abs(value) < 5
+    ? `${sign}${(value * 100).toFixed(0)}%`
+    : `${sign}${value.toFixed(1)}`;
 }
 
 export function RivensPage() {
@@ -102,7 +146,7 @@ export function RivensPage() {
   const weaponFamilies = useMemo(() => {
     const map = new Map<
       string,
-      { family: string; disposition: number; rivenClass: RivenWeaponClass; weaponId: string }
+      { family: string; legacyDisposition?: number; rivenClass: RivenWeaponClass; weaponId: string }
     >();
     for (const w of catalog?.weapons ?? []) {
       if (w.category === 'exalted') continue;
@@ -110,7 +154,7 @@ export function RivensPage() {
       if (!map.has(fam)) {
         map.set(fam, {
           family: fam,
-          disposition: w.disposition ?? 1.0,
+          legacyDisposition: w.disposition,
           rivenClass: inferRivenClass(w.subCategory, w.category),
           weaponId: w.id,
         });
@@ -122,6 +166,9 @@ export function RivensPage() {
   const [draft, setDraft] = useState<Riven>(() =>
     createDraftRiven(weaponFamilies[0]?.family ?? 'Braton'),
   );
+  const [autoNameEnabled, setAutoNameEnabled] = useState(true);
+  const [selectedSpliceIdx, setSelectedSpliceIdx] = useState(0);
+  const [replacementStat, setReplacementStat] = useState<StatKey>('critMultiplier');
   const [compareLoading, setCompareLoading] = useState(false);
   const [compareResult, setCompareResult] = useState<RivenComparisonResult | null>(null);
   const [compareError, setCompareError] = useState<string | null>(null);
@@ -130,35 +177,47 @@ export function RivensPage() {
     () =>
       weaponFamilies.find((f) => f.family === draft.weaponFamily) ?? {
         family: draft.weaponFamily,
-        disposition: 1.0,
+        legacyDisposition: undefined,
         rivenClass: 'rifle' as RivenWeaponClass,
         weaponId: catalog?.weapons[0]?.id ?? '',
       },
     [weaponFamilies, draft.weaponFamily, catalog],
   );
 
+  const isMeleeClass = familyMeta.rivenClass === 'melee' || familyMeta.rivenClass === 'zaw';
+
+  const visibleStatOptions = useMemo(
+    () =>
+      STAT_OPTIONS.filter(
+        (o) => !o.scope || o.scope === 'all' || (isMeleeClass ? o.scope === 'melee' : o.scope === 'ranged'),
+      ),
+    [isMeleeClass],
+  );
+
   const positives = draft.stats.filter((s) => !s.isNegative);
   const negative = draft.stats.find((s) => s.isNegative);
+  const hasSplicedTrait = draft.stats.some((s) => s.isSpliced);
   const comboKey = `${positives.length}+${negative ? 1 : 0}` as '2+0' | '2+1' | '3+0' | '3+1';
 
+  // Uniform 1.2 disposition (Update 44.1.3)
   const validation = useMemo(() => {
     try {
       return validateRiven(
         draft,
         familyMeta.rivenClass,
-        familyMeta.disposition,
+        UNIFORM_RIVEN_DISPOSITION,
         phase2Catalog?.rivenBaseStats,
       );
     } catch {
       return { valid: false, combo: comboKey, violations: [] };
     }
-  }, [draft, familyMeta, phase2Catalog, comboKey]);
+  }, [draft, familyMeta.rivenClass, phase2Catalog, comboKey]);
 
   const boundsByStat = useMemo(() => {
     try {
       const list = computeRivenBounds(
         familyMeta.rivenClass,
-        familyMeta.disposition,
+        UNIFORM_RIVEN_DISPOSITION,
         comboKey,
         phase2Catalog?.rivenBaseStats,
       );
@@ -170,48 +229,125 @@ export function RivensPage() {
     } catch {
       return new Map<string, { min: number; max: number }>();
     }
-  }, [familyMeta, comboKey, phase2Catalog]);
+  }, [familyMeta.rivenClass, comboKey, phase2Catalog]);
+
+  const availableSplices = useMemo(
+    () => findAvailableSplices(draft, familyMeta.rivenClass),
+    [draft, familyMeta.rivenClass],
+  );
+
+  const activeSplice =
+    availableSplices[selectedSpliceIdx] ?? availableSplices[0] ?? null;
+
+  const updateDraftWithAutoName = (updater: (prev: Riven) => Riven) => {
+    setDraft((prev) => {
+      const next = updater(prev);
+      if (!autoNameEnabled) return next;
+      return {
+        ...next,
+        name: generateRivenName(next.weaponFamily, next.stats),
+      };
+    });
+  };
 
   const updateStatAt = (targetIdx: number, patch: Partial<RivenStatEntry>) => {
-    setDraft((prev) => ({
+    updateDraftWithAutoName((prev) => ({
       ...prev,
       stats: prev.stats.map((s, idx) => (idx === targetIdx ? { ...s, ...patch } : s)),
+    }));
+  };
+
+  const toggleManualLock = (targetIdx: number) => {
+    if (!canToggleManualLock(draft, targetIdx)) return;
+    setDraft((prev) => ({
+      ...prev,
+      stats: prev.stats.map((s, idx) =>
+        idx === targetIdx ? { ...s, locked: !s.locked } : s,
+      ),
     }));
   };
 
   const addPositiveStat = () => {
     if (positives.length >= 3) return;
     const used = new Set(draft.stats.map((s) => s.stat));
-    const nextKey = STAT_OPTIONS.find((o) => !used.has(o.key))?.key ?? 'critMultiplier';
-    setDraft((prev) => {
+    const nextKey = visibleStatOptions.find((o) => !used.has(o.key))?.key ?? 'critMultiplier';
+    const nextBound = boundsByStat.get(`${nextKey}:pos`);
+    const defaultVal = nextBound
+      ? Number(((nextBound.min + nextBound.max) / 2).toFixed(2))
+      : 0.9;
+    updateDraftWithAutoName((prev) => {
       const posList = prev.stats.filter((s) => !s.isNegative);
       const negList = prev.stats.filter((s) => s.isNegative);
       return {
         ...prev,
-        stats: [...posList, { stat: nextKey, value: 0.9, isNegative: false }, ...negList],
+        stats: [...posList, { stat: nextKey, value: defaultVal, isNegative: false }, ...negList],
       };
     });
   };
 
   const removePositiveStat = (idxInAll: number) => {
     if (positives.length <= 2) return;
-    setDraft((prev) => ({
+    updateDraftWithAutoName((prev) => ({
       ...prev,
       stats: prev.stats.filter((_, i) => i !== idxInAll),
     }));
   };
 
   const toggleNegativeStat = () => {
-    setDraft((prev) => {
+    updateDraftWithAutoName((prev) => {
       const hasNeg = prev.stats.some((s) => s.isNegative);
       if (hasNeg) {
         return { ...prev, stats: prev.stats.filter((s) => !s.isNegative) };
       }
+      const negKey: StatKey = isMeleeClass ? 'impact' : 'zoom';
+      const negBound = boundsByStat.get(`${negKey}:neg`);
+      const defaultNegVal = negBound
+        ? Number(((negBound.min + negBound.max) / 2).toFixed(2))
+        : -0.45;
       return {
         ...prev,
-        stats: [...prev.stats, { stat: 'impact' as StatKey, value: -0.45, isNegative: true }],
+        stats: [...prev.stats, { stat: negKey, value: defaultNegVal, isNegative: true }],
       };
     });
+  };
+
+  const handleRollReplacement = () => {
+    const used = new Set(draft.stats.map((s) => s.stat));
+    const pool = visibleStatOptions.filter((o) => !used.has(o.key));
+    if (pool.length === 0) return;
+    const picked = pool[Math.floor(Math.random() * pool.length)]!;
+    setReplacementStat(picked.key);
+  };
+
+  const handleApplySplice = () => {
+    if (!activeSplice) return;
+    const bound = boundsByStat.get(
+      `${replacementStat}:${activeSplice.replacesNegative ? 'neg' : 'pos'}`,
+    );
+    const val = bound
+      ? Number(((bound.min + bound.max) / 2).toFixed(2))
+      : activeSplice.replacesNegative
+        ? -0.45
+        : 0.9;
+    updateDraftWithAutoName((prev) =>
+      applyRivenSplice(
+        prev,
+        activeSplice.indexA,
+        activeSplice.indexB,
+        activeSplice.recipe,
+        replacementStat,
+        val,
+      ),
+    );
+    setSelectedSpliceIdx(0);
+  };
+
+  const handleAutoNameClick = () => {
+    setAutoNameEnabled(true);
+    setDraft((prev) => ({
+      ...prev,
+      name: generateRivenName(prev.weaponFamily, prev.stats),
+    }));
   };
 
   const handleSave = async () => {
@@ -275,12 +411,15 @@ export function RivensPage() {
               <Sparkles className="h-4 w-4 text-purple-300" />
               <span>{t('riven.pageTitle')}</span>
             </h1>
-            <p className="text-[11px] text-slate-400">{rivens.length} saved</p>
+            <p className="text-[11px] text-slate-400">
+              {rivens.length} saved · {t('riven.uniformDispNote')}
+            </p>
           </div>
           <button
             type="button"
             onClick={() => {
               setDraft(createDraftRiven(weaponFamilies[0]?.family ?? 'Braton'));
+              setAutoNameEnabled(true);
               setCompareResult(null);
             }}
             className="inline-flex h-8 items-center gap-1 rounded-lg border border-purple-400/50 bg-purple-500/15 px-2.5 text-xs font-semibold text-purple-200 hover:bg-purple-500/25"
@@ -303,6 +442,7 @@ export function RivensPage() {
                   key={r.id}
                   onClick={() => {
                     setDraft(structuredClone(r));
+                    setAutoNameEnabled(false);
                     setCompareResult(null);
                   }}
                   className={`cursor-pointer rounded-lg border p-2.5 transition ${
@@ -340,17 +480,22 @@ export function RivensPage() {
                       </button>
                     </div>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap gap-x-2 font-mono text-[10px] text-slate-300">
+                  <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[10px] text-slate-300">
                     {r.stats.map((s, idx) => (
                       <span
                         key={`${s.stat}-${idx}`}
-                        className={s.isNegative ? 'text-mismatch' : 'text-purple-200/90'}
+                        className={`inline-flex items-center gap-0.5 ${
+                          s.isSpliced
+                            ? 'text-amber-200'
+                            : s.isNegative
+                              ? 'text-mismatch'
+                              : 'text-purple-200/90'
+                        }`}
                       >
-                        {s.value > 0 ? '+' : ''}
-                        {Math.abs(s.value) < 5
-                          ? `${(s.value * 100).toFixed(0)}%`
-                          : s.value.toFixed(1)}{' '}
-                        {s.stat}
+                        {(s.locked || s.isSpliced) && (
+                          <Lock className="h-2.5 w-2.5 shrink-0 opacity-80" />
+                        )}
+                        {formatStatVal(s.value)} {s.stat}
                       </span>
                     ))}
                   </div>
@@ -368,37 +513,59 @@ export function RivensPage() {
             <h2 className="text-base font-bold text-slate-100">{t('riven.editRiven')}</h2>
             <p className="text-xs text-slate-400">{t('riven.pageSubtitle')}</p>
           </div>
-          <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${
-              validation.valid
-                ? 'border-match/50 bg-match/15 text-match'
-                : 'border-mismatch/50 bg-mismatch/15 text-mismatch'
-            }`}
-          >
-            {validation.valid ? (
-              <CheckCircle2 className="h-3.5 w-3.5" />
-            ) : (
-              <AlertCircle className="h-3.5 w-3.5" />
-            )}
-            <span>
-              {validation.valid ? t('riven.validRange') : t('riven.outOfRange')} ({comboKey})
+          <div className="flex items-center gap-2">
+            <span className="rounded-full border border-purple-400/40 bg-purple-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-purple-200">
+              Disp {UNIFORM_RIVEN_DISPOSITION.toFixed(1)}
             </span>
-          </span>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${
+                validation.valid
+                  ? 'border-match/50 bg-match/15 text-match'
+                  : 'border-mismatch/50 bg-mismatch/15 text-mismatch'
+              }`}
+            >
+              {validation.valid ? (
+                <CheckCircle2 className="h-3.5 w-3.5" />
+              ) : (
+                <AlertCircle className="h-3.5 w-3.5" />
+              )}
+              <span>
+                {validation.valid ? t('riven.validRange') : t('riven.outOfRange')} ({comboKey})
+              </span>
+            </span>
+          </div>
         </div>
 
         {/* Metadata row */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="space-y-1">
-            <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-              {t('riven.name')}
-            </span>
+          <div className="space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                {t('riven.name')}
+              </span>
+              <button
+                type="button"
+                onClick={handleAutoNameClick}
+                className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold transition ${
+                  autoNameEnabled
+                    ? 'bg-purple-500/20 text-purple-200'
+                    : 'text-slate-400 hover:bg-purple-500/15 hover:text-purple-200'
+                }`}
+              >
+                <Wand2 className="h-2.5 w-2.5" />
+                <span>{t('riven.autoName')}</span>
+              </button>
+            </div>
             <input
               type="text"
               value={draft.name}
-              onChange={(e) => setDraft((prev) => ({ ...prev, name: e.target.value }))}
+              onChange={(e) => {
+                setAutoNameEnabled(false);
+                setDraft((prev) => ({ ...prev, name: e.target.value }));
+              }}
               className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2.5 text-xs text-slate-100 focus:border-purple-400 focus:outline-none"
             />
-          </label>
+          </div>
 
           <label className="space-y-1">
             <span className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -407,13 +574,19 @@ export function RivensPage() {
             <select
               value={draft.weaponFamily}
               onChange={(e) =>
-                setDraft((prev) => ({ ...prev, weaponFamily: e.target.value }))
+                updateDraftWithAutoName((prev) => ({
+                  ...prev,
+                  weaponFamily: e.target.value,
+                }))
               }
               className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-purple-400 focus:outline-none"
             >
               {weaponFamilies.map((f) => (
                 <option key={f.family} value={f.family}>
-                  {f.family} (Disp {f.disposition.toFixed(2)})
+                  {f.family}
+                  {f.legacyDisposition !== undefined
+                    ? ` (old ${f.legacyDisposition.toFixed(2)})`
+                    : ''}
                 </option>
               ))}
             </select>
@@ -481,17 +654,23 @@ export function RivensPage() {
               const violation = validation.violations.find(
                 (v) => v.stat === entry.stat && !v.isNegative,
               );
+              const lockable = canToggleManualLock(draft, idx);
               return (
                 <div
                   key={`pos-${idx}`}
-                  className="flex flex-wrap items-center gap-2 rounded-lg border border-border-subtle bg-void/60 p-2"
+                  className={`flex flex-wrap items-center gap-2 rounded-lg border p-2 ${
+                    entry.isSpliced
+                      ? 'border-amber-400/45 bg-amber-950/15'
+                      : 'border-border-subtle bg-void/60'
+                  }`}
                 >
                   <select
                     value={entry.stat}
+                    disabled={Boolean(entry.isSpliced)}
                     onChange={(e) => updateStatAt(idx, { stat: e.target.value as StatKey })}
-                    className="h-8 min-w-[160px] flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-slate-100 focus:border-purple-400 focus:outline-none"
+                    className="h-8 min-w-[160px] flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-slate-100 focus:border-purple-400 focus:outline-none disabled:opacity-80"
                   >
-                    {STAT_OPTIONS.map((o) => (
+                    {visibleStatOptions.map((o) => (
                       <option key={o.key} value={o.key}>
                         {o.label}
                       </option>
@@ -515,19 +694,59 @@ export function RivensPage() {
                         : 'border-match/40 bg-match/10 text-match'
                     }`}
                   >
-                    {bound
-                      ? `[${bound.min.toFixed(2)}, ${bound.max.toFixed(2)}]`
-                      : violation
-                        ? 'Invalid'
-                        : 'OK'}
+                    {entry.isSpliced && entry.splicedFrom
+                      ? `${t('riven.spliced')} (${entry.splicedFrom[0]}+${entry.splicedFrom[1]})`
+                      : bound
+                        ? `[${bound.min.toFixed(2)}, ${bound.max.toFixed(2)}]`
+                        : violation
+                          ? 'Invalid'
+                          : 'OK'}
                   </span>
 
-                  {positives.length > 2 && (
+                  {entry.isSpliced ? (
+                    <span className="inline-flex h-7 items-center gap-1 rounded border border-amber-400/40 bg-amber-500/15 px-2 text-[10px] font-semibold text-amber-200">
+                      <Lock className="h-3 w-3" />
+                      <span>{t('riven.locked')}</span>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => toggleManualLock(idx)}
+                      disabled={!lockable}
+                      title={t('riven.lock')}
+                      className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[10px] font-medium transition ${
+                        entry.locked
+                          ? 'border-purple-400/60 bg-purple-500/20 text-purple-100'
+                          : 'border-border-subtle bg-void text-slate-400 hover:border-purple-400/40 hover:text-purple-200 disabled:opacity-40'
+                      }`}
+                    >
+                      {entry.locked ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
+                    </button>
+                  )}
+
+                  {positives.length > 2 && !entry.isSpliced && (
                     <button
                       type="button"
                       onClick={() => removePositiveStat(idx)}
                       aria-label={t('grid.clear')}
                       className="rounded p-1 text-slate-500 hover:bg-mismatch/20 hover:text-mismatch"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+
+                  {entry.isSpliced && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateStatAt(idx, {
+                          isSpliced: undefined,
+                          splicedFrom: undefined,
+                          locked: false,
+                        })
+                      }
+                      aria-label="Un-splice"
+                      className="rounded p-1 text-amber-300/70 hover:bg-mismatch/20 hover:text-mismatch"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -559,6 +778,7 @@ export function RivensPage() {
             const violation = validation.violations.find(
               (v) => v.stat === negative.stat && v.isNegative,
             );
+            const lockable = canToggleManualLock(draft, negIdx);
             return (
               <div className="flex flex-wrap items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-950/15 p-2">
                 <select
@@ -566,7 +786,7 @@ export function RivensPage() {
                   onChange={(e) => updateStatAt(negIdx, { stat: e.target.value as StatKey })}
                   className="h-8 min-w-[160px] flex-1 rounded border border-border-subtle bg-surface-elevated px-2 text-xs text-slate-100 focus:border-rose-400 focus:outline-none"
                 >
-                  {STAT_OPTIONS.map((o) => (
+                  {visibleStatOptions.map((o) => (
                     <option key={o.key} value={o.key}>
                       {o.label}
                     </option>
@@ -594,9 +814,89 @@ export function RivensPage() {
                       ? 'Invalid'
                       : 'OK'}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => toggleManualLock(negIdx)}
+                  disabled={!lockable}
+                  title={t('riven.lock')}
+                  className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[10px] font-medium transition ${
+                    negative.locked
+                      ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
+                      : 'border-border-subtle bg-void text-slate-400 hover:border-rose-400/40 hover:text-rose-200 disabled:opacity-40'
+                  }`}
+                >
+                  {negative.locked ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
+                </button>
               </div>
             );
           })()}
+        </div>
+
+        {/* Riven Splicing Panel */}
+        <div className="space-y-2 rounded-lg border border-amber-400/30 bg-amber-950/10 p-3">
+          <div className="flex items-center justify-between">
+            <h3 className="flex items-center gap-1.5 text-xs font-bold text-amber-200">
+              <Merge className="h-3.5 w-3.5" />
+              <span>{t('riven.splicingTitle')}</span>
+            </h3>
+            {hasSplicedTrait && (
+              <span className="text-[10px] font-semibold text-amber-300">
+                {t('riven.splicingActive')}
+              </span>
+            )}
+          </div>
+
+          {hasSplicedTrait ? null : availableSplices.length === 0 ? (
+            <p className="text-[11px] text-slate-400">{t('riven.splicingEmpty')}</p>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={Math.min(selectedSpliceIdx, availableSplices.length - 1)}
+                onChange={(e) => setSelectedSpliceIdx(Number(e.target.value) || 0)}
+                className="h-8 min-w-[210px] flex-1 rounded border border-amber-400/35 bg-void px-2 text-xs text-amber-100 focus:border-amber-400 focus:outline-none"
+              >
+                {availableSplices.map((opt, idx) => (
+                  <option key={`${opt.recipe.id}-${idx}`} value={idx}>
+                    {STAT_LABEL_MAP.get(opt.recipe.inputs[0]) ?? opt.recipe.inputs[0]} +{' '}
+                    {STAT_LABEL_MAP.get(opt.recipe.inputs[1]) ?? opt.recipe.inputs[1]} →{' '}
+                    {opt.recipe.label} ({formatStatVal(opt.resultValue)})
+                    {opt.replacesNegative ? ' [uses curse]' : ''}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={replacementStat}
+                onChange={(e) => setReplacementStat(e.target.value as StatKey)}
+                aria-label={t('riven.replacementStat')}
+                className="h-8 min-w-[150px] rounded border border-border-subtle bg-void px-2 text-xs text-slate-100 focus:border-amber-400 focus:outline-none"
+              >
+                {visibleStatOptions.map((o) => (
+                  <option key={o.key} value={o.key}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                onClick={handleRollReplacement}
+                className="inline-flex h-8 items-center gap-1 rounded border border-border-subtle bg-surface-elevated px-2.5 text-[11px] font-medium text-slate-200 hover:border-amber-400/50 hover:text-amber-200"
+              >
+                <Dices className="h-3.5 w-3.5" />
+                <span>{t('riven.rollReplacement')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleApplySplice}
+                className="inline-flex h-8 items-center gap-1 rounded border border-amber-400/60 bg-amber-500/20 px-3 text-xs font-semibold text-amber-100 hover:bg-amber-500/30"
+              >
+                <Merge className="h-3.5 w-3.5" />
+                <span>{t('riven.spliceAction')}</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Actions */}
@@ -634,7 +934,7 @@ export function RivensPage() {
           </div>
         )}
         {compareResult && (
-          <div className="rounded-lg border border-purple-400/40 bg-purple-500/10 p-3 space-y-2">
+          <div className="space-y-2 rounded-lg border border-purple-400/40 bg-purple-500/10 p-3">
             <div className="text-xs font-bold text-purple-200">
               {t('riven.comparisonTitle')}
             </div>

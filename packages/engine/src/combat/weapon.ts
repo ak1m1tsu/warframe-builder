@@ -23,6 +23,7 @@ import {
 } from '../damage30/enemy.js';
 import {
   combineElements,
+  combineTauWithPhysical,
   isBaseElement,
   isCombinedElement,
   isTauCombinedElement,
@@ -227,6 +228,8 @@ function splitBaseDamageWithValence(
   };
 }
 
+export const MAX_AMMO_EFFICIENCY = 0.75;
+
 function buildScaledDamageMap(
   baseMap: DamageMap,
   valence: Build['valence'] | undefined,
@@ -235,6 +238,7 @@ function buildScaledDamageMap(
   elementalModEntries: OrderedElementMod[],
   standaloneExtraEntries: ElementalContribution[],
   combiningBuffEntries: ElementalContribution[] = [],
+  physicalModOrder: Array<'impact' | 'puncture' | 'slash'> = [],
 ): {
   damageMap: DamageMap;
   elementalOrder: WeaponCalculationResult['elementalOrder'];
@@ -254,12 +258,63 @@ function buildScaledDamageMap(
     scaledPhysicalAndOther[dtype] = val * damageMultiplier * (1 + ipsBonus);
   }
 
-  const modContributions: ElementalContribution[] = elementalModEntries.map((entry) => ({
-    source: entry.source,
-    damageType: entry.damageType,
-    value: scaledBaseTotal * entry.percent,
-    standalone: entry.standalone,
-  }));
+  // Update 45 Tau + IPS combining:
+  // Requires both a positive Tau mod and a positive IPS mod (slot 1->8 order).
+  // First IPS type whose weapon base > 0 combines with all Tau% and removes
+  // that entire base+modded IPS type from standalone damage.
+  let matchedTauIps: 'impact' | 'puncture' | 'slash' | undefined;
+  const tauEntries = elementalModEntries.filter(
+    (entry) => entry.damageType === 'tau' && entry.percent > 0,
+  );
+  if (tauEntries.length > 0 && physicalModOrder.length > 0) {
+    for (const ipsType of physicalModOrder) {
+      if ((split.physicalAndOther[ipsType] ?? 0) > 0) {
+        matchedTauIps = ipsType;
+        break;
+      }
+    }
+  }
+
+  const modContributions: ElementalContribution[] = [];
+  const tauCombinedExtras: ElementalContribution[] = [];
+
+  if (matchedTauIps) {
+    let absorbedTauValue = 0;
+    for (const entry of elementalModEntries) {
+      if (entry.damageType === 'tau' && entry.percent > 0) {
+        absorbedTauValue += scaledBaseTotal * entry.percent;
+      } else {
+        modContributions.push({
+          source: entry.source,
+          damageType: entry.damageType,
+          value: scaledBaseTotal * entry.percent,
+          standalone: entry.standalone,
+        });
+      }
+    }
+    const absorbedIpsValue = scaledPhysicalAndOther[matchedTauIps] ?? 0;
+    delete scaledPhysicalAndOther[matchedTauIps];
+
+    const combinedType = combineTauWithPhysical(matchedTauIps);
+    const totalCombined = absorbedTauValue + absorbedIpsValue;
+    if (totalCombined > 0) {
+      tauCombinedExtras.push({
+        source: `tau_combine:${matchedTauIps}+tau->${combinedType}`,
+        damageType: combinedType,
+        value: totalCombined,
+        standalone: true,
+      });
+    }
+  } else {
+    for (const entry of elementalModEntries) {
+      modContributions.push({
+        source: entry.source,
+        damageType: entry.damageType,
+        value: scaledBaseTotal * entry.percent,
+        standalone: entry.standalone,
+      });
+    }
+  }
 
   const innateBaseContributions: ElementalContribution[] = split.innateBase.map((entry) => ({
     source: entry.source,
@@ -290,6 +345,7 @@ function buildScaledDamageMap(
       value: entry.value * damageMultiplier,
       standalone: true,
     })),
+    ...tauCombinedExtras,
     ...standaloneExtraEntries.map((entry) => ({
       ...entry,
       value: scaledBaseTotal * entry.value,
@@ -333,6 +389,12 @@ export function evaluateWeapon(
   let additiveStatusChance = 0;
   let flatStatusChance = 0;
   let additiveStatusDuration = 0;
+  let additiveStatusDamage = 0;
+  let additiveWeakpointDamage = 0;
+  let additiveWeakpointCritChance = 0;
+  let additiveHeavyAttackDamage = 0;
+  let additiveSlamDamage = 0;
+  let additiveAmmoEfficiency = 0;
   let additiveMultishot = 0;
   let flatMultishot = 0;
   let additiveFireRate = 0;
@@ -346,6 +408,7 @@ export function evaluateWeapon(
     puncture: 0,
     slash: 0,
   };
+  const physicalModOrder: Array<'impact' | 'puncture' | 'slash'> = [];
   const elementalModBonuses: Partial<Record<'heat' | 'toxin' | 'electricity', number>> = {};
   const elementalModEntries: OrderedElementMod[] = [];
 
@@ -394,6 +457,9 @@ export function evaluateWeapon(
       case 'puncture':
       case 'slash':
         physicalBonuses[modifier.stat] += value;
+        if (value > 0 && !physicalModOrder.includes(modifier.stat)) {
+          physicalModOrder.push(modifier.stat);
+        }
         break;
       case 'critChance':
         if (modifier.operation === 'flat') {
@@ -421,6 +487,24 @@ export function evaluateWeapon(
         break;
       case 'statusDuration':
         additiveStatusDuration += value;
+        break;
+      case 'statusDamage':
+        additiveStatusDamage += value;
+        break;
+      case 'weakpointDamage':
+        additiveWeakpointDamage += value;
+        break;
+      case 'weakpointCritChance':
+        additiveWeakpointCritChance += value;
+        break;
+      case 'heavyAttackDamage':
+        additiveHeavyAttackDamage += value;
+        break;
+      case 'slamDamage':
+        additiveSlamDamage += value;
+        break;
+      case 'ammoEfficiency':
+        additiveAmmoEfficiency += value;
         break;
       case 'multishot':
         if (modifier.operation === 'flat') {
@@ -595,11 +679,20 @@ export function evaluateWeapon(
   }
 
   // Base damage multiplier + External buffs
-  const meleeAttackMult = meleeState.isMelee
+  const meleeAttackMultBase = meleeState.isMelee
     ? meleeState.isHeavyAttack
       ? (meleeState.heavyAttackMultiplier ?? 1)
       : meleeState.stanceMultiplier
     : 1;
+  const meleeHeavyBonusMult =
+    meleeState.isMelee && meleeState.isHeavyAttack
+      ? Math.max(0.1, 1 + additiveHeavyAttackDamage)
+      : 1;
+  const meleeSlamBonusMult =
+    meleeState.isMelee && attack.modeGroup === 'slam'
+      ? Math.max(0.1, 1 + additiveSlamDamage)
+      : 1;
+  const meleeAttackMult = meleeAttackMultBase * meleeHeavyBonusMult * meleeSlamBonusMult;
   const baseDamageMult =
     (1 + additiveDamage + (externalBuffs.baseDamagePercent ?? 0)) * meleeAttackMult;
 
@@ -727,7 +820,7 @@ export function evaluateWeapon(
     }
   }
 
-  // Build final Direct & Radial damage maps with authentic slot 1->8 + innate + Valence + combining-buff ordering
+  // Build final Direct & Radial damage maps with authentic slot 1->8 + innate + Valence + combining-buff + Tau+IPS ordering
   const directCombined = buildScaledDamageMap(
     adjustedDirectBaseMap,
     build.valence,
@@ -736,6 +829,7 @@ export function evaluateWeapon(
     elementalModEntries,
     standaloneExtras,
     combiningBuffExtras,
+    physicalModOrder,
   );
 
   const radialCombined =
@@ -748,6 +842,7 @@ export function evaluateWeapon(
           elementalModEntries,
           standaloneExtras,
           combiningBuffExtras,
+          physicalModOrder,
         )
       : undefined;
 
@@ -756,11 +851,15 @@ export function evaluateWeapon(
   const totalPerProjectile = directTotal + radialTotal;
 
   // Crit, Multishot, Status, Fire Rate, Mag, Reload
+  const headshotRate = Math.max(0, Math.min(1, conditional.headshotRate ?? 0));
+  const weakpointCritBonus = additiveWeakpointCritChance * headshotRate;
+  const weakpointDamageMult = Math.max(0.1, 1 + additiveWeakpointDamage * headshotRate);
+
   // For Heavy Attacks, non-combo, non-flat critChance mods (True Steel / Sacrificial Steel) are doubled (x2).
   const effectiveAdditiveCritChance =
-    meleeState.isHeavyAttack
+    (meleeState.isHeavyAttack
       ? additiveCritChance + heavyDoublingCritChance
-      : additiveCritChance;
+      : additiveCritChance) + weakpointCritBonus;
 
   const critChance = Math.max(
     0,
@@ -837,15 +936,28 @@ export function evaluateWeapon(
     additiveFactionDamage + specificFactionBonus + (externalBuffs.roarPercent ?? 0);
   const factionModMult = 1 + factionBonusTotal;
   const eclipseMult = 1 + (externalBuffs.eclipsePercent ?? 0);
-  const globalShotMult = multishot * effectiveCritMultiplier * factionModMult * eclipseMult;
+  const globalShotMult =
+    multishot * effectiveCritMultiplier * factionModMult * eclipseMult * weakpointDamageMult;
 
   const directBurstDps = directTotal * globalShotMult * fireRate;
   const radialBurstDps = radialTotal * globalShotMult * fireRate;
   const rawBurstDps = directBurstDps + radialBurstDps;
 
+  // Update 44.1.3 hard cap: Ammo Efficiency cannot exceed 75%
+  const rawAmmoEfficiency = additiveAmmoEfficiency;
+  const ammoEfficiencyCapped = rawAmmoEfficiency > MAX_AMMO_EFFICIENCY;
+  const effectiveAmmoEfficiency = Math.max(
+    0,
+    Math.min(MAX_AMMO_EFFICIENCY, rawAmmoEfficiency),
+  );
+  const effectiveMagazine =
+    magazineSize !== undefined
+      ? magazineSize / Math.max(0.25, 1 - effectiveAmmoEfficiency)
+      : undefined;
+
   const dutyCycle =
-    magazineSize !== undefined && reloadTime !== undefined
-      ? magazineSize / fireRate / (magazineSize / fireRate + reloadTime)
+    effectiveMagazine !== undefined && reloadTime !== undefined
+      ? effectiveMagazine / fireRate / (effectiveMagazine / fireRate + reloadTime)
       : 1;
   const rawSustainedDps = rawBurstDps * dutyCycle;
 
@@ -938,6 +1050,7 @@ export function evaluateWeapon(
     heatModBonus: elementalModBonuses.heat ?? 0,
     toxinModBonus: elementalModBonuses.toxin ?? 0,
     toxinStatusDamageBonus: externalBuffs.toxinStatusDamagePercent ?? 0,
+    statusDamageBonus: additiveStatusDamage,
     electricModBonus: elementalModBonuses.electricity ?? 0,
     statusDurationMult: Math.max(0.01, 1 + additiveStatusDuration),
     procsPerSecondByType,
@@ -990,6 +1103,12 @@ export function evaluateWeapon(
       fireRate,
       magazineSize,
       reloadTime,
+      ...(rawAmmoEfficiency !== 0
+        ? {
+            ammoEfficiency: effectiveAmmoEfficiency,
+            ammoEfficiencyCapped,
+          }
+        : {}),
       gunCoApplied: {
         mode: gunCoRule.directScaling,
         directBonus: appliedDirectGunCo,

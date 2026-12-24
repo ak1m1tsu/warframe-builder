@@ -30,6 +30,8 @@ export interface DotCalculationInput {
   toxinModBonus: number;
   /** Separate multiplicative bonus to Toxin status DoT ticks (e.g. Emerald Archon Shards). */
   toxinStatusDamageBonus?: number;
+  /** Multiplicative bonus to all damaging status DoT ticks (e.g. Status Damage Riven/mod). */
+  statusDamageBonus?: number;
   /** Summed Electricity elemental mod bonus (including Electricity Valence if applicable). */
   electricModBonus: number;
   /** Status duration multiplier (1 + statusDurationBonus). */
@@ -80,6 +82,7 @@ export function computeDotSummary(input: DotCalculationInput): DotSummaryResult 
     heatModBonus,
     toxinModBonus,
     toxinStatusDamageBonus = 0,
+    statusDamageBonus = 0,
     electricModBonus,
     statusDurationMult,
     procsPerSecondByType,
@@ -103,8 +106,14 @@ export function computeDotSummary(input: DotCalculationInput): DotSummaryResult 
   const enemyMult = (dtype: DamageType): number =>
     enemy ? getFactionDamageMultiplier(enemy.faction, dtype, damage30) : 1;
 
+  const statusDmgMult = Math.max(0.01, 1 + statusDamageBonus);
   const commonPrefix =
-    safeBase * factionDoubleDip * effectiveCritMult * headshotDoubleDipMult * viralMult;
+    safeBase *
+    factionDoubleDip *
+    effectiveCritMult *
+    headshotDoubleDipMult *
+    viralMult *
+    statusDmgMult;
   const totalTicks = DOT_BASE_TICKS * safeDurationMult;
   const totalDuration = DOT_BASE_DURATION_SECONDS * safeDurationMult;
 

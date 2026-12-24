@@ -2,7 +2,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import * as Slider from '@radix-ui/react-slider';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { BarChart3, GripVertical, Minus, Plus, Sparkles, X } from 'lucide-react';
+import { BarChart3, GripVertical, Lock, Minus, Plus, Sparkles, X } from 'lucide-react';
 import {
   getModMaxStacks,
   type BuildModSlot,
@@ -334,8 +334,20 @@ export function ModSlotCard({
                     {riven.stats.map((st, idx) => (
                       <span
                         key={`${st.stat}-${idx}`}
-                        className={st.isNegative ? 'text-mismatch' : 'text-purple-200/90'}
+                        className={`inline-flex items-center gap-0.5 ${
+                          st.isSpliced
+                            ? 'text-amber-200'
+                            : st.isNegative
+                              ? 'text-mismatch'
+                              : 'text-purple-200/90'
+                        }`}
                       >
+                        {(st.locked || st.isSpliced) && (
+                          <Lock className="h-2 w-2 shrink-0 opacity-80" aria-hidden="true" />
+                        )}
+                        {st.isSpliced && (
+                          <Sparkles className="h-2 w-2 shrink-0 text-amber-300" aria-hidden="true" />
+                        )}
                         {st.value > 0 ? '+' : ''}
                         {Math.abs(st.value) < 5
                           ? `${(st.value * 100).toFixed(0)}%`

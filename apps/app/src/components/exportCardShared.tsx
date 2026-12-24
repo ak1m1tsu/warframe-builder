@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toBlob, toPng } from 'html-to-image';
-import { Coins, Flame, Sparkles } from 'lucide-react';
+import { Coins, Flame, Lock, Sparkles } from 'lucide-react';
 import type {
   Arcane,
   ArchonShardBonus,
@@ -763,8 +763,20 @@ export function BuildCardSurface({
             {riven.stats.map((st, idx) => (
               <span
                 key={`${st.stat}-${idx}`}
-                className={st.isNegative ? 'text-mismatch' : 'text-purple-200/95'}
+                className={`inline-flex items-center gap-0.5 ${
+                  st.isSpliced
+                    ? 'text-amber-200'
+                    : st.isNegative
+                      ? 'text-mismatch'
+                      : 'text-purple-200/95'
+                }`}
               >
+                {(st.locked || st.isSpliced) && (
+                  <Lock className="h-2 w-2 shrink-0 opacity-85" aria-hidden="true" />
+                )}
+                {st.isSpliced && (
+                  <Sparkles className="h-2 w-2 shrink-0 text-amber-300" aria-hidden="true" />
+                )}
                 {formatRivenStatValue(st.value)} {st.stat}
               </span>
             ))}

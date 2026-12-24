@@ -34,8 +34,8 @@ export const TAU_COMBINED_ELEMENTS: readonly TauCombinedElement[] = [
 /**
  * Verified Update 45 Tau + physical pairings from Module:DamageTypes/data:
  * Impact + Tau -> Bind, Puncture + Tau -> Marrow, Slash + Tau -> Rend.
- * Note: Automatic Tau+IPS consumption/priority order is intentionally NOT encoded
- * in combineElements because the cached wiki data does not specify it.
+ * Combining happens in weapon evaluation when both a Tau mod and a matching
+ * physical mod (whose weapon base > 0) are equipped, using slot 1->8 order.
  */
 const TAU_PHYSICAL_COMBINATION_TABLE: Record<PhysicalDamageType, TauCombinedElement> = {
   impact: 'bind',

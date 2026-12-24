@@ -19,10 +19,13 @@ export type { CapacityResult, PolarityMatch } from './modding/capacity.js';
 export {
   BASE_ELEMENTS,
   COMBINED_ELEMENTS,
+  TAU_COMBINED_ELEMENTS,
   combineBaseElements,
   combineElements,
+  combineTauWithPhysical,
   isBaseElement,
   isCombinedElement,
+  isTauCombinedElement,
 } from './modding/elements.js';
 export type {
   ElementalCombinationResult,
@@ -54,6 +57,7 @@ export {
 export type { EnemyDefenseSummary } from './damage30/enemy.js';
 
 export {
+  MAX_AMMO_EFFICIENCY,
   collectIncarnonPerkModifiers,
   evaluateWeapon,
   selectActiveAttack,
@@ -78,6 +82,7 @@ export type { MeleeCombatState } from './melee/melee.js';
 
 export {
   DEFAULT_RIVEN_BASE_STAT_TABLE,
+  UNIFORM_RIVEN_DISPOSITION,
   computeRivenBounds,
   validateRiven,
 } from './riven/bounds.js';
@@ -86,6 +91,25 @@ export type {
   RivenValidationResult,
   RivenValidationViolation,
 } from './riven/bounds.js';
+
+export {
+  SPLICING_RECIPES,
+  applyRivenSplice,
+  canToggleManualLock,
+  countManualLocks,
+  findAvailableSplices,
+  findSpliceRecipeByPair,
+  findSpliceRecipesForClass,
+  isMeleeRivenClass,
+} from './riven/splicing.js';
+export type {
+  AvailableSpliceOption,
+  RivenSpliceRecipe,
+  RivenSpliceScope,
+} from './riven/splicing.js';
+
+export { RIVEN_NAME_TOKENS, generateRivenName } from './riven/naming.js';
+export type { RivenNameToken } from './riven/naming.js';
 
 export { evaluateRivenVsNormalMods } from './riven/evaluator.js';
 export type {

@@ -149,6 +149,16 @@ export const StatKeySchema = z.enum([
   'castingSpeed',
   'parkourVelocity',
   'weakpointDamage',
+  'weakpointCritChance',
+  'statusDamage',
+  'ammoEfficiency',
+  'heavyAttackDamage',
+  'parryAngle',
+  'slamDamage',
+  'magazineReloadWhileHolstered',
+  'weaponRecoil',
+  'zoom',
+  'additionalComboCount',
 ]);
 export type StatKey = z.infer<typeof StatKeySchema>;
 

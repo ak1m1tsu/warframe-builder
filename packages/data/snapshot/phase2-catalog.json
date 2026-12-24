@@ -429,8 +429,8 @@
   "rivenBaseStats": {
     "_meta": {
       "source": "https://wiki.warframe.com/w/Riven_Mods",
-      "verifiedPatch": "U38-41",
-      "notes": "Riven Mod base stat multipliers per weapon class (ratio form, e.g. 1.65 = +165%), attribute count combo multipliers, and ±10% roll variance."
+      "verifiedPatch": "U44.1-45",
+      "notes": "Riven Mod base stat multipliers per weapon class (ratio form, e.g. 1.65 = +165%), attribute count combo multipliers (positive magnitudes), and ±10% roll variance. Effective disposition is standardized at 1.2 as of U44.1.3."
     },
     "categoryMultipliers": {
       "rifle": {
@@ -446,6 +446,8 @@
         "ammoMaximum": 0.5,
         "projectileSpeed": 0.9,
         "punchThrough": 2.7,
+        "zoom": 0.6,
+        "weaponRecoil": 0.9,
         "impact": 1.2,
         "puncture": 1.2,
         "slash": 1.2,
@@ -453,9 +455,23 @@
         "cold": 0.9,
         "electricity": 0.9,
         "toxin": 0.9,
+        "blast": 0.9,
+        "corrosive": 0.9,
+        "gas": 0.9,
+        "magnetic": 0.9,
+        "radiation": 0.9,
+        "viral": 0.9,
         "factionGrineer": 0.45,
         "factionCorpus": 0.45,
-        "factionInfested": 0.45
+        "factionInfested": 0.45,
+        "factionCorrupted": 0.45,
+        "factionScaldra": 0.45,
+        "factionTechrot": 0.45,
+        "weakpointDamage": 1.65,
+        "weakpointCritChance": 1.5,
+        "statusDamage": 1.65,
+        "magazineReloadWhileHolstered": 0.5,
+        "ammoEfficiency": 0.9
       },
       "shotgun": {
         "damage": 1.65,
@@ -470,6 +486,8 @@
         "ammoMaximum": 0.9,
         "projectileSpeed": 0.9,
         "punchThrough": 2.7,
+        "zoom": 0.6,
+        "weaponRecoil": 0.9,
         "impact": 1.2,
         "puncture": 1.2,
         "slash": 1.2,
@@ -477,9 +495,23 @@
         "cold": 0.9,
         "electricity": 0.9,
         "toxin": 0.9,
+        "blast": 0.9,
+        "corrosive": 0.9,
+        "gas": 0.9,
+        "magnetic": 0.9,
+        "radiation": 0.9,
+        "viral": 0.9,
         "factionGrineer": 0.45,
         "factionCorpus": 0.45,
-        "factionInfested": 0.45
+        "factionInfested": 0.45,
+        "factionCorrupted": 0.45,
+        "factionScaldra": 0.45,
+        "factionTechrot": 0.45,
+        "weakpointDamage": 1.65,
+        "weakpointCritChance": 1.2,
+        "statusDamage": 1.65,
+        "magazineReloadWhileHolstered": 0.9,
+        "ammoEfficiency": 0.9
       },
       "pistol": {
         "damage": 2.2,
@@ -494,6 +526,8 @@
         "ammoMaximum": 0.9,
         "projectileSpeed": 0.9,
         "punchThrough": 2.7,
+        "zoom": 0.8,
+        "weaponRecoil": 0.9,
         "impact": 1.2,
         "puncture": 1.2,
         "slash": 1.2,
@@ -501,9 +535,23 @@
         "cold": 0.9,
         "electricity": 0.9,
         "toxin": 0.9,
+        "blast": 0.9,
+        "corrosive": 0.9,
+        "gas": 0.9,
+        "magnetic": 0.9,
+        "radiation": 0.9,
+        "viral": 0.9,
         "factionGrineer": 0.45,
         "factionCorpus": 0.45,
-        "factionInfested": 0.45
+        "factionInfested": 0.45,
+        "factionCorrupted": 0.45,
+        "factionScaldra": 0.45,
+        "factionTechrot": 0.45,
+        "weakpointDamage": 2.2,
+        "weakpointCritChance": 1.5,
+        "statusDamage": 2.2,
+        "magazineReloadWhileHolstered": 0.9,
+        "ammoEfficiency": 0.9
       },
       "melee": {
         "damage": 1.65,
@@ -516,6 +564,7 @@
         "comboDuration": 8,
         "initialCombo": 25,
         "heavyAttackEfficiency": 0.75,
+        "additionalComboCount": 1,
         "impact": 1.2,
         "puncture": 1.2,
         "slash": 1.2,
@@ -523,9 +572,23 @@
         "cold": 0.9,
         "electricity": 0.9,
         "toxin": 0.9,
+        "blast": 0.9,
+        "corrosive": 0.9,
+        "gas": 0.9,
+        "magnetic": 0.9,
+        "radiation": 0.9,
+        "viral": 0.9,
         "factionGrineer": 0.45,
         "factionCorpus": 0.45,
-        "factionInfested": 0.45
+        "factionInfested": 0.45,
+        "factionCorrupted": 0.45,
+        "factionScaldra": 0.45,
+        "factionTechrot": 0.45,
+        "heavyAttackDamage": 1,
+        "heavyWindUp": 8,
+        "parryAngle": 2,
+        "slamDamage": 1.65,
+        "statusDamage": 1.65
       },
       "kitgun": {
         "damage": 2.2,
@@ -540,6 +603,8 @@
         "ammoMaximum": 0.9,
         "projectileSpeed": 0.9,
         "punchThrough": 2.7,
+        "zoom": 0.8,
+        "weaponRecoil": 0.9,
         "impact": 1.2,
         "puncture": 1.2,
         "slash": 1.2,
@@ -547,9 +612,23 @@
         "cold": 0.9,
         "electricity": 0.9,
         "toxin": 0.9,
+        "blast": 0.9,
+        "corrosive": 0.9,
+        "gas": 0.9,
+        "magnetic": 0.9,
+        "radiation": 0.9,
+        "viral": 0.9,
         "factionGrineer": 0.45,
         "factionCorpus": 0.45,
-        "factionInfested": 0.45
+        "factionInfested": 0.45,
+        "factionCorrupted": 0.45,
+        "factionScaldra": 0.45,
+        "factionTechrot": 0.45,
+        "weakpointDamage": 2.2,
+        "weakpointCritChance": 1.5,
+        "statusDamage": 2.2,
+        "magazineReloadWhileHolstered": 0.9,
+        "ammoEfficiency": 0.9
       },
       "zaw": {
         "damage": 1.65,
@@ -562,6 +641,7 @@
         "comboDuration": 8,
         "initialCombo": 25,
         "heavyAttackEfficiency": 0.75,
+        "additionalComboCount": 1,
         "impact": 1.2,
         "puncture": 1.2,
         "slash": 1.2,
@@ -569,9 +649,23 @@
         "cold": 0.9,
         "electricity": 0.9,
         "toxin": 0.9,
+        "blast": 0.9,
+        "corrosive": 0.9,
+        "gas": 0.9,
+        "magnetic": 0.9,
+        "radiation": 0.9,
+        "viral": 0.9,
         "factionGrineer": 0.45,
         "factionCorpus": 0.45,
-        "factionInfested": 0.45
+        "factionInfested": 0.45,
+        "factionCorrupted": 0.45,
+        "factionScaldra": 0.45,
+        "factionTechrot": 0.45,
+        "heavyAttackDamage": 1,
+        "heavyWindUp": 8,
+        "parryAngle": 2,
+        "slamDamage": 1.65,
+        "statusDamage": 1.65
       }
     },
     "comboMultipliers": {
@@ -580,14 +674,14 @@
       },
       "2+1": {
         "pos": 1.2375,
-        "neg": -0.495
+        "neg": 0.495
       },
       "3+0": {
         "pos": 0.75
       },
       "3+1": {
         "pos": 0.9375,
-        "neg": -0.75
+        "neg": 0.75
       }
     },
     "rollVariance": {

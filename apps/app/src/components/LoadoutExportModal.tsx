@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Check, Download, Flame, Image as ImageIcon, Layers, Loader2, X } from 'lucide-react';
+import { Check, Coins, Download, Flame, Image as ImageIcon, Layers, Loader2, X } from 'lucide-react';
 import type {
   Arcane,
   Build,
@@ -14,6 +14,7 @@ import type {
 import type { LoadoutEvaluationResult } from '@wf-builder/engine';
 import { t } from '../i18n';
 import { getPlatformAdapter } from '../platform/adapter';
+import { useLoadoutPriceSummary } from '../pricing/useMarketPrices';
 import {
   BuildCardSurface,
   collectBuildImagePaths,
@@ -61,9 +62,12 @@ export function LoadoutExportModal({
   localeStrings,
 }: LoadoutExportModalProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
+  const [includePrice, setIncludePrice] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const priceSummary = useLoadoutPriceSummary(loadout, buildsById, itemsById);
 
   const entries = useMemo<ResolvedLoadoutEntry[]>(() => {
     const list: ResolvedLoadoutEntry[] = [];
@@ -243,6 +247,46 @@ export function LoadoutExportModal({
                       ))}
                     </div>
                   )}
+
+                  {/* Optional Loadout Price Summary Strip */}
+                  {includePrice && (
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-orokin/35 bg-orokin/10 px-3 py-2 font-mono text-[10.5px] tabular-nums">
+                      <div className="flex items-center gap-1.5 text-orokin">
+                        <Coins className="h-3.5 w-3.5 shrink-0" />
+                        <span className="font-bold tracking-wider uppercase">
+                          {t('price.loadoutTitle')}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-slate-300">
+                          {t('price.loadoutFullValue')}:{' '}
+                          <strong className="text-orokin-light">
+                            {t('price.platSuffix', {
+                              price: priceSummary.fullValue.toLocaleString(),
+                            })}
+                          </strong>
+                        </span>
+                        <span className="text-slate-300">
+                          {t('price.remainingCost')}:{' '}
+                          <strong className="text-energy-bright">
+                            {t('price.platSuffix', {
+                              price: priceSummary.remainingCost.toLocaleString(),
+                            })}
+                          </strong>
+                        </span>
+                        {priceSummary.unpricedCount > 0 && (
+                          <span className="rounded border border-border-subtle bg-[#07090e]/80 px-1.5 py-0.5 text-[9.5px] text-slate-400">
+                            {t('price.unpricedCount', { count: priceSummary.unpricedCount })}
+                          </span>
+                        )}
+                        {priceSummary.dedupedCount > 0 && (
+                          <span className="text-[9.5px] font-sans text-slate-400">
+                            {t('price.dedupedNote', { count: priceSummary.dedupedCount })}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Stacked Build Cards */}
@@ -273,8 +317,17 @@ export function LoadoutExportModal({
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <div className="text-xs text-slate-400">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-300 select-none">
+                <input
+                  type="checkbox"
+                  checked={includePrice}
+                  onChange={(e) => setIncludePrice(e.target.checked)}
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-border-bright bg-void accent-orokin"
+                />
+                <span>{t('price.includeInExport')}</span>
+              </label>
               {isLoadingImages && entries.length > 0 && (
                 <span className="inline-flex items-center gap-1.5 text-energy-bright">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

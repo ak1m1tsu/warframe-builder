@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
+import * as Tooltip from '@radix-ui/react-tooltip';
 import {
   ArrowRight,
   Check,
+  Coins,
   Flame,
   Image as ImageIcon,
+  Info,
   Layers,
   Plus,
   Save,
@@ -15,6 +18,7 @@ import {
 import { evaluateLoadout } from '@wf-builder/engine';
 import type { Build, Item, Loadout, Mod } from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
+import { useLoadoutPriceSummary } from '../pricing/useMarketPrices';
 import { findItemById, generateBuildId } from '../data/loader';
 import { t } from '../i18n';
 import { loadoutToShareUrl } from '../share/codec';
@@ -181,6 +185,8 @@ export function LoadoutsPage() {
     () => getActiveExternalBuffPills(loadoutEval?.derivedWeaponBuffs, 'decimal'),
     [loadoutEval?.derivedWeaponBuffs],
   );
+
+  const priceSummary = useLoadoutPriceSummary(draft, buildsById, itemsById);
 
   const combinedDps =
     (loadoutEval?.primary?.weaponStats?.dps.totalEffectiveDps ?? 0) +
@@ -458,6 +464,90 @@ export function LoadoutsPage() {
               {formatDps(combinedDps)}
             </div>
           </div>
+        </div>
+
+        {/* Loadout Price (Warframe.Market) Summary */}
+        <div className="space-y-2.5 rounded-lg border border-border-subtle bg-void/60 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-orokin uppercase">
+              <Coins className="h-3.5 w-3.5" />
+              <span>{t('price.loadoutTitle')}</span>
+              {priceSummary.hasFallbackRank && (
+                <Tooltip.Root>
+                  <Tooltip.Trigger asChild>
+                    <span className="inline-flex cursor-help items-center text-amber-300">
+                      <Info className="h-3 w-3" />
+                    </span>
+                  </Tooltip.Trigger>
+                  <Tooltip.Portal>
+                    <Tooltip.Content
+                      side="top"
+                      sideOffset={4}
+                      className="z-50 max-w-[220px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] font-normal normal-case tracking-normal text-slate-200 shadow-xl"
+                    >
+                      {t('price.fallbackNote')}
+                      <Tooltip.Arrow className="fill-border-bright" />
+                    </Tooltip.Content>
+                  </Tooltip.Portal>
+                </Tooltip.Root>
+              )}
+            </div>
+
+            {priceSummary.unpricedCount > 0 && (
+              <span className="rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                {t('price.unpricedCount', { count: priceSummary.unpricedCount })}
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-md border border-orokin/35 bg-orokin/10 p-2">
+              <div className="text-[10px] font-semibold tracking-wider text-orokin uppercase">
+                {t('price.loadoutFullValue')}
+              </div>
+              <div className="mt-0.5 font-mono text-lg font-bold tabular-nums text-orokin-light">
+                {t('price.platSuffix', { price: priceSummary.fullValue.toLocaleString() })}
+              </div>
+            </div>
+            <div className="rounded-md border border-border-subtle bg-surface-elevated p-2">
+              <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                {t('price.remainingCost')}
+              </div>
+              <div className="mt-0.5 font-mono text-lg font-bold tabular-nums text-energy-bright">
+                {t('price.platSuffix', { price: priceSummary.remainingCost.toLocaleString() })}
+              </div>
+            </div>
+          </div>
+
+          {priceSummary.dedupedCount > 0 && (
+            <p className="text-[11px] text-slate-400">
+              {t('price.dedupedNote', { count: priceSummary.dedupedCount })}
+            </p>
+          )}
+
+          {priceSummary.buildBreakdown.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {priceSummary.buildBreakdown.map((entry) => (
+                <div
+                  key={entry.buildId}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface-elevated px-2 py-1 text-[11px]"
+                >
+                  <span className="text-[9px] font-semibold tracking-wider text-slate-500 uppercase">
+                    {entry.itemCategory}
+                  </span>
+                  <span className="font-medium text-slate-200">{entry.itemName}</span>
+                  <span className="font-mono font-semibold tabular-nums text-orokin-light">
+                    {t('price.platSuffix', { price: entry.fullValue.toLocaleString() })}
+                  </span>
+                  {entry.unpricedCount > 0 && (
+                    <span className="font-mono text-[9px] text-slate-400">
+                      {t('price.unpricedCount', { count: entry.unpricedCount })}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

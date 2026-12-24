@@ -11,6 +11,7 @@ import type {
   Polarity,
   Riven,
 } from '@wf-builder/data';
+import type { PriceStatus } from '@wf-builder/engine';
 import { getLocalizedName, t } from '../i18n';
 import { ModDescription } from './ModDescription';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
@@ -37,6 +38,14 @@ const RARITY_ACCENT_MAP: Record<ModRarity, string> = {
   riven: 'bg-rarity-riven',
 };
 
+export interface SlotPriceBadge {
+  price: number | null;
+  status: PriceStatus;
+  isFallbackRank: boolean;
+  usedRank?: number;
+  wfmUrl: string | null;
+}
+
 interface ModSlotCardProps {
   slot: BuildModSlot;
   mod?: Mod;
@@ -53,6 +62,97 @@ interface ModSlotCardProps {
   onCompareRiven?: () => void;
   label: string;
   orderNumber?: number;
+  priceBadge?: SlotPriceBadge;
+}
+
+function PricePill({ badge }: { badge: SlotPriceBadge }) {
+  if (badge.status === 'untradeable') {
+    return (
+      <Tooltip.Root>
+        <Tooltip.Trigger asChild>
+          <span
+            onClick={(e) => e.stopPropagation()}
+            className="shrink-0 rounded border border-border-subtle bg-void/80 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none text-slate-500"
+          >
+            {t('price.untradeableShort')}
+          </span>
+        </Tooltip.Trigger>
+        <Tooltip.Portal>
+          <Tooltip.Content
+            side="top"
+            sideOffset={4}
+            className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+          >
+            {t('price.untradeable')}
+            <Tooltip.Arrow className="fill-border-bright" />
+          </Tooltip.Content>
+        </Tooltip.Portal>
+      </Tooltip.Root>
+    );
+  }
+
+  if (badge.status === 'priced' && badge.price !== null) {
+    const label = t('price.platSuffix', { price: badge.price.toLocaleString() });
+    if (badge.isFallbackRank && badge.usedRank !== undefined) {
+      return (
+        <Tooltip.Root>
+          <Tooltip.Trigger asChild>
+            <span
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex shrink-0 items-center gap-0.5 rounded border border-amber-400/35 bg-amber-500/10 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none tabular-nums text-amber-200"
+            >
+              <span>~{label}</span>
+              <span className="text-[8px] text-amber-300/80">
+                {t('price.fallbackShort', { rank: badge.usedRank })}
+              </span>
+            </span>
+          </Tooltip.Trigger>
+          <Tooltip.Portal>
+            <Tooltip.Content
+              side="top"
+              sideOffset={4}
+              className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+            >
+              {t('price.fallbackRankTooltip', { rank: badge.usedRank })}
+              <Tooltip.Arrow className="fill-border-bright" />
+            </Tooltip.Content>
+          </Tooltip.Portal>
+        </Tooltip.Root>
+      );
+    }
+
+    return (
+      <span
+        onClick={(e) => e.stopPropagation()}
+        className="shrink-0 rounded border border-orokin/35 bg-orokin/10 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none tabular-nums text-orokin-light"
+      >
+        {label}
+      </span>
+    );
+  }
+
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>
+        <span
+          onClick={(e) => e.stopPropagation()}
+          className="shrink-0 rounded border border-border-subtle bg-void/70 px-1 py-0.5 font-mono text-[9px] font-semibold leading-none text-slate-500"
+        >
+          —
+        </span>
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content
+          side="top"
+          sideOffset={4}
+          className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+        >
+          {t('price.noData')}
+          <Tooltip.Arrow className="fill-border-bright" />
+        </Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  );
 }
 
 export function ModSlotCard({
@@ -71,6 +171,7 @@ export function ModSlotCard({
   onCompareRiven,
   label,
   orderNumber,
+  priceBadge,
 }: ModSlotCardProps) {
   const { setNodeRef: setDropRef, isOver } = useDroppable({
     id: `slot-${slot.slotIndex}`,
@@ -203,11 +304,23 @@ export function ModSlotCard({
               >
                 <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-purple-400/70" />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1">
-                    <Sparkles className="h-2.5 w-2.5 shrink-0 text-purple-300" />
-                    <span className="truncate text-xs font-semibold leading-tight text-purple-200">
-                      {riven.name}
-                    </span>
+                  <div className="flex items-center justify-between gap-1">
+                    <div className="flex min-w-0 items-center gap-1">
+                      <Sparkles className="h-2.5 w-2.5 shrink-0 text-purple-300" />
+                      <span className="truncate text-xs font-semibold leading-tight text-purple-200">
+                        {riven.name}
+                      </span>
+                    </div>
+                    <PricePill
+                      badge={
+                        priceBadge ?? {
+                          price: null,
+                          status: 'untradeable',
+                          isFallbackRank: false,
+                          wfmUrl: null,
+                        }
+                      }
+                    />
                   </div>
                   <div className="mt-0.5 flex flex-wrap gap-x-1.5 font-mono text-[9px] text-slate-300">
                     {riven.stats.map((st, idx) => (
@@ -269,12 +382,28 @@ export function ModSlotCard({
                         <div className="line-clamp-2 text-xs font-semibold leading-tight text-slate-100">
                           {getLocalizedName(mod, localeStrings)}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1 text-[9px] font-medium tracking-wider text-slate-400 uppercase">
-                          <PolarityIcon
-                            polarity={mod.polarity}
-                            className={`h-2.5 w-2.5 ${getPolarityColorClass(mod.polarity)}`}
-                          />
-                          <span>{mod.rarity}</span>
+                        <div className="mt-0.5 flex items-center justify-between gap-1">
+                          <div className="flex min-w-0 items-center gap-1 text-[9px] font-medium tracking-wider text-slate-400 uppercase">
+                            <PolarityIcon
+                              polarity={mod.polarity}
+                              className={`h-2.5 w-2.5 shrink-0 ${getPolarityColorClass(mod.polarity)}`}
+                            />
+                            <span className="truncate">{mod.rarity}</span>
+                          </div>
+                          {priceBadge && (
+                            <PricePill
+                              badge={
+                                mod.rarity === 'riven'
+                                  ? {
+                                      price: null,
+                                      status: 'untradeable',
+                                      isFallbackRank: false,
+                                      wfmUrl: null,
+                                    }
+                                  : priceBadge
+                              }
+                            />
+                          )}
                         </div>
                       </div>
                     </div>

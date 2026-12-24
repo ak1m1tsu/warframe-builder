@@ -5,6 +5,7 @@ import type { Mod } from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { t } from '../i18n';
 import { getPlatformAdapter } from '../platform/adapter';
+import { useBuildPriceSummary } from '../pricing/useMarketPrices';
 import {
   BuildCardSurface,
   collectBuildImagePaths,
@@ -27,6 +28,7 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
   const rivens = useBuilderStore((s) => s.rivens);
 
   const cardRef = useRef<HTMLDivElement>(null);
+  const [includePrice, setIncludePrice] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exported, setExported] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -35,6 +37,8 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
     () => resolveItemForBuild(catalog, modularCatalog, activeBuild),
     [catalog, modularCatalog, activeBuild],
   );
+
+  const priceSummary = useBuildPriceSummary(activeBuild, item);
 
   const modsById = useMemo(
     () => new Map<string, Mod>(catalog?.mods.map((m) => [m.id, m]) ?? []),
@@ -125,6 +129,7 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
                 arcanesById={arcanesById}
                 localeStrings={localeStrings}
                 imageMap={imageMap}
+                priceSummary={includePrice ? priceSummary : undefined}
               />
             </div>
           </div>
@@ -135,8 +140,17 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <div className="text-xs text-slate-400">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-300 select-none">
+                <input
+                  type="checkbox"
+                  checked={includePrice}
+                  onChange={(e) => setIncludePrice(e.target.checked)}
+                  className="h-3.5 w-3.5 cursor-pointer rounded border-border-bright bg-void accent-orokin"
+                />
+                <span>{t('price.includeInExport')}</span>
+              </label>
               {isLoadingImages && (
                 <span className="inline-flex items-center gap-1.5 text-energy-bright">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

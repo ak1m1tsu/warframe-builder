@@ -1,4 +1,36 @@
 import React, { useEffect, useState } from 'react';
+import type { PriceSnapshot } from '@wf-builder/engine';
+
+export interface LivePriceRequest {
+  slug: string;
+  targetRank?: number;
+}
+
+export interface LivePriceResult {
+  slug: string;
+  price?: number | null;
+  sampleCount?: number;
+  usedRank?: number | null;
+  isFallbackRank?: boolean;
+  ranks?: Record<string, number> | null;
+  rankSamples?: Record<string, number> | null;
+  fetchedAt?: number;
+  error?: string | null;
+}
+
+function parsePriceSnapshot(raw: unknown): PriceSnapshot {
+  if (
+    !raw ||
+    typeof raw !== 'object' ||
+    (raw as { schemaVersion?: unknown }).schemaVersion !== 1 ||
+    !(raw as { prices?: unknown }).prices ||
+    typeof (raw as { prices?: unknown }).prices !== 'object' ||
+    Array.isArray((raw as { prices?: unknown }).prices)
+  ) {
+    throw new Error('Invalid market price snapshot format');
+  }
+  return raw as PriceSnapshot;
+}
 
 export interface AssetCacheStats {
   fileCount: number;
@@ -52,6 +84,8 @@ export interface PlatformAdapter {
     onProgress?: (done: number, total: number) => void,
     signal?: AbortSignal,
   ): Promise<PrefetchResult>;
+  fetchMarketSnapshot(url: string): Promise<PriceSnapshot>;
+  fetchLiveMarketPrices(requests: LivePriceRequest[]): Promise<LivePriceResult[]>;
 }
 
 declare global {
@@ -205,6 +239,17 @@ function createWebAdapter(): PlatformAdapter {
       }
 
       return result;
+    },
+    async fetchMarketSnapshot(url: string): Promise<PriceSnapshot> {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Failed to fetch market snapshot (HTTP ${response.status})`);
+      }
+      const data: unknown = await response.json();
+      return parsePriceSnapshot(data);
+    },
+    async fetchLiveMarketPrices(_requests: LivePriceRequest[]): Promise<LivePriceResult[]> {
+      return [];
     },
   };
 }
@@ -370,6 +415,17 @@ function createTauriAdapter(): PlatformAdapter {
 
       return result;
     },
+    async fetchMarketSnapshot(url: string): Promise<PriceSnapshot> {
+      const { invoke } = await import('@tauri-apps/api/core');
+      const rawText = await invoke<string>('fetch_market_snapshot', { url });
+      const data: unknown = JSON.parse(rawText);
+      return parsePriceSnapshot(data);
+    },
+    async fetchLiveMarketPrices(requests: LivePriceRequest[]): Promise<LivePriceResult[]> {
+      if (requests.length === 0) return [];
+      const { invoke } = await import('@tauri-apps/api/core');
+      return invoke<LivePriceResult[]>('fetch_market_prices', { requests });
+    },
   };
 }
 
@@ -435,6 +491,7 @@ export function LazyGameImage({ src, alt, className = '', fallbackLabel }: LazyG
   return React.createElement('img', {
     src: resolvedUrl,
     alt,
+    crossOrigin: 'anonymous',
     loading: 'lazy',
     decoding: 'async',
     onError: () => setFailed(true),

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toBlob, toPng } from 'html-to-image';
-import { Flame, Sparkles } from 'lucide-react';
+import { Coins, Flame, Sparkles } from 'lucide-react';
 import type {
   Arcane,
   Build,
@@ -14,8 +14,13 @@ import type {
   ModRarity,
   Riven,
 } from '@wf-builder/data';
+import { countAppliedForma } from '@wf-builder/engine';
 import { getLocalizedName, t } from '../i18n';
-import { getPlatformAdapter, resolveCatalogAssetUrl } from '../platform/adapter';
+import {
+  WEB_ART_CACHE_NAME,
+  getPlatformAdapter,
+  resolveCatalogAssetUrl,
+} from '../platform/adapter';
 import { ElementChip } from './ElementChip';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
 
@@ -44,15 +49,127 @@ const RARITY_ACCENT_MAP: Record<ModRarity, string> = {
 const resolvedDataUrlCache = new Map<string, string>();
 const inFlightRequests = new Map<string, Promise<string | null>>();
 
-function arrayBufferToDataUrl(buffer: ArrayBuffer, contentType: string | null): string {
+function inferMimeFromUrl(url: string): string | null {
+  const withoutQuery = url.split('?')[0]?.split('#')[0] ?? url;
+  // Warframe PublicExport URLs append `!<hash>` after the extension (e.g. `Ash.png!00_...`).
+  const path = (withoutQuery.split('!')[0] ?? withoutQuery).toLowerCase();
+  if (path.endsWith('.png')) return 'image/png';
+  if (path.endsWith('.jpg') || path.endsWith('.jpeg')) return 'image/jpeg';
+  if (path.endsWith('.webp')) return 'image/webp';
+  if (path.endsWith('.gif')) return 'image/gif';
+  if (path.endsWith('.svg')) return 'image/svg+xml';
+  return null;
+}
+
+function sniffImageMimeType(bytes: Uint8Array): string | null {
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return 'image/png';
+  }
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return 'image/jpeg';
+  }
+  if (
+    bytes.length >= 6 &&
+    bytes[0] === 0x47 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x38
+  ) {
+    return 'image/gif';
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return 'image/webp';
+  }
+  return null;
+}
+
+function detectImageMimeType(
+  bytes: Uint8Array,
+  contentType: string | null,
+  url: string,
+): string {
+  const sniffed = sniffImageMimeType(bytes);
+  if (sniffed) return sniffed;
+  const cleaned = contentType?.split(';')[0]?.trim().toLowerCase();
+  if (cleaned && cleaned !== 'application/octet-stream') {
+    return cleaned;
+  }
+  return inferMimeFromUrl(url) ?? 'application/octet-stream';
+}
+
+function normalizeDataUrlMime(dataUrl: string, fallbackUrl: string): string {
+  const match = /^data:([^;,]+)?(;base64)?,(.*)$/is.exec(dataUrl);
+  if (!match) return dataUrl;
+  const mime = (match[1] ?? '').trim().toLowerCase();
+  if (mime && mime !== 'application/octet-stream') return dataUrl;
+  const isBase64 = Boolean(match[2]);
+  const payload = match[3] ?? '';
+  let inferred: string | null = null;
+  if (isBase64 && payload.length >= 16) {
+    try {
+      const head = atob(payload.slice(0, 16));
+      const headBytes = new Uint8Array(head.length);
+      for (let i = 0; i < head.length; i += 1) {
+        headBytes[i] = head.charCodeAt(i);
+      }
+      inferred = sniffImageMimeType(headBytes);
+    } catch {
+      inferred = null;
+    }
+  }
+  inferred = inferred ?? inferMimeFromUrl(fallbackUrl);
+  if (!inferred) return dataUrl;
+  return `data:${inferred}${match[2] ?? ''},${payload}`;
+}
+
+function arrayBufferToDataUrl(
+  buffer: ArrayBuffer,
+  contentType: string | null,
+  url: string,
+): string {
   const bytes = new Uint8Array(buffer);
   const chunkSize = 0x8000;
   let binary = '';
   for (let i = 0; i < bytes.length; i += chunkSize) {
     binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
   }
-  const mimeType = contentType?.split(';')[0]?.trim() || 'application/octet-stream';
+  const mimeType = detectImageMimeType(bytes, contentType, url);
   return `data:${mimeType};base64,${btoa(binary)}`;
+}
+
+async function evictOpaqueCachedResponse(url: string): Promise<boolean> {
+  if (typeof caches === 'undefined') return false;
+  try {
+    const cache = await caches.open(WEB_ART_CACHE_NAME);
+    const existing = await cache.match(url);
+    if (existing?.type === 'opaque') {
+      await cache.delete(url);
+      return true;
+    }
+  } catch {
+    // Ignore Cache Storage errors
+  }
+  return false;
 }
 
 /**
@@ -74,17 +191,36 @@ export async function inlineImageAsDataUrl(rawImagePath: string): Promise<string
     try {
       const resolvedUrl = await getPlatformAdapter().fetchAssetUrl(normalized);
       if (resolvedUrl.startsWith('data:')) {
-        resolvedDataUrlCache.set(rawImagePath, resolvedUrl);
-        return resolvedUrl;
+        const fixedDataUrl = normalizeDataUrlMime(resolvedUrl, normalized);
+        resolvedDataUrlCache.set(rawImagePath, fixedDataUrl);
+        return fixedDataUrl;
       }
 
-      const resp = await fetch(resolvedUrl, { mode: 'cors' });
-      if (!resp.ok) return null;
+      let resp: Response | null = null;
+      try {
+        resp = await fetch(resolvedUrl, { mode: 'cors' });
+      } catch {
+        resp = null;
+      }
+
+      // Self-heal poisoned opaque (status 0) entries left in SW cache by earlier no-cors <img> loads.
+      if (!resp || !resp.ok || resp.type === 'opaque') {
+        const evicted = await evictOpaqueCachedResponse(resolvedUrl);
+        if (evicted) {
+          resp = await fetch(resolvedUrl, { mode: 'cors' });
+        }
+      }
+
+      if (!resp || !resp.ok || resp.type === 'opaque') return null;
 
       // Read via arrayBuffer() rather than blob() + FileReader to avoid
       // cross-realm Blob rejections when tests run under Node/undici + jsdom.
       const buffer = await resp.arrayBuffer();
-      const dataUrl = arrayBufferToDataUrl(buffer, resp.headers.get('content-type'));
+      const dataUrl = arrayBufferToDataUrl(
+        buffer,
+        resp.headers.get('content-type'),
+        resolvedUrl,
+      );
       resolvedDataUrlCache.set(rawImagePath, dataUrl);
       return dataUrl;
     } catch {
@@ -188,7 +324,30 @@ export function dataUrlToBytes(dataUrl: string): Uint8Array {
   return bytes;
 }
 
+async function waitForImagesDecoded(el: HTMLElement): Promise<void> {
+  const imgs = Array.from(el.querySelectorAll('img'));
+  await Promise.all(
+    imgs.map(async (img) => {
+      if (typeof img.decode === 'function') {
+        try {
+          await img.decode();
+        } catch {
+          // Ignore individual broken images so export still completes
+        }
+        return;
+      }
+      if (img.complete) return;
+      await new Promise<void>((resolve) => {
+        img.addEventListener('load', () => resolve(), { once: true });
+        img.addEventListener('error', () => resolve(), { once: true });
+      });
+    }),
+  );
+}
+
 export async function renderElementToPngBytes(el: HTMLElement): Promise<Uint8Array> {
+  await waitForImagesDecoded(el);
+
   const options = {
     pixelRatio: 2,
     cacheBust: true,
@@ -354,6 +513,12 @@ function formatRivenStatValue(value: number): string {
   return `${sign}${value.toFixed(1)}`;
 }
 
+export interface ExportCardPriceSummary {
+  fullValue: number;
+  remainingCost: number;
+  unpricedCount: number;
+}
+
 export interface BuildCardSurfaceProps {
   item: Item;
   build: Build;
@@ -365,6 +530,7 @@ export interface BuildCardSurfaceProps {
   localeStrings: Record<string, string>;
   imageMap: Record<string, string>;
   compact?: boolean;
+  priceSummary?: ExportCardPriceSummary;
 }
 
 export function BuildCardSurface({
@@ -378,6 +544,7 @@ export function BuildCardSurface({
   localeStrings,
   imageMap,
   compact = false,
+  priceSummary,
 }: BuildCardSurfaceProps) {
   const itemName = getLocalizedName(item, localeStrings);
   const itemImg = item.imagePath ? imageMap[item.imagePath] : undefined;
@@ -504,6 +671,16 @@ export function BuildCardSurface({
 
   const weaponStats = calculation?.weaponStats;
   const warframeStats = calculation?.warframeStats;
+  const appliedForma = countAppliedForma(item, build);
+  const additionalForma = calculation?.capacity.formaRequiredEstimate ?? 0;
+  const formaLabel =
+    appliedForma > 0 && additionalForma > 0
+      ? `${appliedForma} Forma (+~${additionalForma})`
+      : appliedForma > 0
+        ? `${appliedForma} Forma`
+        : additionalForma > 0
+          ? t('toolbar.formaEst', { count: additionalForma })
+          : '0 Forma';
 
   return (
     <div
@@ -557,9 +734,7 @@ export function BuildCardSurface({
             {calculation?.capacity.used ?? 0} / {calculation?.capacity.max ?? 0} CAP
           </div>
           <div className="font-mono text-[10px] text-slate-400">
-            {t('toolbar.formaEst', {
-              count: calculation?.capacity.formaRequiredEstimate ?? 0,
-            })}
+            {formaLabel}
           </div>
         </div>
       </div>
@@ -751,6 +926,35 @@ export function BuildCardSurface({
           </span>
         </div>
       </div>
+
+      {/* Optional Build Price Strip */}
+      {priceSummary && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-orokin/35 bg-orokin/10 px-2.5 py-1.5 font-mono text-[10px] tabular-nums">
+          <div className="flex items-center gap-1.5 text-orokin">
+            <Coins className="h-3 w-3 shrink-0" />
+            <span className="font-bold tracking-wider uppercase">{t('price.title')}</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-slate-300">
+              {t('price.fullValue')}:{' '}
+              <strong className="text-orokin-light">
+                {t('price.platSuffix', { price: priceSummary.fullValue.toLocaleString() })}
+              </strong>
+            </span>
+            <span className="text-slate-300">
+              {t('price.remainingCost')}:{' '}
+              <strong className="text-energy-bright">
+                {t('price.platSuffix', { price: priceSummary.remainingCost.toLocaleString() })}
+              </strong>
+            </span>
+            {priceSummary.unpricedCount > 0 && (
+              <span className="rounded border border-border-subtle bg-[#090b10]/80 px-1.5 py-0.5 text-[9px] text-slate-400">
+                {t('price.unpricedCount', { count: priceSummary.unpricedCount })}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

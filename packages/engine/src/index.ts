@@ -7,7 +7,9 @@ export {
   calculateCapacity,
   computeAuraOrStanceBonus,
   computeSlotEffectiveDrain,
+  countAppliedForma,
   getEffectiveModRank,
+  getNativeSlotPolarity,
   getRawModDrain,
   getSlotBasePolarity,
   resolvePolarityMatch,
@@ -133,3 +135,31 @@ export type {
   EngineWorkerRequest,
   EngineWorkerResponse,
 } from './worker/protocol.js';
+
+export {
+  MARKET_PRICE_TTL_MS,
+  WFM_ITEM_BASE_URL,
+  getWfmItemUrl,
+  isItemExplicitlyUntradeable,
+  isPriceEntryStale,
+  makeOwnershipKey,
+  priceBuild,
+  priceLoadout,
+  resolveMarketSlug,
+  resolveRankPrice,
+} from './pricing.js';
+export type {
+  BuildPriceSummary,
+  CachedPriceEntry,
+  LoadoutBuildPriceBreakdown,
+  LoadoutPriceSummary,
+  MarketItemKind,
+  MarketSlugMap,
+  PriceSnapshot,
+  PriceSnapshotEntry,
+  PriceStatus,
+  PricedLineItem,
+  PricedLineItemRole,
+  PriceBuildInput,
+  PriceLoadoutInput,
+} from './pricing.js';

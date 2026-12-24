@@ -1,8 +1,25 @@
+import { useMemo, useState } from 'react';
 import * as Slider from '@radix-ui/react-slider';
 import * as Switch from '@radix-ui/react-switch';
-import { BatteryCharging, Crosshair, Flame, Shield, Skull, Swords, Zap } from 'lucide-react';
-import type { DamageMap, DamageType, Faction } from '@wf-builder/data';
-import { useBuilderStore } from '../store/useBuilderStore';
+import * as Tooltip from '@radix-ui/react-tooltip';
+import {
+  BatteryCharging,
+  ChevronDown,
+  ChevronUp,
+  Coins,
+  Crosshair,
+  ExternalLink,
+  Flame,
+  RefreshCw,
+  Shield,
+  Skull,
+  Swords,
+  Zap,
+} from 'lucide-react';
+import type { Arcane, DamageMap, DamageType, Faction, Mod } from '@wf-builder/data';
+import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
+import { collectBuildMarketRequests } from '../pricing/service';
+import { formatRelativeAge, isTauriRuntime, useBuildPriceSummary } from '../pricing/useMarketPrices';
 import { ENEMY_PRESETS } from '../data/loader';
 import { t } from '../i18n';
 import { ElementChip } from './ElementChip';
@@ -604,6 +621,9 @@ export function StatPanel() {
         </section>
       )}
 
+      {/* Build Price (Warframe.Market) Card */}
+      <BuildPriceSection />
+
       {/* Interactive Enemy Target Panel */}
       <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
         <div className="flex items-center justify-between">
@@ -809,5 +829,251 @@ function MetricRow({
         {value}
       </span>
     </div>
+  );
+}
+
+function BuildPriceSection() {
+  const [expanded, setExpanded] = useState(true);
+  const catalog = useBuilderStore((s) => s.catalog);
+  const modularCatalog = useBuilderStore((s) => s.modularCatalog);
+  const activeBuild = useBuilderStore((s) => s.activeBuild);
+  const marketSlugMap = useBuilderStore((s) => s.marketSlugMap);
+  const marketSnapshotGeneratedAt = useBuilderStore((s) => s.marketSnapshotGeneratedAt);
+  const marketIsRefreshing = useBuilderStore((s) => s.marketIsRefreshing);
+  const marketError = useBuilderStore((s) => s.marketError);
+  const toggleMarketOwned = useBuilderStore((s) => s.toggleMarketOwned);
+  const refreshMarketPrices = useBuilderStore((s) => s.refreshMarketPrices);
+
+  const activeItem = useMemo(
+    () => resolveItemForBuild(catalog, modularCatalog, activeBuild),
+    [catalog, modularCatalog, activeBuild],
+  );
+
+  const summary = useBuildPriceSummary(activeBuild, activeItem, { autoRefresh: true });
+
+  if (!activeBuild) return null;
+
+  const desktopRuntime = isTauriRuntime();
+  const parsedSnapshotAt = marketSnapshotGeneratedAt ? Date.parse(marketSnapshotGeneratedAt) : null;
+  const effectiveTimestamp =
+    summary.oldestFetchedAt ??
+    (parsedSnapshotAt !== null && Number.isFinite(parsedSnapshotAt) ? parsedSnapshotAt : null);
+  const ageLabel = formatRelativeAge(effectiveTimestamp);
+
+  const handleRefresh = () => {
+    if (!catalog || !marketSlugMap) return;
+    const modsById: Record<string, Mod> = {};
+    for (const mod of catalog.mods) modsById[mod.id] = mod;
+    const arcanesById: Record<string, Arcane> = {};
+    for (const arcane of catalog.arcanes) arcanesById[arcane.id] = arcane;
+    const requests = collectBuildMarketRequests(
+      activeBuild,
+      activeItem,
+      modsById,
+      arcanesById,
+      marketSlugMap,
+    );
+    void refreshMarketPrices(requests, { force: true });
+  };
+
+  return (
+    <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
+      <button
+        type="button"
+        onClick={() => setExpanded((prev) => !prev)}
+        aria-expanded={expanded}
+        className="flex w-full items-center justify-between gap-2 text-left"
+      >
+        <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-orokin uppercase">
+          <Coins className="h-3.5 w-3.5 shrink-0" />
+          <span>{t('price.title')}</span>
+        </h2>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          <span className="rounded border border-orokin/40 bg-orokin/10 px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-orokin-light">
+            {t('price.platSuffix', { price: summary.fullValue.toLocaleString() })}
+          </span>
+          {summary.unpricedCount > 0 && (
+            <span className="rounded border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+              {t('price.unpricedCount', { count: summary.unpricedCount })}
+            </span>
+          )}
+          {expanded ? (
+            <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+          )}
+        </div>
+      </button>
+
+      {expanded && (
+        <div className="space-y-2.5 pt-0.5">
+          {/* Summary totals */}
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-lg border border-orokin/35 bg-gradient-to-br from-orokin/15 to-surface-elevated p-2">
+              <div className="text-[10px] font-semibold tracking-wider text-orokin uppercase">
+                {t('price.fullValue')}
+              </div>
+              <div className="mt-0.5 font-mono text-base font-bold tabular-nums text-orokin-light">
+                {t('price.platSuffix', { price: summary.fullValue.toLocaleString() })}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-border-subtle bg-surface-elevated p-2">
+              <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                {t('price.remainingCost')}
+              </div>
+              <div className="mt-0.5 font-mono text-base font-bold tabular-nums text-energy-bright">
+                {t('price.platSuffix', { price: summary.remainingCost.toLocaleString() })}
+              </div>
+            </div>
+          </div>
+
+          {/* Timestamp + source hint + Desktop live Refresh button */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+              <span className="font-mono">{t('price.asOf', { age: ageLabel })}</span>
+              {summary.unpricedCount > 0 && (
+                <span className="rounded border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[9px] text-slate-400">
+                  {t('price.unpricedCount', { count: summary.unpricedCount })}
+                </span>
+              )}
+              <span className="hidden text-slate-500 xl:inline">
+                {desktopRuntime ? t('price.desktopLiveHint') : t('price.snapshotHint')}
+              </span>
+            </div>
+
+            {desktopRuntime && (
+              <button
+                type="button"
+                onClick={handleRefresh}
+                disabled={marketIsRefreshing}
+                className="inline-flex h-6 items-center gap-1 rounded-md border border-energy/45 bg-energy/15 px-2 text-[10px] font-semibold text-energy-bright transition hover:bg-energy/25 disabled:opacity-50"
+              >
+                <RefreshCw
+                  className={`h-3 w-3 ${marketIsRefreshing ? 'animate-spin' : ''}`}
+                />
+                <span>
+                  {marketIsRefreshing ? t('price.refreshing') : t('price.refresh')}
+                </span>
+              </button>
+            )}
+          </div>
+
+          {marketError && (
+            <div className="rounded-md border border-mismatch/40 bg-mismatch/10 px-2 py-1 text-[10px] text-mismatch">
+              {t('price.error', { message: marketError })}
+            </div>
+          )}
+
+          {/* Itemized list */}
+          {summary.items.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-border-subtle bg-void/40 px-2.5 py-3 text-center text-[11px] text-slate-500">
+              {t('price.emptyBuild')}
+            </p>
+          ) : (
+            <ul className="max-h-72 space-y-1 overflow-y-auto pr-0.5">
+              {summary.items.map((line) => (
+                <li
+                  key={line.key}
+                  className="flex items-center justify-between gap-2 rounded-md border border-border-subtle bg-void/60 px-2 py-1.5 text-xs"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    {line.status === 'untradeable' ? (
+                      <span className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <input
+                        type="checkbox"
+                        checked={line.owned}
+                        onChange={() => void toggleMarketOwned(line.key)}
+                        aria-label={t('price.ownedLabel', { name: line.name })}
+                        className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-border-bright bg-void accent-orokin"
+                      />
+                    )}
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1">
+                        <span
+                          className={`truncate text-[11px] font-medium ${
+                            line.owned && line.status === 'priced'
+                              ? 'text-slate-500 line-through'
+                              : 'text-slate-200'
+                          }`}
+                        >
+                          {line.name}
+                        </span>
+                        {line.wfmUrl && (
+                          <a
+                            href={line.wfmUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t('price.viewOnWfm', { name: line.name })}
+                            className="shrink-0 text-slate-500 transition hover:text-energy-bright"
+                          >
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1 text-[9px] text-slate-500 uppercase">
+                        <span>{t(`price.role.${line.role}`)}</span>
+                        {line.targetRank !== undefined && (
+                          <span className="font-mono text-slate-400">
+                            {t('grid.rankShort', { rank: line.targetRank })}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1">
+                    {line.status === 'priced' && line.price !== null ? (
+                      <>
+                        {line.isFallbackRank && line.usedRank !== undefined && (
+                          <Tooltip.Root>
+                            <Tooltip.Trigger asChild>
+                              <span className="rounded border border-amber-400/35 bg-amber-500/10 px-1 py-0.5 font-mono text-[9px] font-semibold text-amber-200">
+                                {t('price.fallbackShort', { rank: line.usedRank })}
+                              </span>
+                            </Tooltip.Trigger>
+                            <Tooltip.Portal>
+                              <Tooltip.Content
+                                side="top"
+                                sideOffset={4}
+                                className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                              >
+                                {t('price.fallbackRankTooltip', { rank: line.usedRank })}
+                                <Tooltip.Arrow className="fill-border-bright" />
+                              </Tooltip.Content>
+                            </Tooltip.Portal>
+                          </Tooltip.Root>
+                        )}
+                        <span
+                          className={`font-mono text-[11px] font-semibold tabular-nums ${
+                            line.owned
+                              ? 'text-slate-500 line-through'
+                              : 'text-orokin-light'
+                          }`}
+                        >
+                          {t('price.platSuffix', { price: line.price.toLocaleString() })}
+                        </span>
+                      </>
+                    ) : line.status === 'untradeable' ? (
+                      <span className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-slate-500">
+                        <span>{t('price.untradeable')}</span>
+                        <span className="font-mono">0p</span>
+                      </span>
+                    ) : (
+                      <span className="rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-slate-400">
+                        {t('price.noData')}
+                      </span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </section>
   );
 }

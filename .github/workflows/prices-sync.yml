@@ -1,0 +1,60 @@
+name: Market Prices Sync
+
+on:
+  schedule:
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Warframe.Market PC prices snapshot
+        run: npm run -w @wf-builder/data prices:sync -- --map-out "${{ runner.temp }}/market-slugs.json" --out "${{ runner.temp }}/prices.json"
+
+      - name: Publish prices.json to prices branch
+        run: |
+          if [ ! -s "${{ runner.temp }}/prices.json" ]; then
+            echo "prices.json is missing or empty; aborting publish."
+            exit 1
+          fi
+
+          PUBLISH_DIR="${{ runner.temp }}/prices-branch"
+          if git ls-remote --exit-code --heads origin prices >/dev/null 2>&1; then
+            git fetch origin prices
+            git worktree add "$PUBLISH_DIR" origin/prices
+            cd "$PUBLISH_DIR"
+            git checkout -B prices origin/prices
+          else
+            git worktree add --detach "$PUBLISH_DIR"
+            cd "$PUBLISH_DIR"
+            git checkout --orphan prices
+          fi
+
+          find . -maxdepth 1 ! -name '.' ! -name '.git' -exec rm -rf {} +
+          cp "${{ runner.temp }}/prices.json" ./prices.json
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes to prices.json; skipping commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(prices): daily market snapshot [skip ci]"
+            git push origin prices
+          fi

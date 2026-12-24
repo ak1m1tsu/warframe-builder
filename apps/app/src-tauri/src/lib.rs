@@ -1,4 +1,5 @@
 mod asset_cache;
+mod market;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -10,6 +11,8 @@ pub fn run() {
             asset_cache::get_cache_stats,
             asset_cache::clear_asset_cache,
             asset_cache::prefetch_assets,
+            market::fetch_market_snapshot,
+            market::fetch_market_prices,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

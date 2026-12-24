@@ -22,6 +22,7 @@ import { ModSearchPanel } from './components/ModSearchPanel';
 import { StatPanel } from './components/StatPanel';
 import { RivensPage } from './components/RivensPage';
 import { LoadoutsPage } from './components/LoadoutsPage';
+import { useHydrateMarketData } from './pricing/useMarketPrices';
 
 export function App() {
   const activeView = useBuilderStore((s) => s.activeView);
@@ -50,6 +51,8 @@ export function App() {
   useEffect(() => {
     void initCatalog();
   }, [initCatalog]);
+
+  useHydrateMarketData();
 
   const handleDragStart = (event: DragStartEvent) => {
     const data = event.active.data.current as

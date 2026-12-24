@@ -1,9 +1,176 @@
 import { useMemo } from 'react';
+import * as Tooltip from '@radix-ui/react-tooltip';
 import { BarChart3, Loader2, Sparkles, X } from 'lucide-react';
-import type { Arcane, BuildModSlot, Polarity } from '@wf-builder/data';
+import type { Arcane, BuildArcaneSlot, BuildModSlot, CapacitySlotDrain, Mod, Polarity, Riven } from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { getLocalizedName, t } from '../i18n';
+import { useSlotPriceBadge } from '../pricing/useMarketPrices';
 import { ModSlotCard } from './ModSlotCard';
+
+const UNTRADEABLE_BADGE = {
+  price: null,
+  status: 'untradeable' as const,
+  isFallbackRank: false,
+  wfmUrl: null,
+};
+
+function ModSlotCardWithPrice({
+  slot,
+  mod,
+  riven,
+  ...rest
+}: {
+  slot: BuildModSlot;
+  mod?: Mod;
+  riven?: Riven;
+  slotPolarity: Polarity;
+  drainInfo?: CapacitySlotDrain;
+  localeStrings: Record<string, string>;
+  polarityEditMode: boolean;
+  isSelected: boolean;
+  onSelect: () => void;
+  onCyclePolarity: () => void;
+  onRemove: () => void;
+  onRankChange: (rank: number) => void;
+  onCompareRiven?: () => void;
+  label: string;
+  orderNumber?: number;
+}) {
+  const isRiven = Boolean(riven || slot.rivenId || mod?.rarity === 'riven');
+  const badge = useSlotPriceBadge(
+    'mod',
+    isRiven ? undefined : mod?.id,
+    isRiven ? undefined : (slot.modRank ?? mod?.maxRank),
+  );
+  const priceBadge = isRiven ? UNTRADEABLE_BADGE : mod ? badge : undefined;
+
+  return <ModSlotCard slot={slot} mod={mod} riven={riven} priceBadge={priceBadge} {...rest} />;
+}
+
+function ArcaneSlotRowWithPrice({
+  arcSlot,
+  selectedArcane,
+  compatibleArcanes,
+  localeStrings,
+  onAssign,
+  onRankChange,
+}: {
+  arcSlot: BuildArcaneSlot;
+  selectedArcane?: Arcane;
+  compatibleArcanes: Arcane[];
+  localeStrings: Record<string, string>;
+  onAssign: (arcaneId: string | undefined) => void;
+  onRankChange: (rank: number) => void;
+}) {
+  const badge = useSlotPriceBadge('arcane', selectedArcane?.id, arcSlot.rank);
+
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-orokin/30 bg-surface-elevated p-2">
+      <select
+        value={arcSlot.arcaneId ?? ''}
+        onChange={(e) => onAssign(e.target.value || undefined)}
+        className="min-w-0 flex-1 rounded-md border border-border-subtle bg-void px-2 py-1.5 text-xs text-slate-100 focus:border-orokin focus:outline-none"
+      >
+        <option value="">{t('grid.emptyArcane')}</option>
+        {compatibleArcanes.map((arcane) => (
+          <option key={arcane.id} value={arcane.id}>
+            {getLocalizedName(arcane, localeStrings)}
+          </option>
+        ))}
+      </select>
+
+      {selectedArcane && (
+        <>
+          {badge.status === 'priced' && badge.price !== null ? (
+            badge.isFallbackRank && badge.usedRank !== undefined ? (
+              <Tooltip.Root>
+                <Tooltip.Trigger asChild>
+                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded border border-amber-400/35 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-amber-200">
+                    <span>~{t('price.platSuffix', { price: badge.price.toLocaleString() })}</span>
+                    <span className="text-[9px] text-amber-300/80">
+                      {t('price.fallbackShort', { rank: badge.usedRank })}
+                    </span>
+                  </span>
+                </Tooltip.Trigger>
+                <Tooltip.Portal>
+                  <Tooltip.Content
+                    side="top"
+                    sideOffset={4}
+                    className="z-50 max-w-[200px] rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                  >
+                    {t('price.fallbackRankTooltip', { rank: badge.usedRank })}
+                    <Tooltip.Arrow className="fill-border-bright" />
+                  </Tooltip.Content>
+                </Tooltip.Portal>
+              </Tooltip.Root>
+            ) : (
+              <span className="shrink-0 rounded border border-orokin/35 bg-orokin/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-orokin-light">
+                {t('price.platSuffix', { price: badge.price.toLocaleString() })}
+              </span>
+            )
+          ) : badge.status === 'untradeable' ? (
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <span className="shrink-0 rounded border border-border-subtle bg-void/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
+                  {t('price.untradeableShort')}
+                </span>
+              </Tooltip.Trigger>
+              <Tooltip.Portal>
+                <Tooltip.Content
+                  side="top"
+                  sideOffset={4}
+                  className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                >
+                  {t('price.untradeable')}
+                  <Tooltip.Arrow className="fill-border-bright" />
+                </Tooltip.Content>
+              </Tooltip.Portal>
+            </Tooltip.Root>
+          ) : (
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <span className="shrink-0 rounded border border-border-subtle bg-void/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
+                  —
+                </span>
+              </Tooltip.Trigger>
+              <Tooltip.Portal>
+                <Tooltip.Content
+                  side="top"
+                  sideOffset={4}
+                  className="z-50 rounded border border-border-bright bg-surface-elevated px-2 py-1 text-[10px] text-slate-200 shadow-xl"
+                >
+                  {t('price.noData')}
+                  <Tooltip.Arrow className="fill-border-bright" />
+                </Tooltip.Content>
+              </Tooltip.Portal>
+            </Tooltip.Root>
+          )}
+
+          <select
+            value={arcSlot.rank}
+            onChange={(e) => onRankChange(Number(e.target.value))}
+            aria-label="Arcane Rank"
+            className="w-14 rounded-md border border-border-subtle bg-void px-1.5 py-1.5 font-mono text-xs text-orokin-light focus:border-orokin focus:outline-none"
+          >
+            {Array.from({ length: selectedArcane.maxRank + 1 }, (_, r) => (
+              <option key={r} value={r}>
+                R{r}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => onAssign(undefined)}
+            aria-label={t('grid.clear')}
+            className="rounded p-1 text-slate-500 hover:bg-mismatch/20 hover:text-mismatch"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function ModGrid() {
   const catalog = useBuilderStore((s) => s.catalog);
@@ -91,7 +258,7 @@ export function ModGrid() {
           }
         >
           {auraOrStanceSlot && (
-            <ModSlotCard
+            <ModSlotCardWithPrice
               slot={auraOrStanceSlot}
               mod={auraOrStanceSlot.modId ? modsById.get(auraOrStanceSlot.modId) : undefined}
               slotPolarity={getSlotPolarity(auraOrStanceSlot)}
@@ -116,7 +283,7 @@ export function ModGrid() {
           )}
 
           {exilusSlot && (
-            <ModSlotCard
+            <ModSlotCardWithPrice
               slot={exilusSlot}
               mod={exilusSlot.modId ? modsById.get(exilusSlot.modId) : undefined}
               slotPolarity={getSlotPolarity(exilusSlot)}
@@ -148,7 +315,7 @@ export function ModGrid() {
         </div>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {mainSlots.map((slot, idx) => (
-            <ModSlotCard
+            <ModSlotCardWithPrice
               key={slot.slotIndex}
               slot={slot}
               mod={slot.modId ? modsById.get(slot.modId) : undefined}
@@ -282,58 +449,15 @@ export function ModGrid() {
                 ? catalog?.arcanes.find((a) => a.id === arcSlot.arcaneId)
                 : undefined;
               return (
-                <div
+                <ArcaneSlotRowWithPrice
                   key={arcSlot.slotIndex}
-                  className="flex items-center gap-2 rounded-lg border border-orokin/30 bg-surface-elevated p-2"
-                >
-                  <select
-                    value={arcSlot.arcaneId ?? ''}
-                    onChange={(e) =>
-                      assignArcane(
-                        arcSlot.slotIndex,
-                        e.target.value || undefined,
-                      )
-                    }
-                    className="min-w-0 flex-1 rounded-md border border-border-subtle bg-void px-2 py-1.5 text-xs text-slate-100 focus:border-orokin focus:outline-none"
-                  >
-                    <option value="">{t('grid.emptyArcane')}</option>
-                    {compatibleArcanes.map((arcane) => (
-                      <option key={arcane.id} value={arcane.id}>
-                        {getLocalizedName(arcane, localeStrings)}
-                      </option>
-                    ))}
-                  </select>
-
-                  {selectedArcane && (
-                    <>
-                      <select
-                        value={arcSlot.rank}
-                        onChange={(e) =>
-                          setArcaneRank(arcSlot.slotIndex, Number(e.target.value))
-                        }
-                        aria-label="Arcane Rank"
-                        className="w-14 rounded-md border border-border-subtle bg-void px-1.5 py-1.5 font-mono text-xs text-orokin-light focus:border-orokin focus:outline-none"
-                      >
-                        {Array.from(
-                          { length: selectedArcane.maxRank + 1 },
-                          (_, r) => (
-                            <option key={r} value={r}>
-                              R{r}
-                            </option>
-                          ),
-                        )}
-                      </select>
-                      <button
-                        type="button"
-                        onClick={() => assignArcane(arcSlot.slotIndex, undefined)}
-                        aria-label={t('grid.clear')}
-                        className="rounded p-1 text-slate-500 hover:bg-mismatch/20 hover:text-mismatch"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </>
-                  )}
-                </div>
+                  arcSlot={arcSlot}
+                  selectedArcane={selectedArcane}
+                  compatibleArcanes={compatibleArcanes}
+                  localeStrings={localeStrings}
+                  onAssign={(arcaneId) => assignArcane(arcSlot.slotIndex, arcaneId)}
+                  onRankChange={(rank) => setArcaneRank(arcSlot.slotIndex, rank)}
+                />
               );
             })}
           </div>

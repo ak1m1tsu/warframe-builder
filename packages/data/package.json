@@ -19,7 +19,9 @@
   "scripts": {
     "build": "tsc -b",
     "sync": "tsx src/pipeline/sync.ts",
-    "validate": "tsx src/pipeline/validate.ts"
+    "validate": "tsx src/pipeline/validate.ts",
+    "prices:map": "tsx src/pipeline/market-sync.ts --map-only",
+    "prices:sync": "tsx src/pipeline/market-sync.ts"
   },
   "dependencies": {
     "zod": "^3.24.2"

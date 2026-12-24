@@ -4,8 +4,11 @@ import {
   assembleZaw,
   evaluateBuild,
   evaluateDeltaPreview,
+  isPriceEntryStale,
+  type CachedPriceEntry,
   type EvaluationContext,
   type FormaOptimizationResult,
+  type MarketSlugMap,
   type RivenComparisonResult,
 } from '@wf-builder/engine';
 import type {
@@ -45,12 +48,23 @@ import {
   deleteRivenFromDb,
   duplicateBuildInDb,
   getAllBuildsFromDb,
+  getAllCachedPricesFromDb,
   getAllLoadoutsFromDb,
+  getAllOwnedKeysFromDb,
   getAllRivensFromDb,
   saveBuildToDb,
   saveLoadoutToDb,
   saveRivenToDb,
+  setOwnedItemInDb,
+  upsertCachedPricesInDb,
 } from '../db/database';
+import { getPlatformAdapter, type LivePriceRequest } from '../platform/adapter';
+import {
+  loadMarketSlugMap,
+  loadPriceSnapshot,
+  mergeLiveResultsIntoCache,
+  mergeSnapshotIntoCache,
+} from '../pricing/service';
 import {
   decodeBuildBundleFromHash,
   decodeLoadoutFromHash,
@@ -103,6 +117,15 @@ export interface BuilderState {
   rivens: Riven[];
   loadouts: Loadout[];
   activeLoadoutId: string | null;
+
+  // Market pricing
+  marketSlugMap: MarketSlugMap | null;
+  marketPrices: Record<string, CachedPriceEntry>;
+  marketOwnedKeys: string[];
+  marketSnapshotGeneratedAt: string | null;
+  marketIsRefreshing: boolean;
+  marketError: string | null;
+  marketHydrated: boolean;
 
   // Navigation actions
   setActiveView: (view: ActiveView) => void;
@@ -186,6 +209,14 @@ export interface BuilderState {
 
   runRivenComparison: (slotIndex: number, rivenId?: string) => Promise<RivenComparisonResult | null>;
   clearRivenComparison: () => void;
+
+  // Market pricing actions
+  hydrateMarketData: (options?: { force?: boolean }) => Promise<void>;
+  toggleMarketOwned: (key: string) => Promise<void>;
+  refreshMarketPrices: (
+    requests: LivePriceRequest[],
+    options?: { force?: boolean },
+  ) => Promise<void>;
 }
 
 function buildModsAndArcanesMaps(catalog: GameDataBundle, rivens: Riven[]) {
@@ -394,6 +425,14 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   rivens: [],
   loadouts: [],
   activeLoadoutId: null,
+
+  marketSlugMap: null,
+  marketPrices: {},
+  marketOwnedKeys: [],
+  marketSnapshotGeneratedAt: null,
+  marketIsRefreshing: false,
+  marketError: null,
+  marketHydrated: false,
 
   setActiveView(view) {
     set({ activeView: view });
@@ -1325,5 +1364,149 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       comparedRivenSlotIndex: null,
       rivenComparisonError: null,
     });
+  },
+
+  async hydrateMarketData(options) {
+    if (get().marketHydrated && !options?.force) return;
+
+    const [slugMap, ownedRes, cacheRes] = await Promise.all([
+      loadMarketSlugMap(),
+      typeof indexedDB !== 'undefined'
+        ? getAllOwnedKeysFromDb().catch(() => [] as string[])
+        : Promise.resolve([] as string[]),
+      typeof indexedDB !== 'undefined'
+        ? getAllCachedPricesFromDb().catch(() => [] as CachedPriceEntry[])
+        : Promise.resolve([] as CachedPriceEntry[]),
+    ]);
+
+    const mergedPrices: Record<string, CachedPriceEntry> = { ...get().marketPrices };
+    for (const entry of cacheRes) {
+      mergedPrices[entry.slug] = entry;
+    }
+
+    const ownedSet = new Set<string>([...get().marketOwnedKeys, ...ownedRes]);
+    set({
+      marketSlugMap: slugMap ?? get().marketSlugMap,
+      marketPrices: mergedPrices,
+      marketOwnedKeys: Array.from(ownedSet),
+      marketHydrated: true,
+    });
+
+    const snapshot = await loadPriceSnapshot();
+    if (!snapshot) return;
+
+    const currentPrices = get().marketPrices;
+    const updatedEntries = mergeSnapshotIntoCache(currentPrices, snapshot);
+    if (updatedEntries.length > 0) {
+      const nextPrices: Record<string, CachedPriceEntry> = { ...currentPrices };
+      for (const entry of updatedEntries) {
+        nextPrices[entry.slug] = entry;
+      }
+      set({
+        marketPrices: nextPrices,
+        marketSnapshotGeneratedAt: snapshot.generatedAt,
+      });
+      if (typeof indexedDB !== 'undefined') {
+        await upsertCachedPricesInDb(updatedEntries).catch(() => {});
+      }
+    } else {
+      set({ marketSnapshotGeneratedAt: snapshot.generatedAt });
+    }
+  },
+
+  async toggleMarketOwned(key) {
+    const current = get().marketOwnedKeys;
+    const exists = current.includes(key);
+    const nextOwned = !exists;
+    const nextKeys = nextOwned
+      ? [...current, key]
+      : current.filter((item) => item !== key);
+    set({ marketOwnedKeys: nextKeys });
+
+    if (typeof indexedDB !== 'undefined') {
+      try {
+        await setOwnedItemInDb(key, nextOwned);
+      } catch {
+        // Ignore persistence errors in restricted contexts
+      }
+    }
+  },
+
+  async refreshMarketPrices(requests, options) {
+    const adapter = getPlatformAdapter();
+    const force = options?.force ?? false;
+
+    if (adapter.kind === 'web') {
+      if (!force) return;
+      set({ marketIsRefreshing: true, marketError: null });
+      try {
+        const snapshot = await loadPriceSnapshot();
+        if (!snapshot) {
+          set({ marketError: 'Unable to refresh market snapshot' });
+          return;
+        }
+        const currentPrices = get().marketPrices;
+        const updatedEntries = mergeSnapshotIntoCache(currentPrices, snapshot);
+        if (updatedEntries.length > 0) {
+          const nextPrices: Record<string, CachedPriceEntry> = { ...currentPrices };
+          for (const entry of updatedEntries) {
+            nextPrices[entry.slug] = entry;
+          }
+          set({
+            marketPrices: nextPrices,
+            marketSnapshotGeneratedAt: snapshot.generatedAt,
+          });
+          if (typeof indexedDB !== 'undefined') {
+            await upsertCachedPricesInDb(updatedEntries).catch(() => {});
+          }
+        } else {
+          set({ marketSnapshotGeneratedAt: snapshot.generatedAt });
+        }
+      } catch (err) {
+        set({
+          marketError: err instanceof Error ? err.message : 'Failed to refresh market snapshot',
+        });
+      } finally {
+        set({ marketIsRefreshing: false });
+      }
+      return;
+    }
+
+    const currentPrices = get().marketPrices;
+    const seen = new Set<string>();
+    const toFetch: LivePriceRequest[] = [];
+    for (const req of requests) {
+      if (!req.slug) continue;
+      const dedupeKey = `${req.slug}:${req.targetRank ?? ''}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+      if (force || isPriceEntryStale(currentPrices[req.slug])) {
+        toFetch.push(req);
+      }
+    }
+
+    if (toFetch.length === 0) return;
+
+    set({ marketIsRefreshing: true, marketError: null });
+    try {
+      const results = await adapter.fetchLiveMarketPrices(toFetch);
+      const updatedEntries = mergeLiveResultsIntoCache(get().marketPrices, results);
+      if (updatedEntries.length > 0) {
+        const nextPrices: Record<string, CachedPriceEntry> = { ...get().marketPrices };
+        for (const entry of updatedEntries) {
+          nextPrices[entry.slug] = entry;
+        }
+        set({ marketPrices: nextPrices });
+        if (typeof indexedDB !== 'undefined') {
+          await upsertCachedPricesInDb(updatedEntries).catch(() => {});
+        }
+      }
+    } catch (err) {
+      set({
+        marketError: err instanceof Error ? err.message : 'Failed to fetch live market prices',
+      });
+    } finally {
+      set({ marketIsRefreshing: false });
+    }
   },
 }));

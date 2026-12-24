@@ -8,6 +8,9 @@ import { DEFAULT_DAMAGE30_CONFIG } from '../defaults.js';
 
 export interface EnemyDefenseSummary {
   rawArmor: number;
+  scaledHealth: number;
+  scaledShield: number;
+  steelPathMultiplier: number;
   corrosiveStrip: number;
   heatStrip: number;
   explicitStrip: number;
@@ -21,6 +24,8 @@ export interface EnemyDefenseSummary {
   magneticMultiplier: number;
   factionMultipliers: Partial<Record<DamageType, number>>;
 }
+
+export const STEEL_PATH_DEFENSE_MULTIPLIER = 2.5;
 
 /**
  * Post-Jade Shadows (Update 36) Damage 3.0 armor DR formula:
@@ -101,12 +106,28 @@ export function getFactionDamageMultiplier(
 
 /**
  * Evaluates all Damage 3.0 defensive & vulnerability multipliers for a target enemy.
+ *
+ * Scaling behavior:
+ * - Steel Path applies a 2.5× multiplier to health, shield, and un-overridden armor.
+ * - `enemy.level` scales health and shield for TTK estimation.
+ * - `enemy.customArmor` bypasses Steel Path armor scaling as an explicit override.
  */
 export function evaluateEnemyDefenses(
   enemy: EnemyTarget,
   config: Damage30Config = DEFAULT_DAMAGE30_CONFIG,
 ): EnemyDefenseSummary {
-  const rawArmor = Math.max(0, enemy.customArmor ?? enemy.baseArmor);
+  const levelOffset = Math.max(0, (enemy.level ?? 1) - 1);
+  const steelPathMultiplier = enemy.isSteelPath ? STEEL_PATH_DEFENSE_MULTIPLIER : 1;
+
+  const healthLevelMult = 1 + 0.015 * levelOffset * levelOffset;
+  const shieldLevelMult = 1 + 0.0075 * levelOffset * levelOffset;
+  const scaledHealth = Math.max(0, enemy.baseHealth * healthLevelMult * steelPathMultiplier);
+  const scaledShield = Math.max(0, enemy.baseShield * shieldLevelMult * steelPathMultiplier);
+
+  const rawArmor =
+    enemy.customArmor !== undefined
+      ? Math.max(0, enemy.customArmor)
+      : Math.max(0, enemy.baseArmor * steelPathMultiplier);
   const corrosiveStrip = computeCorrosiveStrip(enemy.debuffs.corrosiveStacks, config);
   const heatStrip = enemy.debuffs.heatProcActive ? config.heatArmorStrip : 0;
   const explicitStrip = Math.max(0, Math.min(1, enemy.debuffs.armorStripPercent / 100));
@@ -127,6 +148,9 @@ export function evaluateEnemyDefenses(
 
   return {
     rawArmor,
+    scaledHealth,
+    scaledShield,
+    steelPathMultiplier,
     corrosiveStrip,
     heatStrip,
     explicitStrip,

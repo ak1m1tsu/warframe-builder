@@ -12,6 +12,7 @@ import {
 import { useBuilderStore } from '../store/useBuilderStore';
 import {
   getPlatformAdapter,
+  resolveCatalogAssetUrl,
   type AssetCacheStats,
   type PrefetchResult,
 } from '../platform/adapter';
@@ -21,8 +22,6 @@ interface OfflineManagerDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
-
-const PUBLIC_EXPORT_PREFIX = 'https://content.warframe.com/PublicExport/';
 
 function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
@@ -51,9 +50,10 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
   const assetUrls = useMemo(() => {
     if (!catalog) return [];
     const unique = new Set<string>();
-    const add = (url?: string) => {
-      if (url && url.startsWith(PUBLIC_EXPORT_PREFIX)) {
-        unique.add(url);
+    const add = (imagePath?: string) => {
+      const resolved = resolveCatalogAssetUrl(imagePath);
+      if (resolved) {
+        unique.add(resolved);
       }
     };
     for (const wf of catalog.warframes) add(wf.imagePath);

@@ -41,6 +41,7 @@ describe('@wf-builder/data snapshot & pipeline', () => {
       'archon-shards.json',
       'riven-stats.json',
       'stance-combos.json',
+      'incompatibilities.json',
       'modular.json',
     ];
     for (const file of files) {

@@ -71,6 +71,13 @@ const StanceCombosOverrideFileSchema = z.object({
   stances: z.record(z.string(), z.array(StanceComboSchema)),
 });
 
+const IncompatibilitiesOverrideFileSchema = z.object({
+  _meta: OverrideMetaSchema,
+  variantPrefixes: z.array(z.string()).default([]),
+  explicitGroups: z.record(z.string(), z.array(z.string())).default({}),
+});
+export type IncompatibilitiesOverride = z.infer<typeof IncompatibilitiesOverrideFileSchema>;
+
 const DispositionPairSchema = z.object({
   current: z.number().min(0.5).max(1.55),
   retired: z.number().min(0.5).max(1.55).optional(),
@@ -124,6 +131,7 @@ export interface LoadedOverrides {
   arcaneEffectsByName: Record<string, StatModifier[]>;
   exaltedsByName: Record<string, ExaltedOverrideEntry>;
   stanceCombosByName: Record<string, StanceCombo[]>;
+  incompatibilities: IncompatibilitiesOverride;
   modularOverrides: ModularOverrides;
   phase2Catalog: Phase2Catalog;
 }
@@ -171,6 +179,9 @@ export function loadOverrides(overridesDir = DEFAULT_OVERRIDES_DIR): LoadedOverr
   const stanceCombos = StanceCombosOverrideFileSchema.parse(
     readJsonFile(join(overridesDir, 'stance-combos.json'), 'stance-combos'),
   );
+  const incompatibilities = IncompatibilitiesOverrideFileSchema.parse(
+    readJsonFile(join(overridesDir, 'incompatibilities.json'), 'incompatibilities'),
+  );
   const modularOverrides = ModularOverrideFileSchema.parse(
     readJsonFile(join(overridesDir, 'modular.json'), 'modular'),
   );
@@ -196,6 +207,7 @@ export function loadOverrides(overridesDir = DEFAULT_OVERRIDES_DIR): LoadedOverr
     arcaneEffectsByName: arcanes.arcanes,
     exaltedsByName: exalteds.exalteds,
     stanceCombosByName: stanceCombos.stances,
+    incompatibilities,
     modularOverrides,
     phase2Catalog,
   };

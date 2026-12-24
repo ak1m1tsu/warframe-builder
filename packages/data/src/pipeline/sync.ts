@@ -480,6 +480,41 @@ function transformMods(
   const usedIds = new Set<string>();
   const mods: Mod[] = [];
 
+  const incompatibilityByName = new Map<string, string>();
+  for (const [group, names] of Object.entries(overrides.incompatibilities.explicitGroups)) {
+    for (const modName of names) {
+      incompatibilityByName.set(modName.toLowerCase(), group);
+    }
+  }
+
+  // Track base mod names present in Module:Mods/data for variant-prefix grouping
+  const allModNamesLower = new Set<string>();
+  for (const [key, raw] of Object.entries(modTable)) {
+    if (!isTable(raw)) continue;
+    const name = asString(raw.Name, key);
+    if (name) allModNamesLower.add(name.toLowerCase());
+  }
+
+  const resolveIncompatibilityGroup = (modName: string): string | undefined => {
+    const lower = modName.toLowerCase();
+    const explicit = incompatibilityByName.get(lower);
+    if (explicit) return explicit;
+    for (const prefix of overrides.incompatibilities.variantPrefixes) {
+      if (modName.startsWith(prefix)) {
+        const base = modName.slice(prefix.length);
+        if (allModNamesLower.has(base.toLowerCase())) {
+          return incompatibilityByName.get(base.toLowerCase()) ?? slugifyId(base);
+        }
+      }
+    }
+    for (const prefix of overrides.incompatibilities.variantPrefixes) {
+      if (allModNamesLower.has(`${prefix}${modName}`.toLowerCase())) {
+        return slugifyId(modName);
+      }
+    }
+    return undefined;
+  };
+
   for (const [key, raw] of Object.entries(modTable)) {
     if (!isTable(raw)) continue;
     const name = asString(raw.Name, key);
@@ -517,6 +552,7 @@ function transformMods(
     const effects = parseModDescription(rawDescription, maxRank, curatedOverride);
 
     const setName = asString(raw.Set) || undefined;
+    const incompatibilityGroup = resolveIncompatibilityGroup(name);
     const i18nKey = `mod.${id}.name`;
     localeEn[i18nKey] = name;
 
@@ -534,6 +570,7 @@ function transformMods(
       isStance,
       isExilus,
       ...(isUmbra ? { isUmbra: true } : {}),
+      ...(incompatibilityGroup ? { incompatibilityGroup } : {}),
       ...(setName ? { setId: slugifyId(setName), setName } : {}),
       effects,
       ...(stanceCombos ? { stanceCombos } : {}),

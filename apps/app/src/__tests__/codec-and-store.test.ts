@@ -1,5 +1,5 @@
-import { describe, expect, it, beforeEach } from 'vitest';
-import type { GameDataBundle, Mod, WeaponItem, WarframeItem } from '@wf-builder/data';
+import { describe, expect, it, beforeEach, vi } from 'vitest';
+import type { GameDataBundle, Mod, Riven, WeaponItem, WarframeItem } from '@wf-builder/data';
 import { DEFAULT_DAMAGE30_CONFIG } from '@wf-builder/engine';
 import {
   buildToShareUrl,
@@ -9,6 +9,9 @@ import {
   importBuildJson,
 } from '../share/codec';
 import { createEmptyBuild } from '../data/loader';
+import { PUBLIC_EXPORT_BASE, resolveCatalogAssetUrl } from '../platform/adapter';
+import { enMessages } from '../i18n/en';
+import { t } from '../i18n';
 import { useBuilderStore } from '../store/useBuilderStore';
 
 const mockRifle: WeaponItem = {
@@ -243,5 +246,108 @@ describe('useBuilderStore', () => {
     const preview = useBuilderStore.getState().deltaPreview;
     expect(preview).not.toBeNull();
     expect(preview!.ehpDelta).toBeGreaterThan(0);
+  });
+
+  it('preserves #b= embedded Rivens when IndexedDB hydrates empty', async () => {
+    const riven: Riven = {
+      id: 'riven-shared-1',
+      name: 'Braton Visi-Critatis',
+      weaponFamily: 'Braton',
+      polarity: 'madurai',
+      rank: 8,
+      drain: 18,
+      masteryReq: 8,
+      rerolls: 0,
+      stats: [
+        { stat: 'damage', value: 1.65, isNegative: false },
+        { stat: 'critChance', value: 1.5, isNegative: false },
+      ],
+    };
+    const build = createEmptyBuild(mockRifle, 'Shared Riven Build');
+    build.slots[0] = {
+      slotIndex: 0,
+      kind: 'main',
+      rivenId: riven.id,
+      modRank: 8,
+    };
+    const hash = encodeBuildToHash(build, [riven]);
+
+    const origWindowDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
+    const origIndexedDb = globalThis.indexedDB;
+    // Simulate browser window with hash + empty IndexedDB
+    const dbMod = await import('../db/database');
+    const buildsSpy = vi.spyOn(dbMod, 'getAllBuildsFromDb').mockResolvedValue([]);
+    const rivensSpy = vi.spyOn(dbMod, 'getAllRivensFromDb').mockResolvedValue([]);
+    const loadoutsSpy = vi.spyOn(dbMod, 'getAllLoadoutsFromDb').mockResolvedValue([]);
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: { location: { hash } },
+    });
+    Object.defineProperty(globalThis, 'indexedDB', {
+      configurable: true,
+      value: {},
+    });
+
+    try {
+      useBuilderStore.setState({ rivens: [], savedBuilds: [], loadouts: [] });
+      await useBuilderStore.getState().initCatalog({
+        bundle: mockBundle,
+        localeStrings: {},
+      });
+      const state = useBuilderStore.getState();
+      expect(state.rivens.some((r) => r.id === riven.id)).toBe(true);
+      expect(state.activeBuild?.slots[0]?.rivenId).toBe(riven.id);
+      expect(state.calculation?.weaponStats?.dps.totalEffectiveDps ?? 0).toBeGreaterThan(0);
+    } finally {
+      buildsSpy.mockRestore();
+      rivensSpy.mockRestore();
+      loadoutsSpy.mockRestore();
+      Object.defineProperty(globalThis, 'indexedDB', {
+        configurable: true,
+        value: origIndexedDb,
+      });
+      if (origWindowDescriptor) {
+        Object.defineProperty(globalThis, 'window', origWindowDescriptor);
+      } else {
+        delete (globalThis as { window?: unknown }).window;
+      }
+    }
+  });
+});
+
+describe('asset URL resolver & warning i18n coverage', () => {
+  it('resolves PublicExport paths and drops bare wiki filenames', () => {
+    expect(
+      resolveCatalogAssetUrl(
+        '/Lotus/Interface/Icons/StoreIcons/Warframes/Ash.png!00_cSA7QDlPciC88gEa2uhekQ',
+      ),
+    ).toBe(
+      `${PUBLIC_EXPORT_BASE}/Lotus/Interface/Icons/StoreIcons/Warframes/Ash.png!00_cSA7QDlPciC88gEa2uhekQ`,
+    );
+    expect(resolveCatalogAssetUrl('https://example.com/custom.png')).toBe(
+      'https://example.com/custom.png',
+    );
+    expect(resolveCatalogAssetUrl('Enkaus.png')).toBeUndefined();
+    expect(resolveCatalogAssetUrl('')).toBeUndefined();
+    expect(resolveCatalogAssetUrl(undefined)).toBeUndefined();
+  });
+
+  it('provides human-readable translations for every engine warning key', () => {
+    const engineWarningKeys = [
+      'warnings.unknownMod',
+      'warnings.invalidAuraSlot',
+      'warnings.auraInNonAuraSlot',
+      'warnings.invalidStanceSlot',
+      'warnings.stanceInNonStanceSlot',
+      'warnings.invalidExilusSlot',
+      'warnings.duplicateMod',
+      'warnings.incompatibleMods',
+      'warnings.overCapacity',
+      'warnings.radialGunCoExcluded',
+    ];
+    for (const key of engineWarningKeys) {
+      expect(enMessages[key], `Missing i18n key ${key}`).toBeDefined();
+      expect(t(key)).not.toBe(key);
+    }
   });
 });

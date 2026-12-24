@@ -486,7 +486,7 @@ export function evaluateWeapon(
             continue;
           }
           const val = resolveModifierValue(modEffect, rank) * stackMult;
-          applyModifier(modEffect, val, `slot:${slot.slotIndex}:${mod.name}`);
+          applyModifier(modEffect, val, `slot:${slot.slotIndex + 1}:${mod.name}`);
         }
       }
     }
@@ -503,7 +503,7 @@ export function evaluateWeapon(
               condition: 'always',
             },
             rStat.value,
-            `slot:${slot.slotIndex}:${riven.name}`,
+            `slot:${slot.slotIndex + 1}:${riven.name}`,
           );
         }
       }
@@ -608,25 +608,23 @@ export function evaluateWeapon(
   let appliedDirectGunCo = 0;
   let appliedRadialGunCo = 0;
 
-  if (rawGunCoBonus > 0 && gunCoRule.directScaling !== 'none') {
-    appliedDirectGunCo = rawGunCoBonus;
-    if (gunCoRule.directScaling === 'additive') {
-      directDamageMult =
-        (1 + additiveDamage + (externalBuffs.baseDamagePercent ?? 0) + rawGunCoBonus) *
-        meleeAttackMult;
-    } else {
-      directDamageMult = baseDamageMult * (1 + rawGunCoBonus);
-    }
+  const hasEmbeddedRadialDamage = Boolean(
+    attack.radialDamage && sumDamageMap(attack.radialDamage) > 0,
+  );
+  const isStandaloneRadialAttack =
+    !hasEmbeddedRadialDamage &&
+    (attack.id === 'radial-attack' || (attack.radialRadius ?? 0) > 0);
 
-    if (attack.radialDamage && sumDamageMap(attack.radialDamage) > 0) {
+  if (rawGunCoBonus > 0 && gunCoRule.directScaling !== 'none') {
+    if (isStandaloneRadialAttack) {
       if (gunCoRule.radialAffected) {
         appliedRadialGunCo = rawGunCoBonus;
         if (gunCoRule.directScaling === 'additive') {
-          radialDamageMult =
+          directDamageMult =
             (1 + additiveDamage + (externalBuffs.baseDamagePercent ?? 0) + rawGunCoBonus) *
             meleeAttackMult;
         } else {
-          radialDamageMult = baseDamageMult * (1 + rawGunCoBonus);
+          directDamageMult = baseDamageMult * (1 + rawGunCoBonus);
         }
       } else {
         warnings.push({
@@ -638,6 +636,38 @@ export function evaluateWeapon(
             attack: attack.name,
           },
         });
+      }
+    } else {
+      appliedDirectGunCo = rawGunCoBonus;
+      if (gunCoRule.directScaling === 'additive') {
+        directDamageMult =
+          (1 + additiveDamage + (externalBuffs.baseDamagePercent ?? 0) + rawGunCoBonus) *
+          meleeAttackMult;
+      } else {
+        directDamageMult = baseDamageMult * (1 + rawGunCoBonus);
+      }
+
+      if (hasEmbeddedRadialDamage) {
+        if (gunCoRule.radialAffected) {
+          appliedRadialGunCo = rawGunCoBonus;
+          if (gunCoRule.directScaling === 'additive') {
+            radialDamageMult =
+              (1 + additiveDamage + (externalBuffs.baseDamagePercent ?? 0) + rawGunCoBonus) *
+              meleeAttackMult;
+          } else {
+            radialDamageMult = baseDamageMult * (1 + rawGunCoBonus);
+          }
+        } else {
+          warnings.push({
+            code: 'RADIAL_GUNCO_EXCLUDED',
+            severity: 'info',
+            messageKey: 'warnings.radialGunCoExcluded',
+            params: {
+              weapon: weapon.name,
+              attack: attack.name,
+            },
+          });
+        }
       }
     }
   }
@@ -786,8 +816,12 @@ export function evaluateWeapon(
     magneticMultiplier: 1,
   };
 
+  let enemyScaledHealth: number | undefined;
+  let enemyScaledShield: number | undefined;
   if (enemy) {
     const defenses = evaluateEnemyDefenses(enemy, damage30);
+    enemyScaledHealth = defenses.scaledHealth;
+    enemyScaledShield = defenses.scaledShield;
     enemyArmorDr = defenses.armorDr;
     enemyViralMult = defenses.viralMultiplier;
     const adjustedDirect = applyEnemyDefensesToDamage(
@@ -864,9 +898,11 @@ export function evaluateWeapon(
   const totalEffectiveDps = enemyAdjustedSustainedDps + dotSummary.totalDotDps;
 
   if (enemy && totalEffectiveDps > 0) {
-    const shieldPlusOverguard = enemy.baseShield + (enemy.overguard ?? 0);
+    const targetHealth = enemyScaledHealth ?? enemy.baseHealth;
+    const targetShield = enemyScaledShield ?? enemy.baseShield;
+    const shieldPlusOverguard = targetShield + (enemy.overguard ?? 0);
     const effectiveTargetPool =
-      enemy.baseHealth +
+      targetHealth +
       shieldPlusOverguard / Math.max(1, enemySummary.magneticMultiplier);
     timeToKillSeconds = effectiveTargetPool / totalEffectiveDps;
   }

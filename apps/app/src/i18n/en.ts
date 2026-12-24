@@ -23,6 +23,7 @@ export const enMessages: Record<string, string> = {
   'topbar.share': 'Share',
   'topbar.copied': 'Link Copied',
   'topbar.exportJson': 'Export',
+  'topbar.exportError': 'Failed to export build JSON file',
   'topbar.importJson': 'Import',
   'topbar.importError': 'Invalid build JSON file',
   'topbar.noSavedBuilds': 'No saved builds yet. Save your current build to store it locally.',
@@ -199,7 +200,17 @@ export const enMessages: Record<string, string> = {
   'faction.techrot': 'Techrot',
   'faction.zariman': 'Zariman',
 
-  // Common warning fallbacks
+  // Engine & build validation warnings
+  'warnings.unknownMod': 'Unknown mod "{modId}".',
+  'warnings.invalidAuraSlot': '"{modName}" is not an Aura mod.',
+  'warnings.auraInNonAuraSlot': 'Aura mod "{modName}" must be placed in the Aura slot.',
+  'warnings.invalidStanceSlot': '"{modName}" is not a Stance mod.',
+  'warnings.stanceInNonStanceSlot': 'Stance mod "{modName}" must be placed in the Stance slot.',
+  'warnings.invalidExilusSlot': '"{modName}" is not an Exilus mod.',
+  'warnings.duplicateMod': 'Duplicate mod "{modName}" equipped ({count}x).',
+  'warnings.incompatibleMods': 'Incompatible mods equipped ({mods}).',
+  'warnings.overCapacity': 'Over capacity by {excess} ({used}/{max}). ~{formaRequiredEstimate} Forma needed.',
+  'warnings.radialGunCoExcluded': 'Radial attack "{attack}" on {weapon} does not receive GunCO bonus.',
   'warning.over_capacity': 'Build exceeds available mod capacity.',
   'warning.incompatible_mod': 'Duplicate or incompatible mod group equipped.',
   'warning.duplicate_mod': 'Duplicate mod equipped.',

@@ -402,35 +402,56 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       const data = await loadGameData(preloaded);
       const { bundle, localeStrings, phase2Catalog, modularCatalog } = data;
 
+      // Load persisted IndexedDB records BEFORE applying URL hash bundles so
+      // hash-embedded Rivens (#b=) and linked loadouts (#l=) are never wiped.
+      let persistedBuilds: Build[] = [];
+      let persistedRivens: Riven[] = [];
+      let persistedLoadouts: Loadout[] = [];
+      if (typeof indexedDB !== 'undefined') {
+        const [bRes, rRes, lRes] = await Promise.allSettled([
+          getAllBuildsFromDb(),
+          getAllRivensFromDb(),
+          getAllLoadoutsFromDb(),
+        ]);
+        if (bRes.status === 'fulfilled') persistedBuilds = bRes.value;
+        if (rRes.status === 'fulfilled') persistedRivens = rRes.value;
+        if (lRes.status === 'fulfilled') persistedLoadouts = lRes.value;
+      }
+
       const currentHash = typeof window !== 'undefined' ? window.location.hash : '';
       const loadoutBundle = decodeLoadoutFromHash(currentHash);
       const buildBundle = !loadoutBundle ? decodeBuildBundleFromHash(currentHash) : null;
 
-      let initialRivens = [...get().rivens];
-      let initialBuilds = [...get().savedBuilds];
-      let initialLoadouts = [...get().loadouts];
+      const rivenMap = new Map<string, Riven>();
+      for (const r of persistedRivens) rivenMap.set(r.id, r);
+      for (const r of get().rivens) rivenMap.set(r.id, r);
+
+      const buildMap = new Map<string, Build>();
+      for (const b of persistedBuilds) buildMap.set(b.id, b);
+      for (const b of get().savedBuilds) buildMap.set(b.id, b);
+
+      const loadoutMap = new Map<string, Loadout>();
+      for (const l of persistedLoadouts) loadoutMap.set(l.id, l);
+      for (const l of get().loadouts) loadoutMap.set(l.id, l);
+
       let activeLoadoutId = get().activeLoadoutId;
       let activeView: ActiveView = get().activeView;
 
       if (loadoutBundle) {
         if (loadoutBundle.rivens) {
-          const rMap = new Map(initialRivens.map((r) => [r.id, r]));
-          for (const r of loadoutBundle.rivens) rMap.set(r.id, r);
-          initialRivens = Array.from(rMap.values());
+          for (const r of loadoutBundle.rivens) rivenMap.set(r.id, r);
         }
-        const bMap = new Map(initialBuilds.map((b) => [b.id, b]));
-        for (const b of loadoutBundle.builds) bMap.set(b.id, b);
-        initialBuilds = Array.from(bMap.values());
-        const lMap = new Map(initialLoadouts.map((l) => [l.id, l]));
-        lMap.set(loadoutBundle.loadout.id, loadoutBundle.loadout);
-        initialLoadouts = Array.from(lMap.values());
+        for (const b of loadoutBundle.builds) buildMap.set(b.id, b);
+        loadoutMap.set(loadoutBundle.loadout.id, loadoutBundle.loadout);
         activeLoadoutId = loadoutBundle.loadout.id;
         activeView = 'loadouts';
       } else if (buildBundle?.rivens) {
-        const rMap = new Map(initialRivens.map((r) => [r.id, r]));
-        for (const r of buildBundle.rivens) rMap.set(r.id, r);
-        initialRivens = Array.from(rMap.values());
+        for (const r of buildBundle.rivens) rivenMap.set(r.id, r);
       }
+
+      const initialRivens = Array.from(rivenMap.values());
+      const initialBuilds = Array.from(buildMap.values());
+      const initialLoadouts = Array.from(loadoutMap.values());
 
       let activeBuild =
         buildBundle?.build ??
@@ -468,12 +489,6 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
         deltaPreview: null,
         isLoadingCatalog: false,
       });
-
-      if (typeof indexedDB !== 'undefined') {
-        void get().loadSavedBuilds();
-        void get().loadRivens();
-        void get().loadLoadouts();
-      }
     } catch (err) {
       set({
         isLoadingCatalog: false,

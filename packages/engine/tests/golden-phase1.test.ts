@@ -467,7 +467,7 @@ describe('Phase 1 Golden Fixtures', () => {
       name: 'Corrupted Heavy Gunner',
       faction: 'grineer',
       level: 150,
-      isSteelPath: true,
+      isSteelPath: false,
       baseHealth: 100000,
       baseShield: 0,
       baseArmor: 2700,

@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "source": "wiki.warframe.com/w/Mods (variant & mutually exclusive mod stacking rules)",
+    "verifiedPatch": "U38-41",
+    "notes": "Variant prefixes matching a base mod (Primed, Amalgam, Umbral, Archon, Flawed) share an incompatibilityGroup automatically; explicit groups cover non-prefix exclusions such as Sacrificial, Critical Delay, Precision Intensify, and Galvanized multishot/crit mods."
+  },
+  "variantPrefixes": ["Primed ", "Amalgam ", "Umbral ", "Archon ", "Flawed "],
+  "explicitGroups": {
+    "pressure-point": ["Pressure Point", "Primed Pressure Point", "Sacrificial Pressure", "Flawed Pressure Point"],
+    "true-steel": ["True Steel", "Sacrificial Steel", "Amalgam Ripkas True Steel", "Flawed True Steel"],
+    "steel-fiber": ["Steel Fiber", "Umbral Fiber", "Flawed Steel Fiber"],
+    "intensify": ["Intensify", "Umbral Intensify", "Archon Intensify", "Precision Intensify", "Flawed Intensify"],
+    "point-strike": ["Point Strike", "Critical Delay"],
+    "vital-sense": ["Vital Sense"],
+    "split-chamber": ["Split Chamber", "Galvanized Chamber"],
+    "hells-chamber": ["Hell's Chamber", "Galvanized Hell"],
+    "barrel-diffusion": ["Barrel Diffusion", "Amalgam Barrel Diffusion", "Galvanized Diffusion"],
+    "argon-scope": ["Argon Scope", "Galvanized Scope"],
+    "hydraulic-crosshairs": ["Hydraulic Crosshairs", "Galvanized Crosshairs"],
+    "blunderbuss": ["Blunderbuss", "Critical Deceleration"],
+    "pistol-gambit": ["Pistol Gambit", "Primed Pistol Gambit", "Creeping Bullseye"],
+    "target-cracker": ["Target Cracker", "Primed Target Cracker", "Flawed Target Cracker"],
+    "serration": ["Serration", "Amalgam Serration", "Flawed Serration"],
+    "organ-shatter": ["Organ Shatter", "Amalgam Organ Shatter", "Flawed Organ Shatter"],
+    "shotgun-barrage": ["Shotgun Barrage", "Amalgam Shotgun Barrage"]
+  }
+}

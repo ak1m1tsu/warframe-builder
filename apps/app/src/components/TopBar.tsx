@@ -66,6 +66,7 @@ export function TopBar() {
   const [copiedState, setCopiedState] = useState<'idle' | 'copied'>('idle');
   const [savedState, setSavedState] = useState<'idle' | 'saved'>('idle');
   const [importError, setImportError] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   const activeBuffCount = useMemo(() => {
     const b = activeBuild?.standaloneBuffs;
@@ -131,20 +132,37 @@ export function TopBar() {
 
   const handleExport = async () => {
     if (!activeBuild) return;
+    setExportError(null);
     const slug = activeBuild.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'warframe-build';
-    await getPlatformAdapter().exportFile(`${slug}.json`, exportBuildJson(activeBuild));
+    try {
+      await getPlatformAdapter().exportFile(`${slug}.json`, exportBuildJson(activeBuild));
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : t('topbar.exportError');
+      console.error('[TopBar] Export failed:', err);
+      setExportError(msg);
+      setTimeout(() => setExportError(null), 5000);
+    }
   };
 
   const handleImport = async () => {
     setImportError(null);
-    const raw = await getPlatformAdapter().importFile();
+    let raw: string | null = null;
+    try {
+      raw = await getPlatformAdapter().importFile();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : t('topbar.importError');
+      console.error('[TopBar] Import failed:', err);
+      setImportError(msg);
+      setTimeout(() => setImportError(null), 5000);
+      return;
+    }
     if (!raw) return;
     const result = importBuildJson(raw);
     if (!result.ok) {
-      setImportError(result.error);
+      setImportError(t('topbar.importError'));
       setTimeout(() => setImportError(null), 4000);
       return;
     }
@@ -340,8 +358,19 @@ export function TopBar() {
         {/* Action Controls */}
         <div className="flex shrink-0 items-center gap-1.5">
           {importError && (
-            <span className="rounded-md border border-mismatch/40 bg-mismatch/15 px-2 py-1 text-[11px] text-mismatch">
-              {t('topbar.importError')}
+            <span
+              role="alert"
+              className="rounded-md border border-mismatch/40 bg-mismatch/15 px-2 py-1 text-[11px] text-mismatch"
+            >
+              {importError}
+            </span>
+          )}
+          {exportError && (
+            <span
+              role="alert"
+              className="rounded-md border border-mismatch/40 bg-mismatch/15 px-2 py-1 text-[11px] text-mismatch"
+            >
+              {exportError}
             </span>
           )}
 

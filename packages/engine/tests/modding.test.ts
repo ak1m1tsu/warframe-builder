@@ -6,6 +6,7 @@ import {
   computeSetBonuses,
   evaluateBuild,
   evaluateDeltaPreview,
+  evaluateEnemyDefenses,
   getUmbralSetMultiplier,
   resolvePolarityMatch,
   validateBuildRules,
@@ -507,5 +508,146 @@ describe('evaluateBuild (Warframe) & evaluateDeltaPreview', () => {
     // +165% additive base damage on unmodded weapon => +165% DPS delta
     expect(delta.dpsDeltaPercent).toBeCloseTo(165, 2);
     expect(delta.capacityDelta).toBe(7); // ceil(14/2) on matching madurai slot 0
+  });
+});
+
+describe('E2E regression fixes', () => {
+  it('applies Steel Path 2.5x defense scaling and level health/shield scaling while respecting customArmor', () => {
+    const weapon = makeWeapon();
+    const build = makeBuild();
+    const baseEnemy = {
+      name: 'Grineer Heavy Gunner',
+      faction: 'grineer' as const,
+      level: 150,
+      isSteelPath: false,
+      baseHealth: 700,
+      baseShield: 100,
+      baseArmor: 500,
+      debuffs: {
+        viralStacks: 0,
+        corrosiveStacks: 0,
+        heatProcActive: false,
+        magneticStacks: 0,
+        punctureStacks: 0,
+        coldStacks: 0,
+        armorStripPercent: 0,
+      },
+    };
+
+    const normalDef = evaluateEnemyDefenses(baseEnemy);
+    const spDef = evaluateEnemyDefenses({ ...baseEnemy, isSteelPath: true });
+    expect(spDef.rawArmor).toBeCloseTo(normalDef.rawArmor * 2.5, 5);
+    expect(spDef.armorDrPercent).toBeGreaterThan(normalDef.armorDrPercent);
+    expect(spDef.scaledHealth).toBeCloseTo(normalDef.scaledHealth * 2.5, 3);
+    expect(spDef.scaledShield).toBeCloseTo(normalDef.scaledShield * 2.5, 3);
+    expect(normalDef.scaledHealth).toBeGreaterThan(baseEnemy.baseHealth);
+
+    const customDef = evaluateEnemyDefenses({
+      ...baseEnemy,
+      isSteelPath: true,
+      customArmor: 300,
+    });
+    expect(customDef.rawArmor).toBe(300);
+
+    const normalEval = evaluateBuild({ item: weapon, build, modsById: {}, enemy: baseEnemy });
+    const spEval = evaluateBuild({
+      item: weapon,
+      build,
+      modsById: {},
+      enemy: { ...baseEnemy, isSteelPath: true },
+    });
+    expect(spEval.weaponStats!.dps.totalEffectiveDps).toBeLessThan(
+      normalEval.weaponStats!.dps.totalEffectiveDps,
+    );
+  });
+
+  it('excludes GunCO and warns on standalone radial attacks (radial-attack / radialRadius > 0)', () => {
+    const brammaLike = makeWeapon({
+      id: 'kuva-bramma',
+      name: 'Kuva Bramma',
+      subCategory: 'Bow',
+      gunCo: { directScaling: 'additive', radialAffected: false, source: 'test' },
+      attacks: [
+        {
+          id: 'radial-attack',
+          name: 'Radial Attack',
+          modeGroup: 'normal',
+          damage: { blast: 839 },
+          radialRadius: 8.3,
+          critChance: 0.35,
+          critMultiplier: 2.1,
+          statusChance: 0.21,
+          multishot: 1,
+          fireRate: 0.667,
+          triggerType: 'charge',
+        },
+      ],
+    });
+    const galvApt = makeMod({
+      id: 'galvanized-aptitude',
+      name: 'Galvanized Aptitude',
+      effects: [{ stat: 'directDamagePerStatus', operation: 'additive', baseValue: 0.8, condition: 'always' }],
+    });
+    const build = makeBuild({
+      selectedAttackId: 'radial-attack',
+      slots: [{ slotIndex: 0, kind: 'main', modId: galvApt.id, modRank: 5 }],
+      conditionalSettings: {
+        activeStatusCount: 3,
+        galvanizedStacks: 0,
+        meleeComboMultiplier: 1,
+        headshotRate: 0,
+        includeConditionalMods: true,
+        activeArcaneStacks: true,
+      },
+    });
+    const res = evaluateBuild({ item: brammaLike, build, modsById: { [galvApt.id]: galvApt } });
+    expect(res.weaponStats?.gunCoApplied.directBonus).toBe(0);
+    expect(res.weaponStats?.gunCoApplied.radialBonus).toBe(0);
+    expect(res.warnings.some((w) => w.code === 'RADIAL_GUNCO_EXCLUDED')).toBe(true);
+  });
+
+  it('activates Tennokai on heavy slam attacks and emits 1-based slot source labels', () => {
+    const melee = makeWeapon({
+      category: 'melee',
+      subCategory: 'Sword and Shield',
+      attacks: [
+        {
+          id: 'heavy-slam-attack',
+          name: 'Heavy Slam Attack',
+          modeGroup: 'slam',
+          damage: { impact: 200 },
+          critChance: 0.2,
+          critMultiplier: 2,
+          statusChance: 0.2,
+          multishot: 1,
+          fireRate: 1,
+          triggerType: 'melee',
+          melee: { range: 2.5, followThrough: 0.6, heavyDamageMultiplier: 5 },
+        },
+      ],
+    });
+    const heatMod = makeMod({
+      id: 'hellfire',
+      name: 'Hellfire',
+      effects: [{ stat: 'heat', operation: 'additive', baseValue: 0.9, condition: 'always' }],
+    });
+    const build = makeBuild({
+      itemCategory: 'melee',
+      selectedAttackId: 'heavy-slam-attack',
+      slots: [{ slotIndex: 0, kind: 'main', modId: heatMod.id, modRank: 5 }],
+      conditionalSettings: {
+        activeStatusCount: 0,
+        galvanizedStacks: 0,
+        meleeComboMultiplier: 4,
+        isTennokai: true,
+        headshotRate: 0,
+        includeConditionalMods: true,
+        activeArcaneStacks: true,
+      },
+    });
+    const res = evaluateBuild({ item: melee, build, modsById: { [heatMod.id]: heatMod } });
+    expect(res.weaponStats?.meleeSummary?.isHeavyAttack).toBe(true);
+    expect(res.weaponStats?.meleeSummary?.isTennokai).toBe(true);
+    expect(res.weaponStats?.elementalOrder[0]?.source).toBe('slot:1:Hellfire');
   });
 });

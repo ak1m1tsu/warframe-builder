@@ -242,7 +242,10 @@ export function WeaponConfigBar() {
               />
             </label>
 
-            <label className="flex items-center gap-1.5 text-slate-300">
+            <label
+              className="flex items-center gap-1.5 text-slate-300"
+              title="Applies when a Heavy Attack or Heavy Slam attack mode is selected"
+            >
               <Switch.Root
                 checked={Boolean(cond.isTennokai)}
                 onCheckedChange={(checked) =>

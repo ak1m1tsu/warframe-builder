@@ -13,6 +13,25 @@ export interface PrefetchResult {
 }
 
 export const WEB_ART_CACHE_NAME = 'warframe-art-cache';
+export const PUBLIC_EXPORT_BASE = 'https://content.warframe.com/PublicExport';
+
+/**
+ * Resolves a catalog `imagePath` into an absolute fetchable URL.
+ * - Returns absolute `http://` / `https://` URLs as-is.
+ * - Prefixes leading-slash PublicExport paths (e.g. `/Lotus/...!00_...`) with `PUBLIC_EXPORT_BASE`.
+ * - Returns `undefined` for empty strings or bare wiki filenames without `/` (e.g. `Enkaus.png`)
+ *   so callers avoid issuing broken localhost requests and fall back to initials cleanly.
+ */
+export function resolveCatalogAssetUrl(imagePath?: string): string | undefined {
+  if (!imagePath) return undefined;
+  const trimmed = imagePath.trim();
+  if (!trimmed) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith('/')) {
+    return `${PUBLIC_EXPORT_BASE}${trimmed}`;
+  }
+  return undefined;
+}
 
 export interface PlatformAdapter {
   readonly kind: 'web' | 'tauri';
@@ -203,56 +222,93 @@ function createTauriAdapter(): PlatformAdapter {
       }
     },
     async exportFile(filename: string, contents: string): Promise<void> {
+      let dialogMod;
+      let fsMod;
       try {
-        const { save } = await import('@tauri-apps/plugin-dialog');
-        const { writeTextFile } = await import('@tauri-apps/plugin-fs');
-        const target = await save({
-          defaultPath: filename,
-          filters: [{ name: 'JSON', extensions: ['json'] }],
-        });
-        if (target) {
-          await writeTextFile(target, contents);
-        }
-      } catch {
-        // Fallback to web download if Tauri plugin is unavailable
-        await createWebAdapter().exportFile(filename, contents);
+        [dialogMod, fsMod] = await Promise.all([
+          import('@tauri-apps/plugin-dialog'),
+          import('@tauri-apps/plugin-fs'),
+        ]);
+      } catch (err) {
+        console.error('[adapter] Tauri dialog/fs plugin unavailable for exportFile:', err);
+        throw new Error(
+          `Unable to save "${filename}": desktop file plugin unavailable (${err instanceof Error ? err.message : String(err)})`,
+        );
+      }
+      const target = await dialogMod.save({
+        defaultPath: filename,
+        filters: [{ name: 'JSON', extensions: ['json'] }],
+      });
+      if (!target) return;
+      try {
+        await fsMod.writeTextFile(target, contents);
+      } catch (err) {
+        console.error(`[adapter] Failed to write text file "${target}":`, err);
+        throw new Error(
+          `Failed to save "${target}": ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     },
     async exportBinaryFile(
       filename: string,
       bytes: Uint8Array,
-      mimeType: string,
+      _mimeType: string,
       filterName = 'PNG Image',
       extensions = ['png'],
     ): Promise<void> {
+      let dialogMod;
+      let fsMod;
       try {
-        const { save } = await import('@tauri-apps/plugin-dialog');
-        const { writeFile } = await import('@tauri-apps/plugin-fs');
-        const target = await save({
-          defaultPath: filename,
-          filters: [{ name: filterName, extensions }],
-        });
-        if (target) {
-          await writeFile(target, bytes);
-        }
-      } catch {
-        await createWebAdapter().exportBinaryFile(filename, bytes, mimeType, filterName, extensions);
+        [dialogMod, fsMod] = await Promise.all([
+          import('@tauri-apps/plugin-dialog'),
+          import('@tauri-apps/plugin-fs'),
+        ]);
+      } catch (err) {
+        console.error('[adapter] Tauri dialog/fs plugin unavailable for exportBinaryFile:', err);
+        throw new Error(
+          `Unable to save "${filename}": desktop file plugin unavailable (${err instanceof Error ? err.message : String(err)})`,
+        );
+      }
+      const target = await dialogMod.save({
+        defaultPath: filename,
+        filters: [{ name: filterName, extensions }],
+      });
+      if (!target) return;
+      try {
+        await fsMod.writeFile(target, bytes);
+      } catch (err) {
+        console.error(`[adapter] Failed to write binary file "${target}":`, err);
+        throw new Error(
+          `Failed to save "${target}": ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     },
     async importFile(): Promise<string | null> {
+      let dialogMod;
+      let fsMod;
       try {
-        const { open } = await import('@tauri-apps/plugin-dialog');
-        const { readTextFile } = await import('@tauri-apps/plugin-fs');
-        const selected = await open({
-          multiple: false,
-          filters: [{ name: 'JSON', extensions: ['json'] }],
-        });
-        if (typeof selected === 'string') {
-          return await readTextFile(selected);
-        }
-        return null;
-      } catch {
-        return await createWebAdapter().importFile();
+        [dialogMod, fsMod] = await Promise.all([
+          import('@tauri-apps/plugin-dialog'),
+          import('@tauri-apps/plugin-fs'),
+        ]);
+      } catch (err) {
+        console.error('[adapter] Tauri dialog/fs plugin unavailable for importFile:', err);
+        throw new Error(
+          `Unable to open file dialog: desktop file plugin unavailable (${err instanceof Error ? err.message : String(err)})`,
+        );
+      }
+      const selected = await dialogMod.open({
+        multiple: false,
+        filters: [{ name: 'JSON', extensions: ['json'] }],
+      });
+      if (typeof selected !== 'string') return null;
+      try {
+        return await fsMod.readTextFile(selected);
+      } catch (err) {
+        console.error(`[adapter] Failed to read text file "${selected}":`, err);
+        throw new Error(
+          `Failed to read "${selected}": ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     },
     async getAssetCacheStats(): Promise<AssetCacheStats> {
@@ -340,12 +396,13 @@ export function LazyGameImage({ src, alt, className = '', fallbackLabel }: LazyG
   useEffect(() => {
     let active = true;
     setFailed(false);
-    if (!src) {
+    const normalized = resolveCatalogAssetUrl(src);
+    if (!normalized) {
       setResolvedUrl(null);
       return;
     }
     void getPlatformAdapter()
-      .fetchAssetUrl(src)
+      .fetchAssetUrl(normalized)
       .then((url) => {
         if (active) setResolvedUrl(url);
       })

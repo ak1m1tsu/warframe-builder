@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": null
+      "csp": "default-src 'self' http://tauri.localhost https://tauri.localhost; img-src 'self' data: blob: https://content.warframe.com http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://content.warframe.com; worker-src 'self' blob:; font-src 'self' data:"
     }
   },
   "bundle": {

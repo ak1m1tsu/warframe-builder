@@ -2263,7 +2263,23 @@
       "source": "wiki.warframe.com/w/Braton_Prime (hitscan direct damage additive; Incarnon AoE radial excluded)"
     },
     "incarnon": {
+      "chargeRequirement": 20,
+      "incarnonFormAttackIds": [
+        "incarnon-form",
+        "incarnon-form-aoe"
+      ],
       "evolutions": [
+        {
+          "tier": 1,
+          "perks": [
+            {
+              "id": "braton-e1-incarnon",
+              "name": "Incarnon Form",
+              "description": "Charge the Incarnon gauge with headshots to transform Braton Prime into its Incarnon Form with explosive Heat AoE rounds.",
+              "modifiers": []
+            }
+          ]
+        },
         {
           "tier": 2,
           "perks": [
@@ -2375,12 +2391,7 @@
             }
           ]
         }
-      ],
-      "incarnonFormAttackIds": [
-        "incarnon-form",
-        "incarnon-form-aoe"
-      ],
-      "chargeRequirement": 20
+      ]
     }
   },
   {
@@ -4818,7 +4829,22 @@
       "source": "wiki.warframe.com/w/Felarx (direct projectiles scale multiplicatively with Galvanized Savvy)"
     },
     "incarnon": {
+      "chargeRequirement": 8,
+      "incarnonFormAttackIds": [
+        "incarnon-form"
+      ],
       "evolutions": [
+        {
+          "tier": 1,
+          "perks": [
+            {
+              "id": "felarx-e1-incarnon",
+              "name": "Incarnon Form",
+              "description": "Charge the Incarnon gauge with headshots to transform Felarx into dual Void-infused pistols.",
+              "modifiers": []
+            }
+          ]
+        },
         {
           "tier": 2,
           "perks": [
@@ -4894,11 +4920,7 @@
             }
           ]
         }
-      ],
-      "incarnonFormAttackIds": [
-        "incarnon-form"
-      ],
-      "chargeRequirement": 8
+      ]
     }
   },
   {
@@ -14716,7 +14738,22 @@
       "source": "wiki.warframe.com/w/Torid (direct beam/cloud interaction; AoE radial excluded)"
     },
     "incarnon": {
+      "chargeRequirement": 5,
+      "incarnonFormAttackIds": [
+        "incarnon-form"
+      ],
       "evolutions": [
+        {
+          "tier": 1,
+          "perks": [
+            {
+              "id": "torid-e1-incarnon",
+              "name": "Incarnon Form",
+              "description": "Charge the Incarnon gauge with direct hits to transform Torid into a chaining Toxin beam rifle.",
+              "modifiers": []
+            }
+          ]
+        },
         {
           "tier": 2,
           "perks": [
@@ -14822,11 +14859,7 @@
             }
           ]
         }
-      ],
-      "incarnonFormAttackIds": [
-        "incarnon-form"
-      ],
-      "chargeRequirement": 5
+      ]
     }
   },
   {
@@ -21820,7 +21853,22 @@
       "source": "wiki.warframe.com/w/Laetum (normal projectile form scales multiplicatively with Galvanized Shot; radial unaffected)"
     },
     "incarnon": {
+      "chargeRequirement": 12,
+      "incarnonFormAttackIds": [
+        "incarnon-form"
+      ],
       "evolutions": [
+        {
+          "tier": 1,
+          "perks": [
+            {
+              "id": "laetum-e1-incarnon",
+              "name": "Incarnon Form",
+              "description": "Charge the Incarnon gauge with headshots to transform Laetum into a rapid-fire Void-explosive rifle.",
+              "modifiers": []
+            }
+          ]
+        },
         {
           "tier": 2,
           "perks": [
@@ -21891,11 +21939,7 @@
             }
           ]
         }
-      ],
-      "incarnonFormAttackIds": [
-        "incarnon-form"
-      ],
-      "chargeRequirement": 12
+      ]
     }
   },
   {

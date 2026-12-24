@@ -48,8 +48,33 @@ fn cache_key(url: &str) -> String {
     hex
 }
 
+fn mime_sidecar_path(dir: &std::path::Path, key: &str) -> PathBuf {
+    dir.join(format!("{key}.mime"))
+}
+
+fn clean_content_type(header_val: &str) -> String {
+    header_val
+        .split(';')
+        .next()
+        .unwrap_or(header_val)
+        .trim()
+        .to_ascii_lowercase()
+}
+
 fn infer_mime(url: &str) -> &'static str {
-    let path = url.split('?').next().unwrap_or(url).to_ascii_lowercase();
+    let without_query = url
+        .split('?')
+        .next()
+        .unwrap_or(url)
+        .split('#')
+        .next()
+        .unwrap_or(url);
+    // Warframe PublicExport URLs append `!<hash>` after the file extension (e.g. `Ash.png!00_...`).
+    let path = without_query
+        .split('!')
+        .next()
+        .unwrap_or(without_query)
+        .to_ascii_lowercase();
     if path.ends_with(".png") {
         "image/png"
     } else if path.ends_with(".webp") {
@@ -67,6 +92,9 @@ fn infer_mime(url: &str) -> &'static str {
     }
 }
 
+/// Note: returning base64 `data:` URIs over IPC adds ~33% payload/heap overhead.
+/// For large offline caches, a future improvement is serving cached bytes via a custom
+/// Tauri protocol or `convertFileSrc` instead of encoding them into JS strings.
 fn to_data_uri(mime: &str, bytes: &[u8]) -> String {
     let encoded = STANDARD.encode(bytes);
     format!("data:{mime};base64,{encoded}")
@@ -80,11 +108,17 @@ pub async fn get_cached_asset(app: AppHandle, url: String) -> Result<String, Str
         .map_err(|e| format!("failed to create cache dir: {e}"))?;
 
     let key = cache_key(&url);
-    let file_path = dir.join(key);
-    let mime = infer_mime(&url);
+    let file_path = dir.join(&key);
+    let sidecar_path = mime_sidecar_path(&dir, &key);
+    let inferred = infer_mime(&url);
 
     if let Ok(bytes) = tokio::fs::read(&file_path).await {
-        return Ok(to_data_uri(mime, &bytes));
+        let cached_mime = tokio::fs::read_to_string(&sidecar_path)
+            .await
+            .ok()
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
+        return Ok(to_data_uri(cached_mime.as_deref().unwrap_or(inferred), &bytes));
     }
 
     let response = reqwest::get(&url)
@@ -102,7 +136,8 @@ pub async fn get_cached_asset(app: AppHandle, url: String) -> Result<String, Str
         .headers()
         .get(reqwest::header::CONTENT_TYPE)
         .and_then(|v| v.to_str().ok())
-        .map(|s| s.split(';').next().unwrap_or(s).trim().to_string());
+        .map(clean_content_type)
+        .filter(|s| !s.is_empty());
 
     let bytes = response
         .bytes()
@@ -113,7 +148,8 @@ pub async fn get_cached_asset(app: AppHandle, url: String) -> Result<String, Str
         .await
         .map_err(|e| format!("failed to write cached asset: {e}"))?;
 
-    let final_mime = header_mime.as_deref().unwrap_or(mime);
+    let final_mime = header_mime.as_deref().unwrap_or(inferred);
+    let _ = tokio::fs::write(&sidecar_path, final_mime).await;
     Ok(to_data_uri(final_mime, &bytes))
 }
 
@@ -141,8 +177,15 @@ pub async fn get_cache_stats(app: AppHandle) -> Result<CacheStats, String> {
     {
         if let Ok(meta) = entry.metadata().await {
             if meta.is_file() {
-                file_count += 1;
-                total_bytes += meta.len();
+                let is_sidecar = entry
+                    .file_name()
+                    .to_str()
+                    .map(|n| n.ends_with(".mime"))
+                    .unwrap_or(false);
+                if !is_sidecar {
+                    file_count += 1;
+                    total_bytes += meta.len();
+                }
             }
         }
     }
@@ -194,7 +237,9 @@ pub async fn prefetch_assets(
     for url in urls {
         let permit = Arc::clone(&semaphore);
         let client = client.clone();
-        let file_path = dir.join(cache_key(&url));
+        let key = cache_key(&url);
+        let file_path = dir.join(&key);
+        let sidecar_path = mime_sidecar_path(&dir, &key);
 
         handles.push(tokio::spawn(async move {
             let Ok(_guard) = permit.acquire_owned().await else {
@@ -210,13 +255,25 @@ pub async fn prefetch_assets(
                 _ => return PrefetchOutcome::Failed,
             };
 
+            let header_mime = response
+                .headers()
+                .get(reqwest::header::CONTENT_TYPE)
+                .and_then(|v| v.to_str().ok())
+                .map(clean_content_type)
+                .filter(|s| !s.is_empty());
+
             let bytes = match response.bytes().await {
                 Ok(b) => b,
                 Err(_) => return PrefetchOutcome::Failed,
             };
 
             match tokio::fs::write(&file_path, &bytes).await {
-                Ok(()) => PrefetchOutcome::Downloaded,
+                Ok(()) => {
+                    if let Some(mime) = header_mime {
+                        let _ = tokio::fs::write(&sidecar_path, mime).await;
+                    }
+                    PrefetchOutcome::Downloaded
+                }
                 Err(_) => PrefetchOutcome::Failed,
             }
         }));
@@ -240,4 +297,35 @@ pub async fn prefetch_assets(
         skipped,
         failed,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn infer_mime_strips_warframe_hash_and_query() {
+        assert_eq!(
+            infer_mime(
+                "https://content.warframe.com/PublicExport/Lotus/Interface/Icons/StoreIcons/Warframes/Ash.png!00_cSA7QDlPciC88gEa2uhekQ"
+            ),
+            "image/png"
+        );
+        assert_eq!(
+            infer_mime("http://127.0.0.1:18765/art.png!00_hash?fresh=1#frag"),
+            "image/png"
+        );
+        assert_eq!(
+            infer_mime("https://content.warframe.com/PublicExport/Lotus/Cards/Mod.JPG!00_abc"),
+            "image/jpeg"
+        );
+        assert_eq!(infer_mime("https://example.com/icon.webp?v=2"), "image/webp");
+        assert_eq!(infer_mime("https://example.com/unknown"), "application/octet-stream");
+    }
+
+    #[test]
+    fn clean_content_type_strips_charset() {
+        assert_eq!(clean_content_type("image/png; charset=utf-8"), "image/png");
+        assert_eq!(clean_content_type("  IMAGE/JPEG "), "image/jpeg");
+    }
 }

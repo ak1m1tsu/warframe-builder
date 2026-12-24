@@ -110,21 +110,63 @@ function DraggableModRow({
   );
 }
 
+const RIFLE_COMPATIBLE_SUBCATEGORIES = new Set([
+  'rifle',
+  'assault rifle',
+  'bow',
+  'launcher',
+  'crossbow',
+  'speargun',
+  'sniper rifle',
+]);
+
 function isModCompatible(mod: Mod, itemCategory: string, subCategory: string): boolean {
   const cat = mod.category.toLowerCase();
   const targetCat = itemCategory.toLowerCase();
+  const targetSub = subCategory.toLowerCase();
+  const compatTypes = mod.compatibleWeaponTypes.map((wt) => wt.toLowerCase());
+
   if (cat === targetCat) return true;
   if (targetCat === 'exalted' && cat === 'melee') return true;
-  if (
-    mod.compatibleWeaponTypes.length > 0 &&
-    mod.compatibleWeaponTypes.some(
-      (wt) =>
-        wt.toLowerCase() === targetCat ||
-        wt.toLowerCase() === subCategory.toLowerCase(),
-    )
-  ) {
+
+  // Direct category or subCategory match
+  if (compatTypes.some((wt) => wt === targetCat || wt === targetSub)) {
     return true;
   }
+
+  if (targetCat === 'primary') {
+    // Primary Rifle mods apply to Bows, Launchers, Crossbows, Spearguns, Sniper Rifles
+    if (RIFLE_COMPATIBLE_SUBCATEGORIES.has(targetSub)) {
+      if (cat === 'rifle' || cat === 'primary' || compatTypes.includes('rifle')) {
+        return true;
+      }
+      if (targetSub === 'rifle' && (cat === 'assault rifle' || compatTypes.includes('assault rifle'))) {
+        return true;
+      }
+      if (targetSub === 'sniper rifle' && (cat === 'sniper' || compatTypes.includes('sniper'))) {
+        return true;
+      }
+      if (targetSub === 'crossbow' && (cat === 'bow' || compatTypes.includes('bow'))) {
+        return true;
+      }
+    }
+    if (targetSub === 'shotgun' && (cat === 'shotgun' || cat === 'primary' || compatTypes.includes('shotgun'))) {
+      return true;
+    }
+  }
+
+  if (targetCat === 'secondary') {
+    if (cat === 'pistol' || cat === 'secondary' || compatTypes.includes('pistol')) {
+      return true;
+    }
+  }
+
+  if (targetCat === 'melee') {
+    if (cat === 'melee' || compatTypes.includes('melee')) {
+      return true;
+    }
+  }
+
   return false;
 }
 
@@ -295,43 +337,51 @@ export function ModSearchPanel() {
         </span>
       </div>
 
-      {/* Live Hover / Swap Delta Preview Badge */}
-      {hoveredMod && deltaPreview && (
-        <div className="mb-2.5 rounded-lg border border-energy/40 bg-energy/10 p-2">
-          <div className="mb-1 flex items-center justify-between gap-2 text-[10px]">
-            <span className="truncate font-semibold text-energy-bright">
-              {getLocalizedName(hoveredMod, localeStrings)}
-            </span>
-            <span className="shrink-0 uppercase tracking-wider text-slate-400">
-              {t('search.deltaPreview')}
+      {/* Live Hover / Swap Delta Preview Badge — fixed-height slot prevents layout shift */}
+      <div className="mb-2.5 h-[72px] shrink-0 overflow-hidden rounded-lg border border-border-subtle bg-void/60 p-2">
+        {hoveredMod && deltaPreview ? (
+          <div className="flex h-full flex-col justify-between">
+            <div className="flex items-center justify-between gap-2 text-[10px]">
+              <span className="truncate font-semibold text-energy-bright">
+                {getLocalizedName(hoveredMod, localeStrings)}
+              </span>
+              <span className="shrink-0 uppercase tracking-wider text-slate-400">
+                {t('search.deltaPreview')}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px] tabular-nums">
+              {isWarframe ? (
+                <DeltaChip label={t('search.ehp')} value={deltaPreview.ehpDelta} suffix="" />
+              ) : (
+                <>
+                  <DeltaChip
+                    label={t('search.dps')}
+                    value={deltaPreview.dpsDeltaPercent}
+                    suffix="%"
+                  />
+                  <DeltaChip
+                    label={t('search.statusPerSec')}
+                    value={deltaPreview.statusPerSecDelta}
+                    suffix=""
+                  />
+                </>
+              )}
+              <DeltaChip
+                label={t('search.cap')}
+                value={deltaPreview.capacityDelta}
+                suffix=""
+                invertColor
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="flex h-full items-center justify-center text-center">
+            <span className="text-[10px] text-slate-600">
+              Hover a mod to preview stat changes
             </span>
           </div>
-          <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px] tabular-nums">
-            {isWarframe ? (
-              <DeltaChip label={t('search.ehp')} value={deltaPreview.ehpDelta} suffix="" />
-            ) : (
-              <>
-                <DeltaChip
-                  label={t('search.dps')}
-                  value={deltaPreview.dpsDeltaPercent}
-                  suffix="%"
-                />
-                <DeltaChip
-                  label={t('search.statusPerSec')}
-                  value={deltaPreview.statusPerSecDelta}
-                  suffix=""
-                />
-              </>
-            )}
-            <DeltaChip
-              label={t('search.cap')}
-              value={deltaPreview.capacityDelta}
-              suffix=""
-              invertColor
-            />
-          </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Search Input */}
       <div className="relative mb-2">

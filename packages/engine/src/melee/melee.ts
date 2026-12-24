@@ -75,7 +75,11 @@ export function evaluateMeleeState(
   const comboMultiplier = Math.max(1, Math.min(12, conditional.meleeComboMultiplier ?? 1));
   const comboSteps = Math.max(0, comboMultiplier - 1);
 
-  const isHeavyAttack = activeAttack.modeGroup === 'heavy';
+  const isHeavyAttack =
+    activeAttack.modeGroup === 'heavy' ||
+    (activeAttack.modeGroup === 'slam' &&
+      (activeAttack.id.toLowerCase().includes('heavy') ||
+        activeAttack.name.toLowerCase().includes('heavy')));
   const isTennokai = isHeavyAttack && Boolean(conditional.isTennokai);
   const followThrough = activeAttack.melee?.followThrough ?? 1;
 

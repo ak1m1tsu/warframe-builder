@@ -31,6 +31,34 @@ function formatNumber(n: number): string {
   return n.toFixed(1);
 }
 
+function formatElementSource(source: string): string {
+  const slotMatch = /^slot:(\d+):(.+)$/.exec(source);
+  if (slotMatch) {
+    return `Slot ${slotMatch[1]}: ${slotMatch[2]}`;
+  }
+  if (source.startsWith('innate:')) {
+    const label = source.slice('innate:'.length);
+    return `Innate ${label.charAt(0).toUpperCase()}${label.slice(1)}`;
+  }
+  if (source.startsWith('valence:')) {
+    const label = source.slice('valence:'.length);
+    return `Valence ${label.charAt(0).toUpperCase()}${label.slice(1)}`;
+  }
+  if (source.startsWith('arcane:')) {
+    return `Arcane: ${source.slice('arcane:'.length)}`;
+  }
+  if (source === 'buff:nourish') {
+    return 'Nourish';
+  }
+  if (source === 'set_bonus') {
+    return 'Set Bonus';
+  }
+  if (source === 'incarnon_evolution') {
+    return 'Incarnon';
+  }
+  return source;
+}
+
 function sortedDamageEntries(map: DamageMap | undefined): [DamageType, number][] {
   if (!map) return [];
   return (Object.entries(map) as [DamageType, number | undefined][])
@@ -201,7 +229,7 @@ export function StatPanel() {
                       className="inline-flex items-center gap-1 rounded bg-surface-elevated px-1.5 py-0.5 text-slate-300"
                     >
                       <span className="text-slate-500">{i + 1}.</span>
-                      <span>{step.source}</span>
+                      <span>{formatElementSource(step.source)}</span>
                       <span className="font-mono text-energy-bright">
                         ({t(`dmg.${step.damageType}`)})
                       </span>
@@ -672,7 +700,7 @@ export function StatPanel() {
             <div className="flex items-center justify-between">
               <span className="text-slate-400">{t('stats.armorDr')}</span>
               <span className="font-semibold text-rose-300">
-                {(weaponStats.enemySummary.armorDrPercent * 100).toFixed(1)}%
+                {weaponStats.enemySummary.armorDrPercent.toFixed(1)}%
               </span>
             </div>
             <div className="flex items-center justify-between">

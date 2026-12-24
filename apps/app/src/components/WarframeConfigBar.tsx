@@ -289,11 +289,20 @@ export function WarframeConfigBar() {
                   >
                     {colorBonuses.length > 0 ? (
                       colorBonuses.map((bonus) => {
-                        const val = shard.tauforged ? bonus.tauforgedValue : bonus.normalValue;
+                        const rawVal = shard.tauforged ? bonus.tauforgedValue : bonus.normalValue;
+                        const displayNum =
+                          bonus.unit === 'percent'
+                            ? Number((rawVal * 100).toFixed(2))
+                            : rawVal;
                         const unitSuffix = bonus.unit === 'percent' ? '%' : '';
+                        const valueText = `+${displayNum}${unitSuffix}`;
+                        const rangePattern = /\+\d+(?:\.\d+)?%?\s*\(\+\d+(?:\.\d+)?%?\)/;
+                        const formattedLabel = rangePattern.test(bonus.label)
+                          ? bonus.label.replace(rangePattern, valueText)
+                          : `${valueText} ${bonus.label}`;
                         return (
                           <option key={bonus.id} value={bonus.id}>
-                            +{val}{unitSuffix} {bonus.label}
+                            {formattedLabel}
                           </option>
                         );
                       })

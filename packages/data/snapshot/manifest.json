@@ -16,11 +16,11 @@
     },
     "weapons": {
       "file": "weapons.json",
-      "sha256": "2417701f9ad473702ce091fd9d33fde32629ec10e8dca78ef7871420b79706b8"
+      "sha256": "02e6dbefd394a97eda700d2db0beb4cccb2900cbba4d5701ebbfd8217fb08024"
     },
     "mods": {
       "file": "mods.json",
-      "sha256": "e4ff86e6488d28145292614c77cae88e6813ec290aa0ec436b8b41867a7b33c2"
+      "sha256": "8be6e3234725cbb5e7bc157eca6216fe6b9a1f3f099a471fc9d1319451f25158"
     },
     "arcanes": {
       "file": "arcanes.json",

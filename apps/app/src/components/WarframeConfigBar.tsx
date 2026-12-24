@@ -5,6 +5,12 @@ import type { ArchonShardColor, ArchonShardSlot } from '@wf-builder/data';
 import { useBuilderStore } from '../store/useBuilderStore';
 import { findItemById } from '../data/loader';
 import { getLocalizedName, t } from '../i18n';
+import {
+  ARCHON_SHARD_PALETTE,
+  ArchonShardIcon,
+  formatShardOptionLabel,
+  formatShardShortLabel,
+} from './archonShardVisuals';
 
 const SHARD_COLORS: readonly ArchonShardColor[] = [
   'crimson',
@@ -14,45 +20,6 @@ const SHARD_COLORS: readonly ArchonShardColor[] = [
   'emerald',
   'violet',
 ] as const;
-
-const SHARD_STYLE: Record<ArchonShardColor, { dot: string; border: string; text: string; bg: string }> = {
-  crimson: {
-    dot: 'bg-rose-500',
-    border: 'border-rose-500/45',
-    text: 'text-rose-300',
-    bg: 'bg-rose-500/10',
-  },
-  amber: {
-    dot: 'bg-amber-400',
-    border: 'border-amber-400/45',
-    text: 'text-amber-300',
-    bg: 'bg-amber-500/10',
-  },
-  azure: {
-    dot: 'bg-sky-400',
-    border: 'border-sky-400/45',
-    text: 'text-sky-300',
-    bg: 'bg-sky-500/10',
-  },
-  topaz: {
-    dot: 'bg-orange-400',
-    border: 'border-orange-400/45',
-    text: 'text-orange-300',
-    bg: 'bg-orange-500/10',
-  },
-  emerald: {
-    dot: 'bg-emerald-400',
-    border: 'border-emerald-400/45',
-    text: 'text-emerald-300',
-    bg: 'bg-emerald-500/10',
-  },
-  violet: {
-    dot: 'bg-violet-400',
-    border: 'border-violet-400/45',
-    text: 'text-violet-300',
-    bg: 'bg-violet-500/10',
-  },
-};
 
 export function WarframeConfigBar() {
   const catalog = useBuilderStore((s) => s.catalog);
@@ -86,6 +53,11 @@ export function WarframeConfigBar() {
   const currentHelminth = activeBuild.helminth;
   const currentShards = activeBuild.archonShards ?? [];
   const abilityStrength = calculation?.warframeStats?.abilityStats.strength ?? 1;
+  const warframeEnergy = calculation?.warframeStats?.energy ?? 0;
+  const cavShardCount = currentShards.filter(
+    (s) => s.color === 'crimson' || s.color === 'azure' || s.color === 'violet',
+  ).length;
+  const shardBonusesById = new Map(shardBonuses.map((b) => [b.id, b]));
 
   const getShardAt = (idx: 0 | 1 | 2 | 3 | 4): ArchonShardSlot | undefined =>
     currentShards.find((s) => s.slotIndex === idx);
@@ -199,26 +171,39 @@ export function WarframeConfigBar() {
           {([0, 1, 2, 3, 4] as const).map((slotIndex) => {
             const shard = getShardAt(slotIndex);
             const activeColor = shard?.color ?? 'crimson';
-            const style = shard ? SHARD_STYLE[shard.color] : undefined;
+            const palette = shard ? ARCHON_SHARD_PALETTE[shard.color] : undefined;
             const colorBonuses = getBonusesForColor(activeColor);
+            const activeBonusDef = shard ? shardBonusesById.get(shard.bonusId) : undefined;
+            const shortBadge = shard
+              ? formatShardShortLabel(shard, activeBonusDef, {
+                  cavShardCount,
+                  warframeEnergy,
+                })
+              : null;
 
             return (
               <div
                 key={slotIndex}
-                className={`flex flex-col gap-1.5 rounded-lg border p-2 transition ${
-                  shard && style
-                    ? `${style.border} ${style.bg}`
+                className={`flex min-w-0 flex-col gap-1.5 rounded-lg border p-2 transition ${
+                  shard && palette
+                    ? `${shard.tauforged ? palette.tauBorderClass : palette.borderClass} ${palette.bgClass}`
                     : 'border-dashed border-border-bright/70 bg-void/50'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase text-slate-300">
-                    <span
-                      className={`h-2 w-2 rounded-full ${
-                        shard && style ? style.dot : 'bg-slate-600'
-                      }`}
+                    <ArchonShardIcon
+                      color={shard?.color}
+                      tauforged={shard?.tauforged}
+                      size={18}
+                      className="shrink-0"
                     />
-                    #{slotIndex + 1}
+                    <span>#{slotIndex + 1}</span>
+                    {shard?.tauforged && (
+                      <span className="rounded border border-amber-300/60 bg-amber-400/20 px-1 text-[8px] font-bold tracking-wider text-amber-200 uppercase">
+                        Tau
+                      </span>
+                    )}
                   </span>
 
                   {shard ? (
@@ -229,6 +214,7 @@ export function WarframeConfigBar() {
                           onCheckedChange={(checked) =>
                             setArchonShard({ ...shard, tauforged: checked })
                           }
+                          aria-label={`Shard ${slotIndex + 1} Tauforged`}
                           className="relative h-3.5 w-6 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-orokin data-[state=checked]:bg-orokin/35"
                         >
                           <Switch.Thumb className="block h-2.5 w-2.5 translate-x-0.5 rounded-full bg-slate-400 transition data-[state=checked]:translate-x-3 data-[state=checked]:bg-orokin-light" />
@@ -281,35 +267,41 @@ export function WarframeConfigBar() {
 
                 {/* Bonus Selector */}
                 {shard && (
-                  <select
-                    value={shard.bonusId}
-                    onChange={(e) => setArchonShard({ ...shard, bonusId: e.target.value })}
-                    aria-label={`Shard ${slotIndex + 1} Bonus`}
-                    className="h-7 w-full rounded border border-border-subtle bg-void px-1.5 text-[10px] text-slate-200 focus:border-energy focus:outline-none"
-                  >
-                    {colorBonuses.length > 0 ? (
-                      colorBonuses.map((bonus) => {
-                        const rawVal = shard.tauforged ? bonus.tauforgedValue : bonus.normalValue;
-                        const displayNum =
-                          bonus.unit === 'percent'
-                            ? Number((rawVal * 100).toFixed(2))
-                            : rawVal;
-                        const unitSuffix = bonus.unit === 'percent' ? '%' : '';
-                        const valueText = `+${displayNum}${unitSuffix}`;
-                        const rangePattern = /\+\d+(?:\.\d+)?%?\s*\(\+\d+(?:\.\d+)?%?\)/;
-                        const formattedLabel = rangePattern.test(bonus.label)
-                          ? bonus.label.replace(rangePattern, valueText)
-                          : `${valueText} ${bonus.label}`;
-                        return (
+                  <>
+                    <select
+                      value={shard.bonusId}
+                      onChange={(e) => setArchonShard({ ...shard, bonusId: e.target.value })}
+                      aria-label={`Shard ${slotIndex + 1} Bonus`}
+                      title={activeBonusDef?.notes ?? activeBonusDef?.label}
+                      className="h-7 w-full rounded border border-border-subtle bg-void px-1.5 text-[10px] text-slate-200 focus:border-energy focus:outline-none"
+                    >
+                      {colorBonuses.length > 0 ? (
+                        colorBonuses.map((bonus) => (
                           <option key={bonus.id} value={bonus.id}>
-                            {formattedLabel}
+                            {formatShardOptionLabel(bonus, shard.tauforged)}
                           </option>
-                        );
-                      })
-                    ) : (
-                      <option value={shard.bonusId}>{shard.bonusId}</option>
+                        ))
+                      ) : (
+                        <option value={shard.bonusId}>{shard.bonusId}</option>
+                      )}
+                    </select>
+
+                    {shortBadge && palette && (
+                      <div className="flex items-center justify-between gap-1 text-[9.5px]">
+                        <span
+                          className={`truncate font-mono font-semibold ${palette.textClass}`}
+                          title={activeBonusDef?.notes ?? activeBonusDef?.label}
+                        >
+                          {shortBadge}
+                        </span>
+                        {activeBonusDef?.maxStacks && (
+                          <span className="shrink-0 rounded border border-amber-400/35 bg-amber-500/10 px-1 font-mono text-[8.5px] text-amber-200">
+                            max stacks
+                          </span>
+                        )}
+                      </div>
                     )}
-                  </select>
+                  </>
                 )}
               </div>
             );

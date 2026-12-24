@@ -6,6 +6,7 @@ import type {
   ExternalBuffs,
   Item,
   Mod,
+  Phase2Catalog,
   Riven,
 } from '@wf-builder/data';
 
@@ -18,4 +19,5 @@ export interface EvaluationContext {
   enemy?: EnemyTarget;
   damage30?: Damage30Config;
   extraExternalBuffs?: ExternalBuffs;
+  phase2Catalog?: Partial<Phase2Catalog>;
 }

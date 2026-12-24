@@ -10,6 +10,7 @@ import {
   Crosshair,
   ExternalLink,
   Flame,
+  Gem,
   RefreshCw,
   Shield,
   Skull,
@@ -566,6 +567,9 @@ export function StatPanel() {
         </section>
       )}
 
+      {/* Shard & Utility Bonuses Card (only shown when non-zero) */}
+      {warframeStats && <ShardUtilityBonusesCard warframeStats={warframeStats} />}
+
       {/* Warframe Energy Economy Card */}
       {warframeStats && warframeStats.energyEconomy && (
         <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2.5">
@@ -823,12 +827,81 @@ function MetricRow({
   accent?: string;
 }) {
   return (
-    <div className="flex items-center justify-between rounded-md border border-border-subtle bg-void/60 px-2 py-1.5">
-      <span className="text-[11px] text-slate-400">{label}</span>
-      <span className={`font-mono text-xs font-semibold tabular-nums ${accent}`}>
+    <div className="flex items-center justify-between gap-2 rounded-md border border-border-subtle bg-void/60 px-2 py-1.5">
+      <span className="min-w-0 truncate text-[11px] text-slate-400">{label}</span>
+      <span className={`shrink-0 font-mono text-xs font-semibold tabular-nums ${accent}`}>
         {value}
       </span>
     </div>
+  );
+}
+
+function ShardUtilityBonusesCard({
+  warframeStats,
+}: {
+  warframeStats: NonNullable<NonNullable<ReturnType<typeof useBuilderStore.getState>['calculation']>['warframeStats']>;
+}) {
+  const rows: Array<{ label: string; value: string; accent: string }> = [];
+
+  const fmtPct = (v: number) => `+${Number((v * 100).toFixed(1))}%`;
+  const fmtFlat = (v: number, suffix = '') => `+${Number(v.toFixed(1))}${suffix}`;
+
+  if ((warframeStats.castingSpeed ?? 0) > 0) {
+    rows.push({ label: t('wf.castingSpeed'), value: fmtPct(warframeStats.castingSpeed!), accent: 'text-amber-300' });
+  }
+  if ((warframeStats.parkourVelocity ?? 0) > 0) {
+    rows.push({ label: t('wf.parkourVelocity'), value: fmtPct(warframeStats.parkourVelocity!), accent: 'text-amber-300' });
+  }
+  if ((warframeStats.healthRegenPerSec ?? 0) > 0) {
+    rows.push({ label: t('wf.healthRegen'), value: fmtFlat(warframeStats.healthRegenPerSec!, '/s'), accent: 'text-sky-300' });
+  }
+  if ((warframeStats.startingEnergyPercent ?? 0) > 0) {
+    rows.push({ label: t('wf.startingEnergy'), value: fmtPct(warframeStats.startingEnergyPercent!), accent: 'text-amber-300' });
+  }
+  if ((warframeStats.healthOrbEffectiveness ?? 0) > 0) {
+    rows.push({ label: t('wf.healthOrbEff'), value: fmtPct(warframeStats.healthOrbEffectiveness!), accent: 'text-rose-300' });
+  }
+  if ((warframeStats.energyOrbEffectiveness ?? 0) > 0) {
+    rows.push({ label: t('wf.energyOrbEff'), value: fmtPct(warframeStats.energyOrbEffectiveness!), accent: 'text-sky-300' });
+  }
+  if ((warframeStats.blastShieldRegen ?? 0) > 0) {
+    rows.push({ label: t('wf.blastShieldRegen'), value: fmtFlat(warframeStats.blastShieldRegen!, ' SHD'), accent: 'text-orange-300' });
+  }
+  if ((warframeStats.toxinHealthRegen ?? 0) > 0) {
+    rows.push({ label: t('wf.toxinHealthRegen'), value: fmtFlat(warframeStats.toxinHealthRegen!, ' HP'), accent: 'text-emerald-300' });
+  }
+  if ((warframeStats.corrosiveMaxStacksBonus ?? 0) > 0) {
+    rows.push({ label: t('wf.corrosiveMaxBonus'), value: `+${Math.round(warframeStats.corrosiveMaxStacksBonus!)} stacks`, accent: 'text-emerald-300' });
+  }
+  if ((warframeStats.abilityDmgOnRadiation ?? 0) > 0) {
+    rows.push({ label: t('wf.abilityDmgRad'), value: fmtPct(warframeStats.abilityDmgOnRadiation!), accent: 'text-orange-300' });
+  }
+  if ((warframeStats.abilityDmgOnCorrosive ?? 0) > 0) {
+    rows.push({ label: t('wf.abilityDmgCorr'), value: fmtPct(warframeStats.abilityDmgOnCorrosive!), accent: 'text-emerald-300' });
+  }
+  if ((warframeStats.abilityDmgOnElectricity ?? 0) > 0) {
+    rows.push({ label: t('wf.abilityDmgElec'), value: fmtPct(warframeStats.abilityDmgOnElectricity!), accent: 'text-violet-300' });
+  }
+
+  if (rows.length === 0) return null;
+
+  return (
+    <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-2">
+      <h2 className="flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-orokin uppercase">
+        <Gem className="h-3.5 w-3.5 text-energy" />
+        <span>{t('wf.shardUtilityTitle')}</span>
+      </h2>
+      <div className="grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
+        {rows.map((row) => (
+          <MetricRow
+            key={row.label}
+            label={row.label}
+            value={row.value}
+            accent={row.accent}
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 

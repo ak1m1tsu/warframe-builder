@@ -20,18 +20,34 @@ export function evaluateBuild(ctx: EvaluationContext): CalculationResult {
     enemy,
     damage30 = DEFAULT_DAMAGE30_CONFIG,
     extraExternalBuffs,
+    phase2Catalog,
   } = ctx;
 
   const capacity = calculateCapacity(item, build, modsById, rivensById);
   const warnings = validateBuildRules(build, modsById, capacity);
 
   if (item.category === 'warframe') {
+    const helminthAbilitiesById = phase2Catalog?.helminthAbilities
+      ? Object.fromEntries(phase2Catalog.helminthAbilities.map((h) => [h.id, h]))
+      : undefined;
+    const archonShardBonusesById = phase2Catalog?.archonShards
+      ? Object.fromEntries(phase2Catalog.archonShards.map((s) => [s.id, s]))
+      : undefined;
+    const warframeBuffsById = phase2Catalog?.warframeBuffs;
+
     const warframeStats = evaluateWarframe(
       item,
       build,
       modsById,
       arcanesById,
       extraExternalBuffs,
+      phase2Catalog
+        ? {
+            helminthAbilitiesById,
+            archonShardBonusesById,
+            warframeBuffsById,
+          }
+        : undefined,
     );
     return {
       capacity,

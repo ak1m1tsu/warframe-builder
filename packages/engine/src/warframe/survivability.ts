@@ -1,5 +1,6 @@
 import type {
   Arcane,
+  ArchonShardBonus,
   Build,
   ExternalBuffs,
   Mod,
@@ -57,6 +58,7 @@ export interface EnergyEconomyInput {
     activeStacks?: number;
   }>;
   archonShards?: Build['archonShards'];
+  archonShardBonusesById?: Record<string, ArchonShardBonus>;
   build?: Build;
   /** Set true if `abilities` energyCost / drainPerSecond are already scaled by abilityStats. */
   isAlreadyScaled?: boolean;
@@ -315,6 +317,7 @@ export function evaluateEnergyEconomy(
     equippedMods,
     equippedArcanes = [],
     archonShards = [],
+    archonShardBonusesById,
     build,
     isAlreadyScaled = false,
   } = input;
@@ -346,18 +349,56 @@ export function evaluateEnergyEconomy(
     }
   }
 
-  let amberOrbBonus = 0;
+  let amberEnergyOrbBonus = 0;
+  let amberHealthOrbBonus = 0;
+  let amberStartingEnergyBonus = 0;
+  let violetEquilibriumBonus = 0;
   for (const shard of archonShards) {
-    if (shard.color !== 'amber') {
+    const def = archonShardBonusesById?.[shard.bonusId];
+    if (def) {
+      const val = shard.tauforged ? def.tauforgedValue : def.normalValue;
+      if (def.stat === 'energyOrbEffectiveness') {
+        amberEnergyOrbBonus += val;
+      } else if (def.stat === 'healthOrbEffectiveness') {
+        amberHealthOrbBonus += val;
+      } else if (def.stat === 'startingEnergy') {
+        amberStartingEnergyBonus += val;
+      } else if (def.stat === 'equilibriumConversion') {
+        violetEquilibriumBonus += val;
+      }
       continue;
     }
+
     const id = shard.bonusId.toLowerCase();
-    if (id.includes('orb') || id.includes('energy')) {
-      amberOrbBonus += shard.tauforged ? 0.75 : 0.5;
+    const isTau = shard.tauforged;
+    if (shard.color === 'amber') {
+      if (id.includes('health') && id.includes('orb')) {
+        amberHealthOrbBonus += isTau ? 1.5 : 1.0;
+      } else if (
+        id.includes('energy_orb') ||
+        id.includes('energy-orb') ||
+        (id.includes('orb') && !id.includes('health'))
+      ) {
+        amberEnergyOrbBonus += isTau ? 0.75 : 0.5;
+      } else if (id.includes('starting') || id.includes('spawn')) {
+        amberStartingEnergyBonus += isTau ? 0.45 : 0.3;
+      }
+    } else if (shard.color === 'violet' && id.includes('equilibrium')) {
+      violetEquilibriumBonus += isTau ? 0.3 : 0.2;
     }
   }
-  if (amberOrbBonus > 0) {
-    notes.push(`Amber Shard Orb Bonus: +${Math.round(amberOrbBonus * 100)}%`);
+  if (amberEnergyOrbBonus > 0) {
+    notes.push(`Amber Shard Energy Orb Bonus: +${Math.round(amberEnergyOrbBonus * 100)}%`);
+  }
+  if (amberHealthOrbBonus > 0) {
+    notes.push(`Amber Shard Health Orb Effectiveness: +${Math.round(amberHealthOrbBonus * 100)}%`);
+  }
+  if (amberStartingEnergyBonus > 0) {
+    notes.push(`Amber Shard Starting Energy: +${Math.round(amberStartingEnergyBonus * 100)}% filled on spawn`);
+  }
+  if (violetEquilibriumBonus > 0) {
+    equilibriumConversion += violetEquilibriumBonus;
+    notes.push(`Violet Shard Equilibrium Conversion: +${Math.round(violetEquilibriumBonus * 100)}%`);
   }
 
   let energizeAvgGain = 0;
@@ -375,7 +416,7 @@ export function evaluateEnergyEconomy(
     }
   }
 
-  const effectiveOrbGain = 25 * (1 + amberOrbBonus) + energizeAvgGain;
+  const effectiveOrbGain = 25 * (1 + amberEnergyOrbBonus) + energizeAvgGain;
 
   const effCapped = Math.min(1.75, Math.max(0.1, abilityStats.efficiency));
   const dur = Math.max(0.1, abilityStats.duration);

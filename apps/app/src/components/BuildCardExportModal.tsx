@@ -21,6 +21,7 @@ interface BuildCardExportModalProps {
 
 export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModalProps) {
   const catalog = useBuilderStore((s) => s.catalog);
+  const phase2Catalog = useBuilderStore((s) => s.phase2Catalog);
   const modularCatalog = useBuilderStore((s) => s.modularCatalog);
   const localeStrings = useBuilderStore((s) => s.localeStrings);
   const activeBuild = useBuilderStore((s) => s.activeBuild);
@@ -181,6 +182,7 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
                 localeStrings={localeStrings}
                 imageMap={imageMap}
                 priceSummary={includePrice ? priceSummary : undefined}
+                phase2Catalog={phase2Catalog}
               />
             </div>
           </div>

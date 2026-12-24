@@ -10,6 +10,7 @@ import {
   type Item,
   type Loadout,
   type Mod,
+  type Phase2Catalog,
   type Riven,
 } from '@wf-builder/data';
 import type { LoadoutEvaluationResult } from '@wf-builder/engine';
@@ -40,6 +41,7 @@ export interface LoadoutExportModalProps {
   combinedDps: number;
   enemyTarget: EnemyTarget;
   localeStrings: Record<string, string>;
+  phase2Catalog?: Partial<Phase2Catalog> | null;
 }
 
 interface ResolvedLoadoutEntry {
@@ -63,7 +65,10 @@ export function LoadoutExportModal({
   combinedDps,
   enemyTarget,
   localeStrings,
+  phase2Catalog: phase2CatalogProp,
 }: LoadoutExportModalProps) {
+  const storePhase2Catalog = useBuilderStore((s) => s.phase2Catalog);
+  const phase2Catalog = phase2CatalogProp ?? storePhase2Catalog;
   const marketSlugMap = useBuilderStore((s) => s.marketSlugMap);
   const marketSnapshotGeneratedAt = useBuilderStore((s) => s.marketSnapshotGeneratedAt);
   const marketIsRefreshing = useBuilderStore((s) => s.marketIsRefreshing);
@@ -371,6 +376,7 @@ export function LoadoutExportModal({
                       localeStrings={localeStrings}
                       imageMap={imageMap}
                       compact
+                      phase2Catalog={phase2Catalog}
                     />
                   ))}
                 </div>

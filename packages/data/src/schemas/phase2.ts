@@ -9,6 +9,18 @@ export const ArchonShardStatKeySchema = z.union([
     'secondaryCritPerHeatKill',
     'primaryElectricity',
     'meleeCritDamageDoubleOver500Energy',
+    'healthRegen',
+    'startingEnergy',
+    'healthOrbEffectiveness',
+    'energyOrbEffectiveness',
+    'equilibriumConversion',
+    'blastShieldRegen',
+    'blastHealthPerKill',
+    'toxinStatusDamage',
+    'toxinHealthRegen',
+    'abilityDmgOnRadiation',
+    'abilityDmgOnCorrosive',
+    'abilityDmgOnElectricity',
   ]),
 ]);
 export type ArchonShardStatKey = z.infer<typeof ArchonShardStatKeySchema>;
@@ -29,6 +41,7 @@ export const ArchonShardBonusSchema = z.object({
     'all_weapons',
     'enemy_debuff',
   ]),
+  maxStacks: z.number().int().positive().optional(),
   notes: z.string().optional(),
 });
 export type ArchonShardBonus = z.infer<typeof ArchonShardBonusSchema>;

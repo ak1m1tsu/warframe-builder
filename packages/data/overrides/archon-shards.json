@@ -79,12 +79,34 @@
       "id": "amber-energy-orb-efficiency",
       "color": "amber",
       "label": "+50% (+75%) Effectiveness on Energy Orbs",
-      "stat": "energy",
+      "stat": "energyOrbEffectiveness",
       "normalValue": 0.5,
       "tauforgedValue": 0.75,
       "unit": "percent",
       "scope": "warframe",
       "notes": "Increases energy gained from picking up Energy Orbs."
+    },
+    {
+      "id": "amber-health-orb-efficiency",
+      "color": "amber",
+      "label": "+100% (+150%) Effectiveness on Health Orbs",
+      "stat": "healthOrbEffectiveness",
+      "normalValue": 1.0,
+      "tauforgedValue": 1.5,
+      "unit": "percent",
+      "scope": "warframe",
+      "notes": "Increases health gained from picking up Health Orbs."
+    },
+    {
+      "id": "amber-starting-energy",
+      "color": "amber",
+      "label": "+30% (+45%) Energy Filled on Spawn",
+      "stat": "startingEnergy",
+      "normalValue": 0.3,
+      "tauforgedValue": 0.45,
+      "unit": "percent",
+      "scope": "warframe",
+      "notes": "Increases percentage of Maximum Energy filled upon mission spawn."
     },
     {
       "id": "azure-health",
@@ -127,21 +149,32 @@
       "scope": "warframe"
     },
     {
+      "id": "azure-health-regen",
+      "color": "azure",
+      "label": "+5 (+7.5) Health Regen/s",
+      "stat": "healthRegen",
+      "normalValue": 5,
+      "tauforgedValue": 7.5,
+      "unit": "flat",
+      "scope": "warframe"
+    },
+    {
       "id": "topaz-secondary-crit-per-heat-kill",
       "color": "topaz",
-      "label": "+1% (+1.5%) Secondary Critical Chance per Heat-affected kill",
+      "label": "+1% (+1.5%) Secondary Critical Chance per Heat-affected kill (max stacks)",
       "stat": "secondaryCritPerHeatKill",
       "normalValue": 0.01,
       "tauforgedValue": 0.015,
       "unit": "percent",
       "scope": "secondary",
-      "notes": "Stacks up to 50% (75% Tauforged) per shard."
+      "maxStacks": 50,
+      "notes": "Assumes max stacks by default: up to +50% (+75% Tauforged) per shard."
     },
     {
       "id": "topaz-blast-shield-regen",
       "color": "topaz",
       "label": "Regenerate +5 (+7.5) Shields on inflicting Blast status",
-      "stat": "shield",
+      "stat": "blastShieldRegen",
       "normalValue": 5,
       "tauforgedValue": 7.5,
       "unit": "flat",
@@ -149,10 +182,22 @@
       "notes": "Triggers per enemy afflicted with Blast status."
     },
     {
+      "id": "topaz-blast-health-per-kill",
+      "color": "topaz",
+      "label": "+1 (+1.5) Max Health per Blast-affected kill (max stacks)",
+      "stat": "blastHealthPerKill",
+      "normalValue": 1,
+      "tauforgedValue": 1.5,
+      "unit": "flat",
+      "scope": "warframe",
+      "maxStacks": 300,
+      "notes": "Assumes max stacks by default: up to +300 (+450 Tauforged) flat Health per shard."
+    },
+    {
       "id": "topaz-radiation-ability-damage",
       "color": "topaz",
       "label": "+10% (+15%) Ability Damage on Radiation-affected enemies",
-      "stat": "abilityStrength",
+      "stat": "abilityDmgOnRadiation",
       "normalValue": 0.1,
       "tauforgedValue": 0.15,
       "unit": "percent",
@@ -173,17 +218,29 @@
       "id": "emerald-toxin-status-damage",
       "color": "emerald",
       "label": "+30% (+45%) Toxin Status Effect Damage",
-      "stat": "toxin",
+      "stat": "toxinStatusDamage",
       "normalValue": 0.3,
       "tauforgedValue": 0.45,
       "unit": "percent",
-      "scope": "all_weapons"
+      "scope": "all_weapons",
+      "notes": "Separate multiplicative bonus on Toxin DoT ticks (additive across multiple Emerald shards)."
+    },
+    {
+      "id": "emerald-toxin-health-regen",
+      "color": "emerald",
+      "label": "Recover +2 (+3) Health on Toxin status damage",
+      "stat": "toxinHealthRegen",
+      "normalValue": 2,
+      "tauforgedValue": 3,
+      "unit": "flat",
+      "scope": "warframe",
+      "notes": "Triggers each time an enemy takes damage from a Toxin status effect."
     },
     {
       "id": "emerald-ability-damage-corrosive",
       "color": "emerald",
       "label": "+10% (+15%) Ability Damage on Corrosive-affected enemies",
-      "stat": "abilityStrength",
+      "stat": "abilityDmgOnCorrosive",
       "normalValue": 0.1,
       "tauforgedValue": 0.15,
       "unit": "percent",
@@ -198,7 +255,7 @@
       "tauforgedValue": 0.375,
       "unit": "percent",
       "scope": "melee",
-      "notes": "Doubles to +50% (+75% Tauforged) when Warframe Max Energy exceeds 500."
+      "notes": "Doubles to +50% (+75% Tauforged) when Warframe Max Energy is 500 or higher."
     },
     {
       "id": "violet-primary-electricity",
@@ -209,18 +266,28 @@
       "tauforgedValue": 0.45,
       "unit": "percent",
       "scope": "primary",
-      "notes": "Scales further by +10% (+15% Tauforged) for each equipped Crimson, Azure, or Violet shard."
+      "notes": "Scales further by +10% (+15% Tauforged) for each equipped Crimson, Azure, or Violet shard including itself."
     },
     {
       "id": "violet-equilibrium-conversion",
       "color": "violet",
       "label": "Health/Energy Orbs convert +20% (+30%) to the other pool",
-      "stat": "energy",
+      "stat": "equilibriumConversion",
       "normalValue": 0.2,
       "tauforgedValue": 0.3,
       "unit": "percent",
       "scope": "warframe",
       "notes": "Health pickups grant Energy and Energy pickups grant Health (Equilibrium effect)."
+    },
+    {
+      "id": "violet-electricity-ability-damage",
+      "color": "violet",
+      "label": "+10% (+15%) Ability Damage on Electricity-affected enemies",
+      "stat": "abilityDmgOnElectricity",
+      "normalValue": 0.1,
+      "tauforgedValue": 0.15,
+      "unit": "percent",
+      "scope": "enemy_debuff"
     }
   ]
 }

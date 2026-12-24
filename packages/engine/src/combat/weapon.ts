@@ -803,7 +803,8 @@ export function evaluateWeapon(
 
   const statusChancePerProjectile = Math.max(
     0,
-    (attack.statusChance + flatStatusChance) * (1 + additiveStatusChance),
+    (attack.statusChance + flatStatusChance) *
+      (1 + additiveStatusChance + (externalBuffs.statusChancePercent ?? 0)),
   );
   const statusPerShot = statusChancePerProjectile * multishot;
   const statusProcsPerSecond = statusPerShot * fireRate;
@@ -936,6 +937,7 @@ export function evaluateWeapon(
     damage30,
     heatModBonus: elementalModBonuses.heat ?? 0,
     toxinModBonus: elementalModBonuses.toxin ?? 0,
+    toxinStatusDamageBonus: externalBuffs.toxinStatusDamagePercent ?? 0,
     electricModBonus: elementalModBonuses.electricity ?? 0,
     statusDurationMult: Math.max(0.01, 1 + additiveStatusDuration),
     procsPerSecondByType,

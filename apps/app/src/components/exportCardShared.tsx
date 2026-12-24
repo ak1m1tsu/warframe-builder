@@ -3,6 +3,7 @@ import { toBlob, toPng } from 'html-to-image';
 import { Coins, Flame, Sparkles } from 'lucide-react';
 import type {
   Arcane,
+  ArchonShardBonus,
   Build,
   CalculationResult,
   DamageMap,
@@ -12,6 +13,7 @@ import type {
   Item,
   Mod,
   ModRarity,
+  Phase2Catalog,
   Riven,
 } from '@wf-builder/data';
 import { countAppliedForma } from '@wf-builder/engine';
@@ -21,6 +23,12 @@ import {
   getPlatformAdapter,
   resolveCatalogAssetUrl,
 } from '../platform/adapter';
+import {
+  ARCHON_SHARD_PALETTE,
+  ArchonShardIcon,
+  formatShardShortLabel,
+  resolveHelminthAbilityName,
+} from './archonShardVisuals';
 import { ElementChip } from './ElementChip';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
 
@@ -614,6 +622,7 @@ export interface BuildCardSurfaceProps {
   imageMap: Record<string, string>;
   compact?: boolean;
   priceSummary?: ExportCardPriceSummary;
+  phase2Catalog?: Partial<Phase2Catalog> | null;
 }
 
 export function BuildCardSurface({
@@ -628,6 +637,7 @@ export function BuildCardSurface({
   imageMap,
   compact = false,
   priceSummary,
+  phase2Catalog,
 }: BuildCardSurfaceProps) {
   const itemName = getLocalizedName(item, localeStrings);
   const itemImg = item.imagePath ? imageMap[item.imagePath] : undefined;
@@ -647,6 +657,25 @@ export function BuildCardSurface({
     .sort((a, b) => a.slotIndex - b.slotIndex);
 
   const activeBuffPills = getActiveExternalBuffPills(build.standaloneBuffs, 'decimal');
+  const equippedShards = item.category === 'warframe' ? (build.archonShards ?? []) : [];
+  const hasHelminthPill = item.category === 'warframe' && Boolean(build.helminth);
+  const shardBonusesById = useMemo(() => {
+    const map = new Map<string, ArchonShardBonus>();
+    for (const def of phase2Catalog?.archonShards ?? []) {
+      map.set(def.id, def);
+    }
+    return map;
+  }, [phase2Catalog]);
+  const cavShardCount = equippedShards.filter(
+    (s) => s.color === 'crimson' || s.color === 'azure' || s.color === 'violet',
+  ).length;
+  const helminthLabel =
+    hasHelminthPill && build.helminth
+      ? t('wf.helminthPill', {
+          name: resolveHelminthAbilityName(build.helminth.abilityId, phase2Catalog),
+          slot: build.helminth.replacedSlot,
+        })
+      : null;
 
   const renderSlotChip = (slotIndex: number, fallbackLabel: string) => {
     const slot = build.slots.find((s) => s.slotIndex === slotIndex);
@@ -890,6 +919,99 @@ export function BuildCardSurface({
                 {arcane && (
                   <span className="font-mono text-slate-400">R{slot.rank}</span>
                 )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Helminth Subsume Pill (shown even when 0 shards are equipped) */}
+      {helminthLabel && (
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          <span
+            data-testid="export-helminth-pill"
+            className="inline-flex items-center gap-1.5 rounded-full border border-purple-400/50 bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-purple-200"
+          >
+            <svg
+              width={11}
+              height={11}
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <path
+                d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
+                fill="#c4b5fd"
+              />
+            </svg>
+            <span>{helminthLabel}</span>
+          </span>
+        </div>
+      )}
+
+      {/* 5-Slot Archon Shard Strip (hidden when 0 shards; 5 slots with dashed placeholders when 1-5) */}
+      {equippedShards.length > 0 && (
+        <div
+          data-testid="export-archon-shard-strip"
+          className="mt-2.5 grid grid-cols-5 gap-1.5"
+        >
+          {([0, 1, 2, 3, 4] as const).map((slotIdx) => {
+            const shard = equippedShards.find((s) => s.slotIndex === slotIdx);
+            if (!shard) {
+              return (
+                <div
+                  key={`shard-empty-${slotIdx}`}
+                  data-testid={`export-shard-slot-${slotIdx}`}
+                  data-empty="true"
+                  className="flex min-w-0 items-center justify-center gap-1 rounded-md border border-dashed border-slate-700/75 bg-[#0c0f16] px-1.5 py-1 text-[9px] text-slate-600"
+                >
+                  <ArchonShardIcon size={compact ? 14 : 16} className="shrink-0 opacity-60" />
+                  <span className="font-mono">#{slotIdx + 1}</span>
+                </div>
+              );
+            }
+            const palette = ARCHON_SHARD_PALETTE[shard.color];
+            const bonusDef = shardBonusesById.get(shard.bonusId);
+            const shortLabel = formatShardShortLabel(shard, bonusDef, {
+              cavShardCount,
+              warframeEnergy: calculation?.warframeStats?.energy ?? 0,
+            });
+            return (
+              <div
+                key={`shard-${slotIdx}`}
+                data-testid={`export-shard-slot-${slotIdx}`}
+                data-empty="false"
+                data-tauforged={shard.tauforged ? 'true' : 'false'}
+                className="flex min-w-0 items-center gap-1.5 rounded-md border px-1.5 py-1"
+                style={{
+                  borderColor: shard.tauforged ? palette.tauBorder : palette.border,
+                  backgroundColor: palette.bgTint,
+                }}
+              >
+                <ArchonShardIcon
+                  color={shard.color}
+                  tauforged={shard.tauforged}
+                  size={compact ? 15 : 17}
+                  className="shrink-0"
+                />
+                <div className="min-w-0 flex-1 leading-tight">
+                  <div className="flex items-center gap-1">
+                    {shard.tauforged && (
+                      <span className="rounded bg-amber-400/25 px-0.5 font-mono text-[7px] font-bold text-amber-200 uppercase">
+                        T
+                      </span>
+                    )}
+                    <span
+                      className={`truncate font-mono font-semibold ${
+                        compact ? 'text-[8.5px]' : 'text-[9px]'
+                      } ${palette.textClass}`}
+                    >
+                      {shortLabel}
+                    </span>
+                  </div>
+                </div>
               </div>
             );
           })}

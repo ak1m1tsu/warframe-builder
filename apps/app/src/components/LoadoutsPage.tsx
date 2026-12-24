@@ -847,6 +847,7 @@ export function LoadoutsPage() {
         combinedDps={combinedDps}
         enemyTarget={enemyTarget}
         localeStrings={localeStrings}
+        phase2Catalog={phase2Catalog}
       />
     </div>
   );

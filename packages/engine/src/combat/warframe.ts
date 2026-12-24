@@ -1,7 +1,6 @@
 import {
   applySharedBuffToExternalBuffs,
   getBuffDef,
-  mergeExternalBuffs,
   normalizeBuffId,
 } from '@wf-builder/data';
 import type {
@@ -230,7 +229,7 @@ export function evaluateWarframe(
 
   // Archon Shards (all 6 colors, normal & Tauforged)
   const shardAgg = aggregateArchonShards(build, phase2Options?.archonShardBonusesById);
-  flatHealth += shardAgg.warframeFlat.health ?? 0;
+  flatHealth += (shardAgg.warframeFlat.health ?? 0) + shardAgg.blastHealthPerKillTotal;
   flatShield += shardAgg.warframeFlat.shield ?? 0;
   flatArmor += shardAgg.warframeFlat.armor ?? 0;
   flatEnergy += shardAgg.warframeFlat.energy ?? 0;
@@ -323,15 +322,14 @@ export function evaluateWarframe(
     equippedMods,
     equippedArcanes,
     archonShards: build.archonShards,
+    archonShardBonusesById: phase2Options?.archonShardBonusesById,
     build,
     isAlreadyScaled: true,
   });
 
-  // Derive weapon buffs from Helminth ability, active ability buffs, auto-enabled augment buffs, and shards
-  const derivedWeaponBuffs: ExternalBuffs = mergeExternalBuffs(
-    undefined,
-    shardAgg.weaponBuffs,
-  );
+  // Derive weapon buffs from Helminth ability, active ability buffs, and auto-enabled augment buffs.
+  // Weapon-scoped Archon Shards are routed per slot in `evaluateLoadout` and never leaked here.
+  const derivedWeaponBuffs: ExternalBuffs = {};
   const buffDefs = phase2Options?.warframeBuffsById;
   const buffParams = extBuffs?.params ?? build.standaloneBuffs?.params;
   const { activeBuffIds, disabledBuffIds } = resolveActiveWarframeBuffIds(
@@ -441,6 +439,9 @@ export function evaluateWarframe(
     }
   }
 
+  const castingSpeed = shardAgg.warframeFlat.castingSpeed ?? 0;
+  const parkourVelocity = shardAgg.warframeFlat.parkourVelocity ?? 0;
+
   return {
     health,
     shield,
@@ -452,5 +453,31 @@ export function evaluateWarframe(
     survivability,
     energyEconomy,
     derivedWeaponBuffs,
+    ...(castingSpeed > 0 ? { castingSpeed } : {}),
+    ...(parkourVelocity > 0 ? { parkourVelocity } : {}),
+    ...(shardAgg.healthRegenPerSec > 0 ? { healthRegenPerSec: shardAgg.healthRegenPerSec } : {}),
+    ...(shardAgg.startingEnergyPercent > 0
+      ? { startingEnergyPercent: shardAgg.startingEnergyPercent }
+      : {}),
+    ...(shardAgg.healthOrbEffectiveness > 0
+      ? { healthOrbEffectiveness: shardAgg.healthOrbEffectiveness }
+      : {}),
+    ...(shardAgg.energyOrbEffectiveness > 0
+      ? { energyOrbEffectiveness: shardAgg.energyOrbEffectiveness }
+      : {}),
+    ...(shardAgg.blastShieldRegen > 0 ? { blastShieldRegen: shardAgg.blastShieldRegen } : {}),
+    ...(shardAgg.toxinHealthRegen > 0 ? { toxinHealthRegen: shardAgg.toxinHealthRegen } : {}),
+    ...(shardAgg.abilityDmgOnRadiation > 0
+      ? { abilityDmgOnRadiation: shardAgg.abilityDmgOnRadiation }
+      : {}),
+    ...(shardAgg.abilityDmgOnCorrosive > 0
+      ? { abilityDmgOnCorrosive: shardAgg.abilityDmgOnCorrosive }
+      : {}),
+    ...(shardAgg.abilityDmgOnElectricity > 0
+      ? { abilityDmgOnElectricity: shardAgg.abilityDmgOnElectricity }
+      : {}),
+    ...(shardAgg.emeraldCorrosiveMaxStacksBonus > 0
+      ? { corrosiveMaxStacksBonus: shardAgg.emeraldCorrosiveMaxStacksBonus }
+      : {}),
   };
 }

@@ -28,6 +28,8 @@ export interface DotCalculationInput {
   heatModBonus: number;
   /** Summed Toxin elemental mod bonus (including Toxin Valence if applicable). */
   toxinModBonus: number;
+  /** Separate multiplicative bonus to Toxin status DoT ticks (e.g. Emerald Archon Shards). */
+  toxinStatusDamageBonus?: number;
   /** Summed Electricity elemental mod bonus (including Electricity Valence if applicable). */
   electricModBonus: number;
   /** Status duration multiplier (1 + statusDurationBonus). */
@@ -77,6 +79,7 @@ export function computeDotSummary(input: DotCalculationInput): DotSummaryResult 
     damage30 = DEFAULT_DAMAGE30_CONFIG,
     heatModBonus,
     toxinModBonus,
+    toxinStatusDamageBonus = 0,
     electricModBonus,
     statusDurationMult,
     procsPerSecondByType,
@@ -127,13 +130,14 @@ export function computeDotSummary(input: DotCalculationInput): DotSummaryResult 
     totalDotDps += heatDps;
   }
 
-  // 3. Toxin - scales with (1 + toxinModBonus)
+  // 3. Toxin - scales with (1 + toxinModBonus) * (1 + toxinStatusDamageBonus)
   const toxinPps = procsPerSecondByType.toxin ?? 0;
   if (toxinPps > 0 && commonPrefix > 0) {
     const toxinTick =
       0.5 *
       commonPrefix *
       (1 + Math.max(0, toxinModBonus)) *
+      (1 + Math.max(0, toxinStatusDamageBonus)) *
       enemyMult('toxin') *
       armorFactor;
     const toxinDps = toxinPps * totalTicks * toxinTick;

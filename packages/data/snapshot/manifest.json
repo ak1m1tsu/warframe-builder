@@ -36,7 +36,7 @@
     },
     "phase2-catalog": {
       "file": "phase2-catalog.json",
-      "sha256": "182f28f5ce9550966638347881edc4876064a1afa7c6329116581040bbb21e2b"
+      "sha256": "1eabf1ceb06b9e018a2577cb1150a161fe2cf8893b3d54bb7a4320cc37a7239f"
     },
     "modular": {
       "file": "modular.json",

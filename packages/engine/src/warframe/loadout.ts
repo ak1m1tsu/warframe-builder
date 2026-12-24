@@ -123,10 +123,26 @@ export interface ArchonShardAggregate {
       number
     >
   >;
+  healthRegenPerSec: number;
+  startingEnergyPercent: number;
+  healthOrbEffectiveness: number;
+  energyOrbEffectiveness: number;
+  equilibriumConversion: number;
+  blastShieldRegen: number;
+  blastHealthPerKillTotal: number;
+  toxinHealthRegen: number;
+  abilityDmgOnRadiation: number;
+  abilityDmgOnCorrosive: number;
+  abilityDmgOnElectricity: number;
   emeraldCorrosiveMaxStacksBonus: number;
-  violetMeleeCritDamageBase: number;
+  primaryStatusChanceBonus: number;
   primaryElectricityBonus: number;
+  secondaryCritChanceBonus: number;
   secondaryCritPerHeatKillBonus: number;
+  meleeCritDamageBonus: number;
+  violetMeleeCritDamageBase: number;
+  toxinStatusDamageBonus: number;
+  /** @deprecated Kept empty so weapon-scoped shard bonuses never leak across slots. */
   weaponBuffs: ExternalBuffs;
 }
 
@@ -201,10 +217,25 @@ export function aggregateArchonShards(
 ): ArchonShardAggregate {
   const result: ArchonShardAggregate = {
     warframeFlat: {},
+    healthRegenPerSec: 0,
+    startingEnergyPercent: 0,
+    healthOrbEffectiveness: 0,
+    energyOrbEffectiveness: 0,
+    equilibriumConversion: 0,
+    blastShieldRegen: 0,
+    blastHealthPerKillTotal: 0,
+    toxinHealthRegen: 0,
+    abilityDmgOnRadiation: 0,
+    abilityDmgOnCorrosive: 0,
+    abilityDmgOnElectricity: 0,
     emeraldCorrosiveMaxStacksBonus: 0,
-    violetMeleeCritDamageBase: 0,
+    primaryStatusChanceBonus: 0,
     primaryElectricityBonus: 0,
+    secondaryCritChanceBonus: 0,
     secondaryCritPerHeatKillBonus: 0,
+    meleeCritDamageBonus: 0,
+    violetMeleeCritDamageBase: 0,
+    toxinStatusDamageBonus: 0,
     weaponBuffs: {},
   };
 
@@ -212,23 +243,71 @@ export function aggregateArchonShards(
     return result;
   }
 
+  // Self-inclusive count of equipped Crimson, Azure, and Violet shards for Violet Primary Electricity
+  const cavShardCount = build.archonShards.filter(
+    (s) => s.color === 'crimson' || s.color === 'azure' || s.color === 'violet',
+  ).length;
+
   for (const shard of build.archonShards) {
     const def = archonShardBonusesById?.[shard.bonusId];
     if (def) {
-      const rawVal = shard.tauforged ? def.tauforgedValue : def.normalValue;
-      const val = def.unit === 'percent' ? rawVal / 100 : rawVal;
+      // Catalog percent values are already stored as decimal fractions (e.g. 0.1 = 10%)
+      const val = shard.tauforged ? def.tauforgedValue : def.normalValue;
       switch (def.stat) {
         case 'corrosiveMaxStacks':
-          result.emeraldCorrosiveMaxStacksBonus += Math.round(rawVal);
+          result.emeraldCorrosiveMaxStacksBonus += Math.round(val);
           break;
         case 'meleeCritDamageDoubleOver500Energy':
           result.violetMeleeCritDamageBase += val;
           break;
-        case 'primaryElectricity':
-          result.primaryElectricityBonus += val;
+        case 'primaryElectricity': {
+          const perCav = shard.tauforged ? 0.15 : 0.1;
+          result.primaryElectricityBonus += val + perCav * cavShardCount;
           break;
-        case 'secondaryCritPerHeatKill':
-          result.secondaryCritPerHeatKillBonus += val;
+        }
+        case 'secondaryCritPerHeatKill': {
+          const maxStacks = def.maxStacks ?? 50;
+          result.secondaryCritPerHeatKillBonus += val * maxStacks;
+          break;
+        }
+        case 'blastHealthPerKill': {
+          const maxStacks = def.maxStacks ?? 300;
+          result.blastHealthPerKillTotal += val * maxStacks;
+          break;
+        }
+        case 'healthRegen':
+          result.healthRegenPerSec += val;
+          break;
+        case 'startingEnergy':
+          result.startingEnergyPercent += val;
+          break;
+        case 'healthOrbEffectiveness':
+          result.healthOrbEffectiveness += val;
+          break;
+        case 'energyOrbEffectiveness':
+          result.energyOrbEffectiveness += val;
+          break;
+        case 'equilibriumConversion':
+          result.equilibriumConversion += val;
+          break;
+        case 'blastShieldRegen':
+          result.blastShieldRegen += val;
+          break;
+        case 'toxinStatusDamage':
+        case 'toxin':
+          result.toxinStatusDamageBonus += val;
+          break;
+        case 'toxinHealthRegen':
+          result.toxinHealthRegen += val;
+          break;
+        case 'abilityDmgOnRadiation':
+          result.abilityDmgOnRadiation += val;
+          break;
+        case 'abilityDmgOnCorrosive':
+          result.abilityDmgOnCorrosive += val;
+          break;
+        case 'abilityDmgOnElectricity':
+          result.abilityDmgOnElectricity += val;
           break;
         case 'health':
         case 'shield':
@@ -243,13 +322,20 @@ export function aggregateArchonShards(
         case 'parkourVelocity':
           result.warframeFlat[def.stat] = (result.warframeFlat[def.stat] ?? 0) + val;
           break;
-        case 'critMultiplier':
-          result.weaponBuffs.critDamageAdditive =
-            (result.weaponBuffs.critDamageAdditive ?? 0) + val;
+        case 'statusChance':
+          if (def.scope === 'primary') {
+            result.primaryStatusChanceBonus += val;
+          }
           break;
         case 'critChance':
-          result.weaponBuffs.additiveCritChance =
-            (result.weaponBuffs.additiveCritChance ?? 0) + val;
+          if (def.scope === 'secondary') {
+            result.secondaryCritChanceBonus += val;
+          }
+          break;
+        case 'critMultiplier':
+          if (def.scope === 'melee') {
+            result.meleeCritDamageBonus += val;
+          }
           break;
         default:
           break;
@@ -257,25 +343,49 @@ export function aggregateArchonShards(
       continue;
     }
 
-    // Standard fallback resolution for well-known shard bonus IDs when catalog isn't passed
+    // Legacy fallback resolution when catalog isn't passed (preserves saved builds/share links)
     const id = shard.bonusId.toLowerCase();
     const isTau = shard.tauforged;
-    if (shard.color === 'emerald' && id.includes('corrosive')) {
+    if (shard.color === 'emerald' && id.includes('corrosive') && !id.includes('ability')) {
       result.emeraldCorrosiveMaxStacksBonus += isTau ? 3 : 2;
+    } else if (shard.color === 'emerald' && id.includes('toxin') && id.includes('health')) {
+      result.toxinHealthRegen += isTau ? 3 : 2;
+    } else if (shard.color === 'emerald' && id.includes('toxin')) {
+      result.toxinStatusDamageBonus += isTau ? 0.45 : 0.3;
+    } else if (shard.color === 'emerald' && id.includes('corrosive') && id.includes('ability')) {
+      result.abilityDmgOnCorrosive += isTau ? 0.15 : 0.1;
     } else if (shard.color === 'violet' && id.includes('melee') && id.includes('crit')) {
-      result.violetMeleeCritDamageBase += isTau ? 0.37 : 0.25;
-    } else if (shard.color === 'crimson' && id.includes('strength')) {
+      result.violetMeleeCritDamageBase += isTau ? 0.375 : 0.25;
+    } else if (shard.color === 'violet' && id.includes('electricity') && id.includes('ability')) {
+      result.abilityDmgOnElectricity += isTau ? 0.15 : 0.1;
+    } else if (shard.color === 'violet' && id.includes('electricity')) {
+      result.primaryElectricityBonus +=
+        (isTau ? 0.45 : 0.3) + (isTau ? 0.15 : 0.1) * cavShardCount;
+    } else if (shard.color === 'violet' && id.includes('equilibrium')) {
+      result.equilibriumConversion += isTau ? 0.3 : 0.2;
+    } else if (
+      shard.color === 'crimson' &&
+      (id.includes('strength') || id.endsWith('_str') || id.endsWith('-str'))
+    ) {
       result.warframeFlat.abilityStrength =
         (result.warframeFlat.abilityStrength ?? 0) + (isTau ? 0.15 : 0.1);
     } else if (shard.color === 'crimson' && id.includes('duration')) {
       result.warframeFlat.abilityDuration =
         (result.warframeFlat.abilityDuration ?? 0) + (isTau ? 0.15 : 0.1);
+    } else if (shard.color === 'crimson' && id.includes('primary') && id.includes('status')) {
+      result.primaryStatusChanceBonus += isTau ? 0.375 : 0.25;
+    } else if (shard.color === 'crimson' && id.includes('secondary') && id.includes('crit')) {
+      result.secondaryCritChanceBonus += isTau ? 0.375 : 0.25;
+    } else if (shard.color === 'crimson' && id.includes('melee') && id.includes('crit')) {
+      result.meleeCritDamageBonus += isTau ? 0.375 : 0.25;
     } else if (shard.color === 'azure' && id.includes('energy')) {
       result.warframeFlat.energy =
         (result.warframeFlat.energy ?? 0) + (isTau ? 75 : 50);
     } else if (shard.color === 'azure' && id.includes('armor')) {
       result.warframeFlat.armor =
         (result.warframeFlat.armor ?? 0) + (isTau ? 225 : 150);
+    } else if (shard.color === 'azure' && id.includes('regen')) {
+      result.healthRegenPerSec += isTau ? 7.5 : 5;
     } else if (shard.color === 'azure' && id.includes('health')) {
       result.warframeFlat.health =
         (result.warframeFlat.health ?? 0) + (isTau ? 225 : 150);
@@ -288,10 +398,25 @@ export function aggregateArchonShards(
     } else if (shard.color === 'amber' && id.includes('parkour')) {
       result.warframeFlat.parkourVelocity =
         (result.warframeFlat.parkourVelocity ?? 0) + (isTau ? 0.225 : 0.15);
+    } else if (shard.color === 'amber' && id.includes('health') && id.includes('orb')) {
+      result.healthOrbEffectiveness += isTau ? 1.5 : 1.0;
+    } else if (
+      shard.color === 'amber' &&
+      (id.includes('energy_orb') ||
+        id.includes('energy-orb') ||
+        (id.includes('orb') && !id.includes('health')))
+    ) {
+      result.energyOrbEffectiveness += isTau ? 0.75 : 0.5;
+    } else if (shard.color === 'amber' && (id.includes('starting') || id.includes('spawn'))) {
+      result.startingEnergyPercent += isTau ? 0.45 : 0.3;
     } else if (shard.color === 'topaz' && id.includes('secondary') && id.includes('crit')) {
       result.secondaryCritPerHeatKillBonus += isTau ? 0.75 : 0.5;
-    } else if (shard.color === 'violet' && id.includes('electricity')) {
-      result.primaryElectricityBonus += isTau ? 0.45 : 0.3;
+    } else if (shard.color === 'topaz' && id.includes('blast') && id.includes('health')) {
+      result.blastHealthPerKillTotal += isTau ? 450 : 300;
+    } else if (shard.color === 'topaz' && id.includes('blast') && id.includes('shield')) {
+      result.blastShieldRegen += isTau ? 7.5 : 5;
+    } else if (shard.color === 'topaz' && id.includes('radiation')) {
+      result.abilityDmgOnRadiation += isTau ? 0.15 : 0.1;
     }
   }
 
@@ -421,8 +546,10 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
   let derivedWeaponBuffs: ExternalBuffs = mergeBuffs(undefined, loadout.extraExternalBuffs);
   let abilityStrength = 1.0;
   let corrosiveMaxStacks = damage30.corrosiveMaxStacksDefault;
-  let meleeShardBuffs: ExternalBuffs = {};
+  let allWeaponShardBuffs: ExternalBuffs = {};
+  let primaryShardBuffs: ExternalBuffs = {};
   let secondaryShardBuffs: ExternalBuffs = {};
+  let meleeShardBuffs: ExternalBuffs = {};
   let activeWarframeBuffIds: string[] = [];
   let disabledWarframeBuffIds = new Set<string>();
   let buffParams = loadout.extraExternalBuffs?.params;
@@ -474,6 +601,7 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
         arcanesById,
         rivensById,
         extraExternalBuffs: loadout.extraExternalBuffs,
+        phase2Catalog,
       });
 
       warframeResult = {
@@ -484,22 +612,41 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
       abilityStrength = wfStats.abilityStats.strength;
       derivedWeaponBuffs = mergeBuffs(derivedWeaponBuffs, wfStats.derivedWeaponBuffs);
 
-      // Shard cross-slot bonuses
+      // Strictly scoped Archon Shard weapon bonuses (never leaked across slots)
       const shardAgg = aggregateArchonShards(wfBuild, archonShardBonusesById);
       corrosiveMaxStacks = Math.min(
         14,
         damage30.corrosiveMaxStacksDefault + shardAgg.emeraldCorrosiveMaxStacksBonus,
       );
 
-      if (shardAgg.violetMeleeCritDamageBase > 0) {
-        const violetMult = wfStats.energy >= 500 ? 2 : 1;
-        meleeShardBuffs = {
-          critDamageAdditive: shardAgg.violetMeleeCritDamageBase * violetMult,
+      if (shardAgg.toxinStatusDamageBonus > 0) {
+        allWeaponShardBuffs = {
+          toxinStatusDamagePercent: shardAgg.toxinStatusDamageBonus,
         };
       }
-      if (shardAgg.secondaryCritPerHeatKillBonus > 0) {
+      if (shardAgg.primaryStatusChanceBonus > 0 || shardAgg.primaryElectricityBonus > 0) {
+        primaryShardBuffs = {
+          ...(shardAgg.primaryStatusChanceBonus > 0
+            ? { statusChancePercent: shardAgg.primaryStatusChanceBonus }
+            : {}),
+          ...(shardAgg.primaryElectricityBonus > 0
+            ? { combiningElementalBuffs: { electricity: shardAgg.primaryElectricityBonus } }
+            : {}),
+        };
+      }
+      const totalSecondaryCrit =
+        shardAgg.secondaryCritChanceBonus + shardAgg.secondaryCritPerHeatKillBonus;
+      if (totalSecondaryCrit > 0) {
         secondaryShardBuffs = {
-          additiveCritChance: shardAgg.secondaryCritPerHeatKillBonus,
+          additiveCritChance: totalSecondaryCrit,
+        };
+      }
+      const violetMult = wfStats.energy >= 500 ? 2 : 1;
+      const totalMeleeCritDmg =
+        shardAgg.meleeCritDamageBonus + shardAgg.violetMeleeCritDamageBase * violetMult;
+      if (totalMeleeCritDmg > 0) {
+        meleeShardBuffs = {
+          critDamageAdditive: totalMeleeCritDmg,
         };
       }
     }
@@ -567,13 +714,33 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
     });
   };
 
-  const primary = evalWeaponSlot(loadout.primaryBuildId, 'primary');
+  const getShardBuffsForCategory = (category: ItemCategory): ExternalBuffs => {
+    const slotBuff =
+      category === 'primary'
+        ? primaryShardBuffs
+        : category === 'secondary'
+          ? secondaryShardBuffs
+          : category === 'melee'
+            ? meleeShardBuffs
+            : undefined;
+    return mergeBuffs(allWeaponShardBuffs, slotBuff);
+  };
+
+  const primary = evalWeaponSlot(
+    loadout.primaryBuildId,
+    'primary',
+    getShardBuffsForCategory('primary'),
+  );
   const secondary = evalWeaponSlot(
     loadout.secondaryBuildId,
     'secondary',
-    secondaryShardBuffs,
+    getShardBuffsForCategory('secondary'),
   );
-  const melee = evalWeaponSlot(loadout.meleeBuildId, 'melee', meleeShardBuffs);
+  const melee = evalWeaponSlot(
+    loadout.meleeBuildId,
+    'melee',
+    getShardBuffsForCategory('melee'),
+  );
 
   const exalted: Record<string, CalculationResult> = {};
   if (loadout.exaltedBuildIds) {
@@ -586,6 +753,7 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
 
       const inferredCategory = inferExaltedWeaponCategory(exItem);
       const scopedBuffs = resolveScopedBuffsForCategory(inferredCategory);
+      const exaltedShardBuffs = getShardBuffsForCategory(inferredCategory);
       const mode = exItem.exaltedStrengthMode ?? 'multiplicative';
       if (mode === 'additive_regulators') {
         // Mesa's Regulators: +150% * Ability Strength additive with base damage mods (Hornet Strike)
@@ -602,7 +770,7 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
           damage30,
           extraExternalBuffs: mergeBuffs(
             mergeBuffs(derivedWeaponBuffs, scopedBuffs),
-            regulatorsBuff,
+            mergeBuffs(exaltedShardBuffs, regulatorsBuff),
           ),
         });
       } else {
@@ -616,7 +784,10 @@ export function evaluateLoadout(input: LoadoutEvaluationInput): LoadoutEvaluatio
           rivensById,
           enemy: adjustedEnemy,
           damage30,
-          extraExternalBuffs: mergeBuffs(derivedWeaponBuffs, scopedBuffs),
+          extraExternalBuffs: mergeBuffs(
+            mergeBuffs(derivedWeaponBuffs, scopedBuffs),
+            exaltedShardBuffs,
+          ),
         });
       }
     }

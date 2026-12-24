@@ -88,6 +88,8 @@ export const ExternalBuffsSchema = z.object({
   fireRatePercent: z.number().optional(),
   reloadSpeedPercent: z.number().optional(),
   multishotPercent: z.number().optional(),
+  statusChancePercent: z.number().optional(),
+  toxinStatusDamagePercent: z.number().optional(),
   abilityStrengthFlat: z.number().optional(),
   combiningElementalBuffs: CombiningElementalBuffsSchema.optional(),
   standaloneElementalBuffs: StandaloneElementalBuffsSchema.optional(),
@@ -248,6 +250,18 @@ export const WarframeCalculationResultSchema = z.object({
     })
     .optional(),
   derivedWeaponBuffs: ExternalBuffsSchema.optional(),
+  castingSpeed: z.number().optional(),
+  parkourVelocity: z.number().optional(),
+  healthRegenPerSec: z.number().optional(),
+  startingEnergyPercent: z.number().optional(),
+  healthOrbEffectiveness: z.number().optional(),
+  energyOrbEffectiveness: z.number().optional(),
+  blastShieldRegen: z.number().optional(),
+  toxinHealthRegen: z.number().optional(),
+  abilityDmgOnRadiation: z.number().optional(),
+  abilityDmgOnCorrosive: z.number().optional(),
+  abilityDmgOnElectricity: z.number().optional(),
+  corrosiveMaxStacksBonus: z.number().optional(),
 });
 export type WarframeCalculationResult = z.infer<typeof WarframeCalculationResultSchema>;
 

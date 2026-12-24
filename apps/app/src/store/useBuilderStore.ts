@@ -291,6 +291,7 @@ function buildEngineContext(
   build: Build,
   enemyTarget: EnemyTarget,
   rivens: Riven[],
+  phase2Catalog?: Phase2Catalog | null,
 ): { ctx: EvaluationContext; item: Item } | null {
   const item = resolveItemForBuild(catalog, modularCatalog, build);
   if (!item) return null;
@@ -308,6 +309,7 @@ function buildEngineContext(
       damage30: catalog.damage30,
       enemy: enemyTarget,
       extraExternalBuffs: build.standaloneBuffs,
+      phase2Catalog: phase2Catalog ?? undefined,
     },
   };
 }
@@ -318,9 +320,17 @@ function recomputeCalculation(
   build: Build | null,
   enemyTarget: EnemyTarget,
   rivens: Riven[],
+  phase2Catalog?: Phase2Catalog | null,
 ): CalculationResult | null {
   if (!catalog || !build) return null;
-  const resolved = buildEngineContext(catalog, modularCatalog, build, enemyTarget, rivens);
+  const resolved = buildEngineContext(
+    catalog,
+    modularCatalog,
+    build,
+    enemyTarget,
+    rivens,
+    phase2Catalog,
+  );
   if (!resolved) return null;
   try {
     return evaluateBuild(resolved.ctx);
@@ -358,11 +368,19 @@ function recomputeDeltaPreview(
   enemyTarget: EnemyTarget,
   rivens: Riven[],
   hoveredCandidate: HoveredCandidate | null,
+  phase2Catalog?: Phase2Catalog | null,
 ): DeltaPreview | null {
   if (!catalog || !build || !hoveredCandidate) return null;
   const mod = catalog.mods.find((m) => m.id === hoveredCandidate.modId);
   if (!mod) return null;
-  const resolved = buildEngineContext(catalog, modularCatalog, build, enemyTarget, rivens);
+  const resolved = buildEngineContext(
+    catalog,
+    modularCatalog,
+    build,
+    enemyTarget,
+    rivens,
+    phase2Catalog,
+  );
   if (!resolved) return null;
 
   const targetSlotIndex = resolveCandidateSlotIndex(
@@ -529,6 +547,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
         activeBuild,
         enemyTarget,
         initialRivens,
+        phase2Catalog ?? null,
       );
 
       set({
@@ -569,10 +588,10 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   async loadRivens() {
     try {
       const rivens = await getAllRivensFromDb();
-      const { catalog, modularCatalog, activeBuild, enemyTarget } = get();
+      const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget } = get();
       set({
         rivens,
-        calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens),
+        calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens, phase2Catalog),
       });
     } catch {
       // Ignore IndexedDB errors in restricted contexts
@@ -589,7 +608,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   selectItem(itemId) {
-    const { catalog, modularCatalog, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, enemyTarget, rivens } = get();
     if (!catalog) return;
     const item = findItemById(catalog, itemId);
     if (!item) return;
@@ -602,13 +621,13 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       formaOptimizationResult: null,
       rivenComparisonResult: null,
       comparedRivenSlotIndex: null,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
       deltaPreview: null,
     });
   },
 
   createModularBuild(kind, selection, name) {
-    const { catalog, modularCatalog, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, enemyTarget, rivens } = get();
     if (!catalog || !modularCatalog) return null;
 
     let assembled: WeaponItem | undefined;
@@ -649,14 +668,14 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       formaOptimizationResult: null,
       rivenComparisonResult: null,
       comparedRivenSlotIndex: null,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
       deltaPreview: null,
     });
     return nextBuild;
   },
 
   setActiveBuild(build) {
-    const { catalog, modularCatalog, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, enemyTarget, rivens } = get();
     const normalized = migrateLegacyBuild(normalizeBuildSlots(build), catalog?.mods);
     set({
       activeBuild: normalized,
@@ -664,7 +683,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       formaOptimizationResult: null,
       rivenComparisonResult: null,
       comparedRivenSlotIndex: null,
-      calculation: recomputeCalculation(catalog, modularCatalog, normalized, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, normalized, enemyTarget, rivens, phase2Catalog),
       deltaPreview: null,
     });
   },
@@ -710,17 +729,17 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   setItemRank(rank) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = { ...activeBuild, itemRank: rank, updatedAt: Date.now() };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   toggleReactorOrCatalyst() {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -729,7 +748,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
@@ -761,7 +780,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   setSlotPolarity(slotIndex, polarity) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -772,7 +791,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
@@ -781,7 +800,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   setStandaloneBuffs(buffs) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -790,7 +809,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
@@ -799,7 +818,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   setHelminth(helminth) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -808,12 +827,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setArchonShard(shard) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const existing = activeBuild.archonShards ?? [];
     const filtered = existing.filter((s) => s.slotIndex !== shard.slotIndex);
@@ -825,12 +844,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   removeArchonShard(slotIndex) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextShards = (activeBuild.archonShards ?? []).filter(
       (s) => s.slotIndex !== slotIndex,
@@ -842,12 +861,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   assignModToSlot(modId, targetSlotIndex) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, selectedSlotIndex, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, selectedSlotIndex, rivens } = get();
     if (!catalog || !activeBuild) return;
     const mod = catalog.mods.find((m) => m.id === modId);
     if (!mod) return;
@@ -880,13 +899,13 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       activeBuild: nextBuild,
       hoveredCandidate: null,
       formaOptimizationResult: null,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
       deltaPreview: null,
     });
   },
 
   assignRivenToSlot(rivenId, targetSlotIndex) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, selectedSlotIndex, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, selectedSlotIndex, rivens } = get();
     if (!catalog || !activeBuild) return;
     const riven = rivens.find((r) => r.id === rivenId);
     if (!riven) return;
@@ -930,14 +949,14 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       hoveredCandidate: null,
       formaOptimizationResult: null,
       rivenComparisonResult: null,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
       deltaPreview: null,
     });
   },
 
   swapSlots(sourceSlotIndex, targetSlotIndex) {
     if (sourceSlotIndex === targetSlotIndex) return;
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const sourceSlot = activeBuild.slots.find((s) => s.slotIndex === sourceSlotIndex);
     const targetSlot = activeBuild.slots.find((s) => s.slotIndex === targetSlotIndex);
@@ -971,12 +990,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
 
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   removeModFromSlot(slotIndex) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -998,12 +1017,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       formaOptimizationResult: null,
       rivenComparisonResult:
         get().comparedRivenSlotIndex === slotIndex ? null : get().rivenComparisonResult,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setSlotModRank(slotIndex, rank) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -1014,12 +1033,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setSlotActiveStacks(slotIndex, stacks) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!catalog || !activeBuild) return;
     const slot = activeBuild.slots.find((s) => s.slotIndex === slotIndex);
     if (!slot?.modId) return;
@@ -1037,12 +1056,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   assignArcane(slotIndex, arcaneId, rank) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const arcane = arcaneId ? catalog?.arcanes.find((a) => a.id === arcaneId) : undefined;
     const nextBuild: Build = {
@@ -1056,12 +1075,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setArcaneRank(slotIndex, rank) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -1072,12 +1091,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setSelectedAttackId(attackId) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -1086,12 +1105,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setIncarnonChoices(patch) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const current: IncarnonChoices = activeBuild.incarnonChoices ?? { activeForm: 'normal' };
     const nextBuild: Build = {
@@ -1101,12 +1120,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setValenceConfig(valence) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -1115,12 +1134,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setConditionalSettings(patch) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!activeBuild) return;
     const nextBuild: Build = {
       ...activeBuild,
@@ -1129,15 +1148,15 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     };
     set({
       activeBuild: nextBuild,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
   setEnemyTarget(enemyTarget) {
-    const { catalog, modularCatalog, activeBuild, hoveredCandidate, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, hoveredCandidate, rivens } = get();
     set({
       enemyTarget,
-      calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens, phase2Catalog),
       deltaPreview: recomputeDeltaPreview(
         catalog,
         modularCatalog,
@@ -1145,6 +1164,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
         enemyTarget,
         rivens,
         hoveredCandidate,
+        phase2Catalog,
       ),
     });
   },
@@ -1163,7 +1183,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   setHoveredCandidate(hoveredCandidate) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     const deltaPreview = recomputeDeltaPreview(
       catalog,
       modularCatalog,
@@ -1171,6 +1191,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       enemyTarget,
       rivens,
       hoveredCandidate,
+      phase2Catalog,
     );
     set({ hoveredCandidate, deltaPreview });
   },
@@ -1208,19 +1229,19 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     if (typeof indexedDB !== 'undefined') {
       await saveRivenToDb(riven);
       const rivens = await getAllRivensFromDb();
-      const { catalog, modularCatalog, activeBuild, enemyTarget } = get();
+      const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget } = get();
       set({
         rivens,
-        calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens),
+        calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens, phase2Catalog),
       });
       return riven;
     }
     const existing = get().rivens.filter((r) => r.id !== riven.id);
     const nextRivens = [...existing, riven];
-    const { catalog, modularCatalog, activeBuild, enemyTarget } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget } = get();
     set({
       rivens: nextRivens,
-      calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, nextRivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, nextRivens, phase2Catalog),
     });
     return riven;
   },
@@ -1229,18 +1250,18 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     if (typeof indexedDB !== 'undefined') {
       await deleteRivenFromDb(id);
       const rivens = await getAllRivensFromDb();
-      const { catalog, modularCatalog, activeBuild, enemyTarget } = get();
+      const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget } = get();
       set({
         rivens,
-        calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens),
+        calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, rivens, phase2Catalog),
       });
       return;
     }
     const nextRivens = get().rivens.filter((r) => r.id !== id);
-    const { catalog, modularCatalog, activeBuild, enemyTarget } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget } = get();
     set({
       rivens: nextRivens,
-      calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, nextRivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, activeBuild, enemyTarget, nextRivens, phase2Catalog),
     });
   },
 
@@ -1331,7 +1352,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
 
   applyFormaPolarities(resultArg) {
     const result = resultArg ?? get().formaOptimizationResult;
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!result || !activeBuild) return;
 
     const nextBuild: Build = {
@@ -1343,7 +1364,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
     set({
       activeBuild: nextBuild,
       formaOptimizationResult: null,
-      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, nextBuild, enemyTarget, rivens, phase2Catalog),
     });
   },
 
@@ -1352,14 +1373,21 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
 
   async runRivenComparison(slotIndex, rivenIdArg) {
-    const { catalog, modularCatalog, activeBuild, enemyTarget, rivens } = get();
+    const { catalog, modularCatalog, phase2Catalog, activeBuild, enemyTarget, rivens } = get();
     if (!catalog || !activeBuild) return null;
     const slot = activeBuild.slots.find((s) => s.slotIndex === slotIndex);
     const rivenId = rivenIdArg ?? slot?.rivenId;
     const riven = rivenId ? rivens.find((r) => r.id === rivenId) : undefined;
     if (!riven) return null;
 
-    const resolved = buildEngineContext(catalog, modularCatalog, activeBuild, enemyTarget, rivens);
+    const resolved = buildEngineContext(
+      catalog,
+      modularCatalog,
+      activeBuild,
+      enemyTarget,
+      rivens,
+      phase2Catalog,
+    );
     if (!resolved) return null;
 
     set({

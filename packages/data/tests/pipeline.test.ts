@@ -217,7 +217,62 @@ describe('@wf-builder/data snapshot & pipeline', () => {
     expect(colors).toEqual(
       new Set(['crimson', 'amber', 'azure', 'topaz', 'emerald', 'violet']),
     );
-    expect(catalog.archonShards.length).toBeGreaterThanOrEqual(21);
+    expect(catalog.archonShards).toHaveLength(27);
+
+    const shardById = new Map(catalog.archonShards.map((s) => [s.id, s]));
+    // Fixed stat mappings
+    expect(shardById.get('amber-energy-orb-efficiency')?.stat).toBe('energyOrbEffectiveness');
+    expect(shardById.get('topaz-blast-shield-regen')?.stat).toBe('blastShieldRegen');
+    expect(shardById.get('topaz-radiation-ability-damage')?.stat).toBe('abilityDmgOnRadiation');
+    expect(shardById.get('emerald-ability-damage-corrosive')?.stat).toBe('abilityDmgOnCorrosive');
+    expect(shardById.get('emerald-toxin-status-damage')?.stat).toBe('toxinStatusDamage');
+    expect(shardById.get('violet-equilibrium-conversion')?.stat).toBe('equilibriumConversion');
+
+    // 6 newly added in-game buffs
+    expect(shardById.get('amber-health-orb-efficiency')).toMatchObject({
+      stat: 'healthOrbEffectiveness',
+      normalValue: 1.0,
+      tauforgedValue: 1.5,
+      unit: 'percent',
+    });
+    expect(shardById.get('amber-starting-energy')).toMatchObject({
+      stat: 'startingEnergy',
+      normalValue: 0.3,
+      tauforgedValue: 0.45,
+      unit: 'percent',
+    });
+    expect(shardById.get('azure-health-regen')).toMatchObject({
+      stat: 'healthRegen',
+      normalValue: 5,
+      tauforgedValue: 7.5,
+      unit: 'flat',
+    });
+    expect(shardById.get('topaz-blast-health-per-kill')).toMatchObject({
+      stat: 'blastHealthPerKill',
+      normalValue: 1,
+      tauforgedValue: 1.5,
+      unit: 'flat',
+      maxStacks: 300,
+    });
+    expect(shardById.get('topaz-secondary-crit-per-heat-kill')).toMatchObject({
+      stat: 'secondaryCritPerHeatKill',
+      normalValue: 0.01,
+      tauforgedValue: 0.015,
+      unit: 'percent',
+      maxStacks: 50,
+    });
+    expect(shardById.get('emerald-toxin-health-regen')).toMatchObject({
+      stat: 'toxinHealthRegen',
+      normalValue: 2,
+      tauforgedValue: 3,
+      unit: 'flat',
+    });
+    expect(shardById.get('violet-electricity-ability-damage')).toMatchObject({
+      stat: 'abilityDmgOnElectricity',
+      normalValue: 0.1,
+      tauforgedValue: 0.15,
+      unit: 'percent',
+    });
 
     const emeraldCorrosive = catalog.archonShards.find(
       (s) => s.stat === 'corrosiveMaxStacks',

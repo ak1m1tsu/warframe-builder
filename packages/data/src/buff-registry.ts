@@ -573,6 +573,9 @@ export function mergeExternalBuffs(
     fireRatePercent: (a.fireRatePercent ?? 0) + (b.fireRatePercent ?? 0),
     reloadSpeedPercent: (a.reloadSpeedPercent ?? 0) + (b.reloadSpeedPercent ?? 0),
     multishotPercent: (a.multishotPercent ?? 0) + (b.multishotPercent ?? 0),
+    statusChancePercent: (a.statusChancePercent ?? 0) + (b.statusChancePercent ?? 0),
+    toxinStatusDamagePercent:
+      (a.toxinStatusDamagePercent ?? 0) + (b.toxinStatusDamagePercent ?? 0),
     abilityStrengthFlat: (a.abilityStrengthFlat ?? 0) + (b.abilityStrengthFlat ?? 0),
     damageReductionSources: [
       ...(a.damageReductionSources ?? []),

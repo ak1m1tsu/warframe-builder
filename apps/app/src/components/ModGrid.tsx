@@ -66,7 +66,14 @@ export function ModGrid() {
     return item.polarities[slot.slotIndex] ?? 'none';
   };
 
-  const auraOrStanceSlot = activeBuild.slots.find((s) => s.slotIndex === 9);
+  const rawAuraOrStanceSlot = activeBuild.slots.find((s) => s.slotIndex === 9);
+  const isGunCategory =
+    activeBuild.itemCategory === 'primary' || activeBuild.itemCategory === 'secondary';
+  const auraOrStanceSlot =
+    rawAuraOrStanceSlot &&
+    (!isGunCategory || rawAuraOrStanceSlot.modId || rawAuraOrStanceSlot.rivenId)
+      ? rawAuraOrStanceSlot
+      : undefined;
   const exilusSlot = activeBuild.slots.find((s) => s.slotIndex === 8);
   const mainSlots = activeBuild.slots
     .filter((s) => s.kind === 'main')
@@ -75,55 +82,63 @@ export function ModGrid() {
   return (
     <section className="rounded-xl border border-border-subtle bg-surface p-3 space-y-3">
       {/* Top Row: Aura/Stance + Exilus */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {auraOrStanceSlot && (
-          <ModSlotCard
-            slot={auraOrStanceSlot}
-            mod={auraOrStanceSlot.modId ? modsById.get(auraOrStanceSlot.modId) : undefined}
-            slotPolarity={getSlotPolarity(auraOrStanceSlot)}
-            drainInfo={drainMap.get(auraOrStanceSlot.slotIndex)}
-            localeStrings={localeStrings}
-            polarityEditMode={polarityEditMode}
-            isSelected={selectedSlotIndex === auraOrStanceSlot.slotIndex}
-            onSelect={() =>
-              setSelectedSlotIndex(
-                selectedSlotIndex === auraOrStanceSlot.slotIndex
-                  ? null
-                  : auraOrStanceSlot.slotIndex,
-              )
-            }
-            onCyclePolarity={() => cycleSlotPolarity(auraOrStanceSlot.slotIndex)}
-            onRemove={() => removeModFromSlot(auraOrStanceSlot.slotIndex)}
-            onRankChange={(r) => setSlotModRank(auraOrStanceSlot.slotIndex, r)}
-            label={
-              auraOrStanceSlot.kind === 'stance' ? t('grid.stance') : t('grid.aura')
-            }
-          />
-        )}
+      {(auraOrStanceSlot || exilusSlot) && (
+        <div
+          className={
+            auraOrStanceSlot && exilusSlot
+              ? 'grid grid-cols-1 gap-2.5 sm:grid-cols-2'
+              : 'grid grid-cols-1 gap-2.5'
+          }
+        >
+          {auraOrStanceSlot && (
+            <ModSlotCard
+              slot={auraOrStanceSlot}
+              mod={auraOrStanceSlot.modId ? modsById.get(auraOrStanceSlot.modId) : undefined}
+              slotPolarity={getSlotPolarity(auraOrStanceSlot)}
+              drainInfo={drainMap.get(auraOrStanceSlot.slotIndex)}
+              localeStrings={localeStrings}
+              polarityEditMode={polarityEditMode}
+              isSelected={selectedSlotIndex === auraOrStanceSlot.slotIndex}
+              onSelect={() =>
+                setSelectedSlotIndex(
+                  selectedSlotIndex === auraOrStanceSlot.slotIndex
+                    ? null
+                    : auraOrStanceSlot.slotIndex,
+                )
+              }
+              onCyclePolarity={() => cycleSlotPolarity(auraOrStanceSlot.slotIndex)}
+              onRemove={() => removeModFromSlot(auraOrStanceSlot.slotIndex)}
+              onRankChange={(r) => setSlotModRank(auraOrStanceSlot.slotIndex, r)}
+              label={
+                auraOrStanceSlot.kind === 'stance' ? t('grid.stance') : t('grid.aura')
+              }
+            />
+          )}
 
-        {exilusSlot && (
-          <ModSlotCard
-            slot={exilusSlot}
-            mod={exilusSlot.modId ? modsById.get(exilusSlot.modId) : undefined}
-            slotPolarity={getSlotPolarity(exilusSlot)}
-            drainInfo={drainMap.get(exilusSlot.slotIndex)}
-            localeStrings={localeStrings}
-            polarityEditMode={polarityEditMode}
-            isSelected={selectedSlotIndex === exilusSlot.slotIndex}
-            onSelect={() =>
-              setSelectedSlotIndex(
-                selectedSlotIndex === exilusSlot.slotIndex
-                  ? null
-                  : exilusSlot.slotIndex,
-              )
-            }
-            onCyclePolarity={() => cycleSlotPolarity(exilusSlot.slotIndex)}
-            onRemove={() => removeModFromSlot(exilusSlot.slotIndex)}
-            onRankChange={(r) => setSlotModRank(exilusSlot.slotIndex, r)}
-            label={t('grid.exilus')}
-          />
-        )}
-      </div>
+          {exilusSlot && (
+            <ModSlotCard
+              slot={exilusSlot}
+              mod={exilusSlot.modId ? modsById.get(exilusSlot.modId) : undefined}
+              slotPolarity={getSlotPolarity(exilusSlot)}
+              drainInfo={drainMap.get(exilusSlot.slotIndex)}
+              localeStrings={localeStrings}
+              polarityEditMode={polarityEditMode}
+              isSelected={selectedSlotIndex === exilusSlot.slotIndex}
+              onSelect={() =>
+                setSelectedSlotIndex(
+                  selectedSlotIndex === exilusSlot.slotIndex
+                    ? null
+                    : exilusSlot.slotIndex,
+                )
+              }
+              onCyclePolarity={() => cycleSlotPolarity(exilusSlot.slotIndex)}
+              onRemove={() => removeModFromSlot(exilusSlot.slotIndex)}
+              onRankChange={(r) => setSlotModRank(exilusSlot.slotIndex, r)}
+              label={t('grid.exilus')}
+            />
+          )}
+        </div>
+      )}
 
       {/* 2x4 Main Slots (1-8 order for elemental combining) */}
       <div>

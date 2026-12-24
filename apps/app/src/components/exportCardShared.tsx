@@ -1,0 +1,756 @@
+import { useEffect, useMemo, useState } from 'react';
+import { toBlob, toPng } from 'html-to-image';
+import { Flame, Sparkles } from 'lucide-react';
+import type {
+  Arcane,
+  Build,
+  CalculationResult,
+  DamageMap,
+  DamageType,
+  EnemyTarget,
+  ExternalBuffs,
+  Item,
+  Mod,
+  ModRarity,
+  Riven,
+} from '@wf-builder/data';
+import { getLocalizedName, t } from '../i18n';
+import { getPlatformAdapter, resolveCatalogAssetUrl } from '../platform/adapter';
+import { ElementChip } from './ElementChip';
+import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
+
+const RARITY_BORDER_MAP: Record<ModRarity, string> = {
+  common: 'border-rarity-common/60',
+  uncommon: 'border-rarity-uncommon/60',
+  rare: 'border-rarity-rare/70',
+  legendary: 'border-rarity-legendary/75',
+  galvanized: 'border-rarity-galvanized/75',
+  archon: 'border-rarity-archon/75',
+  amalgam: 'border-rarity-amalgam/75',
+  riven: 'border-rarity-riven/80',
+};
+
+const RARITY_ACCENT_MAP: Record<ModRarity, string> = {
+  common: 'bg-rarity-common',
+  uncommon: 'bg-rarity-uncommon',
+  rare: 'bg-rarity-rare',
+  legendary: 'bg-rarity-legendary',
+  galvanized: 'bg-rarity-galvanized',
+  archon: 'bg-rarity-archon',
+  amalgam: 'bg-rarity-amalgam',
+  riven: 'bg-rarity-riven',
+};
+
+const resolvedDataUrlCache = new Map<string, string>();
+const inFlightRequests = new Map<string, Promise<string | null>>();
+
+function readBlobAsDataUrl(blob: Blob): Promise<string | null> {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      resolve(typeof reader.result === 'string' && reader.result.startsWith('data:') ? reader.result : null);
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(blob);
+  });
+}
+
+/**
+ * Resolves a catalog `imagePath` to a base64 `data:` URI so `html-to-image`
+ * never hits a CORS-tainted canvas error. Successful results are cached for the
+ * session; transient network/CORS failures are not cached so retries work.
+ */
+export async function inlineImageAsDataUrl(rawImagePath: string): Promise<string | null> {
+  const cached = resolvedDataUrlCache.get(rawImagePath);
+  if (cached) return cached;
+
+  const existing = inFlightRequests.get(rawImagePath);
+  if (existing) return existing;
+
+  const task = (async (): Promise<string | null> => {
+    const normalized = resolveCatalogAssetUrl(rawImagePath);
+    if (!normalized) return null;
+
+    try {
+      const resolvedUrl = await getPlatformAdapter().fetchAssetUrl(normalized);
+      if (resolvedUrl.startsWith('data:')) {
+        resolvedDataUrlCache.set(rawImagePath, resolvedUrl);
+        return resolvedUrl;
+      }
+
+      const resp = await fetch(resolvedUrl, { mode: 'cors' });
+      if (!resp.ok) return null;
+
+      const blob = await resp.blob();
+      const dataUrl = await readBlobAsDataUrl(blob);
+      if (dataUrl) {
+        resolvedDataUrlCache.set(rawImagePath, dataUrl);
+      }
+      return dataUrl;
+    } catch {
+      return null;
+    } finally {
+      inFlightRequests.delete(rawImagePath);
+    }
+  })();
+
+  inFlightRequests.set(rawImagePath, task);
+  return task;
+}
+
+/**
+ * Pre-resolves and caches a list of catalog `imagePath` values as `data:` URIs
+ * when `enabled` is true. Returns a map keyed by the original `imagePath`.
+ */
+export function useResolvedExportImages(
+  paths: (string | undefined)[],
+  enabled: boolean,
+): { imageMap: Record<string, string>; isLoading: boolean } {
+  const uniqueKey = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of paths) {
+      const trimmed = p?.trim();
+      if (trimmed) set.add(trimmed);
+    }
+    return Array.from(set).sort().join('\n');
+  }, [paths]);
+
+  const uniquePaths = useMemo(
+    () => (uniqueKey ? uniqueKey.split('\n') : []),
+    [uniqueKey],
+  );
+
+  const [imageMap, setImageMap] = useState<Record<string, string>>({});
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (!enabled || uniquePaths.length === 0) {
+      setIsLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    const seeded: Record<string, string> = {};
+    const pending: string[] = [];
+
+    for (const p of uniquePaths) {
+      const cached = resolvedDataUrlCache.get(p);
+      if (cached) {
+        seeded[p] = cached;
+      } else {
+        pending.push(p);
+      }
+    }
+
+    setImageMap((prev) => {
+      if (Object.keys(seeded).length === 0 && Object.keys(prev).length === 0) return prev;
+      return { ...prev, ...seeded };
+    });
+
+    if (pending.length === 0) {
+      setIsLoading(false);
+      return;
+    }
+
+    setIsLoading(true);
+    void Promise.all(
+      pending.map(async (p) => {
+        const dataUrl = await inlineImageAsDataUrl(p);
+        return [p, dataUrl] as const;
+      }),
+    ).then((results) => {
+      if (cancelled) return;
+      const next: Record<string, string> = {};
+      for (const [p, dataUrl] of results) {
+        if (dataUrl) next[p] = dataUrl;
+      }
+      if (Object.keys(next).length > 0) {
+        setImageMap((prev) => ({ ...prev, ...next }));
+      }
+      setIsLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled, uniquePaths]);
+
+  return { imageMap, isLoading };
+}
+
+export function dataUrlToBytes(dataUrl: string): Uint8Array {
+  const base64 = dataUrl.split(',')[1] ?? '';
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+export async function renderElementToPngBytes(el: HTMLElement): Promise<Uint8Array> {
+  const options = {
+    pixelRatio: 2,
+    cacheBust: true,
+    skipFonts: true,
+    backgroundColor: '#090b10',
+  };
+
+  let bytes: Uint8Array | null = null;
+  try {
+    const blob = await toBlob(el, options);
+    if (blob) {
+      bytes = new Uint8Array(await blob.arrayBuffer());
+    }
+  } catch {
+    const dataUrl = await toPng(el, options);
+    bytes = dataUrlToBytes(dataUrl);
+  }
+
+  if (!bytes || bytes.byteLength === 0) {
+    throw new Error('Failed to render PNG image buffer.');
+  }
+  return bytes;
+}
+
+export function formatExportNumber(n: number): string {
+  if (!Number.isFinite(n)) return '0';
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
+  if (n >= 10_000) return `${(n / 1_000).toFixed(1)}k`;
+  if (n >= 100) return Math.round(n).toLocaleString();
+  return n.toFixed(1);
+}
+
+export function getInitials(name: string): string {
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('');
+  return initials || 'WF';
+}
+
+export function sortedElements(map: DamageMap | undefined): [DamageType, number][] {
+  if (!map) return [];
+  return (Object.entries(map) as [DamageType, number | undefined][])
+    .filter((entry): entry is [DamageType, number] => (entry[1] ?? 0) > 0.001)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+}
+
+export function collectBuildImagePaths(
+  item: Item | undefined,
+  build: Build | null | undefined,
+  modsById: Map<string, Mod>,
+  arcanesById: Map<string, Arcane>,
+): (string | undefined)[] {
+  const paths: (string | undefined)[] = [];
+  if (item?.imagePath) paths.push(item.imagePath);
+  if (!build) return paths;
+  for (const slot of build.slots) {
+    if (slot.modId) {
+      const mod = modsById.get(slot.modId);
+      if (mod?.imagePath) paths.push(mod.imagePath);
+    }
+  }
+  for (const slot of build.arcanes) {
+    if (slot.arcaneId) {
+      const arcane = arcanesById.get(slot.arcaneId);
+      if (arcane?.imagePath) paths.push(arcane.imagePath);
+    }
+  }
+  return paths;
+}
+
+export interface ExternalBuffPill {
+  key: string;
+  label: string;
+  valueText: string;
+  className: string;
+}
+
+const EXTERNAL_BUFF_DEFS: readonly {
+  key: keyof Pick<
+    ExternalBuffs,
+    | 'roarPercent'
+    | 'nourishViralPercent'
+    | 'eclipsePercent'
+    | 'flatCritChance'
+    | 'baseDamagePercent'
+    | 'fireRatePercent'
+    | 'multishotPercent'
+  >;
+  label: string;
+  className: string;
+}[] = [
+  {
+    key: 'roarPercent',
+    label: 'Roar',
+    className: 'border-orokin/45 bg-orokin/15 text-orokin-light',
+  },
+  {
+    key: 'nourishViralPercent',
+    label: 'Nourish',
+    className: 'border-dmg-viral/45 bg-dmg-viral/15 text-dmg-viral',
+  },
+  {
+    key: 'eclipsePercent',
+    label: 'Eclipse',
+    className: 'border-amber-400/45 bg-amber-500/15 text-amber-300',
+  },
+  {
+    key: 'flatCritChance',
+    label: 'Flat CC',
+    className: 'border-energy/45 bg-energy/15 text-energy-bright',
+  },
+  {
+    key: 'baseDamagePercent',
+    label: 'Base Dmg',
+    className: 'border-slate-400/40 bg-slate-500/15 text-slate-200',
+  },
+  {
+    key: 'fireRatePercent',
+    label: 'Fire Rate',
+    className: 'border-sky-400/45 bg-sky-500/15 text-sky-300',
+  },
+  {
+    key: 'multishotPercent',
+    label: 'Multishot',
+    className: 'border-match/45 bg-match/15 text-match',
+  },
+];
+
+/**
+ * Extracts active (non-zero) buff pills from `ExternalBuffs`.
+ * Use `unit = 'percent'` for UI-entered values (e.g. `standaloneBuffs`),
+ * or `unit = 'decimal'` for engine-derived multipliers (e.g. `derivedWeaponBuffs`).
+ */
+export function getActiveExternalBuffPills(
+  buffs: ExternalBuffs | undefined,
+  unit: 'percent' | 'decimal' = 'percent',
+): ExternalBuffPill[] {
+  if (!buffs) return [];
+  const pills: ExternalBuffPill[] = [];
+  for (const def of EXTERNAL_BUFF_DEFS) {
+    const raw = buffs[def.key];
+    if (typeof raw !== 'number' || !Number.isFinite(raw) || raw === 0) continue;
+    const pct = unit === 'decimal' ? raw * 100 : raw;
+    const rounded = Math.abs(pct) < 10 ? Number(pct.toFixed(1)) : Math.round(pct);
+    const sign = rounded > 0 ? '+' : '';
+    pills.push({
+      key: def.key,
+      label: def.label,
+      valueText: `${sign}${rounded}%`,
+      className: def.className,
+    });
+  }
+  return pills;
+}
+
+function formatRivenStatValue(value: number): string {
+  const sign = value > 0 ? '+' : '';
+  if (Math.abs(value) < 5) return `${sign}${(value * 100).toFixed(0)}%`;
+  return `${sign}${value.toFixed(1)}`;
+}
+
+export interface BuildCardSurfaceProps {
+  item: Item;
+  build: Build;
+  calculation: CalculationResult | null;
+  enemyTarget: EnemyTarget;
+  modsById: Map<string, Mod>;
+  rivensById: Map<string, Riven>;
+  arcanesById: Map<string, Arcane>;
+  localeStrings: Record<string, string>;
+  imageMap: Record<string, string>;
+  compact?: boolean;
+}
+
+export function BuildCardSurface({
+  item,
+  build,
+  calculation,
+  enemyTarget,
+  modsById,
+  rivensById,
+  arcanesById,
+  localeStrings,
+  imageMap,
+  compact = false,
+}: BuildCardSurfaceProps) {
+  const itemName = getLocalizedName(item, localeStrings);
+  const itemImg = item.imagePath ? imageMap[item.imagePath] : undefined;
+
+  const rawTopSlot = build.slots.find((s) => s.slotIndex === 9);
+  const showTopSlot =
+    Boolean(rawTopSlot) &&
+    (item.category === 'warframe' ||
+      item.category === 'melee' ||
+      item.category === 'exalted' ||
+      Boolean(rawTopSlot?.modId || rawTopSlot?.rivenId));
+  const exilusSlot = build.slots.find((s) => s.slotIndex === 8);
+  const topSlotCount = (showTopSlot ? 1 : 0) + (exilusSlot ? 1 : 0);
+
+  const mainSlots = build.slots
+    .filter((s) => s.kind === 'main')
+    .sort((a, b) => a.slotIndex - b.slotIndex);
+
+  const activeBuffPills = getActiveExternalBuffPills(build.standaloneBuffs, 'percent');
+
+  const renderSlotChip = (slotIndex: number, fallbackLabel: string) => {
+    const slot = build.slots.find((s) => s.slotIndex === slotIndex);
+    const mod = slot?.modId ? modsById.get(slot.modId) : undefined;
+    const riven = slot?.rivenId ? rivensById.get(slot.rivenId) : undefined;
+    const drain = calculation?.capacity.slotDrains.find((d) => d.slotIndex === slotIndex);
+    const polarity = slot?.polarityOverride ?? mod?.polarity ?? riven?.polarity ?? 'none';
+    const modImg = mod?.imagePath ? imageMap[mod.imagePath] : undefined;
+    const rank = slot?.modRank ?? (riven ? riven.rank : mod?.maxRank ?? 0);
+
+    const cardBorder = riven
+      ? 'border-purple-400/55 bg-purple-950/40'
+      : mod
+        ? `${RARITY_BORDER_MAP[mod.rarity]} bg-[#121620]`
+        : 'border-dashed border-slate-700/80 bg-[#0c0f16]';
+
+    return (
+      <div
+        key={slotIndex}
+        className={`relative flex flex-col justify-between overflow-hidden rounded-lg border ${
+          compact ? 'min-h-[56px] px-2 py-1.5' : 'min-h-[68px] px-2.5 py-2'
+        } ${cardBorder}`}
+      >
+        {/* Top rarity accent strip */}
+        {riven ? (
+          <div className="absolute inset-x-0 top-0 z-10 h-0.5 bg-rarity-riven" />
+        ) : mod ? (
+          <div className={`absolute inset-x-0 top-0 z-10 h-0.5 ${RARITY_ACCENT_MAP[mod.rarity]}`} />
+        ) : null}
+
+        {/* Mod card artwork thumbnail with readability scrim */}
+        {mod && modImg && (
+          <>
+            <img
+              src={modImg}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090b10]/95 via-[#090b10]/70 to-[#090b10]/35"
+            />
+          </>
+        )}
+
+        {/* Foreground content */}
+        <div className="relative z-10 flex items-start justify-between gap-1">
+          <span
+            className={`line-clamp-2 leading-tight font-semibold ${
+              compact ? 'text-[10px]' : 'text-[11px]'
+            } ${riven ? 'text-purple-100' : mod ? 'text-slate-50 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]' : 'text-slate-600'}`}
+          >
+            {riven ? (
+              <span className="inline-flex items-center gap-1">
+                <Sparkles className="h-2.5 w-2.5 shrink-0 text-purple-300" />
+                <span>{riven.name}</span>
+              </span>
+            ) : mod ? (
+              getLocalizedName(mod, localeStrings)
+            ) : (
+              fallbackLabel
+            )}
+          </span>
+          {(mod || riven) && (
+            <div className="flex shrink-0 items-center gap-0.5 rounded bg-[#090b10]/75 px-1 py-0.5">
+              <PolarityIcon
+                polarity={polarity}
+                className={`h-2.5 w-2.5 ${getPolarityColorClass(polarity)}`}
+              />
+              {drain && (
+                <span className="font-mono text-[9px] font-bold tabular-nums text-orokin-light">
+                  {slot?.kind === 'aura' || slot?.kind === 'stance'
+                    ? `+${Math.abs(drain.effectiveDrain)}`
+                    : drain.effectiveDrain}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Riven stat lines */}
+        {riven && (
+          <div className="relative z-10 mt-1 flex flex-wrap gap-x-1.5 gap-y-0.5 font-mono text-[8.5px] leading-tight">
+            {riven.stats.map((st, idx) => (
+              <span
+                key={`${st.stat}-${idx}`}
+                className={st.isNegative ? 'text-mismatch' : 'text-purple-200/95'}
+              >
+                {formatRivenStatValue(st.value)} {st.stat}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {(mod || riven) && (
+          <div className="relative z-10 mt-1 flex items-center justify-between font-mono text-[9px] text-slate-300/90">
+            <span className="uppercase">{riven ? 'RIVEN' : mod?.rarity}</span>
+            <span className="font-semibold text-orokin-light/95">R{rank}</span>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const weaponStats = calculation?.weaponStats;
+  const warframeStats = calculation?.warframeStats;
+
+  return (
+    <div
+      className={`rounded-xl border border-orokin/60 bg-[#090b10] text-slate-100 shadow-xl ${
+        compact ? 'p-4' : 'p-5'
+      }`}
+    >
+      {/* Header */}
+      <div className="flex items-start justify-between gap-4 border-b border-orokin/25 pb-3">
+        <div className="flex min-w-0 items-center gap-3">
+          {/* Framed Item Image / Initials Fallback */}
+          <div
+            className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-orokin/45 bg-[#10141f] shadow-inner ${
+              compact ? 'h-12 w-12' : 'h-14 w-14'
+            }`}
+          >
+            {itemImg ? (
+              <img
+                src={itemImg}
+                alt={itemName}
+                className="h-full w-full object-contain p-0.5"
+              />
+            ) : (
+              <span className="font-mono text-sm font-bold tracking-wider text-orokin/85 select-none">
+                {getInitials(itemName)}
+              </span>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            <div className="text-[10px] font-bold tracking-[0.22em] text-orokin uppercase">
+              {compact
+                ? t(`category.${item.category}`)
+                : `${t('app.title')} • ${t(`category.${item.category}`)}`}
+            </div>
+            <h3
+              className={`mt-0.5 truncate font-bold tracking-tight text-slate-50 ${
+                compact ? 'text-lg' : 'text-xl'
+              }`}
+            >
+              {itemName}
+            </h3>
+            <div className="mt-0.5 truncate text-xs font-medium text-orokin-light/90">
+              {build.name}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 flex-col items-end gap-1 text-right">
+          <div className="rounded-md border border-orokin/40 bg-orokin/10 px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-orokin-light">
+            {calculation?.capacity.used ?? 0} / {calculation?.capacity.max ?? 0} CAP
+          </div>
+          <div className="font-mono text-[10px] text-slate-400">
+            {t('toolbar.formaEst', {
+              count: calculation?.capacity.formaRequiredEstimate ?? 0,
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Aura/Stance + Exilus (only Exilus -> full width) */}
+      {topSlotCount > 0 && (
+        <div
+          className={`mt-3 grid gap-2 ${
+            topSlotCount === 2 ? 'grid-cols-2' : 'grid-cols-1'
+          }`}
+        >
+          {showTopSlot &&
+            rawTopSlot &&
+            renderSlotChip(
+              rawTopSlot.slotIndex,
+              rawTopSlot.kind === 'stance' ? t('grid.stance') : t('grid.aura'),
+            )}
+          {exilusSlot && renderSlotChip(exilusSlot.slotIndex, t('grid.exilus'))}
+        </div>
+      )}
+
+      {/* 2x4 Main Mod Grid */}
+      <div className="mt-2 grid grid-cols-4 gap-2">
+        {mainSlots.map((slot) =>
+          renderSlotChip(
+            slot.slotIndex,
+            t('grid.mainSlot', { index: slot.slotIndex + 1 }),
+          ),
+        )}
+      </div>
+
+      {/* Arcanes */}
+      {build.arcanes.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {build.arcanes.map((slot) => {
+            const arcane = slot.arcaneId ? arcanesById.get(slot.arcaneId) : undefined;
+            const arcaneName = arcane
+              ? getLocalizedName(arcane, localeStrings)
+              : t('grid.emptyArcane');
+            const arcaneImg = arcane?.imagePath ? imageMap[arcane.imagePath] : undefined;
+
+            return (
+              <div
+                key={slot.slotIndex}
+                className={`flex items-center gap-2 rounded-md border px-2 py-1 text-[10px] ${
+                  arcane
+                    ? 'border-energy/40 bg-[#0e1420]'
+                    : 'border-dashed border-slate-700/70 bg-[#0c0f16]'
+                }`}
+              >
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded border border-energy/30 bg-[#090d16]">
+                  {arcaneImg ? (
+                    <img
+                      src={arcaneImg}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-full w-full object-contain"
+                    />
+                  ) : arcane ? (
+                    <span className="font-mono text-[8px] font-bold text-energy-bright/80">
+                      {getInitials(arcaneName)}
+                    </span>
+                  ) : (
+                    <Sparkles className="h-3 w-3 text-slate-600" />
+                  )}
+                </div>
+                <span className={arcane ? 'font-semibold text-energy-bright' : 'text-slate-500'}>
+                  {arcaneName}
+                </span>
+                {arcane && (
+                  <span className="font-mono text-slate-400">R{slot.rank}</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Active Standalone External Buffs Strip */}
+      {activeBuffPills.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 rounded-lg border border-amber-400/25 bg-amber-500/5 px-2.5 py-1.5">
+          <span className="inline-flex items-center gap-1 pr-1 text-[9px] font-bold tracking-wider text-amber-300 uppercase">
+            <Flame className="h-3 w-3" />
+            <span>Buffs</span>
+          </span>
+          {activeBuffPills.map((pill) => (
+            <span
+              key={pill.key}
+              className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold ${pill.className}`}
+            >
+              {pill.label} {pill.valueText}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Key Stats Footer */}
+      <div className="mt-3.5 grid grid-cols-1 gap-3 border-t border-orokin/25 pt-3 sm:grid-cols-[1fr_auto]">
+        {weaponStats ? (
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-baseline gap-4">
+              <div>
+                <div className="text-[9px] font-semibold tracking-wider text-orokin uppercase">
+                  {t('stats.totalEffective')}
+                </div>
+                <div
+                  className={`font-mono font-bold tabular-nums text-slate-50 ${
+                    compact ? 'text-base' : 'text-lg'
+                  }`}
+                >
+                  {formatExportNumber(weaponStats.dps.totalEffectiveDps)}
+                </div>
+              </div>
+              <div>
+                <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+                  {t('stats.rawBurst')}
+                </div>
+                <div className="font-mono text-sm font-bold tabular-nums text-energy-bright">
+                  {formatExportNumber(weaponStats.dps.rawBurstDps)}
+                </div>
+              </div>
+              <div>
+                <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+                  CC / CD
+                </div>
+                <div className="font-mono text-sm font-bold tabular-nums text-slate-200">
+                  {(weaponStats.critChance * 100).toFixed(1)}% /{' '}
+                  {weaponStats.critMultiplier.toFixed(2)}x
+                </div>
+              </div>
+              <div>
+                <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
+                  SC
+                </div>
+                <div className="font-mono text-sm font-bold tabular-nums text-energy-bright">
+                  {(weaponStats.statusChancePerProjectile * 100).toFixed(1)}%
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {sortedElements(weaponStats.damageBreakdown.direct).map(([dmg, val]) => (
+                <ElementChip key={dmg} damageType={dmg} value={val} compact />
+              ))}
+            </div>
+          </div>
+        ) : warframeStats ? (
+          <div className="flex flex-wrap items-baseline gap-5">
+            {warframeStats.survivability && (
+              <>
+                <div>
+                  <div className="text-[9px] font-semibold tracking-wider text-orokin uppercase">
+                    {t('stats.totalEhp')}
+                  </div>
+                  <div
+                    className={`font-mono font-bold tabular-nums text-slate-50 ${
+                      compact ? 'text-base' : 'text-lg'
+                    }`}
+                  >
+                    {formatExportNumber(warframeStats.survivability.totalEhp)}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[9px] font-semibold tracking-wider text-energy uppercase">
+                    {t('stats.shieldGate')}
+                  </div>
+                  <div className="font-mono text-sm font-bold tabular-nums text-energy-bright">
+                    {warframeStats.survivability.shieldGateDurationSeconds.toFixed(2)}s
+                    {warframeStats.survivability.catalyzingShieldsActive ? ' (CS)' : ''}
+                  </div>
+                </div>
+              </>
+            )}
+            <div className="flex items-center gap-3 font-mono text-xs text-slate-300">
+              <span>STR {Math.round(warframeStats.abilityStats.strength * 100)}%</span>
+              <span>DUR {Math.round(warframeStats.abilityStats.duration * 100)}%</span>
+              <span>EFF {Math.round(warframeStats.abilityStats.efficiency * 100)}%</span>
+              <span>RNG {Math.round(warframeStats.abilityStats.range * 100)}%</span>
+            </div>
+          </div>
+        ) : null}
+
+        {/* Target */}
+        <div className="flex flex-col justify-end text-right font-mono text-[10px] text-slate-400">
+          <span className="font-semibold text-rose-300">{enemyTarget.name}</span>
+          <span>
+            Lv.{enemyTarget.level} {enemyTarget.isSteelPath ? 'SP' : ''} •{' '}
+            {t(`faction.${enemyTarget.faction}`)}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,6 +1,7 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import * as Slider from '@radix-ui/react-slider';
+import * as Tooltip from '@radix-ui/react-tooltip';
 import { BarChart3, GripVertical, Sparkles, X } from 'lucide-react';
 import type {
   BuildModSlot,
@@ -11,6 +12,7 @@ import type {
   Riven,
 } from '@wf-builder/data';
 import { getLocalizedName, t } from '../i18n';
+import { ModDescription } from './ModDescription';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
 
 const RARITY_BORDER_MAP: Record<ModRarity, string> = {
@@ -126,7 +128,7 @@ export function ModSlotCard({
   return (
     <div
       ref={setDropRef}
-      className={`relative min-h-[104px] rounded-lg border bg-surface-elevated/90 transition ${borderClass} ${
+      className={`relative flex min-h-[128px] flex-col rounded-lg border bg-surface-elevated/90 transition ${borderClass} ${
         isDragging ? 'opacity-40' : ''
       }`}
     >
@@ -144,7 +146,7 @@ export function ModSlotCard({
         ref={setDragRef}
         style={style}
         onClick={polarityEditMode ? onCyclePolarity : onSelect}
-        className="flex h-full flex-col justify-between p-2"
+        className="flex flex-1 flex-col justify-between p-2"
       >
         {/* Header: order / label + polarity + drain */}
         <div className="flex items-center justify-between gap-1">
@@ -253,39 +255,98 @@ export function ModSlotCard({
           </div>
         ) : mod ? (
           <div className="mt-1.5 flex flex-1 flex-col justify-between gap-1.5">
-            <div className="flex items-start justify-between gap-1">
-              <div
-                {...attributes}
-                {...listeners}
-                className="flex min-w-0 flex-1 cursor-grab items-start gap-1 active:cursor-grabbing"
-              >
-                <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-slate-500" />
-                <div className="min-w-0">
-                  <div className="line-clamp-2 text-xs font-semibold leading-tight text-slate-100">
-                    {getLocalizedName(mod, localeStrings)}
-                  </div>
-                  <div className="mt-0.5 flex items-center gap-1 text-[9px] font-medium tracking-wider text-slate-400 uppercase">
-                    <PolarityIcon
-                      polarity={mod.polarity}
-                      className={`h-2.5 w-2.5 ${getPolarityColorClass(mod.polarity)}`}
-                    />
-                    <span>{mod.rarity}</span>
-                  </div>
-                </div>
-              </div>
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <div className="flex flex-1 flex-col justify-start">
+                  <div className="flex items-start justify-between gap-1">
+                    <div
+                      {...attributes}
+                      {...listeners}
+                      className="flex min-w-0 flex-1 cursor-grab items-start gap-1 active:cursor-grabbing"
+                    >
+                      <GripVertical className="mt-0.5 h-3 w-3 shrink-0 text-slate-500" />
+                      <div className="min-w-0">
+                        <div className="line-clamp-2 text-xs font-semibold leading-tight text-slate-100">
+                          {getLocalizedName(mod, localeStrings)}
+                        </div>
+                        <div className="mt-0.5 flex items-center gap-1 text-[9px] font-medium tracking-wider text-slate-400 uppercase">
+                          <PolarityIcon
+                            polarity={mod.polarity}
+                            className={`h-2.5 w-2.5 ${getPolarityColorClass(mod.polarity)}`}
+                          />
+                          <span>{mod.rarity}</span>
+                        </div>
+                      </div>
+                    </div>
 
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onRemove();
-                }}
-                aria-label={t('grid.clear')}
-                className="rounded p-0.5 text-slate-500 transition hover:bg-mismatch/20 hover:text-mismatch"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </div>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onRemove();
+                      }}
+                      aria-label={t('grid.clear')}
+                      className="rounded p-0.5 text-slate-500 transition hover:bg-mismatch/20 hover:text-mismatch"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+
+                  {mod.rawDescription && (
+                    <ModDescription
+                      text={mod.rawDescription}
+                      clamped
+                      className="mt-0.5 text-[10px] leading-snug text-slate-300/85"
+                    />
+                  )}
+                </div>
+              </Tooltip.Trigger>
+              {!isDragging && mod.rawDescription && (
+                <Tooltip.Portal>
+                  <Tooltip.Content
+                    side="top"
+                    sideOffset={6}
+                    collisionPadding={8}
+                    className="z-50 max-w-xs rounded-lg border border-border-bright bg-surface-elevated p-2.5 text-xs text-slate-200 shadow-2xl"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-semibold leading-tight text-slate-100">
+                          {getLocalizedName(mod, localeStrings)}
+                        </div>
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium tracking-wider text-slate-400 uppercase">
+                          <span className="inline-flex items-center gap-1">
+                            <PolarityIcon
+                              polarity={mod.polarity}
+                              className={`h-2.5 w-2.5 ${getPolarityColorClass(mod.polarity)}`}
+                            />
+                            <span>{t(`polarity.${mod.polarity}`)}</span>
+                          </span>
+                          <span className="text-slate-600">·</span>
+                          <span>{mod.rarity}</span>
+                        </div>
+                      </div>
+                      {drainValue !== undefined && (
+                        <span
+                          className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none tabular-nums ${drainColorClass}`}
+                        >
+                          {slot.kind === 'aura' || slot.kind === 'stance'
+                            ? `+${Math.abs(drainValue)}`
+                            : drainValue}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1.5 border-t border-border-subtle pt-1.5">
+                      <ModDescription
+                        text={mod.rawDescription}
+                        className="text-[11px] leading-relaxed text-slate-200"
+                      />
+                    </div>
+                    <Tooltip.Arrow className="fill-border-bright" />
+                  </Tooltip.Content>
+                </Tooltip.Portal>
+              )}
+            </Tooltip.Root>
 
             {/* Per-slot Rank Slider */}
             {mod.maxRank > 0 && (

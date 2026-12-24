@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Check,
   Flame,
+  Image as ImageIcon,
   Layers,
   Plus,
   Save,
@@ -12,11 +13,12 @@ import {
   Trash2,
 } from 'lucide-react';
 import { evaluateLoadout } from '@wf-builder/engine';
-import type { Build, Loadout } from '@wf-builder/data';
-import { useBuilderStore } from '../store/useBuilderStore';
+import type { Build, Item, Loadout, Mod } from '@wf-builder/data';
+import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { findItemById, generateBuildId } from '../data/loader';
 import { t } from '../i18n';
 import { loadoutToShareUrl } from '../share/codec';
+import { LoadoutExportModal } from './LoadoutExportModal';
 
 const BUFF_TOGGLES: readonly { id: string; label: string; accent: string }[] = [
   { id: 'roar', label: 'Roar', accent: 'text-orokin-light border-orokin/45 bg-orokin/15' },
@@ -44,7 +46,9 @@ function formatDps(n: number | undefined): string {
 
 export function LoadoutsPage() {
   const catalog = useBuilderStore((s) => s.catalog);
+  const modularCatalog = useBuilderStore((s) => s.modularCatalog);
   const phase2Catalog = useBuilderStore((s) => s.phase2Catalog);
+  const localeStrings = useBuilderStore((s) => s.localeStrings);
   const savedBuilds = useBuilderStore((s) => s.savedBuilds);
   const rivens = useBuilderStore((s) => s.rivens);
   const loadouts = useBuilderStore((s) => s.loadouts);
@@ -66,12 +70,41 @@ export function LoadoutsPage() {
 
   const [draft, setDraft] = useState<Loadout>(initialLoadout);
   const [copied, setCopied] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
 
   const buildsById = useMemo(() => {
     const map: Record<string, Build> = {};
     for (const b of savedBuilds) map[b.id] = b;
     return map;
   }, [savedBuilds]);
+
+  const itemsById = useMemo(() => {
+    const map: Record<string, Item> = {};
+    if (catalog) {
+      for (const wf of catalog.warframes) map[wf.id] = wf;
+      for (const wp of catalog.weapons) map[wp.id] = wp;
+    }
+    for (const b of savedBuilds) {
+      if (b.modularParts) {
+        const assembled = resolveItemForBuild(catalog, modularCatalog, b);
+        if (assembled) map[b.itemId] = assembled;
+      }
+    }
+    return map;
+  }, [catalog, modularCatalog, savedBuilds]);
+
+  const modsById = useMemo(
+    () => new Map<string, Mod>(catalog?.mods.map((m) => [m.id, m]) ?? []),
+    [catalog],
+  );
+  const rivensById = useMemo(
+    () => new Map(rivens.map((r) => [r.id, r])),
+    [rivens],
+  );
+  const arcanesById = useMemo(
+    () => new Map(catalog?.arcanes.map((a) => [a.id, a]) ?? []),
+    [catalog],
+  );
 
   const warframeBuilds = savedBuilds.filter((b) => b.itemCategory === 'warframe');
   const primaryBuilds = savedBuilds.filter((b) => b.itemCategory === 'primary');
@@ -95,20 +128,17 @@ export function LoadoutsPage() {
   const loadoutEval = useMemo(() => {
     if (!catalog) return null;
     try {
-      const itemsById: Record<string, (typeof catalog.warframes)[number] | (typeof catalog.weapons)[number]> = {};
-      for (const wf of catalog.warframes) itemsById[wf.id] = wf;
-      for (const wp of catalog.weapons) itemsById[wp.id] = wp;
-      const modsById = Object.fromEntries(catalog.mods.map((m) => [m.id, m]));
-      const arcanesById = Object.fromEntries(catalog.arcanes.map((a) => [a.id, a]));
-      const rivensById = Object.fromEntries(rivens.map((r) => [r.id, r]));
+      const modsRecord = Object.fromEntries(catalog.mods.map((m) => [m.id, m]));
+      const arcanesRecord = Object.fromEntries(catalog.arcanes.map((a) => [a.id, a]));
+      const rivensRecord = Object.fromEntries(rivens.map((r) => [r.id, r]));
 
       return evaluateLoadout({
         loadout: draft,
         buildsById,
         itemsById,
-        modsById,
-        arcanesById,
-        rivensById,
+        modsById: modsRecord,
+        arcanesById: arcanesRecord,
+        rivensById: rivensRecord,
         enemy: enemyTarget,
         damage30: catalog.damage30,
         phase2Catalog: phase2Catalog ?? undefined,
@@ -116,7 +146,7 @@ export function LoadoutsPage() {
     } catch {
       return null;
     }
-  }, [catalog, draft, buildsById, rivens, enemyTarget, phase2Catalog]);
+  }, [catalog, draft, buildsById, itemsById, rivens, enemyTarget, phase2Catalog]);
 
   const toggleBuff = (buffId: string) => {
     setDraft((prev) => {
@@ -239,6 +269,14 @@ export function LoadoutsPage() {
             <p className="mt-1 text-xs text-slate-400">{t('loadout.pageSubtitle')}</p>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setExportOpen(true)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-slate-200 transition hover:border-orokin/50 hover:text-orokin-light"
+            >
+              <ImageIcon className="h-3.5 w-3.5" />
+              <span>Export PNG</span>
+            </button>
             <button
               type="button"
               onClick={() => void handleShare()}
@@ -421,6 +459,21 @@ export function LoadoutsPage() {
           </div>
         </div>
       </section>
+
+      <LoadoutExportModal
+        open={exportOpen}
+        onOpenChange={setExportOpen}
+        loadout={draft}
+        buildsById={buildsById}
+        itemsById={itemsById}
+        modsById={modsById}
+        rivensById={rivensById}
+        arcanesById={arcanesById}
+        loadoutEval={loadoutEval}
+        combinedDps={combinedDps}
+        enemyTarget={enemyTarget}
+        localeStrings={localeStrings}
+      />
     </div>
   );
 }

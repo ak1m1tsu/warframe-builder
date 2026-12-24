@@ -36,6 +36,7 @@ import {
   createEmptyBuild,
   findItemById,
   loadGameData,
+  normalizeBuildSlots,
   type LoadedGameData,
 } from '../data/loader';
 import {
@@ -299,8 +300,10 @@ export function resolveCandidateSlotIndex(
   mod: Mod,
   explicitSlotIndex?: number,
 ): number {
+  if ((mod.isAura || mod.isStance) && build.slots.some((s) => s.slotIndex === 9)) {
+    return 9;
+  }
   if (explicitSlotIndex !== undefined) return explicitSlotIndex;
-  if (mod.isAura || mod.isStance) return 9;
   if (mod.isExilus) {
     const exilusSlot = build.slots.find((s) => s.slotIndex === 8);
     if (exilusSlot && !exilusSlot.modId && !exilusSlot.rivenId) return 8;
@@ -413,7 +416,9 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
           getAllRivensFromDb(),
           getAllLoadoutsFromDb(),
         ]);
-        if (bRes.status === 'fulfilled') persistedBuilds = bRes.value;
+        if (bRes.status === 'fulfilled') {
+          persistedBuilds = bRes.value.map(normalizeBuildSlots);
+        }
         if (rRes.status === 'fulfilled') persistedRivens = rRes.value;
         if (lRes.status === 'fulfilled') persistedLoadouts = lRes.value;
       }
@@ -441,7 +446,9 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
         if (loadoutBundle.rivens) {
           for (const r of loadoutBundle.rivens) rivenMap.set(r.id, r);
         }
-        for (const b of loadoutBundle.builds) buildMap.set(b.id, b);
+        for (const b of loadoutBundle.builds) {
+          buildMap.set(b.id, normalizeBuildSlots(b));
+        }
         loadoutMap.set(loadoutBundle.loadout.id, loadoutBundle.loadout);
         activeLoadoutId = loadoutBundle.loadout.id;
         activeView = 'loadouts';
@@ -453,9 +460,11 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       const initialBuilds = Array.from(buildMap.values());
       const initialLoadouts = Array.from(loadoutMap.values());
 
-      let activeBuild =
+      const rawActiveBuild =
         buildBundle?.build ??
-        (loadoutBundle?.builds[0] ?? get().activeBuild);
+        loadoutBundle?.builds[0] ??
+        get().activeBuild;
+      let activeBuild = rawActiveBuild ? normalizeBuildSlots(rawActiveBuild) : null;
 
       if (
         !activeBuild ||
@@ -500,7 +509,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   async loadSavedBuilds() {
     try {
       const builds = await getAllBuildsFromDb();
-      set({ savedBuilds: builds });
+      set({ savedBuilds: builds.map(normalizeBuildSlots) });
     } catch {
       // Ignore IndexedDB errors in restricted contexts
     }
@@ -597,13 +606,14 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
 
   setActiveBuild(build) {
     const { catalog, modularCatalog, enemyTarget, rivens } = get();
+    const normalized = normalizeBuildSlots(build);
     set({
-      activeBuild: build,
+      activeBuild: normalized,
       hoveredCandidate: null,
       formaOptimizationResult: null,
       rivenComparisonResult: null,
       comparedRivenSlotIndex: null,
-      calculation: recomputeCalculation(catalog, modularCatalog, build, enemyTarget, rivens),
+      calculation: recomputeCalculation(catalog, modularCatalog, normalized, enemyTarget, rivens),
       deltaPreview: null,
     });
   },
@@ -614,7 +624,9 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       const currentRivens = new Map(get().rivens.map((r) => [r.id, r]));
       for (const r of loadoutBundle.rivens ?? []) currentRivens.set(r.id, r);
       const currentBuilds = new Map(get().savedBuilds.map((b) => [b.id, b]));
-      for (const b of loadoutBundle.builds) currentBuilds.set(b.id, b);
+      for (const b of loadoutBundle.builds) {
+        currentBuilds.set(b.id, normalizeBuildSlots(b));
+      }
       const currentLoadouts = new Map(get().loadouts.map((l) => [l.id, l]));
       currentLoadouts.set(loadoutBundle.loadout.id, loadoutBundle.loadout);
 
@@ -635,7 +647,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
       for (const r of decoded.rivens) rMap.set(r.id, r);
       set({ rivens: Array.from(rMap.values()) });
     }
-    get().setActiveBuild(decoded.build);
+    get().setActiveBuild(normalizeBuildSlots(decoded.build));
     return true;
   },
 

@@ -123,9 +123,23 @@ export function findItemById(bundle: GameDataBundle, itemId: string): Item | und
   );
 }
 
-export function createEmptyBuild(item: Item, name?: string): Build {
-  const auraOrStanceKind = item.category === 'melee' || item.category === 'exalted' ? 'stance' : 'aura';
+export function normalizeBuildSlots(build: Build): Build {
+  if (build.itemCategory !== 'primary' && build.itemCategory !== 'secondary') {
+    return build;
+  }
+  const nextSlots = build.slots.filter(
+    (slot) => slot.slotIndex !== 9 || Boolean(slot.modId || slot.rivenId),
+  );
+  if (nextSlots.length === build.slots.length) {
+    return build;
+  }
+  return {
+    ...build,
+    slots: nextSlots,
+  };
+}
 
+export function createEmptyBuild(item: Item, name?: string): Build {
   const slots: BuildModSlot[] = [
     // 8 main slots (indices 0..7)
     ...Array.from({ length: 8 }, (_, idx): BuildModSlot => ({
@@ -134,8 +148,12 @@ export function createEmptyBuild(item: Item, name?: string): Build {
     })),
     // Exilus slot (index 8)
     { slotIndex: 8, kind: 'exilus' },
-    // Aura / Stance slot (index 9)
-    { slotIndex: 9, kind: auraOrStanceKind },
+    // Aura / Stance slot (index 9) only for warframes, melee, and exalted items
+    ...(item.category === 'warframe'
+      ? [{ slotIndex: 9, kind: 'aura' as const }]
+      : item.category === 'melee' || item.category === 'exalted'
+        ? [{ slotIndex: 9, kind: 'stance' as const }]
+        : []),
   ];
 
   const arcaneCount = Math.min(Math.max(item.arcaneSlots ?? 1, 0), 3);

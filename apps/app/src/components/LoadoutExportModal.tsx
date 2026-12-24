@@ -1,0 +1,318 @@
+import { useMemo, useRef, useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { Check, Download, Flame, Image as ImageIcon, Layers, Loader2, X } from 'lucide-react';
+import type {
+  Arcane,
+  Build,
+  CalculationResult,
+  EnemyTarget,
+  Item,
+  Loadout,
+  Mod,
+  Riven,
+} from '@wf-builder/data';
+import type { LoadoutEvaluationResult } from '@wf-builder/engine';
+import { t } from '../i18n';
+import { getPlatformAdapter } from '../platform/adapter';
+import {
+  BuildCardSurface,
+  collectBuildImagePaths,
+  formatExportNumber,
+  getActiveExternalBuffPills,
+  renderElementToPngBytes,
+  useResolvedExportImages,
+} from './exportCardShared';
+
+export interface LoadoutExportModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  loadout: Loadout;
+  buildsById: Record<string, Build>;
+  itemsById: Record<string, Item>;
+  modsById: Map<string, Mod>;
+  rivensById: Map<string, Riven>;
+  arcanesById: Map<string, Arcane>;
+  loadoutEval: LoadoutEvaluationResult | null;
+  combinedDps: number;
+  enemyTarget: EnemyTarget;
+  localeStrings: Record<string, string>;
+}
+
+interface ResolvedLoadoutEntry {
+  key: string;
+  slotLabel: string;
+  build: Build;
+  item: Item;
+  calculation: CalculationResult | null;
+}
+
+export function LoadoutExportModal({
+  open,
+  onOpenChange,
+  loadout,
+  buildsById,
+  itemsById,
+  modsById,
+  rivensById,
+  arcanesById,
+  loadoutEval,
+  combinedDps,
+  enemyTarget,
+  localeStrings,
+}: LoadoutExportModalProps) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exported, setExported] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const entries = useMemo<ResolvedLoadoutEntry[]>(() => {
+    const list: ResolvedLoadoutEntry[] = [];
+    const pushEntry = (
+      key: string,
+      slotLabel: string,
+      buildId: string | undefined,
+      calc: CalculationResult | undefined,
+    ) => {
+      if (!buildId) return;
+      const build = buildsById[buildId];
+      if (!build) return;
+      const item = itemsById[build.itemId];
+      if (!item) return;
+      list.push({
+        key,
+        slotLabel,
+        build,
+        item,
+        calculation: calc ?? null,
+      });
+    };
+
+    pushEntry('warframe', t('loadout.warframeSlot'), loadout.warframeBuildId, loadoutEval?.warframe);
+    pushEntry('primary', t('loadout.primarySlot'), loadout.primaryBuildId, loadoutEval?.primary);
+    pushEntry('secondary', t('loadout.secondarySlot'), loadout.secondaryBuildId, loadoutEval?.secondary);
+    pushEntry('melee', t('loadout.meleeSlot'), loadout.meleeBuildId, loadoutEval?.melee);
+
+    if (loadout.exaltedBuildIds) {
+      for (const [exaltedId, buildId] of Object.entries(loadout.exaltedBuildIds)) {
+        pushEntry(
+          `exalted-${exaltedId}`,
+          t('loadout.exaltedSlot'),
+          buildId,
+          loadoutEval?.exalted?.[exaltedId],
+        );
+      }
+    }
+
+    return list;
+  }, [loadout, buildsById, itemsById, loadoutEval]);
+
+  const allImagePaths = useMemo(() => {
+    const paths: (string | undefined)[] = [];
+    for (const entry of entries) {
+      paths.push(...collectBuildImagePaths(entry.item, entry.build, modsById, arcanesById));
+    }
+    return paths;
+  }, [entries, modsById, arcanesById]);
+
+  const { imageMap, isLoading: isLoadingImages } = useResolvedExportImages(allImagePaths, open);
+
+  const derivedBuffPills = useMemo(
+    () => getActiveExternalBuffPills(loadoutEval?.derivedWeaponBuffs, 'decimal'),
+    [loadoutEval?.derivedWeaponBuffs],
+  );
+
+  const handleExportPng = async () => {
+    if (!sheetRef.current || entries.length === 0) return;
+    setExporting(true);
+    setExported(false);
+    setErrorMsg(null);
+
+    const slug =
+      loadout.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'warframe-loadout';
+    const filename = `${slug}-loadout.png`;
+
+    try {
+      const bytes = await renderElementToPngBytes(sheetRef.current);
+      await getPlatformAdapter().exportBinaryFile(
+        filename,
+        bytes,
+        'image/png',
+        'PNG Image',
+        ['png'],
+      );
+      setExported(true);
+      setTimeout(() => setExported(false), 2500);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to export loadout PNG.');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[96vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-orokin/40 bg-surface p-4 shadow-2xl">
+          <div className="mb-3 flex items-center justify-between">
+            <div>
+              <Dialog.Title className="flex items-center gap-2 text-base font-semibold text-orokin">
+                <ImageIcon className="h-4 w-4" />
+                <span>Export Loadout PNG</span>
+              </Dialog.Title>
+              <Dialog.Description className="text-xs text-slate-400">
+                Render an Orokin-styled full loadout sheet with all equipped builds and active buff flow.
+              </Dialog.Description>
+            </div>
+            <Dialog.Close className="rounded-md p-1 text-slate-400 hover:bg-surface-hover hover:text-slate-100">
+              <X className="h-4 w-4" />
+            </Dialog.Close>
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-border-subtle bg-void/70 p-3">
+            {entries.length === 0 ? (
+              <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-border-bright/60 bg-[#090b10] p-8 text-center">
+                <Layers className="mb-2 h-8 w-8 text-slate-600" />
+                <p className="text-sm font-semibold text-slate-300">No builds equipped in this loadout</p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Assign a Warframe or weapon build first to export a full loadout PNG.
+                </p>
+              </div>
+            ) : (
+              <div
+                ref={sheetRef}
+                className="mx-auto w-full min-w-[640px] max-w-[820px] space-y-4 rounded-xl border border-orokin/50 bg-[#07090e] p-5 text-slate-100 shadow-2xl"
+              >
+                {/* Loadout Sheet Header */}
+                <div className="rounded-xl border border-orokin/45 bg-[#0b0e16] p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.22em] text-orokin uppercase">
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>{t('app.title')} • Full Loadout</span>
+                      </div>
+                      <h2 className="mt-1 truncate text-2xl font-bold tracking-tight text-slate-50">
+                        {loadout.name}
+                      </h2>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-4 text-right">
+                      <div>
+                        <div className="text-[9px] font-semibold tracking-wider text-orokin uppercase">
+                          {t('loadout.combinedDps')}
+                        </div>
+                        <div className="font-mono text-2xl font-bold tabular-nums text-orokin-light">
+                          {formatExportNumber(combinedDps)}
+                        </div>
+                      </div>
+                      <div className="border-l border-orokin/25 pl-4 font-mono text-[10px] text-slate-400">
+                        <div className="font-semibold text-rose-300">{enemyTarget.name}</div>
+                        <div>
+                          Lv.{enemyTarget.level} {enemyTarget.isSteelPath ? 'SP' : ''} •{' '}
+                          {t(`faction.${enemyTarget.faction}`)}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Active Ability Buffs & Derived Buff Flow Pills */}
+                  {(loadout.activeAbilityBuffs.length > 0 || derivedBuffPills.length > 0) && (
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-orokin/20 pt-2.5">
+                      <span className="inline-flex items-center gap-1 pr-1 text-[9px] font-bold tracking-wider text-amber-300 uppercase">
+                        <Flame className="h-3 w-3" />
+                        <span>Buff Flow</span>
+                      </span>
+                      {loadout.activeAbilityBuffs.map((buffId) => (
+                        <span
+                          key={`active-${buffId}`}
+                          className="rounded-full border border-orokin/35 bg-orokin/10 px-2 py-0.5 text-[9.5px] font-semibold capitalize text-orokin-light"
+                        >
+                          {buffId}
+                        </span>
+                      ))}
+                      {derivedBuffPills.map((pill) => (
+                        <span
+                          key={`derived-${pill.key}`}
+                          className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold ${pill.className}`}
+                        >
+                          {pill.label} {pill.valueText}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Stacked Build Cards */}
+                <div className="space-y-3">
+                  {entries.map((entry) => (
+                    <BuildCardSurface
+                      key={entry.key}
+                      item={entry.item}
+                      build={entry.build}
+                      calculation={entry.calculation}
+                      enemyTarget={enemyTarget}
+                      modsById={modsById}
+                      rivensById={rivensById}
+                      arcanesById={arcanesById}
+                      localeStrings={localeStrings}
+                      imageMap={imageMap}
+                      compact
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {errorMsg && (
+            <div className="mt-2 rounded-md border border-mismatch/40 bg-mismatch/15 px-3 py-1.5 text-xs text-mismatch">
+              {errorMsg}
+            </div>
+          )}
+
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <div className="text-xs text-slate-400">
+              {isLoadingImages && entries.length > 0 && (
+                <span className="inline-flex items-center gap-1.5 text-energy-bright">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <span>Loading card artwork...</span>
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <Dialog.Close className="rounded-lg border border-border-subtle bg-surface-elevated px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-border-bright hover:text-slate-100">
+                {t('modular.cancel')}
+              </Dialog.Close>
+              <button
+                type="button"
+                onClick={() => void handleExportPng()}
+                disabled={exporting || isLoadingImages || entries.length === 0}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-orokin/60 bg-orokin/20 px-4 py-1.5 text-xs font-semibold text-orokin-light transition hover:bg-orokin/30 disabled:opacity-50"
+              >
+                {exporting || isLoadingImages ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : exported ? (
+                  <Check className="h-3.5 w-3.5 text-match" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" />
+                )}
+                <span>
+                  {isLoadingImages
+                    ? 'Loading artwork...'
+                    : exporting
+                      ? t('exportCard.exporting')
+                      : exported
+                        ? t('exportCard.exported')
+                        : t('exportCard.downloadPng')}
+                </span>
+              </button>
+            </div>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

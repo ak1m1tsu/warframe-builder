@@ -6,6 +6,7 @@ import type { Mod, ModRarity, Polarity, Riven } from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { getLocalizedName, t } from '../i18n';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
+import { ModDescription, stripModDescription } from './ModDescription';
 
 const RARITY_LIST_BORDER: Record<ModRarity, string> = {
   common: 'border-l-rarity-common',
@@ -27,6 +28,8 @@ const POLARITY_FILTERS: readonly ('all' | Polarity)[] = [
   'unairu',
   'umbra',
 ] as const;
+
+const MAX_VISIBLE_MODS = 120;
 
 interface DraggableModRowProps {
   mod: Mod;
@@ -65,30 +68,23 @@ function DraggableModRow({
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
       onClick={onAssign}
-      className={`group cursor-pointer rounded-lg border border-border-subtle border-l-2 bg-surface-elevated/80 px-2.5 py-2 transition hover:border-border-bright hover:bg-surface-hover ${
+      className={`group flex cursor-pointer flex-col rounded-lg border border-border-subtle border-l-2 bg-surface-elevated/80 px-2.5 py-2 transition hover:border-border-bright hover:bg-surface-hover ${
         RARITY_LIST_BORDER[mod.rarity]
       } ${isDragging ? 'opacity-50' : ''} ${isEquipped ? 'ring-1 ring-orokin/40' : ''}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <span className="truncate text-xs font-semibold text-slate-100">
-              {getLocalizedName(mod, localeStrings)}
+        <div className="flex min-w-0 flex-1 items-center gap-1.5">
+          <span className="truncate text-xs font-semibold text-slate-100">
+            {getLocalizedName(mod, localeStrings)}
+          </span>
+          {isEquipped && (
+            <span className="shrink-0 rounded bg-orokin/20 px-1 py-0.5 text-[9px] font-semibold text-orokin-light uppercase">
+              {t('search.equipped')}
             </span>
-            {isEquipped && (
-              <span className="shrink-0 rounded bg-orokin/20 px-1 py-0.5 text-[9px] font-semibold text-orokin-light uppercase">
-                {t('search.equipped')}
-              </span>
-            )}
-          </div>
-          {mod.rawDescription && (
-            <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-slate-400">
-              {mod.rawDescription}
-            </p>
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           <PolarityIcon
             polarity={mod.polarity}
             className={`h-3.5 w-3.5 ${getPolarityColorClass(mod.polarity)}`}
@@ -99,7 +95,13 @@ function DraggableModRow({
         </div>
       </div>
 
-      <div className="mt-1 flex items-center gap-1.5 text-[9px] font-medium tracking-wider text-slate-500 uppercase">
+      <ModDescription
+        text={mod.rawDescription}
+        clamped
+        className="mt-1 text-[10px] leading-snug text-slate-400"
+      />
+
+      <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1.5 text-[9px] font-medium tracking-wider text-slate-500 uppercase">
         <span>{mod.rarity}</span>
         {mod.isExilus && <span className="text-energy">• Exilus</span>}
         {mod.isAura && <span className="text-energy-bright">• Aura</span>}
@@ -120,14 +122,36 @@ const RIFLE_COMPATIBLE_SUBCATEGORIES = new Set([
   'sniper rifle',
 ]);
 
-function isModCompatible(mod: Mod, itemCategory: string, subCategory: string): boolean {
+function normalizeMeleeSubCategory(value: string): string {
+  const normalized = value.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (normalized === 'staves') return 'staff';
+  if (normalized.endsWith('s') && normalized.length > 3) {
+    return normalized.slice(0, -1);
+  }
+  return normalized;
+}
+
+export function isModCompatible(mod: Mod, itemCategory: string, subCategory: string): boolean {
   const cat = mod.category.toLowerCase();
   const targetCat = itemCategory.toLowerCase();
   const targetSub = subCategory.toLowerCase();
   const compatTypes = mod.compatibleWeaponTypes.map((wt) => wt.toLowerCase());
 
+  if (mod.isAura || cat === 'aura') {
+    return targetCat === 'warframe';
+  }
+
+  if (mod.isStance) {
+    if (targetCat !== 'melee' && targetCat !== 'exalted') return false;
+    if (targetCat === 'exalted' && targetSub === 'exalted weapon') return true;
+    const normalizedTargetSub = normalizeMeleeSubCategory(targetSub);
+    if (!normalizedTargetSub) return false;
+    if (normalizeMeleeSubCategory(cat) === normalizedTargetSub) return true;
+    return compatTypes.some((wt) => normalizeMeleeSubCategory(wt) === normalizedTargetSub);
+  }
+
   if (cat === targetCat) return true;
-  if (targetCat === 'exalted' && cat === 'melee') return true;
+  if (targetCat === 'exalted' && (cat === 'melee' || compatTypes.includes('melee'))) return true;
 
   // Direct category or subCategory match
   if (compatTypes.some((wt) => wt === targetCat || wt === targetSub)) {
@@ -195,12 +219,12 @@ function DraggableRivenRow({
       {...attributes}
       {...listeners}
       onClick={onAssign}
-      className={`cursor-pointer rounded-lg border border-purple-500/40 border-l-2 border-l-rarity-riven bg-purple-950/25 px-2.5 py-2 transition hover:border-purple-400/70 hover:bg-purple-900/30 ${
+      className={`flex cursor-pointer flex-col rounded-lg border border-purple-500/40 border-l-2 border-l-rarity-riven bg-purple-950/25 px-2.5 py-2 transition hover:border-purple-400/70 hover:bg-purple-900/30 ${
         isDragging ? 'opacity-50' : ''
       } ${isEquipped ? 'ring-1 ring-purple-400/60' : ''}`}
     >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1.5">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5">
           <Sparkles className="h-3 w-3 shrink-0 text-purple-300" />
           <span className="truncate text-xs font-semibold text-purple-100">
             {riven.name}
@@ -209,7 +233,7 @@ function DraggableRivenRow({
             {t('riven.badge')}
           </span>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           <PolarityIcon
             polarity={riven.polarity}
             className={`h-3.5 w-3.5 ${getPolarityColorClass(riven.polarity)}`}
@@ -219,7 +243,7 @@ function DraggableRivenRow({
           </span>
         </div>
       </div>
-      <div className="mt-1 flex flex-wrap gap-x-2 font-mono text-[9px] text-purple-200/85">
+      <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[10px] leading-snug text-purple-200/85">
         {riven.stats.map((s, idx) => (
           <span key={`${s.stat}-${idx}`} className={s.isNegative ? 'text-mismatch' : ''}>
             {s.value > 0 ? '+' : ''}
@@ -295,26 +319,30 @@ export function ModSearchPanel() {
     });
   }, [item, rivens, query, polarityFilter]);
 
-  const filteredMods = useMemo(() => {
+  const allFilteredMods = useMemo(() => {
     if (!catalog || !item) return [];
     const q = query.trim().toLowerCase();
-    return catalog.mods
-      .filter((mod) => {
-        if (!isModCompatible(mod, item.category, item.subCategory)) return false;
-        if (polarityFilter !== 'all' && mod.polarity !== polarityFilter) return false;
-        if (kindFilter === 'exilus' && !mod.isExilus) return false;
-        if (kindFilter === 'aura_stance' && !mod.isAura && !mod.isStance) return false;
-        if (kindFilter === 'umbra' && !mod.isUmbra) return false;
-        if (!q) return true;
-        const localized = getLocalizedName(mod, localeStrings).toLowerCase();
-        return (
-          localized.includes(q) ||
-          mod.name.toLowerCase().includes(q) ||
-          mod.rawDescription.toLowerCase().includes(q)
-        );
-      })
-      .slice(0, 80);
+    return catalog.mods.filter((mod) => {
+      if (!isModCompatible(mod, item.category, item.subCategory)) return false;
+      if (polarityFilter !== 'all' && mod.polarity !== polarityFilter) return false;
+      if (kindFilter === 'exilus' && !mod.isExilus) return false;
+      if (kindFilter === 'aura_stance' && !mod.isAura && !mod.isStance) return false;
+      if (kindFilter === 'umbra' && !mod.isUmbra) return false;
+      if (!q) return true;
+      const localized = getLocalizedName(mod, localeStrings).toLowerCase();
+      const plainDescription = stripModDescription(mod.rawDescription).toLowerCase();
+      return (
+        localized.includes(q) ||
+        mod.name.toLowerCase().includes(q) ||
+        plainDescription.includes(q)
+      );
+    });
   }, [catalog, item, query, polarityFilter, kindFilter, localeStrings]);
+
+  const visibleMods = useMemo(
+    () => allFilteredMods.slice(0, MAX_VISIBLE_MODS),
+    [allFilteredMods],
+  );
 
   const hoveredMod = useMemo(
     () =>
@@ -327,180 +355,194 @@ export function ModSearchPanel() {
   const isWarframe = item?.category === 'warframe';
 
   return (
-    <aside className="flex h-full max-h-[calc(100vh-120px)] flex-col rounded-xl border border-border-subtle bg-surface p-3 lg:sticky lg:top-[68px]">
-      <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-xs font-bold tracking-[0.12em] text-orokin uppercase">
-          {t('search.title')}
-        </h2>
-        <span className="font-mono text-[10px] tabular-nums text-slate-500">
-          {filteredMods.length}
-        </span>
+    <section className="flex max-h-[420px] w-full flex-col rounded-xl border border-border-subtle bg-surface p-3">
+      {/* Compact top toolbar */}
+      <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h2 className="text-xs font-bold tracking-[0.12em] text-orokin uppercase">
+            {t('search.title')}
+          </h2>
+          <span className="rounded border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-slate-400">
+            {allFilteredMods.length > MAX_VISIBLE_MODS
+              ? `${visibleMods.length} / ${allFilteredMods.length}`
+              : allFilteredMods.length}
+          </span>
+        </div>
+
+        {/* Search Input with `/` shortcut */}
+        <div className="relative w-full sm:w-64 md:w-72">
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <input
+            ref={searchRef}
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('search.placeholder')}
+            className="h-7 w-full rounded-lg border border-border-subtle bg-void pr-7 pl-8 text-xs text-slate-100 placeholder:text-slate-500 focus:border-energy focus:outline-none"
+          />
+          <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-border-subtle bg-surface px-1 py-0 font-mono text-[9px] text-slate-500">
+            /
+          </kbd>
+        </div>
       </div>
 
-      {/* Live Hover / Swap Delta Preview Badge — fixed-height slot prevents layout shift */}
-      <div className="mb-2.5 h-[72px] shrink-0 overflow-hidden rounded-lg border border-border-subtle bg-void/60 p-2">
+      {/* Filter chips row */}
+      <div className="mb-2 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+        <div className="flex flex-wrap items-center gap-1">
+          {(
+            [
+              ['all', t('search.all')],
+              ['exilus', t('grid.exilus')],
+              ['aura_stance', `${t('grid.aura')}/${t('grid.stance')}`],
+              ['umbra', t('polarity.umbra')],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setKindFilter(key)}
+              className={`rounded-md border px-2 py-0.5 text-[10px] font-medium transition ${
+                kindFilter === key
+                  ? 'border-orokin/60 bg-orokin/15 text-orokin-light'
+                  : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="hidden h-4 w-px bg-border-subtle sm:block" />
+
+        <div className="flex flex-wrap items-center gap-1">
+          {POLARITY_FILTERS.map((pol) => (
+            <button
+              key={pol}
+              type="button"
+              onClick={() => setPolarityFilter(pol)}
+              title={pol === 'all' ? t('search.all') : t(`polarity.${pol}`)}
+              className={`flex h-6 items-center justify-center rounded border px-1.5 text-[10px] transition ${
+                polarityFilter === pol
+                  ? 'border-energy bg-energy/20 text-energy-bright'
+                  : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright'
+              }`}
+            >
+              {pol === 'all' ? (
+                t('search.all')
+              ) : (
+                <PolarityIcon polarity={pol} className="h-3 w-3" />
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Inline Hover Delta Preview pill strip — fixed height prevents layout shift */}
+      <div className="mb-2.5 flex h-[30px] min-h-[30px] w-full shrink-0 items-center justify-between gap-2 overflow-hidden rounded-lg border border-border-subtle bg-void/60 px-2.5">
         {hoveredMod && deltaPreview ? (
-          <div className="flex h-full flex-col justify-between">
-            <div className="flex items-center justify-between gap-2 text-[10px]">
+          <>
+            <div className="flex min-w-0 items-center gap-2 text-[10px]">
+              <span className="shrink-0 font-medium tracking-wider text-slate-500 uppercase">
+                {t('search.deltaPreview')}
+              </span>
               <span className="truncate font-semibold text-energy-bright">
                 {getLocalizedName(hoveredMod, localeStrings)}
               </span>
-              <span className="shrink-0 uppercase tracking-wider text-slate-400">
-                {t('search.deltaPreview')}
-              </span>
             </div>
-            <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px] tabular-nums">
+            <div className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] tabular-nums">
               {isWarframe ? (
-                <DeltaChip label={t('search.ehp')} value={deltaPreview.ehpDelta} suffix="" />
+                <DeltaPill label={t('search.ehp')} value={deltaPreview.ehpDelta} suffix="" />
               ) : (
                 <>
-                  <DeltaChip
+                  <DeltaPill
                     label={t('search.dps')}
                     value={deltaPreview.dpsDeltaPercent}
                     suffix="%"
                   />
-                  <DeltaChip
+                  <DeltaPill
                     label={t('search.statusPerSec')}
                     value={deltaPreview.statusPerSecDelta}
                     suffix=""
                   />
                 </>
               )}
-              <DeltaChip
+              <DeltaPill
                 label={t('search.cap')}
                 value={deltaPreview.capacityDelta}
                 suffix=""
                 invertColor
               />
             </div>
-          </div>
+          </>
         ) : (
-          <div className="flex h-full items-center justify-center text-center">
-            <span className="text-[10px] text-slate-600">
-              Hover a mod to preview stat changes
-            </span>
-          </div>
+          <span className="truncate text-[10px] text-slate-600">
+            Hover a mod to preview stat changes
+          </span>
         )}
       </div>
 
-      {/* Search Input */}
-      <div className="relative mb-2">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
-        <input
-          ref={searchRef}
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('search.placeholder')}
-          className="h-8 w-full rounded-lg border border-border-subtle bg-void pr-2.5 pl-8 text-xs text-slate-100 placeholder:text-slate-500 focus:border-energy focus:outline-none"
-        />
-      </div>
-
-      {/* Kind filter chips */}
-      <div className="mb-2 flex flex-wrap gap-1">
-        {(
-          [
-            ['all', t('search.all')],
-            ['exilus', t('grid.exilus')],
-            ['aura_stance', `${t('grid.aura')}/${t('grid.stance')}`],
-            ['umbra', t('polarity.umbra')],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setKindFilter(key)}
-            className={`rounded-md border px-2 py-0.5 text-[10px] font-medium transition ${
-              kindFilter === key
-                ? 'border-orokin/60 bg-orokin/15 text-orokin-light'
-                : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright hover:text-slate-200'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {/* Polarity filter chips */}
-      <div className="mb-2.5 flex flex-wrap gap-1">
-        {POLARITY_FILTERS.map((pol) => (
-          <button
-            key={pol}
-            type="button"
-            onClick={() => setPolarityFilter(pol)}
-            title={pol === 'all' ? t('search.all') : t(`polarity.${pol}`)}
-            className={`flex h-6 items-center justify-center rounded border px-1.5 text-[10px] transition ${
-              polarityFilter === pol
-                ? 'border-energy bg-energy/20 text-energy-bright'
-                : 'border-border-subtle bg-void text-slate-400 hover:border-border-bright'
-            }`}
-          >
-            {pol === 'all' ? (
-              t('search.all')
-            ) : (
-              <PolarityIcon polarity={pol} className="h-3 w-3" />
-            )}
-          </button>
-        ))}
-      </div>
-
-      {/* Mod list */}
-      <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-1">
-        {compatibleRivens.length > 0 && (
-          <div className="mb-1 space-y-1.5 border-b border-purple-500/25 pb-2">
-            <div className="flex items-center justify-between text-[10px] font-bold tracking-wider text-purple-300 uppercase">
-              <span className="flex items-center gap-1">
-                <Sparkles className="h-3 w-3" />
-                {t('riven.compatibleSection')}
-              </span>
-              <span className="font-mono text-purple-400">{compatibleRivens.length}</span>
-            </div>
-            {compatibleRivens.map((riven) => (
-              <DraggableRivenRow
-                key={riven.id}
-                riven={riven}
-                isEquipped={equippedRivenIds.has(riven.id)}
-                onAssign={() =>
-                  assignRivenToSlot(
-                    riven.id,
-                    selectedSlotIndex !== null && selectedSlotIndex <= 7
-                      ? selectedSlotIndex
-                      : undefined,
-                  )
-                }
-              />
-            ))}
-          </div>
-        )}
-
-        {filteredMods.length === 0 ? (
+      {/* Responsive multi-column card grid */}
+      <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+        {compatibleRivens.length === 0 && visibleMods.length === 0 ? (
           <div className="py-8 text-center text-xs text-slate-500">
             {t('search.noResults')}
           </div>
         ) : (
-          filteredMods.map((mod) => (
-            <DraggableModRow
-              key={mod.id}
-              mod={mod}
-              localeStrings={localeStrings}
-              isEquipped={equippedIds.has(mod.id)}
-              onAssign={() => assignModToSlot(mod.id, selectedSlotIndex ?? undefined)}
-              onHoverStart={() =>
-                setHoveredCandidate({
-                  modId: mod.id,
-                  targetSlotIndex: selectedSlotIndex ?? undefined,
-                })
-              }
-              onHoverEnd={() => setHoveredCandidate(null)}
-            />
-          ))
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">
+            {compatibleRivens.length > 0 && (
+              <>
+                <div className="col-span-full flex items-center justify-between border-b border-purple-500/25 pb-1 text-[10px] font-bold tracking-wider text-purple-300 uppercase">
+                  <span className="flex items-center gap-1">
+                    <Sparkles className="h-3 w-3" />
+                    {t('riven.compatibleSection')}
+                  </span>
+                  <span className="font-mono text-purple-400">{compatibleRivens.length}</span>
+                </div>
+                {compatibleRivens.map((riven) => (
+                  <DraggableRivenRow
+                    key={riven.id}
+                    riven={riven}
+                    isEquipped={equippedRivenIds.has(riven.id)}
+                    onAssign={() =>
+                      assignRivenToSlot(
+                        riven.id,
+                        selectedSlotIndex !== null && selectedSlotIndex <= 7
+                          ? selectedSlotIndex
+                          : undefined,
+                      )
+                    }
+                  />
+                ))}
+                {visibleMods.length > 0 && (
+                  <div className="col-span-full border-t border-border-subtle/60 pt-1" />
+                )}
+              </>
+            )}
+
+            {visibleMods.map((mod) => (
+              <DraggableModRow
+                key={mod.id}
+                mod={mod}
+                localeStrings={localeStrings}
+                isEquipped={equippedIds.has(mod.id)}
+                onAssign={() => assignModToSlot(mod.id, selectedSlotIndex ?? undefined)}
+                onHoverStart={() =>
+                  setHoveredCandidate({
+                    modId: mod.id,
+                    targetSlotIndex: selectedSlotIndex ?? undefined,
+                  })
+                }
+                onHoverEnd={() => setHoveredCandidate(null)}
+              />
+            ))}
+          </div>
         )}
       </div>
-    </aside>
+    </section>
   );
 }
 
-function DeltaChip({
+function DeltaPill({
   label,
   value,
   suffix,
@@ -520,7 +562,7 @@ function DeltaChip({
     ? 'text-match bg-match/15 border-match/30'
     : isBad
       ? 'text-mismatch bg-mismatch/15 border-mismatch/30'
-      : 'text-slate-300 bg-void border-border-subtle';
+      : 'text-slate-300 bg-surface border-border-subtle';
 
   const formatted =
     Math.abs(value) >= 100
@@ -528,13 +570,13 @@ function DeltaChip({
       : `${value > 0 ? '+' : ''}${value.toFixed(1)}${suffix}`;
 
   return (
-    <div className={`flex flex-col rounded border px-1.5 py-1 ${color}`}>
+    <span className={`inline-flex h-5 items-center gap-1 rounded border px-1.5 ${color}`}>
       <span className="text-[9px] font-medium uppercase opacity-75">{label}</span>
-      <span className="flex items-center gap-0.5 font-bold">
+      <span className="inline-flex items-center gap-0.5 font-bold">
         {isGood && <TrendingUp className="h-2.5 w-2.5" />}
         {isBad && <TrendingDown className="h-2.5 w-2.5" />}
         {formatted}
       </span>
-    </div>
+    </span>
   );
 }

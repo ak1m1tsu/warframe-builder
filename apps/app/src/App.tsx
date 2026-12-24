@@ -156,24 +156,19 @@ export function App() {
               }}
             >
               {/* Responsive workspace:
-                  - 1024px (lg): 2-column center + right, mod search underneath or compact side
-                  - 1440px (xl/2xl): crisp 3-column [ModSearch | Build+Grid | Stats+Enemy] */}
-              <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_310px] xl:grid-cols-[270px_minmax(0,1fr)_330px] xl:gap-4">
-                {/* Left Column on xl+: Mod Search Panel */}
-                <div className="order-3 xl:order-1">
-                  <ModSearchPanel />
-                </div>
-
-                {/* Center Column: Toolbar + Config + Mod Grid */}
-                <div className="order-1 flex min-w-0 flex-col gap-3 xl:order-2">
+                  - 2-column desktop layout [Center: Build+Grid+ModSearch | Right: Stats+Enemy] */}
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-4">
+                {/* Center Column: Toolbar + Config + Mod Grid + Bottom Mod Browser Tray */}
+                <div className="order-1 flex min-w-0 flex-col gap-3">
                   <BuilderToolbar />
                   <WarframeConfigBar />
                   <WeaponConfigBar />
                   <ModGrid />
+                  <ModSearchPanel />
                 </div>
 
                 {/* Right Column: Live Stats + Enemy Target */}
-                <div className="order-2 min-w-0 xl:order-3">
+                <div className="order-2 min-w-0">
                   <StatPanel />
                 </div>
               </div>

@@ -14,6 +14,7 @@ export const BASE = `http://127.0.0.1:${PORT}/`;
 export const VIEWPORTS = [
   { name: '1440x900', width: 1440, height: 900 },
   { name: '1024x768', width: 1024, height: 768 },
+  { name: '375x812', width: 375, height: 812 },
 ];
 
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
@@ -290,14 +291,16 @@ export async function searchMods(page, q) {
   await page.waitForTimeout(80);
 }
 
+export const modSearchSection = (page) =>
+  page.locator('section').filter({ has: page.getByPlaceholder(SEARCH_PH) }).first();
+
 export const modRow = (page, name) =>
-  page.locator('aside').first().locator('div.group.cursor-pointer').filter({ has: page.locator('span.font-semibold', { hasText: new RegExp('^' + esc(name) + '$') }) }).first();
+  modSearchSection(page).locator('div.group.cursor-pointer').filter({ has: page.locator('span.font-semibold', { hasText: new RegExp('^' + esc(name) + '$') }) }).first();
 
 export async function addMod(page, name, { clear = true } = {}) {
   await searchMods(page, name);
   const row = modRow(page, name);
   await row.waitFor({ timeout: 5000 });
-  // Use evaluate click to avoid the real ModSearchPanel Delta Preview mount layout-shift jitter loop during Playwright stability checks
   await row.scrollIntoViewIfNeeded();
   await row.evaluate((el) => el.click());
   await page.waitForTimeout(120);
@@ -307,7 +310,7 @@ export async function addMod(page, name, { clear = true } = {}) {
 /** Returns slot cards in DOM order with label, mod name, rank, drain, polarity title. */
 export async function getSlots(page) {
   return page.evaluate(() => {
-    const cards = [...document.querySelectorAll('div.relative.min-h-\\[104px\\]')];
+    const cards = [...document.querySelectorAll('div.relative.min-h-\\[128px\\], div.relative.min-h-\\[104px\\]')];
     return cards.map((el) => {
       const label = el.querySelector('span.truncate')?.textContent?.trim() ?? '';
       const name = el.querySelector('.line-clamp-2')?.textContent?.trim() ?? el.querySelector('span.text-purple-200')?.textContent?.trim() ?? null;
@@ -321,7 +324,7 @@ export async function getSlots(page) {
 }
 
 export const slotCard = (page, label) =>
-  page.locator('div.relative.min-h-\\[104px\\]').filter({ has: page.locator('span.truncate', { hasText: new RegExp('^' + esc(label) + '$', 'i') }) }).first();
+  page.locator('div.relative.min-h-\\[128px\\], div.relative.min-h-\\[104px\\]').filter({ has: page.locator('span.truncate', { hasText: new RegExp('^' + esc(label) + '$', 'i') }) }).first();
 
 export async function dragBetween(page, fromLocator, toLocator, { steps = 25 } = {}) {
   const a = await fromLocator.boundingBox();

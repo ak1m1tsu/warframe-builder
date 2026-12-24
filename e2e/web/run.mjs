@@ -21,6 +21,7 @@ const SCENARIOS = [
   { id: 'S5', name: 'Worker solvers', fn: sc.s5 },
   { id: 'S6', name: 'Rivens / Loadouts / Warframe / Modular', fn: sc.s6 },
   { id: 'S7', name: 'Share/Export/Offline', fn: sc.s7 },
+  { id: 'S8', name: 'UI Rework, Slots & Loadout PNG Export', fn: sc.s8 },
 ].filter((s) => s.fn && (!only || only.includes(s.id.slice(1)) || only.includes(s.id)));
 
 fs.mkdirSync(RESULTS_DIR, { recursive: true });

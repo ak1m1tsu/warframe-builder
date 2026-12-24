@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  REPO, BASE, SEARCH_PH, sleep, esc, gotoApp, waitReady, itemButton, pickItem, searchMods, modRow, addMod,
+  REPO, BASE, SEARCH_PH, sleep, esc, gotoApp, waitReady, itemButton, pickItem, searchMods, modSearchSection, modRow, addMod,
   getSlots, slotCard, dragSlotToSlot, dragBetween, dragCatalogModToSlot, combiningOrder, damageChips, capacity,
   warningsStrip, decodeHashPayload, encodeHashPayload, statsText,
 } from './lib.mjs';
@@ -61,9 +61,10 @@ function parseTotalEffectiveDps(text) {
 /** Helper: parse Delta Preview block inside ModSearchPanel. */
 async function readDeltaPreview(page) {
   return page.evaluate(() => {
-    const aside = document.querySelector('aside');
-    if (!aside) return null;
-    const label = [...aside.querySelectorAll('span')].find((s) => s.textContent?.trim().toUpperCase() === 'DELTA PREVIEW');
+    const searchInput = document.querySelector('input[placeholder^="Search mods"]');
+    const panel = searchInput ? searchInput.closest('section') : null;
+    if (!panel) return null;
+    const label = [...panel.querySelectorAll('span')].find((s) => s.textContent?.trim().toUpperCase() === 'DELTA PREVIEW');
     if (!label) return null;
     const box = label.closest('div.mb-2\\.5');
     return box ? box.innerText.replace(/\s+/g, ' ').trim() : label.parentElement?.parentElement?.innerText?.trim() ?? null;
@@ -614,7 +615,7 @@ export async function s5(S) {
     // Go back to Builder, remove one mod or slot Riven into Slot 7
     await page.getByRole('navigation', { name: 'Primary Views' }).getByRole('button', { name: 'Builder' }).click();
     await page.waitForTimeout(150);
-    const rivenRow = page.locator('aside').first().getByText('Braton E2E-Visi').first();
+    const rivenRow = modSearchSection(page).getByText('Braton E2E-Visi').first();
     await rivenRow.waitFor({ timeout: 5000 });
     await rivenRow.click();
     await page.waitForTimeout(150);
@@ -681,7 +682,7 @@ export async function s6(S) {
     // Slot it on compatible weapon in Builder
     await page.getByRole('navigation', { name: 'Primary Views' }).getByRole('button', { name: 'Builder' }).click();
     await pickItem(page, 'Primary', 'Braton Prime');
-    await page.locator('aside').first().getByText('Braton S6-Crita').first().click();
+    await modSearchSection(page).getByText('Braton S6-Crita').first().click();
     await page.waitForTimeout(150);
     const slots = await getSlots(page);
     S.ck('saved Riven slotted on Braton Prime', slots.some((s) => s.hasRiven && s.name?.includes('Braton S6-Crita')), JSON.stringify(slots.filter((s) => s.name)));
@@ -838,7 +839,7 @@ export async function s7(S) {
     await page.getByRole('button', { name: 'Save Riven' }).click();
     await page.waitForTimeout(180);
     await page.getByRole('navigation', { name: 'Primary Views' }).getByRole('button', { name: 'Builder' }).click();
-    await page.locator('aside').first().getByText('Braton Share-Visi').first().click();
+    await modSearchSection(page).getByText('Braton Share-Visi').first().click();
     await page.waitForTimeout(150);
 
     // Click Share -> populates window.location.hash
@@ -993,4 +994,238 @@ export async function s7(S) {
   });
 
   await S.checkOverflow('share-export-offline');
+}
+
+// ===================================================================== 8. Commit 6027a49 UI rework, slots & PNG export
+export async function s8(S) {
+  const page = await S.open();
+  await S.step('boot & select Braton Prime', async () => {
+    await gotoApp(page);
+    await pickItem(page, 'Primary', 'Braton Prime');
+  });
+
+  const vw = S.viewport.width;
+  await S.step('layout geometry, inner scroll tray & responsive card columns', async () => {
+    const geo = await page.evaluate(() => {
+      const searchInput = document.querySelector('input[placeholder^="Search mods"]');
+      const searchSec = searchInput ? searchInput.closest('section') : null;
+      const gridSec = [...document.querySelectorAll('section')].find((s) => /Main Mod Slots/i.test(s.textContent ?? ''));
+      const statAside = document.querySelector('aside');
+      if (!searchSec || !gridSec || !statAside) return { ok: false, reason: 'missing panel' };
+
+      const gr = gridSec.getBoundingClientRect();
+      const sr = searchSec.getBoundingClientRect();
+      const ar = statAside.getBoundingClientRect();
+      const searchCs = getComputedStyle(searchSec);
+      const scrollDiv = searchSec.querySelector('div.overflow-y-auto');
+      const cardGrid = scrollDiv?.querySelector('div.grid');
+      const gridCols = cardGrid ? getComputedStyle(cardGrid).gridTemplateColumns.trim().split(/\s+/).length : 0;
+
+      // Top row inside ModGrid (Exilus wrapper)
+      const exilusSpan = [...gridSec.querySelectorAll('span.truncate')].find((s) => s.textContent?.trim().toUpperCase() === 'EXILUS');
+      const exilusRow = exilusSpan?.closest('div.grid');
+      const exilusRowCols = exilusRow ? getComputedStyle(exilusRow).gridTemplateColumns.trim().split(/\s+/).length : 0;
+      const hasAuraOrStance = [...gridSec.querySelectorAll('span.truncate')].some((s) => /^(AURA|STANCE)$/i.test(s.textContent?.trim() ?? ''));
+
+      return {
+        ok: true,
+        gridBottom: Math.round(gr.bottom),
+        searchTop: Math.round(sr.top),
+        searchRight: Math.round(sr.right),
+        asideLeft: Math.round(ar.left),
+        asideTop: Math.round(ar.top),
+        searchMaxHeight: searchCs.maxHeight,
+        searchActualHeight: Math.round(sr.height),
+        scrollOverflowY: scrollDiv ? getComputedStyle(scrollDiv).overflowY : null,
+        scrollCanScroll: scrollDiv ? scrollDiv.scrollHeight > scrollDiv.clientHeight : false,
+        gridCols,
+        exilusRowCols,
+        hasAuraOrStance,
+      };
+    });
+    S.metric('layoutGeo', geo);
+    S.ck('layout panels present', geo.ok, JSON.stringify(geo));
+    S.ck('ModSearchPanel renders below ModGrid', geo.searchTop >= geo.gridBottom - 2, `searchTop=${geo.searchTop} gridBottom=${geo.gridBottom}`);
+    S.ck('ModSearchPanel has max-h-[420px] tray cap', geo.searchMaxHeight === '420px' && geo.searchActualHeight <= 421, `max=${geo.searchMaxHeight} actual=${geo.searchActualHeight}`);
+    S.ck('ModSearchPanel inner list uses overflow-y scroll/auto', /(auto|scroll)/.test(geo.scrollOverflowY ?? '') && geo.scrollCanScroll, JSON.stringify(geo));
+    S.ck('Primary build hides empty Aura/Stance slot 9', geo.hasAuraOrStance === false, `hasAuraOrStance=${geo.hasAuraOrStance}`);
+    S.ck('Primary build uses 1-column top row for Exilus', geo.exilusRowCols === 1, `exilusRowCols=${geo.exilusRowCols}`);
+
+    if (vw >= 1024) {
+      S.ck('Desktop 2-col: StatPanel sits to the right of ModSearchPanel', geo.asideLeft >= geo.searchRight - 2, `asideLeft=${geo.asideLeft} searchRight=${geo.searchRight}`);
+      const wantCols = vw >= 1280 ? 4 : 3;
+      S.ck(`ModSearchPanel card grid has ${wantCols} columns at ${vw}px`, geo.gridCols === wantCols, `got ${geo.gridCols}`);
+    } else {
+      S.ck('Mobile/narrow: StatPanel stacks below ModSearchPanel', geo.asideTop >= geo.searchTop, `asideTop=${geo.asideTop} searchTop=${geo.searchTop}`);
+      S.ck(`ModSearchPanel card grid has 2 columns at ${vw}px`, geo.gridCols === 2, `got ${geo.gridCols}`);
+    }
+
+    await S.checkOverflow(`layout-${vw}`);
+    await S.shot('layout-overview');
+  });
+
+  await S.step('stripped description search, hover delta stability & equipped card tooltip', async () => {
+    // Search matches stripped description term ("heat") and excludes raw tag ("DT_FIRE_COLOR")
+    await searchMods(page, 'DT_FIRE_COLOR');
+    const rawTagCount = await modSearchSection(page).locator('div.group.cursor-pointer').count();
+    S.ck('Raw tag DT_FIRE_COLOR returns 0 results', rawTagCount === 0, `count=${rawTagCount}`);
+
+    await searchMods(page, 'heat');
+    const hellfireRow = modRow(page, 'Hellfire');
+    await hellfireRow.waitFor({ timeout: 5000 });
+    S.ck('Stripped description search "heat" finds Hellfire', true, '');
+
+    // Verify fixed h-[30px] delta strip + zero row shift on hover
+    await hellfireRow.scrollIntoViewIfNeeded();
+    const stripLoc = modSearchSection(page).locator('div.h-\\[30px\\]').first();
+    const stripBefore = await stripLoc.boundingBox();
+    const rowBefore = await hellfireRow.boundingBox();
+    await page.mouse.move(rowBefore.x + rowBefore.width / 2, rowBefore.y + rowBefore.height / 2);
+    await page.waitForTimeout(220);
+    const deltaText = await readDeltaPreview(page);
+    const stripAfter = await stripLoc.boundingBox();
+    const rowAfter = await hellfireRow.boundingBox();
+    const rowShift = Math.round(rowAfter.y - rowBefore.y);
+    const stripHeightDelta = Math.round(stripAfter.height - stripBefore.height);
+    S.metric('deltaStripCheck', { deltaText, rowShift, stripHeightDelta, stripH: Math.round(stripAfter.height) });
+    S.ck('Hovering Hellfire populates Delta Preview', !!deltaText && /DPS\s*[+-]/.test(deltaText), String(deltaText));
+    S.ck('Delta Preview strip height stays fixed at 30px', Math.round(stripAfter.height) === 30 && stripHeightDelta === 0, `h=${stripAfter.height} delta=${stripHeightDelta}`);
+    S.ck('Hovering mod row causes 0px layout shift', rowShift === 0, `shift=${rowShift}px`);
+
+    // Equip Hellfire and verify uniform min-h-[128px], clamped description, no raw <...>, and hover tooltip
+    await hellfireRow.click();
+    await page.waitForTimeout(150);
+    const s1 = slotCard(page, 'Slot 1');
+    const s1Box = await s1.boundingBox();
+    const s1Text = await s1.innerText();
+    const s1Clamped = await s1.locator('.line-clamp-2').count();
+    S.ck('Equipped Slot 1 has uniform height >= 128px', !!s1Box && s1Box.height >= 127.5, `h=${s1Box?.height}`);
+    S.ck('Equipped Slot 1 renders clamped preview without raw <...> tags', s1Clamped >= 1 && !/<[^>]+>/.test(s1Text), s1Text.replace(/\s+/g, ' '));
+
+    await s1.scrollIntoViewIfNeeded();
+    const s1Box2 = await s1.boundingBox();
+    await page.mouse.move(s1Box2.x + s1Box2.width / 2, s1Box2.y + s1Box2.height / 2);
+    await page.waitForTimeout(350);
+    const tooltipText = await page.evaluate(() => document.querySelector('[role="tooltip"]')?.textContent ?? null);
+    S.ck('Hovering equipped mod card shows Radix tooltip without raw tags', !!tooltipText && !/<[^>]+>/.test(tooltipText) && /Hellfire/i.test(tooltipText), String(tooltipText));
+    await S.shot('equipped-tooltip');
+  });
+
+  await S.step('select main slot then equip Aura (Warframe) & Stance (Melee) routes to slot 9', async () => {
+    await pickItem(page, 'Warframe', 'Excalibur');
+    // Select main Slot 3
+    await slotCard(page, 'Slot 3').click();
+    await page.waitForTimeout(80);
+    await addMod(page, 'Corrosive Projection');
+    let slots = await getSlots(page);
+    S.ck('Warframe Aura equips into Aura slot even with Slot 3 selected', slots.find((s) => s.label === 'Aura')?.name === 'Corrosive Projection' && !slots.find((s) => s.label === 'Slot 3')?.name, JSON.stringify(slots.filter((s) => s.name)));
+
+    await pickItem(page, 'Melee', 'Orthos Prime');
+    await slotCard(page, 'Slot 1').click();
+    await page.waitForTimeout(80);
+    await addMod(page, 'Bleeding Willow');
+    slots = await getSlots(page);
+    S.ck('Melee Polearm Stance equips into Stance slot even with Slot 1 selected', slots.find((s) => s.label === 'Stance')?.name === 'Bleeding Willow' && !slots.find((s) => s.label === 'Slot 1')?.name, JSON.stringify(slots.filter((s) => s.name)));
+
+    await pickItem(page, 'Melee', 'Bo Prime');
+    await searchMods(page, 'Clashing Forest');
+    const staffStanceVisible = (await modRow(page, 'Clashing Forest').count()) > 0;
+    S.ck('Melee Staff matches Staves Stance (Clashing Forest)', staffStanceVisible, `visible=${staffStanceVisible}`);
+  });
+
+  await S.step('Build Export PNG modal & Loadout Export PNG modal', async () => {
+    // Prepare saved Primary build & Warframe build
+    await pickItem(page, 'Primary', 'Braton Prime');
+    const buildNameInput = page.getByLabel('Build name');
+    const canEditBuildName = await buildNameInput.isVisible();
+    if (canEditBuildName) await buildNameInput.fill('S8 Primary');
+    await addMod(page, 'Hellfire');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForTimeout(150);
+
+    // Open Build Export PNG modal on Primary
+    await page.locator('header button[title="Export PNG"]').click();
+    const buildDialog = page.getByRole('dialog');
+    await buildDialog.waitFor();
+    await page.waitForTimeout(250);
+    const buildModalText = await buildDialog.innerText();
+    S.ck('BuildCardSurface hides empty Aura/Stance slot on primary', !/\bAura\b/i.test(buildModalText) && /\bExilus\b/i.test(buildModalText), '');
+    S.ck('BuildCardSurface shows initials fallback when CDN offline', /\bBP\b/.test(buildModalText), buildModalText.slice(0, 120));
+    const [bDl] = await Promise.all([
+      page.waitForEvent('download', { timeout: 15000 }),
+      buildDialog.getByRole('button', { name: 'Download PNG' }).click(),
+    ]);
+    const bBuf = fs.readFileSync(await bDl.path());
+    const bMagic = bBuf.subarray(0, 4).toString('hex').toUpperCase();
+    S.ck('Build Export downloads valid PNG (magic 89504E47)', bBuf.byteLength > 1000 && bMagic === '89504E47', `bytes=${bBuf.byteLength} magic=${bMagic}`);
+    await S.shot('build-export-modal');
+    await page.keyboard.press('Escape');
+
+    // Save Warframe build with Intensify for Roar/Nourish buff flow check
+    await pickItem(page, 'Warframe', 'Excalibur');
+    if (canEditBuildName) await page.getByLabel('Build name').fill('S8 WF');
+    await addMod(page, 'Intensify');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await page.waitForTimeout(150);
+
+    // Go to Loadouts
+    await page.getByRole('navigation', { name: 'Primary Views' }).getByRole('button', { name: 'Loadouts' }).click();
+    await page.waitForTimeout(150);
+    await page.getByLabel('Loadout Name').fill('S8 Full Loadout');
+
+    // Empty loadout export modal check (scope to <main> because TopBar also has an Export PNG button)
+    const loadoutExportBtn = page.locator('main').getByRole('button', { name: 'Export PNG' });
+    await loadoutExportBtn.click();
+    let lDialog = page.getByRole('dialog');
+    await lDialog.waitFor();
+    S.ck('Empty LoadoutExportModal disables Download PNG', await lDialog.getByRole('button', { name: 'Download PNG' }).isDisabled(), '');
+    S.ck('Empty LoadoutExportModal shows empty state message', /No builds equipped in this loadout/i.test(await lDialog.innerText()), '');
+    await page.keyboard.press('Escape');
+
+    // Populate Warframe & Primary slots
+    const pickSlot = async (labelText, optionLabel) => {
+      const box = page.locator('div.space-y-1\\.5').filter({ hasText: labelText }).first();
+      const sel = box.locator('select');
+      const optVal = await sel.locator('option', { hasText: optionLabel }).first().getAttribute('value');
+      await sel.selectOption(optVal);
+      await page.waitForTimeout(100);
+    };
+    const wfOpt = canEditBuildName ? 'S8 WF' : 'Excalibur Build';
+    const primOpt = canEditBuildName ? 'S8 Primary' : 'Braton Prime Build';
+    await pickSlot('Warframe', wfOpt);
+    await pickSlot('Primary', primOpt);
+    await page.waitForTimeout(150);
+
+    // Capture LoadoutsPage Buff Flow display text to detect percent/decimal unit mismatch
+    const pageBuffFlow = await page.evaluate(() => {
+      const sec = [...document.querySelectorAll('section')].find((s) => /Buff Flow/i.test(s.textContent ?? ''));
+      const m = sec?.innerText?.match(/(Roar\s*\+[0-9.]+%[^\n]*)/i);
+      return m ? m[1] : null;
+    });
+    S.metric('loadoutsPageBuffFlow', pageBuffFlow);
+
+    // Open LoadoutExportModal & verify stacked cards + buff flow pills + PNG download
+    await loadoutExportBtn.click();
+    lDialog = page.getByRole('dialog');
+    await lDialog.waitFor();
+    await page.waitForTimeout(250);
+    const lModalText = await lDialog.innerText();
+    const roarModalMatch = lModalText.match(/Roar\s*\+(\d+(?:\.\d+)?)%/i);
+    const nourishModalMatch = lModalText.match(/Nourish\s*\+(\d+(?:\.\d+)?)%/i);
+    S.metric('loadoutModalBuffFlow', { roar: roarModalMatch?.[0], nourish: nourishModalMatch?.[0] });
+    S.ck('LoadoutExportModal stacks WF and Primary build cards', lModalText.includes(wfOpt) && lModalText.includes(primOpt), '');
+    S.ck('LoadoutExportModal formats Roar/Nourish from decimal to percent (> 10%)', Number(roarModalMatch?.[1] ?? 0) > 10 && Number(nourishModalMatch?.[1] ?? 0) > 10, `roar=${roarModalMatch?.[0]} nourish=${nourishModalMatch?.[0]}`);
+
+    const [lDl] = await Promise.all([
+      page.waitForEvent('download', { timeout: 15000 }),
+      lDialog.getByRole('button', { name: 'Download PNG' }).click(),
+    ]);
+    const lBuf = fs.readFileSync(await lDl.path());
+    const lMagic = lBuf.subarray(0, 4).toString('hex').toUpperCase();
+    S.ck('Loadout Export downloads valid PNG (magic 89504E47)', lBuf.byteLength > 1000 && lMagic === '89504E47', `bytes=${lBuf.byteLength} magic=${lMagic}`);
+    await S.shot('loadout-export-modal');
+    await page.keyboard.press('Escape');
+  });
+
+  await S.checkOverflow('s8-final');
 }

@@ -4,6 +4,12 @@ All notable changes to **Warframe Builder** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-24
+
+### Fixed
+- **Export Image Inlining**: replaced `FileReader.readAsDataURL(blob)` in `exportCardShared.tsx` with `arrayBufferToDataUrl` (`resp.arrayBuffer()` + chunked base64) to eliminate cross-realm `Blob`/`FileReader` failures in Node 22/jsdom CI, and updated `ui-rework-coverage.test.tsx` mocks to pass raw strings and assert exact base64 outputs.
+- **CI Node Alignment**: updated GitHub Actions workflows (`release-desktop.yml`, `deploy-web.yml`, `data-sync.yml`) from Node `22` to Node `26` to match the local development runtime.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

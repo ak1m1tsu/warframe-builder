@@ -4,6 +4,17 @@ All notable changes to **Warframe Builder** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-24
+
+### Added
+- **Command Rail Workbench UI**: persistent `236px` left-rail navigation (with slide-over drawer below `1024px`) consolidating item selection, view tabs (`Builder`, `Loadouts`, `My Rivens`), tools (`External Buffs`, `Modular`, `Builds`, `Offline Cache`), `Share & Export`, and bottom dock (`Formulas`, `Guide`, `About`, `Light`/`Dark` toggle).
+- **Slim Top Header & `New` Build Button**: single-line `52px` header with inline build name, live telemetry pill, **New** build button (resets to a fresh empty build for the current standard or modular item), and **Save** button — with zero duplicate top-right theme/about/guide/formulas controls.
+- **Live KPI Telemetry Strip**: compact single-row `40px` readout bar across the top of the Builder workspace (`Eff. DPS`, `Burst`, `Crit`, `Status/s`, `Target`, `GunCO`, `Cap` for weapons; `EHP`, `Gate`, `Armor DR`, `STR`/`DUR`/`EFF`/`RNG`, `DR`, `Cap` for Warframes).
+- **Light & Dark Theme System**: preserves the signature Void/Orokin/Energy dark palette (`#0b0e14`, `#121722`, `#d4af37`, `#38bdf8`) alongside a WCAG-AA **Orokin Alabaster** light theme (`#f4f2ec`, `#ffffff`, `#8a6208`, `#0369a1`), persisted in `localStorage` with CSP-safe pre-paint `public/theme-init.js` honoring `prefers-color-scheme`. Exported PNG cards remain locked in dark styling in both themes.
+- **Interactive 8-Step First-Launch Guide**: auto-opens on first visit (`localStorage` persisted) with SVG `fill-rule="evenodd"` spotlight cutout, keyboard navigation, Next/Back/Skip/Finish controls, and left-rail replay button.
+- **About & Formulas Modals**: Radix Dialog `About` modal (live package version, `ak1m1tsu`, GitHub repo link, stack/data sources, and Digital Extremes disclaimer) and `Formulas` modal (`General Formulas` grounded in `@wf-builder/engine` + read-only `Active Build / Loadout` live trace).
+- **Riven Splicing, Locking, Auto-Naming & Tau+IPS Combining** (`9dd0857`): uniform `1.2` Riven disposition, stat splicing recipes, manual lock toggles, automatic Riven name generation, and Tau+IPS combining (`Bind`/`Marrow`/`Rend`).
+
 ## [0.4.0] - 2026-12-24
 
 ### Added

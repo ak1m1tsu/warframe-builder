@@ -1,3 +1,4 @@
+/* global window, document */
 (function () {
   try {
     var key = 'wf-builder-theme';
@@ -19,7 +20,7 @@
     if (meta) {
       meta.setAttribute('content', theme === 'dark' ? '#0b0e14' : '#f4f2ec');
     }
-  } catch (_err) {
+  } catch {
     document.documentElement.classList.add('dark');
     document.documentElement.dataset.theme = 'dark';
   }

@@ -4,6 +4,24 @@ All notable changes to **Warframe Builder** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-24
+
+### Added
+- **Complete 27-Buff Archon Shard Catalog**: added all 6 missing in-game Archon Shard buffs (`amber-health-orb-efficiency`, `amber-starting-energy`, `azure-health-regen`, `topaz-blast-health-per-kill`, `emerald-toxin-health-regen`, `violet-electricity-ability-damage`), distinct `ArchonShardStatKeySchema` keys, optional `maxStacks` metadata, and regenerated `snapshot/phase2-catalog.json` + SHA-256 manifest hash.
+- **Shard Utility & Conditional Bonuses UI**: added shared inline SVG `ArchonShardIcon` (distinct Normal vs Tauforged styling) and short/option label formatters (`archonShardVisuals.tsx`), upgraded `WarframeConfigBar` with all 27 bonuses and `"max stacks"` labels on Topaz stacking shards, and added a compact `"Shard & Utility Bonuses"` card in `StatPanel` (shown only when non-zero).
+- **Export PNG Shards & Helminth Pill**: updated `BuildCardSurface` (used by both `BuildCardExportModal` and `LoadoutExportModal`) to render a purple Helminth subsume pill (shown even with 0 shards) and a 5-slot Archon Shard strip (hidden when 0 shards; 5 slots with dashed empty placeholders and Tauforged markers when 1–5 are equipped).
+- **Test Coverage**: added `packages/engine/tests/archon-shards.test.ts` and `apps/app/src/__tests__/archon-shards-ui.test.tsx`, plus expanded `packages/data/tests/pipeline.test.ts` to assert all 27 shard entries and corrected `stat` mappings.
+
+### Fixed
+- **Archon Shard Scaling & Wiring Bugs**:
+  - Removed the redundant `/100` divide in `aggregateArchonShards` (catalog percent values are already decimal fractions).
+  - Fixed wrong `stat` mappings on `amber-energy-orb-efficiency`, `topaz-blast-shield-regen`, `topaz-radiation-ability-damage`, `emerald-ability-damage-corrosive`, `emerald-toxin-status-damage`, and `violet-equilibrium-conversion`.
+  - Passed `phase2Catalog` into solo Warframe evaluation inside `useBuilderStore` (`recomputeCalculation`, `recomputeDeltaPreview`, and `evaluateBuild`).
+  - Eliminated cross-slot weapon buff leakage from `evaluateWarframe` / `derivedWeaponBuffs` and routed `crimson-primary-status`, `crimson-secondary-crit`, `crimson-melee-crit-damage`, `violet-melee-crit-damage`, `violet-primary-electricity` (self-inclusive C/A/V scaling), `topaz-secondary-crit-per-heat-kill` (max stacks), and `emerald-toxin-status-damage` (separate multiplicative DoT factor in `dots.ts`) strictly to matching weapon slots (including matching-category Exalted weapons) in `evaluateLoadout`.
+  - Applied Topaz Blast max-stack HP (`+300` / `+450` per shard) as flat Health in `evaluateWarframe` and populated all 12 utility/conditional summary fields on `WarframeCalculationResult`.
+  - Isolated `amber-starting-energy` from Energy Orb Effectiveness and wired `violet-equilibrium-conversion` additively in `evaluateEnergyEconomy`.
+  - Removed an unused `mergeExternalBuffs` import in `packages/engine/src/combat/warframe.ts` caught by ESLint.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added

@@ -1,6 +1,6 @@
 [package]
 name = "warframe-builder"
-version = "0.3.0"
+version = "0.4.0"
 description = "Warframe Builder Desktop"
 edition = "2021"
 

@@ -743,15 +743,14 @@ describe('exportCardShared helpers & BuildCardSurface & LoadoutExportModal', () 
     const okPath = `/Lotus/test-cors-ok-${Date.now()}.png`;
     fetchAdapterSpy.mockImplementation(async (url) => url);
     fetchSpy.mockResolvedValueOnce(
-      new Response(new Blob(['hello'], { type: 'image/png' }), {
+      new Response('hello', {
         status: 200,
         headers: { 'Content-Type': 'image/png' },
       }),
     );
     const res1 = await inlineImageAsDataUrl(okPath);
     const res2 = await inlineImageAsDataUrl(okPath);
-    expect(res1).toMatch(/^data:/);
-    expect(res1).toContain(';base64,');
+    expect(res1).toBe('data:image/png;base64,aGVsbG8=');
     expect(res2).toBe(res1);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(fetchSpy).toHaveBeenCalledWith(expect.stringContaining(okPath), { mode: 'cors' });
@@ -763,14 +762,13 @@ describe('exportCardShared helpers & BuildCardSurface & LoadoutExportModal', () 
     fetchSpy.mockResolvedValueOnce(new Response(null, { status: 500 }));
     expect(await inlineImageAsDataUrl(failPath)).toBeNull();
     fetchSpy.mockResolvedValueOnce(
-      new Response(new Blob(['ok'], { type: 'image/png' }), {
+      new Response('ok', {
         status: 200,
         headers: { 'Content-Type': 'image/png' },
       }),
     );
     const retryRes = await inlineImageAsDataUrl(failPath);
-    expect(retryRes).toMatch(/^data:/);
-    expect(retryRes).toContain(';base64,');
+    expect(retryRes).toBe('data:image/png;base64,b2s=');
     // Concurrent in-flight deduplication for the same image path
     const dedupPath = `/Lotus/test-dedup-${Date.now()}.png`;
     let resolveDeferred!: (r: Response) => void;
@@ -785,13 +783,13 @@ describe('exportCardShared helpers & BuildCardSurface & LoadoutExportModal', () 
     await Promise.resolve();
     await Promise.resolve();
     resolveDeferred(
-      new Response(new Blob(['same'], { type: 'image/png' }), {
+      new Response('same', {
         status: 200,
         headers: { 'Content-Type': 'image/png' },
       }),
     );
     const [d1, d2] = await Promise.all([p1, p2]);
-    expect(d1).toMatch(/^data:/);
+    expect(d1).toBe('data:image/png;base64,c2FtZQ==');
     expect(d1).toBe(d2);
     expect(fetchSpy).toHaveBeenCalledTimes(5); // 1 ok + 3 fail/retry + 1 deduped in-flight
   });

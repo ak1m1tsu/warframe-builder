@@ -44,15 +44,15 @@ const RARITY_ACCENT_MAP: Record<ModRarity, string> = {
 const resolvedDataUrlCache = new Map<string, string>();
 const inFlightRequests = new Map<string, Promise<string | null>>();
 
-function readBlobAsDataUrl(blob: Blob): Promise<string | null> {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      resolve(typeof reader.result === 'string' && reader.result.startsWith('data:') ? reader.result : null);
-    };
-    reader.onerror = () => resolve(null);
-    reader.readAsDataURL(blob);
-  });
+function arrayBufferToDataUrl(buffer: ArrayBuffer, contentType: string | null): string {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  const mimeType = contentType?.split(';')[0]?.trim() || 'application/octet-stream';
+  return `data:${mimeType};base64,${btoa(binary)}`;
 }
 
 /**
@@ -81,11 +81,11 @@ export async function inlineImageAsDataUrl(rawImagePath: string): Promise<string
       const resp = await fetch(resolvedUrl, { mode: 'cors' });
       if (!resp.ok) return null;
 
-      const blob = await resp.blob();
-      const dataUrl = await readBlobAsDataUrl(blob);
-      if (dataUrl) {
-        resolvedDataUrlCache.set(rawImagePath, dataUrl);
-      }
+      // Read via arrayBuffer() rather than blob() + FileReader to avoid
+      // cross-realm Blob rejections when tests run under Node/undici + jsdom.
+      const buffer = await resp.arrayBuffer();
+      const dataUrl = arrayBufferToDataUrl(buffer, resp.headers.get('content-type'));
+      resolvedDataUrlCache.set(rawImagePath, dataUrl);
       return dataUrl;
     } catch {
       return null;

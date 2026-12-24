@@ -4,6 +4,22 @@ All notable changes to **Warframe Builder** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-24
+
+### Added
+- **Local Per-Mod Stacks**: replaced global `conditionalSettings.galvanizedStacks` with per-slot `activeStacks` on `BuildModSlot` (defaulting to `maxStacks`, clamped `0..maxStacks`), inline `- / N/max / +` steppers on `ModSlotCard` (dimmed when conditional mods are off), and automatic legacy build migration omitting `galvanizedStacks` on save. Supports both Galvanized mods and stacking augments such as `Clip Delegation` (`maxStacks: 15`).
+- **Variant-Aware Augment Discovery & Curated Effects**: populated `exclusiveWarframeIds` on 231 Warframe augments and `exclusiveWeaponIds` on 107 weapon augments in `mods.json` (handling Prime, Kuva, Tenet, Prisma, Wraith, Vandal, Coda, Umbra, and Syndicate tag exclusions such as `Scattered Justice` vs. `Vaykor Hek` and `Burston Prime`-only `Gilded Truth`). Added curated effects for 19 high-impact augments, plus **Augment** badges and filter toggle in `ModSearchPanel`.
+- **Shared 18-Buff Registry & Elemental Semantics**: added `@wf-builder/data` `BUFF_REGISTRY` covering multipliers (`Roar`, `Eclipse`, `Vex Armor`, `Xata's Whisper`, `Furious Javelin`), combining elementals (`Shock Trooper`, `Freeze Force`, `Fireball Frenzy`), standalone elementals (`Venom Dose`, `Smite Infusion`, `Thermal Transfer`, `Nourish`, `Toxic Lash`), and fire rate/crit buffs (`Haste Mote`, `Covenant`, `Biting Frost`, `Critical Surge`, `Shadow Haze`). Wired into `combineElements()` (combining buffs apply after mods, innate base elements, and Valence; standalone buffs never re-combine), `ExternalBuffsDrawer` (preset abilities, Ability Strength %, Helminth diminished toggles, variable parameters), and `LoadoutsPage` (grouped Warframe/Augment & Squad/External buffs with auto-enabled augment detection and opt-out toggling).
+- **Warframe.Market Build Pricing & Tau Damage**: added Warframe.Market price sync & build cost summaries (`c697dfc`), plus support for Tau mods and `Bind`/`Marrow`/`Rend` damage types (`a5215af`).
+
+### Changed
+- **Desktop-Only Packaging**: removed web PWA, GitHub Pages CI, and web E2E setup to focus on the Tauri desktop app (`8a2b50e`).
+
+### Fixed
+- **Xata's Whisper Void Damage**: fixed `evaluateLoadout` mapping `xata` to standalone `void` damage instead of `baseDamagePercent`.
+- **ExternalBuffs Unit Conversion**: fixed `ExternalBuffsDrawer` storing raw percentages into `standaloneBuffs`; all `ExternalBuffs` fields now store decimal fractions (`0.3` = `+30%`) with `%` ↔ decimal conversion at UI boundaries only.
+- **Forma Counting, Price Fetch UI & Asset Cache MIME**: improved Forma counting, price fetch UI, and asset cache MIME handling (`49ed154`).
+
 ## [0.2.1] - 2026-12-24
 
 ### Fixed

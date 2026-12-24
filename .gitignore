@@ -7,3 +7,5 @@ packages/data/dist/
 .env
 .env.*
 coverage/
+*.log
+e2e/results/

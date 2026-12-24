@@ -10,6 +10,7 @@ export default tseslint.config(
       'packages/data/.cache/**',
       'packages/data/snapshot/**',
       'apps/app/dev-dist/**',
+      'e2e/**',
     ],
   },
   js.configs.recommended,

@@ -1,0 +1,9 @@
+{
+  "name": "wf-builder-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Isolated E2E runner (not an npm workspace). Drives system Edge/Chrome and WebView2 via playwright-core.",
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to **Warframe Builder** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-24
+
+### Added
+- **Monorepo & Contracts**: npm workspaces monorepo (`@wf-builder/data`, `@wf-builder/engine`, `@wf-builder/app`) with strict TypeScript project references, ESLint Pure Engine import guards, and locked Zod contracts.
+- **Data Pipeline (`@wf-builder/data`)**: automated ingestion merging `wiki.warframe.com` Lua modules + Official Warframe Public Export + cited curated overrides (`wf-10a7f363b64d`: 127 Warframes, 610 weapons incl. 22 linked Exalteds, 1,583 mods incl. 8 stances with combos, 179 arcanes, 21 Archon Shard bonuses across 6 colors, 9 Helminth abilities, 6 Riven classes, and full Kitgun/Zaw modular catalogs).
+- **Pure Math Engine (`@wf-builder/engine`)**:
+  - Authentic modding rules (30/60/80 cap, Omni/Umbra Forma, slot `1 → 8` + Valence-last elemental combining, Set Mods, incompatibility warnings).
+  - Damage 3.0 / Jade Shadows armor cap (`2,700` = `90%` DR sqrt curve), Corrosive/Heat/Viral/Magnetic mechanics, and modern faction multipliers (incl. Murmur, Scaldra, Techrot).
+  - GunCO additive/multiplicative/radial quirks, Incarnon Genesis Tier 1–4 evolutions & forms, Kuva/Tenet/Coda Valence (25–60%).
+  - Status proc & DoT DPS modeling (Slash armor bypass; Heat/Toxin/Electricity/Gas/Blast with faction & headshot double-dipping).
+  - Deep melee mechanics (`1x–12x` combo, Blood Rush, Weeping Wounds, Heavy Attacks & Tennokai, Stance combos & forced procs, Follow Through).
+  - Disposition-aware Riven validation & evaluator, exact branch-and-bound Min-Forma polarity optimizer, and pure Web Worker protocol.
+  - Helminth subsume, all 6 Archon Shards (normal & Tauforged), Linked Loadouts, Exalted Ability Strength inheritance, Warframe survivability (multiplicative DR + Adaptation + Shield Gating incl. Catalyzing Shields `1.33s`), Energy economy, and Kitgun/Zaw assembly.
+- **Frontend PWA (`@wf-builder/app`)**: dark Warframe-inspired React + Tailwind v4 UI with `@dnd-kit` drag-and-drop mod grid, Hover/Swap Delta Preview, Web Worker integration, Dexie.js IndexedDB persistence, compressed `#b=...` / `#l=...` URL share codes, JSON & PNG Build Summary Card export, Modular Assembler, "My Rivens" library, Linked Loadouts view, Workbox offline PWA caching, and "Download all for offline" asset manager.
+- **Desktop & CI**: Tauri v2 desktop wrapper (`apps/app/src-tauri`) with native disk asset cache (`get_cached_asset`, `prefetch_assets`, `get_cache_stats`, `clear_asset_cache`) and native file dialogs, plus GitHub Actions workflows for weekly data sync, Web PWA deployment, and cross-platform releases.

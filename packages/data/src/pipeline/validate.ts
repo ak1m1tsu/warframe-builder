@@ -54,6 +54,12 @@ export function validateSnapshot(snapshotDir = DEFAULT_SNAPSHOT_DIR): BundleMani
 
   LocaleBundleSchema.parse(localeEn);
 
+  const ruPath = join(snapshotDir, 'locales', 'ru.json');
+  if (existsSync(ruPath)) {
+    const localeRu = readJson(ruPath);
+    LocaleBundleSchema.parse(localeRu);
+  }
+
   const phase2Catalog = readJson(join(snapshotDir, 'phase2-catalog.json'));
   Phase2CatalogSchema.parse(phase2Catalog);
 

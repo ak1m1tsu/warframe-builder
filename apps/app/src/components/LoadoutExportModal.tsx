@@ -14,7 +14,8 @@ import {
   type Riven,
 } from '@wf-builder/data';
 import type { LoadoutEvaluationResult } from '@wf-builder/engine';
-import { t } from '../i18n';
+import { getLocalizedEnemyName, t, useLocale } from '../i18n';
+import { getLocalizedBuffLabel } from '../i18n/labels';
 import { getPlatformAdapter, type LivePriceRequest } from '../platform/adapter';
 import { collectBuildMarketRequests } from '../pricing/service';
 import { isTauriRuntime, useLoadoutPriceSummary } from '../pricing/useMarketPrices';
@@ -74,6 +75,7 @@ export function LoadoutExportModal({
   const marketIsRefreshing = useBuilderStore((s) => s.marketIsRefreshing);
   const refreshMarketPrices = useBuilderStore((s) => s.refreshMarketPrices);
 
+  const { locale } = useLocale();
   const sheetRef = useRef<HTMLDivElement>(null);
   const fetchedForExportRef = useRef<string | null>(null);
   const [includePrice, setIncludePrice] = useState(false);
@@ -184,7 +186,7 @@ export function LoadoutExportModal({
 
   const derivedBuffPills = useMemo(
     () => getActiveExternalBuffPills(loadoutEval?.derivedWeaponBuffs, 'decimal'),
-    [loadoutEval?.derivedWeaponBuffs],
+    [loadoutEval?.derivedWeaponBuffs, locale],
   );
 
   const handleExportPng = async () => {
@@ -219,7 +221,7 @@ export function LoadoutExportModal({
       setExported(true);
       setTimeout(() => setExported(false), 2500);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Failed to export loadout PNG.');
+      setErrorMsg(err instanceof Error ? err.message : t('loadoutExport.error'));
     } finally {
       setExporting(false);
     }
@@ -234,10 +236,10 @@ export function LoadoutExportModal({
             <div>
               <Dialog.Title className="flex items-center gap-2 text-base font-semibold text-orokin">
                 <ImageIcon className="h-4 w-4" />
-                <span>Export Loadout PNG</span>
+                <span>{t('loadoutExport.title')}</span>
               </Dialog.Title>
               <Dialog.Description className="text-xs text-ink-muted">
-                Render an Orokin-styled full loadout sheet with all equipped builds and active buff flow.
+                {t('loadoutExport.subtitle')}
               </Dialog.Description>
             </div>
             <Dialog.Close className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink">
@@ -249,9 +251,9 @@ export function LoadoutExportModal({
             {entries.length === 0 ? (
               <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-border-bright/60 bg-[#090b10] p-8 text-center">
                 <Layers className="mb-2 h-8 w-8 text-ink-faint" />
-                <p className="text-sm font-semibold text-ink-secondary">No builds equipped in this loadout</p>
+                <p className="text-sm font-semibold text-ink-secondary">{t('loadoutExport.emptyTitle')}</p>
                 <p className="mt-1 text-xs text-ink-subtle">
-                  Assign a Warframe or weapon build first to export a full loadout PNG.
+                  {t('loadoutExport.emptyBody')}
                 </p>
               </div>
             ) : (
@@ -265,7 +267,7 @@ export function LoadoutExportModal({
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.22em] text-orokin uppercase">
                         <Layers className="h-3.5 w-3.5" />
-                        <span>{t('app.title')} • Full Loadout</span>
+                        <span>{t('app.title')} • {t('loadoutExport.sheetTag')}</span>
                       </div>
                       <h2 className="mt-1 truncate text-2xl font-bold tracking-tight text-slate-50">
                         {loadout.name}
@@ -282,9 +284,9 @@ export function LoadoutExportModal({
                         </div>
                       </div>
                       <div className="border-l border-orokin/25 pl-4 font-mono text-[10px] text-slate-400">
-                        <div className="font-semibold text-rose-300">{enemyTarget.name}</div>
+                        <div className="font-semibold text-rose-300">{getLocalizedEnemyName(enemyTarget)}</div>
                         <div>
-                          Lv.{enemyTarget.level} {enemyTarget.isSteelPath ? 'SP' : ''} •{' '}
+                          {t('enemy.levelShort', { level: enemyTarget.level })} {enemyTarget.isSteelPath ? t('enemy.steelPathShort') : ''} •{' '}
                           {t(`faction.${enemyTarget.faction}`)}
                         </div>
                       </div>
@@ -297,7 +299,7 @@ export function LoadoutExportModal({
                     <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-orokin/20 pt-2.5">
                       <span className="inline-flex items-center gap-1 pr-1 text-[9px] font-bold tracking-wider text-amber-300 uppercase">
                         <Flame className="h-3 w-3" />
-                        <span>Buff Flow</span>
+                        <span>{t('loadoutExport.buffFlow')}</span>
                       </span>
                       {loadout.activeAbilityBuffs
                         .filter((buffId) => !buffId.startsWith('!'))
@@ -306,7 +308,10 @@ export function LoadoutExportModal({
                             key={`active-${buffId}`}
                             className="rounded-full border border-orokin/35 bg-orokin/10 px-2 py-0.5 text-[9.5px] font-semibold capitalize text-orokin-light"
                           >
-                            {getBuffDef(buffId)?.label ?? buffId}
+                            {(() => {
+                              const bd = getBuffDef(buffId);
+                              return bd ? getLocalizedBuffLabel(bd.id, bd.label) : buffId;
+                            })()}
                           </span>
                         ))}
                       {derivedBuffPills.map((pill) => (
@@ -435,7 +440,7 @@ export function LoadoutExportModal({
                   {isFetchingPrices
                     ? t('price.loadingPrices')
                     : isLoadingImages
-                      ? 'Loading artwork...'
+                      ? t('exportCard.loadingArtworkShort')
                       : exporting
                         ? t('exportCard.exporting')
                         : exported

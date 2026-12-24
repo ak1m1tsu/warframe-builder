@@ -13,7 +13,8 @@ import * as Tooltip from '@radix-ui/react-tooltip';
 import { AlertCircle, ExternalLink, Loader2, RefreshCw } from 'lucide-react';
 import appPackage from '../package.json';
 import { useBuilderStore } from './store/useBuilderStore';
-import { getLocalizedName, t } from './i18n';
+import { getLocalizedName, t, useLocale } from './i18n';
+import { getLocalizedRarity } from './i18n/labels';
 import { useTheme } from './theme/useTheme';
 import { TopBar } from './components/TopBar';
 import { BuilderTelemetryStrip } from './components/BuilderTelemetryStrip';
@@ -32,6 +33,7 @@ import { useHydrateMarketData } from './pricing/useMarketPrices';
 
 export function App() {
   const { theme, setTheme } = useTheme();
+  const { locale } = useLocale();
   const activeView = useBuilderStore((s) => s.activeView);
   const catalog = useBuilderStore((s) => s.catalog);
   const localeStrings = useBuilderStore((s) => s.localeStrings);
@@ -41,6 +43,7 @@ export function App() {
   const rivens = useBuilderStore((s) => s.rivens);
 
   const initCatalog = useBuilderStore((s) => s.initCatalog);
+  const setLocaleStringsFor = useBuilderStore((s) => s.setLocaleStringsFor);
   const assignModToSlot = useBuilderStore((s) => s.assignModToSlot);
   const assignRivenToSlot = useBuilderStore((s) => s.assignRivenToSlot);
   const swapSlots = useBuilderStore((s) => s.swapSlots);
@@ -62,6 +65,10 @@ export function App() {
   useEffect(() => {
     void initCatalog();
   }, [initCatalog]);
+
+  useEffect(() => {
+    void setLocaleStringsFor(locale);
+  }, [locale, setLocaleStringsFor]);
 
   useEffect(() => {
     if (!isLoadingCatalog && catalog && activeBuild && shouldAutoOpenGuide()) {
@@ -217,7 +224,7 @@ export function App() {
                       <div className="text-xs font-semibold text-accent-riven">
                         {draggingRiven.name}
                       </div>
-                      <div className="text-[10px] uppercase text-accent-riven-strong">Riven</div>
+                      <div className="text-[10px] uppercase text-accent-riven-strong">{t('riven.badge')}</div>
                     </div>
                   ) : draggingMod ? (
                     <div className="rounded-lg border border-orokin bg-surface-elevated px-3 py-2 shadow-2xl orokin-glow">
@@ -225,7 +232,7 @@ export function App() {
                         {getLocalizedName(draggingMod, localeStrings)}
                       </div>
                       <div className="text-[10px] uppercase text-ink-muted">
-                        {draggingMod.rarity}
+                        {getLocalizedRarity(draggingMod.rarity)}
                       </div>
                     </div>
                   ) : null}

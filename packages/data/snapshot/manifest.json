@@ -34,6 +34,10 @@
       "file": "locales/en.json",
       "sha256": "69c4d39f3f71fad527a1fb6844fd4bf5a47447b5de612dec0b3930e11f92a6b1"
     },
+    "locales/ru": {
+      "file": "locales/ru.json",
+      "sha256": "3d37c77923caf839eb252316e5fd8bf10bb68ff1991665c234c75e2f115f7267"
+    },
     "phase2-catalog": {
       "file": "phase2-catalog.json",
       "sha256": "18fa519d068c5c48cef66f1a4cedb5b94eb5ead4d2a53960c63b19b7700b9065"

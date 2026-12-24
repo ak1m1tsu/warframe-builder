@@ -5,7 +5,7 @@ import { BookOpen, Calculator, Layers, Sigma, X } from 'lucide-react';
 import { evaluateLoadout } from '@wf-builder/engine';
 import type { Build, DamageMap, DamageType, Item } from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
-import { getLocalizedName, t } from '../i18n';
+import { getLocale, getLocalizedEnemyName, getLocalizedName, t } from '../i18n';
 
 interface FormulasModalProps {
   open: boolean;
@@ -191,6 +191,145 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
 
             {/* Tab 1: General Engine Formulas */}
             <Tabs.Content value="general" className="min-h-0 flex-1 space-y-2.5 overflow-y-auto pr-1">
+              {getLocale() === 'ru' ? (
+                <>
+                  <FormulaSection title={t('formulas.section.capacity')} source="modding/capacity.ts">
+                    <CodeLine>maxCapacity = clamp(rank, 0..maxRank) × (Реактор/Катализатор ? 2 : 1) + бонусАурыИлиСтойки</CodeLine>
+                    <p>
+                      Расход основных и Эксилус-слотов: <strong>Совпадение / Омни</strong> ={' '}
+                      <code className="font-mono text-ink">ceil(raw / 2)</code>,{' '}
+                      <strong>Нейтральный</strong> = <code className="font-mono text-ink">raw</code>,{' '}
+                      <strong>Несовпадение</strong> = <code className="font-mono text-ink">round(raw × 1.25)</code>.
+                    </p>
+                    <p>
+                      Бонус Ауры и Стойки: <strong>Совпадение / Омни</strong> ={' '}
+                      <code className="font-mono text-ink">raw × 2</code>,{' '}
+                      <strong>Нейтральный</strong> = <code className="font-mono text-ink">raw</code>,{' '}
+                      <strong>Несовпадение</strong> = <code className="font-mono text-ink">round(raw × 0.8)</code>.
+                      Омни совпадает со всеми полярностями кроме <strong>Умбра</strong>; Умбра совпадает только с Умбра.
+                      Базовый расход мода Разлома — <code className="font-mono text-ink">10 + ранг</code> (макс. 18 на Р8).
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.damage')} source="combat/weapon.ts">
+                    <CodeLine>baseDamageMult = (1 + additiveDamage + externalBaseDamage) × meleeAttackMult</CodeLine>
+                    <CodeLine>GunCO (аддит.): (1 + additiveDamage + externalBaseDamage + dmgPerStatus × statuses) × meleeAttackMult</CodeLine>
+                    <CodeLine>GunCO (мульт.): baseDamageMult × (1 + dmgPerStatus × statuses)</CodeLine>
+                    <p>
+                      Плоский базовый урон (например, от эволюций Инкарнон) пропорционально добавляется в карту базового урона атаки до применения множителей.
+                      Атаки по области с правилом <code className="font-mono text-ink">gunCo.radialAffected = false</code> не получают GunCO и выводят предупреждение.
+                      Эффективность боеприпасов ограничена <strong>75%</strong> (<code className="font-mono text-ink">MAX_AMMO_EFFICIENCY = 0.75</code>).
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.elements')} source="modding/elements.ts">
+                    <p>
+                      Порядок обработки: <strong>(1)</strong> слоты модов <code className="font-mono text-ink">1 → 8</code>,{' '}
+                      <strong>(2)</strong> врождённые одиночные стихии оружия,{' '}
+                      <strong>(3)</strong> стихийный бонус Кува/Догмат/Кода (25–60%, всегда после врождённых стихий),{' '}
+                      <strong>(4)</strong> комбинируемые стихийные баффы (Шоковый Пехотинец, Замораживающая Сила, Огненная Ярость).
+                    </p>
+                    <p>
+                      Уникальные базовые стихии объединяются попарно в порядке появления: <code className="font-mono text-ink">[e0 + e1]</code>,{' '}
+                      <code className="font-mono text-ink">[e2 + e3]</code>; нечётная остаётся отдельной.
+                      Врождённые комбинированные и отдельные баффы (Подпитка, Шепот Ксеты) никогда не перекомбинируются.
+                    </p>
+                    <CodeLine>Тау + Физ. урон (U45): Удар + Тау → Bind | Пронзание + Тау → Marrow | Разрез + Тау → Rend</CodeLine>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.crit')} source="combat/weapon.ts">
+                    <CodeLine>critChance = (baseCC + flatCC) × (1 + effectiveAdditiveCC + extAddCC) + extFlatCC</CodeLine>
+                    <CodeLine>critMult = (baseCD + flatCD) × (1 + additiveCD) + extCritDmgAdd</CodeLine>
+                    <CodeLine>effectiveCritMult = 1 + critChance × (critMult - 1)</CodeLine>
+                    <p>
+                      <code className="font-mono text-ink">critTierAverage = critChance</code> (1.0 = жёлтый, 2.0 = оранжевый, 3.0 = красный).
+                      Для тяжёлых атак не-комбо и не-плоские бонусы <code className="font-mono text-ink">critChance</code> удваиваются (×2).
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.status')} source="status/dots.ts">
+                    <CodeLine>common = moddedBase × (1 + factionBonus)² × effectiveCritMult × headshotMult² × viralMult × (1 + statusDmgBonus)</CodeLine>
+                    <CodeLine>totalTicks = 6 × (1 + statusDurationBonus) | baseDuration = 6с</CodeLine>
+                    <p>
+                      <strong>Разрез (Кровотечение):</strong> <code className="font-mono text-ink">0.35 × common</code> за тик (Истинный урон, игнорирует броню и моды на Разрез/стихии).
+                    </p>
+                    <p>
+                      <strong>Огонь / Электричество:</strong> <code className="font-mono text-ink">0.50 × common × (1 + elModBonus) × enemyMult × (1 - armorDr)</code>.{' '}
+                      <strong>Токсин:</strong> дополнительно <code className="font-mono text-ink">× (1 + toxinStatusDamageBonus)</code> (изумрудные осколки).
+                    </p>
+                    <p>
+                      <strong>Газ:</strong> <code className="font-mono text-ink">0.50 × common × enemyMult × (1 - armorDr)</code>, лимит <strong>10 стаков</strong>.
+                    </p>
+                    <p>
+                      <strong>Взрыв:</strong> <code className="font-mono text-ink">0.30 × common × enemyMult × (1 - armorDr)</code> с задержкой <strong>1.5с</strong>; при ≥10 стаках срабатывает преждевременная детонация <strong>3.0×</strong>.
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.enemy')} source="damage30/enemy.ts">
+                    <CodeLine>armorDr = 0.90 × sqrt(min(rawArmorAfterStrip, 2700) / 2700)</CodeLine>
+                    <CodeLine>rawArmorAfterStrip = rawArmor × (1 - corrosiveStrip) × (1 - heatStrip) × (1 - extraStrip)</CodeLine>
+                    <p>
+                      <strong>Срез Коррозией:</strong> 26% на 1 стаке, +6% за каждый следующий (80% на 10 стаках, 100% на 14 стаках с изумрудными осколками).{' '}
+                      <strong>Огонь:</strong> 50%. <strong>Стальной Путь:</strong> 2.5× здоровье, щиты и броня.
+                    </p>
+                    <CodeLine>viralMult = 1 + 1.0 + 0.25 × (stacks - 1) [2.0× → 4.25×]</CodeLine>
+                    <p>
+                      Итоговый эффективный УВС = <code className="font-mono text-ink">enemyAdjustedSustainedDps + totalDotDps</code>.
+                      Щиты и сверхзащита делятся на <code className="font-mono text-ink">magneticMult</code> (2.0× → 4.25×) при оценке TTK.
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.melee')} source="melee/melee.ts">
+                    <p>
+                      Счётчик комбо ограничен <strong>1×–12×</strong> (<code className="font-mono text-ink">comboSteps = combo - 1</code>).
+                      Приток крови и Стенающие раны масштабируются линейно по <code className="font-mono text-ink">value × comboSteps</code>.
+                    </p>
+                    <CodeLine>heavyAttackMult = comboMultiplier × heavyBaseMult (по умолч. 6×)</CodeLine>
+                    <CodeLine>heavyWindUp = baseWindUp / max(0.1, 1 + heavyWindUpBonus) [× 0.5 при Тэннокай]</CodeLine>
+                    <p>
+                      Множитель стойки усредняет удары нейтрального комбо и распределяет гарантированные проки между ударами.
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.warframe')} source="warframe/survivability.ts">
+                    <CodeLine>armorDr = armor / (armor + 300) | shieldInnateDr = 50% (при щитах &gt; 0)</CodeLine>
+                    <CodeLine>totalDr = 1 - Π(1 - dr_i) | EHP = HP / max(0.01, 1 - totalHealthDr) + SHD / max(0.01, 1 - totalShieldDr)</CodeLine>
+                    <p>
+                      <strong>Адаптация:</strong> среднее время действия 75% (67.5% на макс. ранге).{' '}
+                      <strong>Щит-гейт:</strong> <code className="font-mono text-ink">1.33с</code> с Катализирующими щитами;{' '}
+                      <code className="font-mono text-ink">shield/180 + 1/3</code> (&lt;53);{' '}
+                      <code className="font-mono text-ink">(shield/350)^0.65 + 1/3</code> (53–1150);{' '}
+                      <strong>3.5с</strong> Хильдрин / <strong>2.5с</strong> остальные (&gt;1150).
+                    </p>
+                    <p>
+                      <strong>Экономика энергии:</strong> эффективность ограничена 175% (<code className="font-mono text-ink">costMult = max(0.25, 2 - eff)</code>);
+                      потоковый расход минимум <code className="font-mono text-ink">0.25</code>.
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.loadout')} source="warframe/loadout.ts">
+                    <p>
+                      Варфрейм рассчитывается первым (включая Гельминт и все 6 типов Осколков Архонта), после чего передаёт оружию баффы, Силу способностей, лимит стаков Коррозии (до 14) и КУ ближнего боя от фиолетовых осколков (×2 при 500+ макс. энергии).
+                    </p>
+                    <p>
+                      <strong>Призванное оружие:</strong> по умолчанию <code className="font-mono text-ink">multiplicative</code> масштабирует базовый урон × Сила;{' '}
+                      Регуляторы Мисы (<code className="font-mono text-ink">additive_regulators</code>) добавляют <code className="font-mono text-ink">+150% × Сила</code> к базовому урону.
+                    </p>
+                  </FormulaSection>
+
+                  <FormulaSection title={t('formulas.section.riven')} source="riven/bounds.ts">
+                    <CodeLine>bound = baseStatAt1 × 1.2 (единая U44.1.3) × comboMult × rollVariance [0.90..1.10]</CodeLine>
+                    <p>
+                      Комбинации: <strong>2+0</strong> (плюс <code className="font-mono text-ink">0.99</code>),{' '}
+                      <strong>2+1</strong> (плюс <code className="font-mono text-ink">1.2375</code>, минус <code className="font-mono text-ink">0.495</code>),{' '}
+                      <strong>3+0</strong> (плюс <code className="font-mono text-ink">0.75</code>),{' '}
+                      <strong>3+1</strong> (плюс <code className="font-mono text-ink">0.9375</code>, минус <code className="font-mono text-ink">0.75</code>).
+                      Максимум 1 слитая (автозакрепляется) и 1 вручную закреплённая характеристика.
+                    </p>
+                  </FormulaSection>
+                </>
+              ) : (
+                <>
               <FormulaSection
                 title={t('formulas.section.capacity')}
                 source="modding/capacity.ts"
@@ -363,6 +502,8 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                   Max 1 spliced trait (positive, auto-locked) and 1 manually locked trait.
                 </p>
               </FormulaSection>
+                </>
+              )}
             </Tabs.Content>
 
             {/* Tab 2: Live Active Build / Loadout Breakdown */}
@@ -389,19 +530,19 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                     </div>
                     <TraceRow
                       label={t('toolbar.capacity')}
-                      value={`${calculation.capacity.used} / ${calculation.capacity.max} (rem ${calculation.capacity.remaining})`}
+                      value={`${calculation.capacity.used} / ${calculation.capacity.max} ${t('formulas.remainingShort', { n: calculation.capacity.remaining })}`}
                       accent={calculation.capacity.isOverCapacity ? 'mismatch' : 'match'}
                     />
                     {calculation.capacity.formaRequiredEstimate > 0 && (
                       <TraceRow
-                        label="Est. Forma Needed"
+                        label={t('formulas.estForma')}
                         value={`${calculation.capacity.formaRequiredEstimate}`}
                         accent="secondary"
                       />
                     )}
                     <TraceRow
                       label={t('enemy.title')}
-                      value={`${enemyTarget.name} · Lv.${enemyTarget.level}${enemyTarget.isSteelPath ? ' SP' : ''}`}
+                      value={`${getLocalizedEnemyName(enemyTarget)} · ${t('enemy.levelShort', { level: enemyTarget.level })}${enemyTarget.isSteelPath ? ` ${t('enemy.steelPathShort')}` : ''}`}
                     />
                   </section>
 
@@ -410,20 +551,29 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                     <>
                       <section className="rounded-lg border border-border-subtle bg-surface-elevated p-3">
                         <h3 className="mb-1.5 border-b border-border-subtle pb-1 text-xs font-bold text-orokin">
-                          Weapon Intermediate Multipliers
+                          {t('formulas.liveWeaponMults')}
                         </h3>
                         <TraceRow
                           label={t('stats.gunCo')}
-                          value={`${ws.gunCoApplied.mode} (direct +${(ws.gunCoApplied.directBonus * 100).toFixed(0)}%, radial +${(ws.gunCoApplied.radialBonus * 100).toFixed(0)}%)`}
+                          value={t('formulas.gunCoTrace', {
+                            mode:
+                              ws.gunCoApplied.mode === 'multiplicative'
+                                ? t('stats.gunCoMultiplicative')
+                                : ws.gunCoApplied.mode === 'additive'
+                                  ? t('stats.gunCoAdditive')
+                                  : t('stats.gunCoNone'),
+                            direct: (ws.gunCoApplied.directBonus * 100).toFixed(0),
+                            radial: (ws.gunCoApplied.radialBonus * 100).toFixed(0),
+                          })}
                           accent="primary"
                         />
                         <TraceRow
                           label={t('stats.critChance')}
-                          value={`${(ws.critChance * 100).toFixed(1)}% (tier ${ws.critTierAverage.toFixed(2)})`}
+                          value={`${(ws.critChance * 100).toFixed(1)}% ${t('formulas.tierShort', { n: ws.critTierAverage.toFixed(2) })}`}
                         />
                         <TraceRow
                           label={t('stats.critMult')}
-                          value={`${ws.critMultiplier.toFixed(2)}x → eff ${ws.effectiveCritMultiplier.toFixed(2)}x`}
+                          value={`${ws.critMultiplier.toFixed(2)}x ${t('formulas.effShort', { n: ws.effectiveCritMultiplier.toFixed(2) })}`}
                           accent="primary"
                         />
                         <TraceRow
@@ -436,22 +586,22 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                         />
                         <TraceRow
                           label={t('stats.statusChance')}
-                          value={`${(ws.statusChancePerProjectile * 100).toFixed(1)}% / proj · ${ws.statusProcsPerSecond.toFixed(2)} /s`}
+                          value={`${(ws.statusChancePerProjectile * 100).toFixed(1)}% ${t('formulas.perProjShort')} · ${ws.statusProcsPerSecond.toFixed(2)} /s`}
                           accent="secondary"
                         />
                         <TraceRow
                           label={t('stats.totalPerProj')}
-                          value={`${fmt(ws.damageBreakdown.totalPerProjectile)} (${fmt(ws.damageBreakdown.totalPerShot)} / shot)`}
+                          value={`${fmt(ws.damageBreakdown.totalPerProjectile)} (${fmt(ws.damageBreakdown.totalPerShot)} ${t('formulas.perShotShort')})`}
                         />
                       </section>
 
                       <section className="rounded-lg border border-border-subtle bg-surface-elevated p-3">
                         <h3 className="mb-1.5 border-b border-border-subtle pb-1 text-xs font-bold text-energy">
-                          Enemy Defenses &amp; DPS Output
+                          {t('formulas.liveEnemyDps')}
                         </h3>
                         <TraceRow
                           label={t('enemy.effectiveArmor')}
-                          value={`${Math.round(ws.enemySummary.effectiveArmor)} (${ws.enemySummary.armorDrPercent.toFixed(1)}% DR)`}
+                          value={`${Math.round(ws.enemySummary.effectiveArmor)} (${ws.enemySummary.armorDrPercent.toFixed(1)}% ${t('hud.dr')})`}
                           accent="mismatch"
                         />
                         <TraceRow
@@ -485,7 +635,7 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                         />
                         {ws.dotSummary && (
                           <TraceRow
-                            label={`${t('stats.dotDps')} (double-dip ${ws.dotSummary.factionDoubleDipMultiplier.toFixed(2)}x)`}
+                            label={`${t('stats.dotDps')} (${t('formulas.doubleDipShort')} ${ws.dotSummary.factionDoubleDipMultiplier.toFixed(2)}x)`}
                             value={fmt(ws.dotSummary.totalDotDps)}
                             accent="secondary"
                           />
@@ -506,12 +656,12 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                       {ws.dotSummary && damageEntries(ws.dotSummary.byType).length > 0 && (
                         <section className="rounded-lg border border-border-subtle bg-surface-elevated p-3">
                           <h3 className="mb-1.5 border-b border-border-subtle pb-1 text-xs font-bold text-ink">
-                            Active DoT Breakdown
+                            {t('formulas.liveDotBreakdown')}
                           </h3>
                           {damageEntries(ws.dotSummary.byType).map(([dtype, val]) => (
                             <TraceRow
                               key={dtype}
-                              label={`${t(`dmg.${dtype}`)} (${(ws.dotSummary?.procsPerSecondByType[dtype] ?? 0).toFixed(2)} procs/s)`}
+                              label={`${t(`dmg.${dtype}`)} (${(ws.dotSummary?.procsPerSecondByType[dtype] ?? 0).toFixed(2)} ${t('stats.procsPerSec')})`}
                               value={fmt(val)}
                               accent="secondary"
                             />
@@ -525,15 +675,15 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                   {wfs && (
                     <section className="rounded-lg border border-border-subtle bg-surface-elevated p-3">
                       <h3 className="mb-1.5 border-b border-border-subtle pb-1 text-xs font-bold text-orokin">
-                        Warframe Vitals, Survivability &amp; Energy
+                        {t('formulas.liveWarframe')}
                       </h3>
                       <TraceRow
                         label={t('stats.abilities')}
-                        value={`STR ${Math.round(wfs.abilityStats.strength * 100)}% · DUR ${Math.round(wfs.abilityStats.duration * 100)}% · EFF ${Math.round(wfs.abilityStats.efficiency * 100)}% · RNG ${Math.round(wfs.abilityStats.range * 100)}%`}
+                        value={`${t('hud.strength')} ${Math.round(wfs.abilityStats.strength * 100)}% · ${t('hud.duration')} ${Math.round(wfs.abilityStats.duration * 100)}% · ${t('hud.efficiency')} ${Math.round(wfs.abilityStats.efficiency * 100)}% · ${t('hud.range')} ${Math.round(wfs.abilityStats.range * 100)}%`}
                         accent="primary"
                       />
                       <TraceRow
-                        label="HP / Shield / Armor / Energy"
+                        label={t('formulas.vitalsShort')}
                         value={`${fmt(wfs.health, 0)} / ${fmt(wfs.shield, 0)} / ${fmt(wfs.armor, 0)} / ${fmt(wfs.energy, 0)}`}
                       />
                       {wfs.survivability && (
@@ -549,19 +699,23 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                           />
                           <TraceRow
                             label={t('stats.totalEhp')}
-                            value={`${fmt(wfs.survivability.totalEhp)} (HP ${fmt(wfs.survivability.healthEhp)} + SHD ${fmt(wfs.survivability.shieldEhp)})`}
+                            value={`${fmt(wfs.survivability.totalEhp)} (${t('unit.hp')} ${fmt(wfs.survivability.healthEhp)} + ${t('unit.shd')} ${fmt(wfs.survivability.shieldEhp)})`}
                             accent="primary"
                           />
                           <TraceRow
                             label={t('stats.shieldGate')}
-                            value={`${wfs.survivability.shieldGateDurationSeconds.toFixed(2)}s${wfs.survivability.catalyzingShieldsActive ? ' (Catalyzing)' : ''}`}
+                            value={`${wfs.survivability.shieldGateDurationSeconds.toFixed(2)}s${wfs.survivability.catalyzingShieldsActive ? ` ${t('formulas.catalyzingShort')}` : ''}`}
                           />
                         </>
                       )}
                       {wfs.energyEconomy && (
                         <TraceRow
                           label={t('stats.energyEconomy')}
-                          value={`Regen ${wfs.energyEconomy.passiveRegenPerSec.toFixed(2)}/s · Orb ${wfs.energyEconomy.effectiveOrbGain.toFixed(0)}E · Drain ${wfs.energyEconomy.sustainableDrainPerSec.toFixed(2)}/s`}
+                          value={t('formulas.energySummary', {
+                            r: wfs.energyEconomy.passiveRegenPerSec.toFixed(2),
+                            o: wfs.energyEconomy.effectiveOrbGain.toFixed(0),
+                            d: wfs.energyEconomy.sustainableDrainPerSec.toFixed(2),
+                          })}
                         />
                       )}
                     </section>
@@ -582,47 +736,47 @@ export function FormulasModal({ open, onOpenChange }: FormulasModalProps) {
                         accent="primary"
                       />
                       <TraceRow
-                        label="Corrosive Max Stacks"
+                        label={t('formulas.corrMaxStacks')}
                         value={`${loadoutEval.corrosiveMaxStacks}`}
                       />
                       {loadoutEval.derivedWeaponBuffs.roarPercent ? (
                         <TraceRow
-                          label="Roar Flow"
+                          label={t('formulas.roarFlow')}
                           value={`+${(loadoutEval.derivedWeaponBuffs.roarPercent * 100).toFixed(1)}%`}
                           accent="secondary"
                         />
                       ) : null}
                       {loadoutEval.derivedWeaponBuffs.nourishViralPercent ? (
                         <TraceRow
-                          label="Nourish Viral Flow"
+                          label={t('formulas.nourishFlow')}
                           value={`+${(loadoutEval.derivedWeaponBuffs.nourishViralPercent * 100).toFixed(1)}%`}
                           accent="secondary"
                         />
                       ) : null}
                       {loadoutEval.derivedWeaponBuffs.eclipsePercent ? (
                         <TraceRow
-                          label="Eclipse Flow"
+                          label={t('formulas.eclipseFlow')}
                           value={`+${(loadoutEval.derivedWeaponBuffs.eclipsePercent * 100).toFixed(1)}%`}
                           accent="secondary"
                         />
                       ) : null}
                       {loadoutEval.primary?.weaponStats && (
                         <TraceRow
-                          label="Primary Effective DPS"
+                          label={t('formulas.primaryEffDps')}
                           value={fmt(loadoutEval.primary.weaponStats.dps.totalEffectiveDps)}
                           accent="primary"
                         />
                       )}
                       {loadoutEval.secondary?.weaponStats && (
                         <TraceRow
-                          label="Secondary Effective DPS"
+                          label={t('formulas.secondaryEffDps')}
                           value={fmt(loadoutEval.secondary.weaponStats.dps.totalEffectiveDps)}
                           accent="primary"
                         />
                       )}
                       {loadoutEval.melee?.weaponStats && (
                         <TraceRow
-                          label="Melee Effective DPS"
+                          label={t('formulas.meleeEffDps')}
                           value={fmt(loadoutEval.melee.weaponStats.dps.totalEffectiveDps)}
                           accent="primary"
                         />

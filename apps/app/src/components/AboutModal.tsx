@@ -1,7 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { Code2, Database, ExternalLink, Info, ShieldAlert, User, X } from 'lucide-react';
+import { Code2, Database, ExternalLink, Globe, Info, ShieldAlert, User, X } from 'lucide-react';
 import appPackage from '../../package.json';
-import { t } from '../i18n';
+import { t, useLocale, type Locale } from '../i18n';
 
 const REPO_URL = 'https://github.com/ak1m1tsu/warframe-builder';
 const AUTHOR = 'ak1m1tsu';
@@ -13,6 +13,7 @@ interface AboutModalProps {
 
 export function AboutModal({ open, onOpenChange }: AboutModalProps) {
   const version = appPackage.version;
+  const { locale, setLocale } = useLocale();
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -48,6 +49,23 @@ export function AboutModal({ open, onOpenChange }: AboutModalProps) {
 
           <div className="space-y-4 overflow-y-auto pr-1 text-xs leading-relaxed text-ink-secondary">
             <p>{t('about.description')}</p>
+
+            {/* Language Selector */}
+            <label className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-subtle bg-surface-elevated p-2.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-ink-muted uppercase">
+                <Globe className="h-3.5 w-3.5 text-orokin" />
+                <span>{t('about.language')}</span>
+              </div>
+              <select
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                aria-label={t('about.language')}
+                className="h-8 w-full rounded-md border border-border-subtle bg-void px-2.5 text-xs font-semibold text-ink focus:border-orokin focus:outline-none sm:w-auto sm:min-w-[160px]"
+              >
+                <option value="en">{t('about.langEn')}</option>
+                <option value="ru">{t('about.langRu')}</option>
+              </select>
+            </label>
 
             {/* Metadata Grid */}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -126,18 +144,10 @@ export function AboutModal({ open, onOpenChange }: AboutModalProps) {
                 <span>{t('about.dataTitle')}</span>
               </div>
               <ul className="space-y-1 text-[11px] text-ink-secondary">
-                <li>
-                  • <span className="font-mono text-ink">wiki.warframe.com</span> MediaWiki Lua data modules
-                </li>
-                <li>
-                  • Official Warframe Public Export (<span className="font-mono text-ink">origin.warframe.com</span>)
-                </li>
-                <li>
-                  • Curated overrides under <span className="font-mono text-ink">packages/data/overrides/</span>
-                </li>
-                <li>
-                  • Daily/live PC median pricing via <span className="font-mono text-ink">warframe.market</span>
-                </li>
+                <li>• {t('about.dataWiki')}</li>
+                <li>• {t('about.dataPublicExport')}</li>
+                <li>• {t('about.dataOverrides')}</li>
+                <li>• {t('about.dataMarket')}</li>
               </ul>
             </div>
 

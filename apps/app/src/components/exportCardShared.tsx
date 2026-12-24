@@ -17,7 +17,8 @@ import type {
   Riven,
 } from '@wf-builder/data';
 import { countAppliedForma } from '@wf-builder/engine';
-import { getLocalizedName, t } from '../i18n';
+import { getLocalizedEnemyName, getLocalizedName, t } from '../i18n';
+import { getLocalizedRarity, getLocalizedStatLabel } from '../i18n/labels';
 import {
   WEB_ART_CACHE_NAME,
   getPlatformAdapter,
@@ -564,9 +565,21 @@ export function getActiveExternalBuffPills(
   for (const def of EXTERNAL_BUFF_DEFS) {
     const raw = buffs[def.key];
     if (typeof raw !== 'number' || !Number.isFinite(raw) || raw === 0) continue;
+    const labelMap: Partial<Record<keyof ExternalBuffs, string>> = {
+      roarPercent: t('buff.roar.label'),
+      nourishViralPercent: t('buff.nourish.label'),
+      eclipsePercent: t('buff.eclipse.label'),
+      flatCritChance: t('buffPill.flatCC'),
+      additiveCritChance: t('buffPill.addCC'),
+      critDamageAdditive: t('buffPill.addCD'),
+      baseDamagePercent: t('buffPill.baseDmg'),
+      fireRatePercent: t('stats.fireRate'),
+      reloadSpeedPercent: t('stats.reload'),
+      multishotPercent: t('stats.multishot'),
+    };
     pills.push({
       key: def.key,
-      label: def.label,
+      label: labelMap[def.key] ?? def.label,
       valueText: formatPillPercent(raw, unit),
       className: def.className,
     });
@@ -575,9 +588,15 @@ export function getActiveExternalBuffPills(
     for (const def of COMBINING_ELEMENT_PILL_DEFS) {
       const raw = buffs.combiningElementalBuffs[def.el];
       if (typeof raw !== 'number' || !Number.isFinite(raw) || raw === 0) continue;
+      const combLabel =
+        def.el === 'heat'
+          ? t('buffPill.combHeat')
+          : def.el === 'cold'
+            ? t('buffPill.combCold')
+            : t('buffPill.combElec');
       pills.push({
         key: `combining-${def.el}`,
-        label: def.label,
+        label: combLabel,
         valueText: formatPillPercent(raw, unit),
         className: def.className,
       });
@@ -589,7 +608,7 @@ export function getActiveExternalBuffPills(
       if (typeof raw !== 'number' || !Number.isFinite(raw) || raw === 0) continue;
       pills.push({
         key: `standalone-${def.el}`,
-        label: def.label,
+        label: t(`dmg.${def.el}`),
         valueText: formatPillPercent(raw, unit),
         className: def.className,
       });
@@ -672,7 +691,7 @@ export function BuildCardSurface({
   const helminthLabel =
     hasHelminthPill && build.helminth
       ? t('wf.helminthPill', {
-          name: resolveHelminthAbilityName(build.helminth.abilityId, phase2Catalog),
+          name: resolveHelminthAbilityName(build.helminth.abilityId, phase2Catalog, localeStrings),
           slot: build.helminth.replacedSlot,
         })
       : null;
@@ -777,7 +796,7 @@ export function BuildCardSurface({
                 {st.isSpliced && (
                   <Sparkles className="h-2 w-2 shrink-0 text-amber-300" aria-hidden="true" />
                 )}
-                {formatRivenStatValue(st.value)} {st.stat}
+                {formatRivenStatValue(st.value)} {getLocalizedStatLabel(st.stat)}
               </span>
             ))}
           </div>
@@ -785,8 +804,8 @@ export function BuildCardSurface({
 
         {(mod || riven) && (
           <div className="relative z-10 mt-1 flex items-center justify-between font-mono text-[9px] text-slate-300/90">
-            <span className="uppercase">{riven ? 'RIVEN' : mod?.rarity}</span>
-            <span className="font-semibold text-orokin-light/95">R{rank}</span>
+            <span className="uppercase">{riven ? t('riven.badge') : mod ? getLocalizedRarity(mod.rarity) : ''}</span>
+            <span className="font-semibold text-orokin-light/95">{t('grid.rankShort', { rank })}</span>
           </div>
         )}
       </div>
@@ -799,12 +818,12 @@ export function BuildCardSurface({
   const additionalForma = calculation?.capacity.formaRequiredEstimate ?? 0;
   const formaLabel =
     appliedForma > 0 && additionalForma > 0
-      ? `${appliedForma} Forma (+~${additionalForma})`
+      ? t('toolbar.formaCountPlus', { applied: appliedForma, extra: additionalForma })
       : appliedForma > 0
-        ? `${appliedForma} Forma`
+        ? t('toolbar.formaCount', { count: appliedForma })
         : additionalForma > 0
           ? t('toolbar.formaEst', { count: additionalForma })
-          : '0 Forma';
+          : t('toolbar.formaCount', { count: 0 });
 
   return (
     <div
@@ -855,7 +874,7 @@ export function BuildCardSurface({
 
         <div className="flex shrink-0 flex-col items-end gap-1 text-right">
           <div className="rounded-md border border-orokin/40 bg-orokin/10 px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-orokin-light">
-            {calculation?.capacity.used ?? 0} / {calculation?.capacity.max ?? 0} CAP
+            {calculation?.capacity.used ?? 0} / {calculation?.capacity.max ?? 0} {t('hud.capacity')}
           </div>
           <div className="font-mono text-[10px] text-slate-400">
             {formaLabel}
@@ -1035,7 +1054,7 @@ export function BuildCardSurface({
         <div className="mt-3 flex flex-wrap items-center gap-1.5 rounded-lg border border-amber-400/25 bg-amber-500/5 px-2.5 py-1.5">
           <span className="inline-flex items-center gap-1 pr-1 text-[9px] font-bold tracking-wider text-amber-300 uppercase">
             <Flame className="h-3 w-3" />
-            <span>Buffs</span>
+            <span>{t('topbar.buffsShort')}</span>
           </span>
           {activeBuffPills.map((pill) => (
             <span
@@ -1075,7 +1094,7 @@ export function BuildCardSurface({
               </div>
               <div>
                 <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
-                  CC / CD
+                  {t('exportCard.ccCd')}
                 </div>
                 <div className="font-mono text-sm font-bold tabular-nums text-slate-200">
                   {(weaponStats.critChance * 100).toFixed(1)}% /{' '}
@@ -1084,7 +1103,7 @@ export function BuildCardSurface({
               </div>
               <div>
                 <div className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase">
-                  SC
+                  {t('exportCard.sc')}
                 </div>
                 <div className="font-mono text-sm font-bold tabular-nums text-energy-bright">
                   {(weaponStats.statusChancePerProjectile * 100).toFixed(1)}%
@@ -1120,25 +1139,25 @@ export function BuildCardSurface({
                   </div>
                   <div className="font-mono text-sm font-bold tabular-nums text-energy-bright">
                     {warframeStats.survivability.shieldGateDurationSeconds.toFixed(2)}s
-                    {warframeStats.survivability.catalyzingShieldsActive ? ' (CS)' : ''}
+                    {warframeStats.survivability.catalyzingShieldsActive ? ` (${t('exportCard.csShort')})` : ''}
                   </div>
                 </div>
               </>
             )}
             <div className="flex items-center gap-3 font-mono text-xs text-slate-300">
-              <span>STR {Math.round(warframeStats.abilityStats.strength * 100)}%</span>
-              <span>DUR {Math.round(warframeStats.abilityStats.duration * 100)}%</span>
-              <span>EFF {Math.round(warframeStats.abilityStats.efficiency * 100)}%</span>
-              <span>RNG {Math.round(warframeStats.abilityStats.range * 100)}%</span>
+              <span>{t('hud.strength')} {Math.round(warframeStats.abilityStats.strength * 100)}%</span>
+              <span>{t('hud.duration')} {Math.round(warframeStats.abilityStats.duration * 100)}%</span>
+              <span>{t('hud.efficiency')} {Math.round(warframeStats.abilityStats.efficiency * 100)}%</span>
+              <span>{t('hud.range')} {Math.round(warframeStats.abilityStats.range * 100)}%</span>
             </div>
           </div>
         ) : null}
 
         {/* Target */}
         <div className="flex flex-col justify-end text-right font-mono text-[10px] text-slate-400">
-          <span className="font-semibold text-rose-300">{enemyTarget.name}</span>
+          <span className="font-semibold text-rose-300">{getLocalizedEnemyName(enemyTarget)}</span>
           <span>
-            Lv.{enemyTarget.level} {enemyTarget.isSteelPath ? 'SP' : ''} •{' '}
+            {t('enemy.levelShort', { level: enemyTarget.level })} {enemyTarget.isSteelPath ? t('enemy.steelPathShort') : ''} •{' '}
             {t(`faction.${enemyTarget.faction}`)}
           </span>
         </div>

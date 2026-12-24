@@ -20,6 +20,11 @@
     if (meta) {
       meta.setAttribute('content', theme === 'dark' ? '#0b0e14' : '#f4f2ec');
     }
+    var locale = window.localStorage.getItem('wf-builder-locale');
+    if (locale === 'ru' || locale === 'en') {
+      root.lang = locale;
+      root.dataset.locale = locale;
+    }
   } catch {
     document.documentElement.classList.add('dark');
     document.documentElement.dataset.theme = 'dark';

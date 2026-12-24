@@ -18,6 +18,7 @@ import {
   type WeaponItem,
 } from '@wf-builder/data';
 import modularSnapshotJson from '@wf-builder/data/snapshot/modular.json';
+import { getLocale, type Locale } from '../i18n';
 
 export interface LoadedGameData {
   bundle: GameDataBundle;
@@ -58,6 +59,38 @@ export const DEFAULT_PHASE2_CATALOG: Phase2Catalog = {
   warframeBuffs: {},
 };
 
+const localeBundleCache = new Map<Locale, Record<string, string>>();
+
+/**
+ * Loads Public Export locale strings for the given locale, merging Russian over
+ * English so any missing Russian string falls back cleanly to English.
+ */
+export async function loadLocaleStrings(locale: Locale): Promise<Record<string, string>> {
+  const cached = localeBundleCache.get(locale);
+  if (cached) return cached;
+
+  let enStrings = localeBundleCache.get('en');
+  if (!enStrings) {
+    const enMod = await import('@wf-builder/data/snapshot/locales/en.json').catch(() => ({
+      default: { locale: 'en', strings: {} } as LocaleBundle,
+    }));
+    enStrings = (enMod.default as unknown as LocaleBundle)?.strings ?? {};
+    localeBundleCache.set('en', enStrings);
+  }
+
+  if (locale === 'en') {
+    return enStrings;
+  }
+
+  const ruMod = await import('@wf-builder/data/snapshot/locales/ru.json').catch(() => ({
+    default: { locale: 'ru', strings: {} } as LocaleBundle,
+  }));
+  const ruStrings = (ruMod.default as unknown as LocaleBundle)?.strings ?? {};
+  const merged = { ...enStrings, ...ruStrings };
+  localeBundleCache.set('ru', merged);
+  return merged;
+}
+
 /**
  * Loads the split JSON game data shards from `@wf-builder/data/snapshot/*`.
  * Also supports passing a pre-loaded bundle for unit tests or offline caches.
@@ -72,7 +105,7 @@ export async function loadGameData(preloaded?: LoadedGameData): Promise<LoadedGa
     modsMod,
     arcanesMod,
     damage30Mod,
-    localeMod,
+    localeStrings,
     phase2Mod,
   ] = await Promise.all([
     import('@wf-builder/data/snapshot/manifest.json'),
@@ -81,9 +114,7 @@ export async function loadGameData(preloaded?: LoadedGameData): Promise<LoadedGa
     import('@wf-builder/data/snapshot/mods.json'),
     import('@wf-builder/data/snapshot/arcanes.json'),
     import('@wf-builder/data/snapshot/damage30.json'),
-    import('@wf-builder/data/snapshot/locales/en.json').catch(() => ({
-      default: { locale: 'en', strings: {} } as LocaleBundle,
-    })),
+    loadLocaleStrings(getLocale()),
     import('@wf-builder/data/snapshot/phase2-catalog.json').catch(() => null),
   ]);
 
@@ -93,7 +124,6 @@ export async function loadGameData(preloaded?: LoadedGameData): Promise<LoadedGa
   const mods = modsMod.default as unknown as Mod[];
   const arcanes = arcanesMod.default as unknown as Arcane[];
   const damage30 = damage30Mod.default as unknown as Damage30Config;
-  const locale = localeMod.default as unknown as LocaleBundle;
   const phase2Catalog =
     (phase2Mod as { default?: Phase2Catalog } | null)?.default ?? null;
   const modularCatalog = modularSnapshotJson as unknown as ModularCatalog;
@@ -107,7 +137,7 @@ export async function loadGameData(preloaded?: LoadedGameData): Promise<LoadedGa
       arcanes,
       damage30,
     },
-    localeStrings: locale?.strings ?? {},
+    localeStrings,
     phase2Catalog,
     modularCatalog,
   };

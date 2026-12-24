@@ -22,7 +22,13 @@ import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { collectBuildMarketRequests } from '../pricing/service';
 import { formatRelativeAge, isTauriRuntime, useBuildPriceSummary } from '../pricing/useMarketPrices';
 import { ENEMY_PRESETS } from '../data/loader';
-import { t } from '../i18n';
+import { getLocalizedAbilityName, getLocalizedEnemyName, getLocalizedName, t } from '../i18n';
+import {
+  formatLocalizedElementSource,
+  getLocalizedDrName,
+  getLocalizedDrScope,
+  getLocalizedEnergyNote,
+} from '../i18n/labels';
 import { ElementChip } from './ElementChip';
 
 const ALL_FACTIONS: readonly Faction[] = [
@@ -49,43 +55,6 @@ function formatNumber(n: number): string {
   return n.toFixed(1);
 }
 
-function formatElementSource(source: string): string {
-  const slotMatch = /^slot:(\d+):(.+)$/.exec(source);
-  if (slotMatch) {
-    return `Slot ${slotMatch[1]}: ${slotMatch[2]}`;
-  }
-  if (source.startsWith('innate:')) {
-    const label = source.slice('innate:'.length);
-    return `Innate ${label.charAt(0).toUpperCase()}${label.slice(1)}`;
-  }
-  if (source.startsWith('valence:')) {
-    const label = source.slice('valence:'.length);
-    return `Valence ${label.charAt(0).toUpperCase()}${label.slice(1)}`;
-  }
-  if (source.startsWith('arcane:')) {
-    return `Arcane: ${source.slice('arcane:'.length)}`;
-  }
-  if (source.startsWith('tau_combine:')) {
-    const body = source.slice('tau_combine:'.length);
-    const arrowIdx = body.indexOf('->');
-    const lhs = arrowIdx >= 0 ? body.slice(0, arrowIdx) : body;
-    const rhs = arrowIdx >= 0 ? body.slice(arrowIdx + 2) : '';
-    const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-    const parts = lhs.split('+').map(cap).join(' + ');
-    return rhs ? `${parts} → ${cap(rhs)}` : parts;
-  }
-  if (source === 'buff:nourish') {
-    return 'Nourish';
-  }
-  if (source === 'set_bonus') {
-    return 'Set Bonus';
-  }
-  if (source === 'incarnon_evolution') {
-    return 'Incarnon';
-  }
-  return source;
-}
-
 function sortedDamageEntries(map: DamageMap | undefined): [DamageType, number][] {
   if (!map) return [];
   return (Object.entries(map) as [DamageType, number | undefined][])
@@ -95,10 +64,23 @@ function sortedDamageEntries(map: DamageMap | undefined): [DamageType, number][]
 
 export function StatPanel() {
   const calculation = useBuilderStore((s) => s.calculation);
+  const catalog = useBuilderStore((s) => s.catalog);
+  const localeStrings = useBuilderStore((s) => s.localeStrings);
   const enemyTarget = useBuilderStore((s) => s.enemyTarget);
   const updateEnemyTarget = useBuilderStore((s) => s.updateEnemyTarget);
   const updateEnemyDebuffs = useBuilderStore((s) => s.updateEnemyDebuffs);
   const setEnemyTarget = useBuilderStore((s) => s.setEnemyTarget);
+
+  const modsByName = new Map<string, Mod>();
+  const arcaneNameMap = new Map<string, string>();
+  if (catalog) {
+    for (const m of catalog.mods) modsByName.set(m.name.toLowerCase(), m);
+    for (const a of catalog.arcanes) {
+      arcaneNameMap.set(a.name.toLowerCase(), getLocalizedName(a, localeStrings));
+    }
+  }
+  const formatElementSource = (source: string) =>
+    formatLocalizedElementSource(source, localeStrings, modsByName, arcaneNameMap);
 
   const weaponStats = calculation?.weaponStats;
   const warframeStats = calculation?.warframeStats;
@@ -217,7 +199,7 @@ export function StatPanel() {
             <div className="flex items-center justify-between text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
               <span>{t('stats.damageBreakdown')} ({t('stats.direct')})</span>
               <span className="font-mono text-ink-secondary">
-                {formatNumber(weaponStats.damageBreakdown.totalPerShot)} / shot
+                {formatNumber(weaponStats.damageBreakdown.totalPerShot)} {t('formulas.perShotShort')}
               </span>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -288,7 +270,7 @@ export function StatPanel() {
             </h2>
             {weaponStats.dotSummary.slashBypassesArmor && (
               <span className="shrink-0 whitespace-nowrap rounded border border-accent-rose-strong/40 bg-accent-rose-strong/15 px-1.5 py-0.5 text-[9px] font-bold text-accent-rose uppercase">
-                Slash: {t('stats.slashBypass')}
+                {t('dmg.slash')}: {t('stats.slashBypass')}
               </span>
             )}
           </div>
@@ -506,9 +488,9 @@ export function StatPanel() {
                                     : 'bg-orokin/20 text-orokin-light'
                               }`}
                             >
-                              {entry.appliesTo}
+                              {getLocalizedDrScope(entry.appliesTo)}
                             </span>
-                            <span className="truncate text-ink-secondary">{entry.name}</span>
+                            <span className="truncate text-ink-secondary">{getLocalizedDrName(entry.name)}</span>
                           </div>
                           <span className="shrink-0 font-mono font-semibold tabular-nums text-ink">
                             {entry.drPercent.toFixed(1)}%
@@ -564,7 +546,9 @@ export function StatPanel() {
                   className="rounded-lg border border-border-subtle bg-void/60 px-2.5 py-1.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-ink-secondary">{ab.name}</span>
+                    <span className="font-semibold text-ink-secondary">
+                      {getLocalizedAbilityName(ab, localeStrings)}
+                    </span>
                     <span className="font-mono text-[10px] text-energy-bright">
                       {ab.energyCost.toFixed(1)}E
                     </span>
@@ -635,7 +619,7 @@ export function StatPanel() {
             <ul className="space-y-1 rounded-lg border border-border-subtle bg-void/60 p-2 text-[10px] text-ink-muted">
               {warframeStats.energyEconomy.notes.map((note, idx) => (
                 <li key={idx} className="leading-snug">
-                  • {note}
+                  • {getLocalizedEnergyNote(note)}
                 </li>
               ))}
             </ul>
@@ -682,12 +666,12 @@ export function StatPanel() {
               baseArmor: preset.baseArmor,
             });
           }}
-          aria-label="Enemy Preset"
+          aria-label={t('enemy.title')}
           className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs text-ink focus:border-energy focus:outline-none"
         >
           {ENEMY_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
-              {preset.name} ({t(`faction.${preset.faction}`)})
+              {getLocalizedEnemyName(preset)} ({t(`faction.${preset.faction}`)})
             </option>
           ))}
         </select>
@@ -883,13 +867,13 @@ function ShardUtilityBonusesCard({
     rows.push({ label: t('wf.energyOrbEff'), value: fmtPct(warframeStats.energyOrbEffectiveness!), accent: 'text-accent-sky' });
   }
   if ((warframeStats.blastShieldRegen ?? 0) > 0) {
-    rows.push({ label: t('wf.blastShieldRegen'), value: fmtFlat(warframeStats.blastShieldRegen!, ' SHD'), accent: 'text-accent-orange' });
+    rows.push({ label: t('wf.blastShieldRegen'), value: fmtFlat(warframeStats.blastShieldRegen!, ` ${t('unit.shd')}`), accent: 'text-accent-orange' });
   }
   if ((warframeStats.toxinHealthRegen ?? 0) > 0) {
-    rows.push({ label: t('wf.toxinHealthRegen'), value: fmtFlat(warframeStats.toxinHealthRegen!, ' HP'), accent: 'text-accent-emerald' });
+    rows.push({ label: t('wf.toxinHealthRegen'), value: fmtFlat(warframeStats.toxinHealthRegen!, ` ${t('unit.hp')}`), accent: 'text-accent-emerald' });
   }
   if ((warframeStats.corrosiveMaxStacksBonus ?? 0) > 0) {
-    rows.push({ label: t('wf.corrosiveMaxBonus'), value: `+${Math.round(warframeStats.corrosiveMaxStacksBonus!)} stacks`, accent: 'text-accent-emerald' });
+    rows.push({ label: t('wf.corrosiveMaxBonus'), value: `+${Math.round(warframeStats.corrosiveMaxStacksBonus!)} ${t('unit.stacks')}`, accent: 'text-accent-emerald' });
   }
   if ((warframeStats.abilityDmgOnRadiation ?? 0) > 0) {
     rows.push({ label: t('wf.abilityDmgRad'), value: fmtPct(warframeStats.abilityDmgOnRadiation!), accent: 'text-accent-orange' });
@@ -932,6 +916,7 @@ function BuildPriceSection() {
   const marketSnapshotGeneratedAt = useBuilderStore((s) => s.marketSnapshotGeneratedAt);
   const marketIsRefreshing = useBuilderStore((s) => s.marketIsRefreshing);
   const marketError = useBuilderStore((s) => s.marketError);
+  const localeStrings = useBuilderStore((s) => s.localeStrings);
   const toggleMarketOwned = useBuilderStore((s) => s.toggleMarketOwned);
   const refreshMarketPrices = useBuilderStore((s) => s.refreshMarketPrices);
 
@@ -1066,7 +1051,27 @@ function BuildPriceSection() {
             </p>
           ) : (
             <ul className="max-h-72 space-y-1 overflow-y-auto pr-0.5">
-              {summary.items.map((line) => (
+              {summary.items.map((line) => {
+                const displayName = (() => {
+                  if (line.role === 'riven') return t('riven.badge');
+                  if (catalog) {
+                    if (line.role === 'arcane') {
+                      const arc = catalog.arcanes.find((a) => a.id === line.itemId);
+                      if (arc) return getLocalizedName(arc, localeStrings);
+                    } else if (line.role === 'frame') {
+                      const wf = catalog.warframes.find((w) => w.id === line.itemId);
+                      if (wf) return getLocalizedName(wf, localeStrings);
+                    } else if (line.role === 'weapon') {
+                      const wep = catalog.weapons.find((w) => w.id === line.itemId);
+                      if (wep) return getLocalizedName(wep, localeStrings);
+                    } else {
+                      const mod = catalog.mods.find((m) => m.id === line.itemId);
+                      if (mod) return getLocalizedName(mod, localeStrings);
+                    }
+                  }
+                  return line.name;
+                })();
+                return (
                 <li
                   key={line.key}
                   className="flex items-center justify-between gap-2 rounded-md border border-border-subtle bg-void/60 px-2 py-1.5 text-xs"
@@ -1079,7 +1084,7 @@ function BuildPriceSection() {
                         type="checkbox"
                         checked={line.owned}
                         onChange={() => void toggleMarketOwned(line.key)}
-                        aria-label={t('price.ownedLabel', { name: line.name })}
+                        aria-label={t('price.ownedLabel', { name: displayName })}
                         className="h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-border-bright bg-void accent-orokin"
                       />
                     )}
@@ -1093,14 +1098,14 @@ function BuildPriceSection() {
                               : 'text-ink-secondary'
                           }`}
                         >
-                          {line.name}
+                          {displayName}
                         </span>
                         {line.wfmUrl && (
                           <a
                             href={line.wfmUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={t('price.viewOnWfm', { name: line.name })}
+                            aria-label={t('price.viewOnWfm', { name: displayName })}
                             className="shrink-0 text-ink-subtle transition hover:text-energy-bright"
                           >
                             <ExternalLink className="h-3 w-3" />
@@ -1153,7 +1158,7 @@ function BuildPriceSection() {
                     ) : line.status === 'untradeable' ? (
                       <span className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-ink-subtle">
                         <span>{t('price.untradeable')}</span>
-                        <span className="font-mono">0p</span>
+                        <span className="font-mono">{t('price.platSuffix', { price: 0 })}</span>
                       </span>
                     ) : (
                       <span className="rounded border border-border-subtle bg-surface-elevated px-1.5 py-0.5 text-[9px] font-medium text-ink-muted">
@@ -1162,7 +1167,8 @@ function BuildPriceSection() {
                     )}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>

@@ -3,6 +3,7 @@ import { Crosshair, Shield, Users, Zap } from 'lucide-react';
 import type { DamageType, Polarity } from '@wf-builder/data';
 import { DAMAGE_STYLE_MAP } from './ElementChip';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
+import { t } from '../i18n';
 
 const DAMAGE_TAG_MAP: Record<string, DamageType> = {
   DT_CORROSIVE_COLOR: 'corrosive',
@@ -79,8 +80,8 @@ function renderUtilityTag(tagName: string, key: string): ReactNode | null {
         <span
           key={key}
           role="img"
-          aria-label="Energy"
-          title="Energy"
+          aria-label={t('stats.energy')}
+          title={t('stats.energy')}
           className="mx-0.5 inline-flex items-center align-[-1px] text-energy-bright"
         >
           <Zap className="h-3 w-3" aria-hidden="true" />
@@ -91,8 +92,8 @@ function renderUtilityTag(tagName: string, key: string): ReactNode | null {
         <span
           key={key}
           role="img"
-          aria-label="Shields"
-          title="Shields"
+          aria-label={t('stats.shield')}
+          title={t('stats.shield')}
           className="mx-0.5 inline-flex items-center align-[-1px] text-accent-sky"
         >
           <Shield className="h-3 w-3" aria-hidden="true" />
@@ -103,8 +104,8 @@ function renderUtilityTag(tagName: string, key: string): ReactNode | null {
         <span
           key={key}
           role="img"
-          aria-label="Affinity Range"
-          title="Affinity Range"
+          aria-label={t('modDesc.affinityRange')}
+          title={t('modDesc.affinityRange')}
           className="mx-0.5 inline-flex items-center align-[-1px] text-orokin-light"
         >
           <Users className="h-3 w-3" aria-hidden="true" />
@@ -115,8 +116,8 @@ function renderUtilityTag(tagName: string, key: string): ReactNode | null {
         <span
           key={key}
           role="img"
-          aria-label="Secondary Fire"
-          title="Secondary Fire"
+          aria-label={t('modDesc.secondaryFire')}
+          title={t('modDesc.secondaryFire')}
           className="mx-0.5 inline-flex items-center align-[-1px] text-accent-amber"
         >
           <Crosshair className="h-3 w-3" aria-hidden="true" />
@@ -168,7 +169,7 @@ function parseLine(line: string, lineKey: string): ReactNode[] {
         );
         cursor = afterTag + word.length;
       } else {
-        const label = DAMAGE_LABEL_MAP[damageType];
+        const label = t(`dmg.${damageType}`) || DAMAGE_LABEL_MAP[damageType];
         nodes.push(
           <span
             key={key}
@@ -185,12 +186,13 @@ function parseLine(line: string, lineKey: string): ReactNode[] {
 
     const polarityInfo = POLARITY_TAG_MAP[rawTagName];
     if (polarityInfo) {
+      const polarityLabel = t(`polarity.${polarityInfo.polarity}`) || polarityInfo.label;
       nodes.push(
         <span
           key={key}
           role="img"
-          aria-label={polarityInfo.label}
-          title={polarityInfo.label}
+          aria-label={polarityLabel}
+          title={polarityLabel}
           className={`mr-0.5 inline-flex items-center align-[-1px] ${getPolarityColorClass(polarityInfo.polarity)}`}
         >
           <PolarityIcon polarity={polarityInfo.polarity} className="inline-block h-3 w-3" />

@@ -13,6 +13,7 @@ import {
   type LivePriceRequest,
   type LivePriceResult,
 } from '../platform/adapter';
+import { t } from '../i18n';
 
 export const DEFAULT_PRICES_SNAPSHOT_URL =
   'https://raw.githubusercontent.com/ak1m1tsu/warframe-builder/prices/prices.json';
@@ -152,10 +153,10 @@ export function formatRelativeAge(
     return '—';
   }
   const diffMs = Math.max(0, nowMs - timestampMs);
-  if (diffMs < 60_000) return 'just now';
-  if (diffMs < 3_600_000) return `${Math.floor(diffMs / 60_000)}m ago`;
-  if (diffMs < 86_400_000) return `${Math.floor(diffMs / 3_600_000)}h ago`;
-  return `${Math.floor(diffMs / 86_400_000)}d ago`;
+  if (diffMs < 60_000) return t('price.age.justNow');
+  if (diffMs < 3_600_000) return t('price.age.m', { n: Math.floor(diffMs / 60_000) });
+  if (diffMs < 86_400_000) return t('price.age.h', { n: Math.floor(diffMs / 3_600_000) });
+  return t('price.age.d', { n: Math.floor(diffMs / 86_400_000) });
 }
 
 export function collectBuildMarketRequests(

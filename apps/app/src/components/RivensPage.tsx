@@ -33,7 +33,8 @@ import type {
 } from '@wf-builder/data';
 import { useBuilderStore } from '../store/useBuilderStore';
 import { createEmptyBuild, generateBuildId } from '../data/loader';
-import { t } from '../i18n';
+import { getLocalizedName, t } from '../i18n';
+import { getLocalizedSpliceLabel, getLocalizedStatLabel } from '../i18n/labels';
 import { sendWorkerRequest } from '../workers/workerClient';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
 
@@ -137,6 +138,7 @@ function formatStatVal(value: number): string {
 
 export function RivensPage() {
   const catalog = useBuilderStore((s) => s.catalog);
+  const localeStrings = useBuilderStore((s) => s.localeStrings);
   const phase2Catalog = useBuilderStore((s) => s.phase2Catalog);
   const rivens = useBuilderStore((s) => s.rivens);
   const enemyTarget = useBuilderStore((s) => s.enemyTarget);
@@ -395,7 +397,7 @@ export function RivensPage() {
         setCompareError(response.error);
       }
     } catch (err) {
-      setCompareError(err instanceof Error ? err.message : 'Comparison failed');
+      setCompareError(err instanceof Error ? err.message : t('riven.compareError'));
     } finally {
       setCompareLoading(false);
     }
@@ -412,7 +414,7 @@ export function RivensPage() {
               <span>{t('riven.pageTitle')}</span>
             </h1>
             <p className="text-[11px] text-ink-muted">
-              {rivens.length} saved · {t('riven.uniformDispNote')}
+              {t('riven.savedCount', { count: rivens.length })} · {t('riven.uniformDispNote')}
             </p>
           </div>
           <button
@@ -457,9 +459,15 @@ export function RivensPage() {
                         {r.name}
                       </div>
                       <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-ink-muted">
-                        <span>{r.weaponFamily}</span>
+                        <span>
+                          {(() => {
+                            const wf = weaponFamilies.find((f) => f.family === r.weaponFamily);
+                            const wep = wf && catalog ? catalog.weapons.find((w) => w.id === wf.weaponId) : undefined;
+                            return wep ? getLocalizedName(wep, localeStrings) : r.weaponFamily;
+                          })()}
+                        </span>
                         <span>•</span>
-                        <span>R{r.rank}</span>
+                        <span>{t('grid.rankShort', { rank: r.rank })}</span>
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
@@ -495,7 +503,7 @@ export function RivensPage() {
                         {(s.locked || s.isSpliced) && (
                           <Lock className="h-2.5 w-2.5 shrink-0 opacity-80" />
                         )}
-                        {formatStatVal(s.value)} {s.stat}
+                        {formatStatVal(s.value)} {getLocalizedStatLabel(s.stat)}
                       </span>
                     ))}
                   </div>
@@ -515,7 +523,7 @@ export function RivensPage() {
           </div>
           <div className="flex items-center gap-2">
             <span className="rounded-full border border-accent-riven-strong/40 bg-accent-riven-strong/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-riven">
-              Disp {UNIFORM_RIVEN_DISPOSITION.toFixed(1)}
+              {t('riven.dispShort', { value: UNIFORM_RIVEN_DISPOSITION.toFixed(1) })}
             </span>
             <span
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold ${
@@ -581,14 +589,18 @@ export function RivensPage() {
               }
               className="h-8 w-full rounded-lg border border-border-subtle bg-void px-2 text-xs text-ink focus:border-accent-riven-strong focus:outline-none"
             >
-              {weaponFamilies.map((f) => (
-                <option key={f.family} value={f.family}>
-                  {f.family}
-                  {f.legacyDisposition !== undefined
-                    ? ` (old ${f.legacyDisposition.toFixed(2)})`
-                    : ''}
-                </option>
-              ))}
+              {weaponFamilies.map((f) => {
+                const wep = catalog ? catalog.weapons.find((w) => w.id === f.weaponId) : undefined;
+                const displayName = wep ? getLocalizedName(wep, localeStrings) : f.family;
+                return (
+                  <option key={f.family} value={f.family}>
+                    {displayName}
+                    {f.legacyDisposition !== undefined
+                      ? ` ${t('riven.oldDisp', { value: f.legacyDisposition.toFixed(2) })}`
+                      : ''}
+                  </option>
+                );
+              })}
             </select>
           </label>
 
@@ -672,7 +684,7 @@ export function RivensPage() {
                   >
                     {visibleStatOptions.map((o) => (
                       <option key={o.key} value={o.key}>
-                        {o.label}
+                        {getLocalizedStatLabel(o.key, o.label)}
                       </option>
                     ))}
                   </select>
@@ -695,12 +707,12 @@ export function RivensPage() {
                     }`}
                   >
                     {entry.isSpliced && entry.splicedFrom
-                      ? `${t('riven.spliced')} (${entry.splicedFrom[0]}+${entry.splicedFrom[1]})`
+                      ? `${t('riven.spliced')} (${getLocalizedStatLabel(entry.splicedFrom[0])} + ${getLocalizedStatLabel(entry.splicedFrom[1])})`
                       : bound
                         ? `[${bound.min.toFixed(2)}, ${bound.max.toFixed(2)}]`
                         : violation
-                          ? 'Invalid'
-                          : 'OK'}
+                          ? t('riven.invalid')
+                          : t('riven.ok')}
                   </span>
 
                   {entry.isSpliced ? (
@@ -745,7 +757,7 @@ export function RivensPage() {
                           locked: false,
                         })
                       }
-                      aria-label="Un-splice"
+                      aria-label={t('riven.unsplice')}
                       className="rounded p-1 text-accent-amber/70 hover:bg-mismatch/20 hover:text-mismatch"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -788,7 +800,7 @@ export function RivensPage() {
                 >
                   {visibleStatOptions.map((o) => (
                     <option key={o.key} value={o.key}>
-                      {o.label}
+                      {getLocalizedStatLabel(o.key, o.label)}
                     </option>
                   ))}
                 </select>
@@ -811,8 +823,8 @@ export function RivensPage() {
                   {bound
                     ? `[${bound.min.toFixed(2)}, ${bound.max.toFixed(2)}]`
                     : violation
-                      ? 'Invalid'
-                      : 'OK'}
+                      ? t('riven.invalid')
+                      : t('riven.ok')}
                 </span>
                 <button
                   type="button"
@@ -857,10 +869,10 @@ export function RivensPage() {
               >
                 {availableSplices.map((opt, idx) => (
                   <option key={`${opt.recipe.id}-${idx}`} value={idx}>
-                    {STAT_LABEL_MAP.get(opt.recipe.inputs[0]) ?? opt.recipe.inputs[0]} +{' '}
-                    {STAT_LABEL_MAP.get(opt.recipe.inputs[1]) ?? opt.recipe.inputs[1]} →{' '}
-                    {opt.recipe.label} ({formatStatVal(opt.resultValue)})
-                    {opt.replacesNegative ? ' [uses curse]' : ''}
+                    {getLocalizedStatLabel(opt.recipe.inputs[0], STAT_LABEL_MAP.get(opt.recipe.inputs[0]))} +{' '}
+                    {getLocalizedStatLabel(opt.recipe.inputs[1], STAT_LABEL_MAP.get(opt.recipe.inputs[1]))} →{' '}
+                    {getLocalizedSpliceLabel(opt.recipe.id, opt.recipe.label)} ({formatStatVal(opt.resultValue)})
+                    {opt.replacesNegative ? ` ${t('riven.usesCurse')}` : ''}
                   </option>
                 ))}
               </select>
@@ -873,7 +885,7 @@ export function RivensPage() {
               >
                 {visibleStatOptions.map((o) => (
                   <option key={o.key} value={o.key}>
-                    {o.label}
+                    {getLocalizedStatLabel(o.key, o.label)}
                   </option>
                 ))}
               </select>
@@ -947,14 +959,20 @@ export function RivensPage() {
               </div>
               <div className="rounded border border-border-subtle bg-void/70 p-2">
                 <div className="text-[10px] text-ink-muted uppercase">
-                  {compareResult.bestNormalModName ?? t('riven.bestNormalDps')}
+                  {(() => {
+                    const bestMod = compareResult.bestNormalModId && catalog
+                      ? catalog.mods.find((m) => m.id === compareResult.bestNormalModId)
+                      : undefined;
+                    if (bestMod) return getLocalizedName(bestMod, localeStrings);
+                    return compareResult.bestNormalModName ?? t('riven.bestNormalDps');
+                  })()}
                 </div>
                 <div className="font-mono text-sm font-bold text-energy-bright">
                   {Math.round(compareResult.bestNormalDps).toLocaleString()}
                 </div>
               </div>
               <div className="rounded border border-border-subtle bg-void/70 p-2">
-                <div className="text-[10px] text-ink-muted uppercase">Delta</div>
+                <div className="text-[10px] text-ink-muted uppercase">{t('riven.delta')}</div>
                 <div
                   className={`font-mono text-sm font-bold ${
                     compareResult.deltaDps >= 0 ? 'text-match' : 'text-mismatch'

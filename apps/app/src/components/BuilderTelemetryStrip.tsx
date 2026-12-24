@@ -1,6 +1,6 @@
 import { Activity, Crosshair, Shield, Skull } from 'lucide-react';
 import { useBuilderStore } from '../store/useBuilderStore';
-import { t } from '../i18n';
+import { getLocalizedEnemyName, t } from '../i18n';
 
 function fmtCompact(n: number): string {
   if (!Number.isFinite(n)) return '0';
@@ -72,11 +72,11 @@ export function BuilderTelemetryStrip() {
             <div className="hidden items-center gap-1 rounded-md border border-border-subtle bg-void px-1.5 py-0.5 font-mono text-[9.5px] text-ink-secondary lg:flex xl:gap-1.5 xl:px-2 xl:text-[10px]">
               <Skull className="h-3 w-3 shrink-0 text-mismatch" />
               <span className="max-w-[82px] truncate font-semibold text-ink xl:max-w-[164px]">
-                {enemyTarget.name}
+                {getLocalizedEnemyName(enemyTarget)}
               </span>
               <span className="shrink-0 text-ink-muted">
-                Lv.{enemyTarget.level}
-                {enemyTarget.isSteelPath ? ' SP' : ''}
+                {t('enemy.levelShort', { level: enemyTarget.level })}
+                {enemyTarget.isSteelPath ? ` ${t('enemy.steelPathShort')}` : ''}
               </span>
             </div>
           </>

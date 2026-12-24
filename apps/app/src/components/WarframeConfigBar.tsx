@@ -4,7 +4,8 @@ import { ArrowUpRight, Gem, Sparkles, Swords, X } from 'lucide-react';
 import type { ArchonShardColor, ArchonShardSlot } from '@wf-builder/data';
 import { useBuilderStore } from '../store/useBuilderStore';
 import { findItemById } from '../data/loader';
-import { getLocalizedName, t } from '../i18n';
+import { getLocalizedAbilityName, getLocalizedName, t } from '../i18n';
+import { getLocalizedShardColor, getLocalizedSourceWarframe } from '../i18n/labels';
 import {
   ARCHON_SHARD_PALETTE,
   ArchonShardIcon,
@@ -142,8 +143,8 @@ export function WarframeConfigBar() {
           <option value="">{t('wf.helminthNone')}</option>
           {helminthAbilities.map((ab) => (
             <option key={ab.id} value={ab.id}>
-              {ab.name} ({ab.sourceWarframe})
-              {ab.diminished ? ' — Diminished' : ''}
+              {getLocalizedAbilityName(ab, localeStrings)} ({getLocalizedSourceWarframe(ab.sourceWarframe)})
+              {ab.diminished ? ` — ${t('wf.diminished')}` : ''}
             </option>
           ))}
         </select>
@@ -201,7 +202,7 @@ export function WarframeConfigBar() {
                     <span>#{slotIndex + 1}</span>
                     {shard?.tauforged && (
                       <span className="rounded border border-accent-amber-strong/60 bg-accent-amber-strong/20 px-1 text-[8px] font-bold tracking-wider text-accent-amber uppercase">
-                        Tau
+                        {t('wf.tauforged')}
                       </span>
                     )}
                   </span>
@@ -214,7 +215,7 @@ export function WarframeConfigBar() {
                           onCheckedChange={(checked) =>
                             setArchonShard({ ...shard, tauforged: checked })
                           }
-                          aria-label={`Shard ${slotIndex + 1} Tauforged`}
+                          aria-label={t('wf.shardTauAria', { index: slotIndex + 1 })}
                           className="relative h-3.5 w-6 rounded-full border border-border-bright bg-void transition data-[state=checked]:border-orokin data-[state=checked]:bg-orokin/35"
                         >
                           <Switch.Thumb className="block h-2.5 w-2.5 translate-x-0.5 rounded-full bg-ink-subtle transition data-[state=checked]:translate-x-3 data-[state=checked]:bg-orokin-light" />
@@ -254,13 +255,13 @@ export function WarframeConfigBar() {
                       bonusId: firstBonus?.id ?? `${color}_default`,
                     });
                   }}
-                  aria-label={`Shard ${slotIndex + 1} Color`}
-                  className="h-7 w-full rounded border border-border-subtle bg-void px-1.5 text-[11px] capitalize text-ink focus:border-energy focus:outline-none"
+                  aria-label={t('wf.shardColorAria', { index: slotIndex + 1 })}
+                  className="h-7 w-full rounded border border-border-subtle bg-void px-1.5 text-[11px] text-ink focus:border-energy focus:outline-none"
                 >
                   <option value="">{t('wf.shardEmpty')}</option>
                   {SHARD_COLORS.map((c) => (
                     <option key={c} value={c}>
-                      {c}
+                      {getLocalizedShardColor(c)}
                     </option>
                   ))}
                 </select>
@@ -271,7 +272,7 @@ export function WarframeConfigBar() {
                     <select
                       value={shard.bonusId}
                       onChange={(e) => setArchonShard({ ...shard, bonusId: e.target.value })}
-                      aria-label={`Shard ${slotIndex + 1} Bonus`}
+                      aria-label={t('wf.shardBonusAria', { index: slotIndex + 1 })}
                       title={activeBonusDef?.notes ?? activeBonusDef?.label}
                       className="h-7 w-full rounded border border-border-subtle bg-void px-1.5 text-[10px] text-ink-secondary focus:border-energy focus:outline-none"
                     >
@@ -296,7 +297,7 @@ export function WarframeConfigBar() {
                         </span>
                         {activeBonusDef?.maxStacks && (
                           <span className="shrink-0 rounded border border-accent-amber-strong/35 bg-accent-amber-strong/10 px-1 font-mono text-[8.5px] text-accent-amber">
-                            max stacks
+                            {t('wf.maxStacks')}
                           </span>
                         )}
                       </div>

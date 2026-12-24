@@ -151,12 +151,12 @@ function ArcaneSlotRowWithPrice({
           <select
             value={arcSlot.rank}
             onChange={(e) => onRankChange(Number(e.target.value))}
-            aria-label="Arcane Rank"
+            aria-label={t('grid.arcaneRank')}
             className="w-14 rounded-md border border-border-subtle bg-void px-1.5 py-1.5 font-mono text-xs text-orokin-light focus:border-orokin focus:outline-none"
           >
             {Array.from({ length: selectedArcane.maxRank + 1 }, (_, r) => (
               <option key={r} value={r}>
-                R{r}
+                {t('grid.rankShort', { rank: r })}
               </option>
             ))}
           </select>
@@ -317,7 +317,7 @@ export function ModGrid() {
       {/* 2x4 Main Slots (1-8 order for elemental combining) */}
       <div>
         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] text-ink-muted">
-          <span className="whitespace-nowrap font-semibold tracking-wider uppercase">Main Mod Slots (1–8)</span>
+          <span className="whitespace-nowrap font-semibold tracking-wider uppercase">{t('grid.mainSlotsTitle')}</span>
           <span className="hidden sm:inline">{t('grid.orderHint')}</span>
         </div>
         <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
@@ -371,7 +371,7 @@ export function ModGrid() {
             <button
               type="button"
               onClick={clearRivenComparison}
-              aria-label="Dismiss"
+              aria-label={t('common.dismiss')}
               className="rounded p-0.5 text-ink-muted hover:bg-void hover:text-ink"
             >
               <X className="h-3.5 w-3.5" />
@@ -393,14 +393,20 @@ export function ModGrid() {
                 </div>
                 <div className="rounded-md border border-border-subtle bg-void/70 p-2">
                   <div className="text-[10px] text-ink-muted uppercase">
-                    {rivenComparisonResult.bestNormalModName ?? t('riven.bestNormalDps')}
+                    {(() => {
+                      const bestMod = rivenComparisonResult.bestNormalModId
+                        ? modsById.get(rivenComparisonResult.bestNormalModId)
+                        : undefined;
+                      if (bestMod) return getLocalizedName(bestMod, localeStrings);
+                      return rivenComparisonResult.bestNormalModName ?? t('riven.bestNormalDps');
+                    })()}
                   </div>
                   <div className="font-mono text-sm font-bold text-energy-bright">
                     {Math.round(rivenComparisonResult.bestNormalDps).toLocaleString()}
                   </div>
                 </div>
                 <div className="rounded-md border border-border-subtle bg-void/70 p-2">
-                  <div className="text-[10px] text-ink-muted uppercase">Delta vs Normal</div>
+                  <div className="text-[10px] text-ink-muted uppercase">{t('riven.deltaVsNormal')}</div>
                   <div
                     className={`font-mono text-sm font-bold ${
                       rivenComparisonResult.deltaDps >= 0 ? 'text-match' : 'text-mismatch'
@@ -423,7 +429,12 @@ export function ModGrid() {
                         key={alt.modId}
                         className="flex items-center justify-between rounded border border-border-subtle bg-void/60 px-2 py-1 text-[11px]"
                       >
-                        <span className="truncate text-ink-secondary">{alt.modName}</span>
+                        <span className="truncate text-ink-secondary">
+                          {(() => {
+                            const altMod = modsById.get(alt.modId);
+                            return altMod ? getLocalizedName(altMod, localeStrings) : alt.modName;
+                          })()}
+                        </span>
                         <span className="ml-2 shrink-0 font-mono text-ink-muted">
                           {Math.round(alt.dps).toLocaleString()}{' '}
                           <span

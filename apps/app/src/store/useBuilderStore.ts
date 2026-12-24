@@ -40,10 +40,12 @@ import {
   createEmptyBuild,
   findItemById,
   loadGameData,
+  loadLocaleStrings,
   migrateLegacyBuild,
   normalizeBuildSlots,
   type LoadedGameData,
 } from '../data/loader';
+import type { Locale } from '../i18n';
 import {
   deleteBuildFromDb,
   deleteLoadoutFromDb,
@@ -134,6 +136,7 @@ export interface BuilderState {
 
   // Actions
   initCatalog: (preloaded?: LoadedGameData) => Promise<void>;
+  setLocaleStringsFor: (locale: Locale) => Promise<void>;
   loadSavedBuilds: () => Promise<void>;
   loadRivens: () => Promise<void>;
   loadLoadouts: () => Promise<void>;
@@ -570,6 +573,15 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
         isLoadingCatalog: false,
         catalogError: err instanceof Error ? err.message : 'Failed to load catalog',
       });
+    }
+  },
+
+  async setLocaleStringsFor(locale) {
+    try {
+      const nextStrings = await loadLocaleStrings(locale);
+      set({ localeStrings: nextStrings });
+    } catch {
+      // Keep existing localeStrings on error
     }
   },
 

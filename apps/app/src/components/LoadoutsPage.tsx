@@ -17,7 +17,6 @@ import {
 } from 'lucide-react';
 import { evaluateLoadout } from '@wf-builder/engine';
 import {
-  BUFF_GROUP_LABELS,
   BUFF_REGISTRY,
   DEFAULT_CRITICAL_SURGE_METERS,
   DEFAULT_FURIOUS_JAVELIN_ENEMIES,
@@ -38,7 +37,12 @@ import {
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
 import { useLoadoutPriceSummary } from '../pricing/useMarketPrices';
 import { findItemById, generateBuildId } from '../data/loader';
-import { t } from '../i18n';
+import { getLocalizedName, t, useLocale } from '../i18n';
+import {
+  getLocalizedBuffGroup,
+  getLocalizedBuffLabel,
+  getLocalizedBuffNote,
+} from '../i18n/labels';
 import { loadoutToShareUrl } from '../share/codec';
 import { LoadoutExportModal } from './LoadoutExportModal';
 import { getActiveExternalBuffPills } from './exportCardShared';
@@ -71,11 +75,11 @@ function isBuffActiveInLoadout(
   return autoEnabled;
 }
 
-function createEmptyLoadout(name = 'New Loadout'): Loadout {
+function createEmptyLoadout(name?: string): Loadout {
   return {
     id: generateBuildId(),
     schemaVersion: 1,
-    name,
+    name: name ?? t('loadout.newLoadout'),
     updatedAt: Date.now(),
     activeAbilityBuffs: ['roar', 'nourish'],
   };
@@ -89,6 +93,7 @@ function formatDps(n: number | undefined): string {
 }
 
 export function LoadoutsPage() {
+  const { locale } = useLocale();
   const catalog = useBuilderStore((s) => s.catalog);
   const modularCatalog = useBuilderStore((s) => s.modularCatalog);
   const phase2Catalog = useBuilderStore((s) => s.phase2Catalog);
@@ -307,7 +312,7 @@ export function LoadoutsPage() {
 
   const derivedBuffPills = useMemo(
     () => getActiveExternalBuffPills(loadoutEval?.derivedWeaponBuffs, 'decimal'),
-    [loadoutEval?.derivedWeaponBuffs],
+    [loadoutEval?.derivedWeaponBuffs, locale],
   );
 
   const priceSummary = useLoadoutPriceSummary(draft, buildsById, itemsById);
@@ -383,7 +388,10 @@ export function LoadoutsPage() {
                         key={b}
                         className="rounded bg-void px-1.5 py-0.5 capitalize text-orokin-light"
                       >
-                        {getBuffDef(b)?.label ?? b}
+                        {(() => {
+                          const bd = getBuffDef(b);
+                          return bd ? getLocalizedBuffLabel(bd.id, bd.label) : b;
+                        })()}
                       </span>
                     ))}
                 </div>
@@ -413,7 +421,7 @@ export function LoadoutsPage() {
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-semibold text-ink-secondary transition hover:border-orokin/50 hover:text-orokin-light"
             >
               <ImageIcon className="h-3.5 w-3.5" />
-              <span>Export PNG</span>
+              <span>{t('topbar.exportPng')}</span>
             </button>
             <button
               type="button"
@@ -508,7 +516,7 @@ export function LoadoutsPage() {
               {linkedExaltedItems.map((exItem) => (
                 <SlotPicker
                   key={exItem.id}
-                  label={exItem.name}
+                  label={getLocalizedName(exItem, localeStrings)}
                   icon={<Swords className="h-3.5 w-3.5 text-orokin-light" />}
                   value={draft.exaltedBuildIds?.[exItem.id] ?? ''}
                   builds={exaltedBuilds.filter((b) => b.itemId === exItem.id)}
@@ -562,14 +570,14 @@ export function LoadoutsPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleBuff(def)}
-                    title={def.notes}
+                    title={getLocalizedBuffNote(def.id, def.notes)}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                       active
                         ? BUFF_GROUP_ACCENT[def.group]
                         : 'border-border-subtle bg-void text-ink-muted hover:border-border-bright hover:text-ink-secondary'
                     }`}
                   >
-                    <span>{def.label}</span>
+                    <span>{getLocalizedBuffLabel(def.id, def.label)}</span>
                     {autoEnabled && (
                       <span className="rounded bg-match/20 px-1 py-0.2 text-[9px] font-bold tracking-wider text-match uppercase">
                         {t('loadout.autoBadge')}
@@ -593,7 +601,7 @@ export function LoadoutsPage() {
                 return (
                   <div key={group} className="space-y-1">
                     <div className="text-[9.5px] font-medium tracking-wider text-ink-subtle uppercase">
-                      {BUFF_GROUP_LABELS[group]}
+                      {getLocalizedBuffGroup(group)}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {defs.map((def) => {
@@ -608,14 +616,14 @@ export function LoadoutsPage() {
                             type="button"
                             aria-pressed={active}
                             onClick={() => toggleBuff(def)}
-                            title={def.notes}
+                            title={getLocalizedBuffNote(def.id, def.notes)}
                             className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                               active
                                 ? BUFF_GROUP_ACCENT[def.group]
                                 : 'border-border-subtle bg-void text-ink-muted hover:border-border-bright hover:text-ink-secondary'
                             }`}
                           >
-                            {def.label}
+                            {getLocalizedBuffLabel(def.id, def.label)}
                           </button>
                         );
                       })}
@@ -631,9 +639,9 @@ export function LoadoutsPage() {
             <div className="flex flex-wrap items-center gap-3 rounded-lg border border-energy/25 bg-energy/5 px-3 py-2 text-xs">
               {isThermalActive && (
                 <label className="flex items-center gap-1.5 text-ink-secondary">
-                  <span className="font-semibold text-energy-bright">Thermal Transfer:</span>
+                  <span className="font-semibold text-energy-bright">{getLocalizedBuffLabel('thermal-transfer', 'Thermal Transfer')}:</span>
                   <select
-                    aria-label="Thermal Transfer element"
+                    aria-label={t('buffs.thermalElementAria')}
                     value={
                       draft.extraExternalBuffs?.params?.thermalTransferElement ??
                       DEFAULT_THERMAL_TRANSFER_ELEMENT
@@ -656,13 +664,13 @@ export function LoadoutsPage() {
 
               {isFuriousActive && (
                 <label className="flex items-center gap-1.5 text-ink-secondary">
-                  <span className="font-semibold text-orokin-light">Furious Javelin:</span>
+                  <span className="font-semibold text-orokin-light">{getLocalizedBuffLabel('furious-javelin', 'Furious Javelin')}:</span>
                   <input
                     type="number"
                     min={0}
                     max={100}
                     step={1}
-                    aria-label="Furious Javelin enemies hit"
+                    aria-label={t('buffs.furiousEnemiesAria')}
                     value={
                       draft.extraExternalBuffs?.params?.furiousJavelinEnemies ??
                       DEFAULT_FURIOUS_JAVELIN_ENEMIES
@@ -683,13 +691,13 @@ export function LoadoutsPage() {
 
               {isCriticalSurgeActive && (
                 <label className="flex items-center gap-1.5 text-ink-secondary">
-                  <span className="font-semibold text-accent-amber">Critical Surge:</span>
+                  <span className="font-semibold text-accent-amber">{getLocalizedBuffLabel('critical-surge', 'Critical Surge')}:</span>
                   <input
                     type="number"
                     min={0}
                     max={200}
                     step={1}
-                    aria-label="Critical Surge meters traveled"
+                    aria-label={t('buffs.criticalSurgeMetersAria')}
                     value={
                       draft.extraExternalBuffs?.params?.criticalSurgeMeters ??
                       DEFAULT_CRITICAL_SURGE_METERS
@@ -734,7 +742,7 @@ export function LoadoutsPage() {
                 </span>
               ))}
               {derivedBuffPills.length === 0 ? (
-                <span className="text-ink-subtle">No active buff multipliers flowing yet.</span>
+                <span className="text-ink-subtle">{t('loadout.noBuffFlow')}</span>
               ) : null}
             </div>
           </div>
@@ -816,9 +824,15 @@ export function LoadoutsPage() {
                   className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface-elevated px-2 py-1 text-[11px]"
                 >
                   <span className="text-[9px] font-semibold tracking-wider text-ink-subtle uppercase">
-                    {entry.itemCategory}
+                    {t(`category.${entry.itemCategory}`)}
                   </span>
-                  <span className="font-medium text-ink-secondary">{entry.itemName}</span>
+                  <span className="font-medium text-ink-secondary">
+                    {(() => {
+                      const b = buildsById[entry.buildId];
+                      const it = b ? itemsById[b.itemId] : undefined;
+                      return it ? getLocalizedName(it, localeStrings) : entry.itemName;
+                    })()}
+                  </span>
                   <span className="font-mono font-semibold tabular-nums text-orokin-light">
                     {t('price.platSuffix', { price: entry.fullValue.toLocaleString() })}
                   </span>

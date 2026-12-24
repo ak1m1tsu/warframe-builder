@@ -32,6 +32,7 @@ import appPackage from '../../package.json';
 import { resolveItemForBuild, useBuilderStore, type ActiveView } from '../store/useBuilderStore';
 import { createEmptyBuild, findItemById, getAllItems } from '../data/loader';
 import { getLocalizedName, t } from '../i18n';
+import { getLocalizedSubCategory } from '../i18n/labels';
 import { LazyGameImage, getPlatformAdapter } from '../platform/adapter';
 import { buildToShareUrl, exportBuildJson, importBuildJson } from '../share/codec';
 import type { ThemeMode } from '../theme/useTheme';
@@ -134,10 +135,12 @@ export function TopBar({
       if (item.category !== pickerTab) return false;
       if (!query) return true;
       const localized = getLocalizedName(item, localeStrings).toLowerCase();
+      const localizedSubCat = getLocalizedSubCategory(item.subCategory).toLowerCase();
       return (
         localized.includes(query) ||
         item.name.toLowerCase().includes(query) ||
-        item.subCategory.toLowerCase().includes(query)
+        item.subCategory.toLowerCase().includes(query) ||
+        localizedSubCat.includes(query)
       );
     });
   }, [catalog, pickerTab, pickerQuery, localeStrings]);
@@ -273,7 +276,7 @@ export function TopBar({
                 {currentItem?.subCategory && (
                   <>
                     <span className="text-ink-subtle">·</span>
-                    <span className="truncate text-ink-muted">{currentItem.subCategory}</span>
+                    <span className="truncate text-ink-muted">{getLocalizedSubCategory(currentItem.subCategory)}</span>
                   </>
                 )}
               </div>
@@ -283,7 +286,7 @@ export function TopBar({
         </div>
 
         {/* Primary Workspace Navigation */}
-        <nav data-tour="view-switcher" aria-label="Primary Views" className="space-y-0.5">
+        <nav data-tour="view-switcher" aria-label={t('rail.primaryViewsAria')} className="space-y-0.5">
           <div className="px-2 pb-0.5 text-[9px] font-bold tracking-[0.14em] text-ink-muted uppercase">
             {t('rail.sectionNav')}
           </div>
@@ -716,15 +719,15 @@ export function TopBar({
                           {getLocalizedName(item, localeStrings)}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-muted">
-                          <span className="truncate">{item.subCategory}</span>
+                          <span className="truncate">{getLocalizedSubCategory(item.subCategory)}</span>
                           {item.isAdversary && (
                             <span className="rounded bg-accent-amber-strong/15 px-1 py-0.2 text-[9px] font-semibold text-accent-amber uppercase">
-                              Valence
+                              {t('config.valenceShort')}
                             </span>
                           )}
                           {item.category !== 'warframe' && item.incarnon && (
                             <span className="rounded bg-energy/15 px-1 py-0.2 text-[9px] font-semibold text-energy-bright uppercase">
-                              Incarnon
+                              {t('config.incarnonForm')}
                             </span>
                           )}
                         </div>

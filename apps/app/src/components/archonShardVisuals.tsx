@@ -4,6 +4,7 @@ import type {
   ArchonShardSlot,
   Phase2Catalog,
 } from '@wf-builder/data';
+import { getLocale, getLocalizedAbilityName, t } from '../i18n';
 
 export interface ArchonShardPalette {
   label: string;
@@ -230,71 +231,72 @@ export function formatShardShortLabel(
 
   if (bonusDef) {
     const val = isTau ? bonusDef.tauforgedValue : bonusDef.normalValue;
+    const isRu = getLocale() === 'ru';
     switch (bonusDef.stat) {
       case 'abilityStrength':
-        return `+${fmtNum(val * 100)}% STR`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'СИЛ' : 'STR'}`;
       case 'abilityDuration':
-        return `+${fmtNum(val * 100)}% DUR`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'ДЛТ' : 'DUR'}`;
       case 'statusChance':
-        return `+${fmtNum(val * 100)}% Pri SC`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'ШС осн.' : 'Pri SC'}`;
       case 'critChance':
-        return `+${fmtNum(val * 100)}% Sec CC`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'ШК втор.' : 'Sec CC'}`;
       case 'critMultiplier':
-        return `+${fmtNum(val * 100)}% Mel CD`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'КУ ближн.' : 'Mel CD'}`;
       case 'castingSpeed':
-        return `+${fmtNum(val * 100)}% Cast`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Примен.' : 'Cast'}`;
       case 'parkourVelocity':
-        return `+${fmtNum(val * 100)}% Parkour`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Паркур' : 'Parkour'}`;
       case 'energyOrbEffectiveness':
-        return `+${fmtNum(val * 100)}% E-Orb`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Сф. эн.' : 'E-Orb'}`;
       case 'healthOrbEffectiveness':
-        return `+${fmtNum(val * 100)}% H-Orb`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Сф. ЗД' : 'H-Orb'}`;
       case 'startingEnergy':
-        return `+${fmtNum(val * 100)}% Spawn E`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Старт эн.' : 'Spawn E'}`;
       case 'health':
-        return `+${fmtNum(val)} HP`;
+        return `+${fmtNum(val)} ${isRu ? 'ЗД' : 'HP'}`;
       case 'shield':
-        return `+${fmtNum(val)} SHD`;
+        return `+${fmtNum(val)} ${isRu ? 'Щит' : 'SHD'}`;
       case 'armor':
-        return `+${fmtNum(val)} ARM`;
+        return `+${fmtNum(val)} ${isRu ? 'Бр.' : 'ARM'}`;
       case 'energy':
-        return `+${fmtNum(val)} Energy`;
+        return `+${fmtNum(val)} ${isRu ? 'Эн.' : 'Energy'}`;
       case 'healthRegen':
-        return `+${fmtNum(val)} HP/s`;
+        return `+${fmtNum(val)} ${isRu ? 'ЗД/с' : 'HP/s'}`;
       case 'secondaryCritPerHeatKill': {
         const total = val * (bonusDef.maxStacks ?? 50) * 100;
-        return `+${fmtNum(total)}% Sec CC (max)`;
+        return `+${fmtNum(total)}% ${isRu ? 'ШК втор. (макс.)' : 'Sec CC (max)'}`;
       }
       case 'blastShieldRegen':
-        return `+${fmtNum(val)} SHD/Blast`;
+        return `+${fmtNum(val)} ${isRu ? 'Щит/Взр.' : 'SHD/Blast'}`;
       case 'blastHealthPerKill': {
         const total = val * (bonusDef.maxStacks ?? 300);
-        return `+${fmtNum(total)} HP (max)`;
+        return `+${fmtNum(total)} ${isRu ? 'ЗД (макс.)' : 'HP (max)'}`;
       }
       case 'abilityDmgOnRadiation':
-        return `+${fmtNum(val * 100)}% Abil/Rad`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Спос./Рад.' : 'Abil/Rad'}`;
       case 'corrosiveMaxStacks':
-        return `+${Math.round(val)} Corr Max`;
+        return `+${Math.round(val)} ${isRu ? 'макс. Корр.' : 'Corr Max'}`;
       case 'toxinStatusDamage':
       case 'toxin':
-        return `+${fmtNum(val * 100)}% Tox DoT`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Токс. DoT' : 'Tox DoT'}`;
       case 'toxinHealthRegen':
-        return `+${fmtNum(val)} HP/Tox`;
+        return `+${fmtNum(val)} ${isRu ? 'ЗД/Токс.' : 'HP/Tox'}`;
       case 'abilityDmgOnCorrosive':
-        return `+${fmtNum(val * 100)}% Abil/Corr`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Спос./Корр.' : 'Abil/Corr'}`;
       case 'meleeCritDamageDoubleOver500Energy': {
         const total = val * (doubledEnergy ? 2 : 1) * 100;
-        return `+${fmtNum(total)}% Mel CD`;
+        return `+${fmtNum(total)}% ${isRu ? 'КУ ближн.' : 'Mel CD'}`;
       }
       case 'primaryElectricity': {
         const perCav = isTau ? 0.15 : 0.1;
         const total = (val + perCav * cavCount) * 100;
-        return `+${fmtNum(total)}% Pri Elec`;
+        return `+${fmtNum(total)}% ${isRu ? 'Электр. осн.' : 'Pri Elec'}`;
       }
       case 'equilibriumConversion':
-        return `+${fmtNum(val * 100)}% Equil`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Равновес.' : 'Equil'}`;
       case 'abilityDmgOnElectricity':
-        return `+${fmtNum(val * 100)}% Abil/Elec`;
+        return `+${fmtNum(val * 100)}% ${isRu ? 'Спос./Электр.' : 'Abil/Elec'}`;
       default:
         break;
     }
@@ -359,18 +361,26 @@ export function formatShardOptionLabel(
   const rawVal = tauforged ? bonus.tauforgedValue : bonus.normalValue;
 
   if (bonus.stat === 'secondaryCritPerHeatKill') {
-    const totalPct = fmtNum(rawVal * (bonus.maxStacks ?? 50) * 100);
-    return `+${totalPct}% Secondary CC (max stacks, +${fmtNum(rawVal * 100)}%/kill)`;
+    const totalPct = `+${fmtNum(rawVal * (bonus.maxStacks ?? 50) * 100)}%`;
+    const perKill = `+${fmtNum(rawVal * 100)}%`;
+    return t('shardBonus.topaz-secondary-crit-per-heat-kill', { total: totalPct, perKill });
   }
   if (bonus.stat === 'blastHealthPerKill') {
-    const totalHp = fmtNum(rawVal * (bonus.maxStacks ?? 300));
-    return `+${totalHp} Max Health (max stacks, +${fmtNum(rawVal)}/kill)`;
+    const totalHp = `+${fmtNum(rawVal * (bonus.maxStacks ?? 300))}`;
+    const perKill = `+${fmtNum(rawVal)}`;
+    return t('shardBonus.topaz-blast-health-per-kill', { total: totalHp, perKill });
   }
 
   const displayNum =
     bonus.unit === 'percent' ? fmtNum(rawVal * 100) : fmtNum(rawVal);
   const unitSuffix = bonus.unit === 'percent' ? '%' : '';
   const valueText = `+${displayNum}${unitSuffix}`;
+  const localizedKey = `shardBonus.${bonus.id}`;
+  const localizedTemplate = t(localizedKey, { val: valueText });
+  if (localizedTemplate !== localizedKey) {
+    return localizedTemplate;
+  }
+
   const rangePattern = /\+\d+(?:\.\d+)?%?\s*\(\+\d+(?:\.\d+)?%?\)/;
 
   if (rangePattern.test(bonus.label)) {
@@ -386,11 +396,12 @@ export function formatShardOptionLabel(
 export function resolveHelminthAbilityName(
   abilityId: string,
   phase2Catalog?: Partial<Phase2Catalog> | null,
+  localeStrings?: Record<string, string>,
 ): string {
   const found = phase2Catalog?.helminthAbilities?.find(
     (ab) => ab.id === abilityId || ab.id.toLowerCase() === abilityId.toLowerCase(),
   );
-  if (found) return found.name;
+  if (found) return getLocalizedAbilityName(found, localeStrings);
 
   const cleaned = abilityId
     .replace(/_helminth$/i, '')

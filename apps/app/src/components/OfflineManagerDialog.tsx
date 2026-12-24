@@ -189,7 +189,10 @@ export function OfflineManagerDialog({ open, onOpenChange }: OfflineManagerDialo
                 {loadingStats ? (
                   <Loader2 className="inline h-3.5 w-3.5 animate-spin" />
                 ) : (
-                  `${stats.fileCount} files (${formatBytes(stats.totalBytes)})`
+                  t('offline.cachedCount', {
+                    count: stats.fileCount,
+                    size: formatBytes(stats.totalBytes),
+                  })
                 )}
               </span>
             </div>

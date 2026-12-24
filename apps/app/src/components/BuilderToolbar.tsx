@@ -187,7 +187,7 @@ export function BuilderToolbar() {
           <button
             type="button"
             onClick={clearFormaResult}
-            aria-label="Dismiss"
+            aria-label={t('common.dismiss')}
             className="rounded p-0.5 hover:bg-mismatch/20"
           >
             <X className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export function BuilderToolbar() {
                 {t('toolbar.formaOptimizerTitle')}:
               </span>
               <span className="rounded bg-void px-2 py-0.5 font-mono text-xs font-bold text-ink">
-                {formaResult.formaCount} Forma
+                {t('toolbar.formaCount', { count: formaResult.formaCount })}
               </span>
               <span className="font-mono text-[11px] text-ink-secondary">
                 {formaResult.capacityBefore} →{' '}
@@ -229,7 +229,7 @@ export function BuilderToolbar() {
               <button
                 type="button"
                 onClick={clearFormaResult}
-                aria-label="Dismiss"
+                aria-label={t('common.dismiss')}
                 className="rounded p-1 text-ink-muted hover:bg-void hover:text-ink-secondary"
               >
                 <X className="h-3.5 w-3.5" />
@@ -249,7 +249,7 @@ export function BuilderToolbar() {
                   className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-void px-2 py-1 font-mono text-[10px] text-ink-secondary"
                 >
                   <span className="text-ink-muted">
-                    {a.slotIndex === 8 ? t('grid.exilus') : `S${a.slotIndex + 1}`}
+                    {a.slotIndex === 8 ? t('grid.exilus') : t('toolbar.slotShort', { index: a.slotIndex + 1 })}
                   </span>
                   <PolarityIcon
                     polarity={a.fromPolarity}

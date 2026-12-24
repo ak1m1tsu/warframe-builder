@@ -13,7 +13,8 @@ import {
   type Riven,
 } from '@wf-builder/data';
 import type { PriceStatus } from '@wf-builder/engine';
-import { getLocalizedName, t } from '../i18n';
+import { getLocalizedModDescription, getLocalizedName, t } from '../i18n';
+import { getLocalizedRarity, getLocalizedStatLabel } from '../i18n/labels';
 import { ModDescription } from './ModDescription';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
 
@@ -352,7 +353,7 @@ export function ModSlotCard({
                         {Math.abs(st.value) < 5
                           ? `${(st.value * 100).toFixed(0)}%`
                           : st.value.toFixed(1)}{' '}
-                        {st.stat}
+                        {getLocalizedStatLabel(st.stat)}
                       </span>
                     ))}
                   </div>
@@ -408,7 +409,7 @@ export function ModSlotCard({
                               polarity={mod.polarity}
                               className={`h-2.5 w-2.5 shrink-0 ${getPolarityColorClass(mod.polarity)}`}
                             />
-                            <span className="truncate">{mod.rarity}</span>
+                            <span className="truncate">{getLocalizedRarity(mod.rarity)}</span>
                           </div>
                           {priceBadge && (
                             <PricePill
@@ -443,7 +444,7 @@ export function ModSlotCard({
 
                   {mod.rawDescription && (
                     <ModDescription
-                      text={mod.rawDescription}
+                      text={getLocalizedModDescription(mod, localeStrings)}
                       clamped
                       className="mt-0.5 text-[10px] leading-snug text-ink-secondary"
                     />
@@ -472,7 +473,7 @@ export function ModSlotCard({
                             <span>{t(`polarity.${mod.polarity}`)}</span>
                           </span>
                           <span className="text-ink-faint">·</span>
-                          <span>{mod.rarity}</span>
+                          <span>{getLocalizedRarity(mod.rarity)}</span>
                         </div>
                       </div>
                       {drainValue !== undefined && (
@@ -487,7 +488,7 @@ export function ModSlotCard({
                     </div>
                     <div className="mt-1.5 border-t border-border-subtle pt-1.5">
                       <ModDescription
-                        text={mod.rawDescription}
+                        text={getLocalizedModDescription(mod, localeStrings)}
                         className="text-[11px] leading-relaxed text-ink-secondary"
                       />
                     </div>

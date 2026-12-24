@@ -500,8 +500,8 @@ describe('ModSlotCard + ModDescription', () => {
 
     // Riven card path stays intact with stats & Compare button
     expect(cards[1]?.textContent).toContain('Braton Visi-Crita');
-    expect(cards[1]?.textContent).toContain('+185% damage');
-    expect(cards[1]?.textContent).toContain('-45% statusChance');
+    expect(cards[1]?.textContent).toContain('+185% Damage');
+    expect(cards[1]?.textContent).toContain('-45% Status Chance');
     expect(screen.getByRole('button', { name: /Compare vs Normal/i })).toBeTruthy();
 
     // Empty slot card renders placeholder
@@ -1003,7 +1003,7 @@ describe('exportCardShared helpers & BuildCardSurface & LoadoutExportModal', () 
     // Riven accent preserved
     expect(container.querySelector('.bg-rarity-riven')).not.toBeNull();
     expect(screen.getByText('Braton Visi-Crita')).toBeTruthy();
-    expect(screen.getByText('RIVEN')).toBeTruthy();
+    expect(screen.getByText(/RIVEN/i)).toBeTruthy();
 
     // Arcane fallback initials ("Primary Merciless" -> "PM")
     expect(screen.getByText('PM')).toBeTruthy();

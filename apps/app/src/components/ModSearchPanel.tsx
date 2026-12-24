@@ -11,7 +11,8 @@ import {
   type Riven,
 } from '@wf-builder/data';
 import { resolveItemForBuild, useBuilderStore } from '../store/useBuilderStore';
-import { getLocalizedName, t } from '../i18n';
+import { getLocalizedModDescription, getLocalizedName, t } from '../i18n';
+import { getLocalizedRarity, getLocalizedStatLabel } from '../i18n/labels';
 import { PolarityIcon, getPolarityColorClass } from './PolarityIcon';
 import { ModDescription, stripModDescription } from './ModDescription';
 
@@ -114,17 +115,17 @@ function DraggableModRow({
       </div>
 
       <ModDescription
-        text={mod.rawDescription}
+        text={getLocalizedModDescription(mod, localeStrings)}
         clamped
         className="mt-1 text-[10px] leading-snug text-ink-muted"
       />
 
       <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1.5 text-[9px] font-medium tracking-wider text-ink-subtle uppercase">
-        <span>{mod.rarity}</span>
-        {mod.isExilus && <span className="text-energy">• Exilus</span>}
-        {mod.isAura && <span className="text-energy-bright">• Aura</span>}
-        {mod.isStance && <span className="text-energy-bright">• Stance</span>}
-        {mod.isUmbra && <span className="text-accent-riven">• Umbra</span>}
+        <span>{getLocalizedRarity(mod.rarity)}</span>
+        {mod.isExilus && <span className="text-energy">• {t('grid.exilus')}</span>}
+        {mod.isAura && <span className="text-energy-bright">• {t('grid.aura')}</span>}
+        {mod.isStance && <span className="text-energy-bright">• {t('grid.stance')}</span>}
+        {mod.isUmbra && <span className="text-accent-riven">• {t('polarity.umbra')}</span>}
       </div>
     </div>
   );
@@ -294,7 +295,7 @@ function DraggableRivenRow({
           <span key={`${s.stat}-${idx}`} className={s.isNegative ? 'text-mismatch' : ''}>
             {s.value > 0 ? '+' : ''}
             {Math.abs(s.value) < 5 ? `${(s.value * 100).toFixed(0)}%` : s.value.toFixed(1)}{' '}
-            {s.stat}
+            {getLocalizedStatLabel(s.stat)}
           </span>
         ))}
       </div>
@@ -380,10 +381,14 @@ export function ModSearchPanel() {
       if (!q) return true;
       const localized = getLocalizedName(mod, localeStrings).toLowerCase();
       const plainDescription = stripModDescription(mod.rawDescription).toLowerCase();
+      const localizedDesc = stripModDescription(
+        getLocalizedModDescription(mod, localeStrings),
+      ).toLowerCase();
       return (
         localized.includes(q) ||
         mod.name.toLowerCase().includes(q) ||
-        plainDescription.includes(q)
+        plainDescription.includes(q) ||
+        localizedDesc.includes(q)
       );
     });
   }, [catalog, item, query, polarityFilter, kindFilter, localeStrings]);
@@ -526,7 +531,7 @@ export function ModSearchPanel() {
           </>
         ) : (
           <span className="truncate text-[10px] text-ink-muted">
-            Hover a mod to preview stat changes
+            {t('search.hoverHint')}
           </span>
         )}
       </div>

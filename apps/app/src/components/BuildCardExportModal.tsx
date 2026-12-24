@@ -213,7 +213,7 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
               {isLoadingImages && (
                 <span className="inline-flex items-center gap-1.5 text-energy-bright">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  <span>Loading card artwork...</span>
+                  <span>{t('exportCard.loadingArtwork')}</span>
                 </span>
               )}
             </div>
@@ -238,7 +238,7 @@ export function BuildCardExportModal({ open, onOpenChange }: BuildCardExportModa
                   {isFetchingPrices
                     ? t('price.loadingPrices')
                     : isLoadingImages
-                      ? 'Loading artwork...'
+                      ? t('exportCard.loadingArtworkShort')
                       : exporting
                         ? t('exportCard.exporting')
                         : exported

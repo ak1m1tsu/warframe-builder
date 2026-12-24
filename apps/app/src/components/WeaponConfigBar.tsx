@@ -227,7 +227,7 @@ export function WeaponConfigBar() {
 
             <label
               className="flex items-center gap-1.5 text-ink-secondary"
-              title="Applies when a Heavy Attack or Heavy Slam attack mode is selected"
+              title={t('config.tennokaiHint')}
             >
               <Switch.Root
                 checked={Boolean(cond.isTennokai)}

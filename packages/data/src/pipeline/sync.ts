@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Arcane, ArcaneSlotType } from '../schemas/arcane.js';
 import type { DamageMap, DamageType, Polarity } from '../schemas/common.js';
 import type {
@@ -9,9 +11,10 @@ import type {
 import type { Mod, ModRarity } from '../schemas/mod.js';
 import type { ModularCatalog, ModularPart } from '../schemas/phase3.js';
 import { populateExclusiveAugmentIds } from './augment-matching.js';
-import { emitBundle } from './emit.js';
+import { DEFAULT_SNAPSHOT_DIR, emitBundle, emitLocaleOnly } from './emit.js';
 import {
   fetchPublicExport,
+  fetchPublicExportRu,
   fetchWikiData,
   WIKI_WEAPON_SUBMODULES,
   type WikiData,
@@ -20,8 +23,10 @@ import { loadOverrides, type LoadedOverrides } from './merge-overrides.js';
 import { parseLuaModule, type LuaValue } from './parse-lua.js';
 import { parseModDescription } from './parse-mod-effects.js';
 import {
+  buildLocaleRuStrings,
   normalizePolarity,
   parsePublicExport,
+  parsePublicExportRu,
   slugifyId,
   type ParsedPublicExport,
 } from './parse-public-export.js';
@@ -910,14 +915,59 @@ function transformModularCatalog(wiki: WikiData, overrides: LoadedOverrides): Mo
   };
 }
 
+export async function runSyncRuOnly(options: { fresh?: boolean } = {}): Promise<void> {
+  const start = Date.now();
+  const [peEnRaw, peRuRaw] = await Promise.all([
+    fetchPublicExport({ fresh: false }),
+    fetchPublicExportRu({ fresh: options.fresh }),
+  ]);
+  const peEn = parsePublicExport(peEnRaw);
+  const peRu = parsePublicExportRu(peRuRaw);
+
+  const readSnapshot = <T>(rel: string): T =>
+    JSON.parse(readFileSync(join(DEFAULT_SNAPSHOT_DIR, rel), 'utf8')) as T;
+
+  const warframes = readSnapshot<WarframeItem[]>('warframes.json');
+  const weapons = readSnapshot<WeaponItem[]>('weapons.json');
+  const mods = readSnapshot<Mod[]>('mods.json');
+  const arcanes = readSnapshot<Arcane[]>('arcanes.json');
+  const enBundle = readSnapshot<{ locale: string; strings: Record<string, string> }>('locales/en.json');
+
+  const localeRu = buildLocaleRuStrings(
+    {
+      warframes,
+      weapons,
+      mods,
+      arcanes,
+      enStrings: enBundle.strings,
+      peEnWarframes: Array.from(peEn.warframesByUnique.values()),
+      peEnWeapons: Array.from(peEn.weaponsByUnique.values()),
+      peEnUpgrades: Array.from(peEn.upgradesByUnique.values()),
+    },
+    peRu,
+  );
+
+  const manifest = emitLocaleOnly('ru', localeRu);
+  const elapsed = ((Date.now() - start) / 1000).toFixed(2);
+  const enKeyCount = Object.keys(enBundle.strings).length;
+  const matchedEnKeys = Object.keys(enBundle.strings).filter((k) => k in localeRu).length;
+  const abilityKeys = Object.keys(localeRu).filter((k) => k.startsWith('ability.')).length;
+  console.log(
+    `[sync] Emitted locales/ru.json for ${manifest.version} in ${elapsed}s: ` +
+      `${matchedEnKeys}/${enKeyCount} EN keys localized, ${abilityKeys} ability names added`,
+  );
+}
+
 export async function runSync(options: { fresh?: boolean } = {}): Promise<void> {
   const start = Date.now();
-  const [peRaw, wiki] = await Promise.all([
+  const [peRaw, peRuRaw, wiki] = await Promise.all([
     fetchPublicExport({ fresh: options.fresh }),
+    fetchPublicExportRu({ fresh: options.fresh }),
     fetchWikiData({ fresh: options.fresh }),
   ]);
 
   const pe = parsePublicExport(peRaw);
+  const peRu = parsePublicExportRu(peRuRaw);
   const overrides = loadOverrides();
   const localeEn: Record<string, string> = { ...pe.localeEn };
 
@@ -982,6 +1032,20 @@ export async function runSync(options: { fresh?: boolean } = {}): Promise<void> 
   });
 
   const version = `wf-${pe.indexHash.slice(0, 12)}`;
+  const localeRu = buildLocaleRuStrings(
+    {
+      warframes,
+      weapons,
+      mods,
+      arcanes,
+      enStrings: localeEn,
+      peEnWarframes: Array.from(pe.warframesByUnique.values()),
+      peEnWeapons: Array.from(pe.weaponsByUnique.values()),
+      peEnUpgrades: Array.from(pe.upgradesByUnique.values()),
+    },
+    peRu,
+  );
+
   const manifest = emitBundle(
     {
       version,
@@ -996,6 +1060,7 @@ export async function runSync(options: { fresh?: boolean } = {}): Promise<void> 
       modularCatalog,
     },
     localeEn,
+    { localeRu },
   );
 
   const elapsed = ((Date.now() - start) / 1000).toFixed(2);
@@ -1004,7 +1069,8 @@ export async function runSync(options: { fresh?: boolean } = {}): Promise<void> 
       `${manifest.counts.warframes} warframes, ` +
       `${manifest.counts.weapons} weapons, ` +
       `${manifest.counts.mods} mods, ` +
-      `${manifest.counts.arcanes} arcanes`,
+      `${manifest.counts.arcanes} arcanes, ` +
+      `${Object.keys(localeRu).length} ru locale strings`,
   );
 }
 
@@ -1015,7 +1081,8 @@ const isCli =
 
 if (isCli) {
   const fresh = process.argv.includes('--fresh');
-  runSync({ fresh }).catch((err) => {
+  const ruOnly = process.argv.includes('--ru-only');
+  (ruOnly ? runSyncRuOnly({ fresh }) : runSync({ fresh })).catch((err) => {
     console.error('[sync] FAILED:', err);
     process.exit(1);
   });

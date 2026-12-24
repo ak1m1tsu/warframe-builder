@@ -344,7 +344,7 @@ describe('asset URL resolver & warning i18n coverage', () => {
       'warnings.incompatibleMods',
       'warnings.overCapacity',
       'warnings.radialGunCoExcluded',
-    ];
+    ] as const;
     for (const key of engineWarningKeys) {
       expect(enMessages[key], `Missing i18n key ${key}`).toBeDefined();
       expect(t(key)).not.toBe(key);

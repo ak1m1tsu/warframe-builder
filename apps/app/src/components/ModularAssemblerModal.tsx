@@ -7,6 +7,7 @@ import { assembleKitgun, assembleZaw } from '@wf-builder/engine';
 import type { DamageType, WeaponItem } from '@wf-builder/data';
 import { useBuilderStore } from '../store/useBuilderStore';
 import { t } from '../i18n';
+import { getLocalizedSubCategory } from '../i18n/labels';
 import { ElementChip } from './ElementChip';
 
 interface ModularAssemblerModalProps {
@@ -200,7 +201,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                   options={modularCatalog.kitgun.grips.map((p) => ({
                     id: p.id,
                     label: p.name,
-                    meta: p.category ? p.category : undefined,
+                    meta: p.category ? t(`category.${p.category}`) : undefined,
                   }))}
                 />
                 <PartSelect
@@ -231,7 +232,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                   options={modularCatalog.zaw.grips.map((p) => ({
                     id: p.id,
                     label: p.name,
-                    meta: p.isTwoHanded ? '2H' : '1H',
+                    meta: p.isTwoHanded ? t('modular.twoHanded') : t('modular.oneHanded'),
                   }))}
                 />
                 <PartSelect
@@ -254,7 +255,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                   type="text"
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
-                  placeholder={previewWeapon ? `${previewWeapon.name} Build` : ''}
+                  placeholder={previewWeapon ? t('build.defaultName', { name: previewWeapon.name }) : ''}
                   className="h-9 w-full rounded-lg border border-border-subtle bg-void px-3 text-xs text-ink placeholder:text-ink-subtle focus:border-orokin/60 focus:outline-none"
                 />
               </label>
@@ -270,7 +271,7 @@ export function ModularAssemblerModal({ open, onOpenChange }: ModularAssemblerMo
                       <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-wider text-ink-muted">
                         <span className="text-energy">{t(`category.${previewWeapon.category}`)}</span>
                         <span>•</span>
-                        <span>{previewWeapon.subCategory}</span>
+                        <span>{getLocalizedSubCategory(previewWeapon.subCategory)}</span>
                         <span>•</span>
                         <span>{isGilded ? t('modular.gilded') : t('modular.ungilded')}</span>
                       </div>

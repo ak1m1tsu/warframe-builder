@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronDown, ChevronRight, Flame, RotateCcw, Sparkles, X } from 'lucide-react';
 import {
-  BUFF_GROUP_LABELS,
   BUFF_REGISTRY,
   DEFAULT_CRITICAL_SURGE_METERS,
   DEFAULT_FURIOUS_JAVELIN_ENEMIES,
@@ -20,6 +19,12 @@ import {
 } from '@wf-builder/data';
 import { useBuilderStore } from '../store/useBuilderStore';
 import { t } from '../i18n';
+import {
+  getLocalizedBuffGroup,
+  getLocalizedBuffLabel,
+  getLocalizedBuffNote,
+  getLocalizedBuffScope,
+} from '../i18n/labels';
 
 interface ExternalBuffsDrawerProps {
   open: boolean;
@@ -47,16 +52,16 @@ interface BuffFieldDef {
 }
 
 const BUFF_FIELDS: BuffFieldDef[] = [
-  { key: 'roarPercent', labelKey: 'buffs.roar', accent: 'text-orokin-light', placeholder: 'e.g. 30', step: 5 },
-  { key: 'nourishViralPercent', labelKey: 'buffs.nourishViral', accent: 'text-dmg-viral', placeholder: 'e.g. 45', step: 5 },
-  { key: 'eclipsePercent', labelKey: 'buffs.eclipse', accent: 'text-accent-amber', placeholder: 'e.g. 150', step: 10 },
-  { key: 'baseDamagePercent', labelKey: 'buffs.baseDamage', accent: 'text-ink', placeholder: 'e.g. 165', step: 10 },
-  { key: 'fireRatePercent', labelKey: 'buffs.fireRate', accent: 'text-accent-sky', placeholder: 'e.g. 60', step: 5 },
-  { key: 'reloadSpeedPercent', labelKey: 'buffs.reloadSpeed', accent: 'text-accent-sky', placeholder: 'e.g. 30', step: 5 },
-  { key: 'multishotPercent', labelKey: 'buffs.multishot', accent: 'text-match', placeholder: 'e.g. 60', step: 5 },
-  { key: 'flatCritChance', labelKey: 'buffs.flatCrit', accent: 'text-energy-bright', placeholder: 'e.g. 45', step: 5 },
-  { key: 'additiveCritChance', labelKey: 'buffs.additiveCrit', accent: 'text-accent-sky', placeholder: 'e.g. 200', step: 10 },
-  { key: 'critDamageAdditive', labelKey: 'buffs.critDamageAdd', accent: 'text-accent-orange', placeholder: 'e.g. 200', step: 10 },
+  { key: 'roarPercent', labelKey: 'buffs.roar', accent: 'text-orokin-light', placeholder: '30', step: 5 },
+  { key: 'nourishViralPercent', labelKey: 'buffs.nourishViral', accent: 'text-dmg-viral', placeholder: '45', step: 5 },
+  { key: 'eclipsePercent', labelKey: 'buffs.eclipse', accent: 'text-accent-amber', placeholder: '150', step: 10 },
+  { key: 'baseDamagePercent', labelKey: 'buffs.baseDamage', accent: 'text-ink', placeholder: '165', step: 10 },
+  { key: 'fireRatePercent', labelKey: 'buffs.fireRate', accent: 'text-accent-sky', placeholder: '60', step: 5 },
+  { key: 'reloadSpeedPercent', labelKey: 'buffs.reloadSpeed', accent: 'text-accent-sky', placeholder: '30', step: 5 },
+  { key: 'multishotPercent', labelKey: 'buffs.multishot', accent: 'text-match', placeholder: '60', step: 5 },
+  { key: 'flatCritChance', labelKey: 'buffs.flatCrit', accent: 'text-energy-bright', placeholder: '45', step: 5 },
+  { key: 'additiveCritChance', labelKey: 'buffs.additiveCrit', accent: 'text-accent-sky', placeholder: '200', step: 10 },
+  { key: 'critDamageAdditive', labelKey: 'buffs.critDamageAdd', accent: 'text-accent-orange', placeholder: '200', step: 10 },
 ];
 
 const ELEMENT_TEXT_CLASS: Record<
@@ -383,7 +388,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
               <span>{t('buffs.title')}</span>
             </Dialog.Title>
             <Dialog.Close
-              aria-label="Close"
+              aria-label={t('common.close')}
               className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink"
             >
               <X className="h-4 w-4" />
@@ -434,7 +439,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                   return (
                     <div key={group} className="space-y-1.5">
                       <div className="text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
-                        {BUFF_GROUP_LABELS[group]}
+                        {getLocalizedBuffGroup(group)}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {defs.map((def) => {
@@ -470,14 +475,14 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                   type="button"
                                   aria-pressed={isActive}
                                   onClick={() => togglePreset(def.id)}
-                                  title={def.notes}
+                                  title={getLocalizedBuffNote(def.id, def.notes)}
                                   className={`flex items-center gap-1.5 rounded px-1.5 py-0.5 text-left text-[11px] font-semibold transition ${
                                     isActive
                                       ? 'text-orokin-light'
                                       : 'text-ink-secondary hover:text-orokin-light'
                                   }`}
                                 >
-                                  <span>{def.label}</span>
+                                  <span>{getLocalizedBuffLabel(def.id, def.label)}</span>
                                   <span className="font-mono text-[10px] tabular-nums text-energy-bright">
                                     {formatScaledPercent(scaledVal)}
                                   </span>
@@ -499,7 +504,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                 )}
                                 {def.scope && def.scope !== 'all' && (
                                   <span className="rounded bg-void px-1 py-0.5 text-[8.5px] font-semibold text-ink-subtle uppercase">
-                                    {def.scope}
+                                    {getLocalizedBuffScope(def.scope)}
                                   </span>
                                 )}
                               </div>
@@ -513,7 +518,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                       params.thermalTransferElement ??
                                       DEFAULT_THERMAL_TRANSFER_ELEMENT
                                     }
-                                    aria-label="Thermal Transfer element"
+                                    aria-label={t('buffs.thermalElementAria')}
                                     onChange={(e) =>
                                       setParams((prev) => ({
                                         ...prev,
@@ -539,7 +544,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                     min={0}
                                     max={100}
                                     step={1}
-                                    aria-label="Furious Javelin enemies hit"
+                                    aria-label={t('buffs.furiousEnemiesAria')}
                                     value={
                                       params.furiousJavelinEnemies ??
                                       DEFAULT_FURIOUS_JAVELIN_ENEMIES
@@ -565,7 +570,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                     min={0}
                                     max={200}
                                     step={1}
-                                    aria-label="Critical Surge meters traveled"
+                                    aria-label={t('buffs.criticalSurgeMetersAria')}
                                     value={
                                       params.criticalSurgeMeters ??
                                       DEFAULT_CRITICAL_SURGE_METERS
@@ -582,7 +587,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                                     className="h-5 w-12 rounded border border-border-subtle bg-void px-1 text-center font-mono text-[10px] text-ink focus:border-orokin focus:outline-none"
                                   />
                                   <span className="font-mono text-[9.5px] text-energy-bright">
-                                    m ({formatScaledPercent(scaledVal)} / 250% cap)
+                                    {t('buffs.metersCapHint', { value: formatScaledPercent(scaledVal) })}
                                   </span>
                                 </label>
                               )}
@@ -618,7 +623,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                           step={field.step ?? 1}
                           aria-label={t(field.labelKey)}
                           value={val !== undefined ? val : ''}
-                          placeholder={field.placeholder}
+                          placeholder={t('buffs.placeholderExample', { val: field.placeholder })}
                           onChange={(e) => {
                             const txt = e.target.value;
                             setManual((prev) => ({
@@ -656,7 +661,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                   <div className="mt-2.5 space-y-2.5 border-t border-border-subtle pt-2.5">
                     <div>
                       <div className="mb-1 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
-                        {BUFF_GROUP_LABELS.combining_elemental}
+                        {getLocalizedBuffGroup('combining_elemental')}
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         {COMBINING_ELEMENTS.map((el) => (
@@ -668,7 +673,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                               <input
                                 type="number"
                                 step={5}
-                                aria-label={`Combining ${t(`dmg.${el}`)} (%)`}
+                                aria-label={t('buffs.combiningAria', { element: t(`dmg.${el}`) })}
                                 value={manual.combining[el] ?? ''}
                                 placeholder="0"
                                 onChange={(e) => {
@@ -692,7 +697,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
 
                     <div>
                       <div className="mb-1 text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
-                        {BUFF_GROUP_LABELS.standalone_elemental}
+                        {getLocalizedBuffGroup('standalone_elemental')}
                       </div>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                         {STANDALONE_ELEMENTS.map((el) => (
@@ -704,7 +709,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
                               <input
                                 type="number"
                                 step={5}
-                                aria-label={`Standalone ${t(`dmg.${el}`)} (%)`}
+                                aria-label={t('buffs.standaloneAria', { element: t(`dmg.${el}`) })}
                                 value={manual.standalone[el] ?? ''}
                                 placeholder="0"
                                 onChange={(e) => {
@@ -742,7 +747,7 @@ export function ExternalBuffsDrawer({ open, onOpenChange }: ExternalBuffsDrawerP
             </button>
             <div className="flex items-center gap-2">
               <Dialog.Close className="h-8 rounded-lg border border-border-subtle bg-surface-elevated px-3 text-xs font-medium text-ink-secondary hover:bg-surface-hover">
-                Cancel
+                {t('common.cancel')}
               </Dialog.Close>
               <button
                 type="button"

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   BundleManifestSchema,
@@ -37,6 +37,7 @@ function writeShard(baseDir: string, relFile: string, data: unknown): { file: st
 export interface EmitOptions {
   snapshotDir?: string;
   bundlesDir?: string;
+  localeRu?: Record<string, string>;
 }
 
 export function emitBundle(
@@ -69,6 +70,14 @@ export function emitBundle(
     ['damage30', 'damage30.json', bundleInput.damage30],
     ['locales/en', 'locales/en.json', localeBundle],
   ];
+
+  if (options.localeRu) {
+    const localeRuBundle: LocaleBundle = LocaleBundleSchema.parse({
+      locale: 'ru',
+      strings: options.localeRu,
+    });
+    shardEntries.push(['locales/ru', 'locales/ru.json', localeRuBundle]);
+  }
 
   if (bundleInput.phase2Catalog) {
     const validatedPhase2 = Phase2CatalogSchema.parse(bundleInput.phase2Catalog);
@@ -117,4 +126,51 @@ export function emitBundle(
   writeFileSync(join(snapshotDir, 'manifest.json'), manifestJson, 'utf8');
 
   return manifest;
+}
+
+/**
+ * Emits only `locales/<locale>.json` into the snapshot (and versioned bundle dir if present)
+ * and updates its shard entry in `manifest.json` without touching any other shards.
+ */
+export function emitLocaleOnly(
+  locale: string,
+  strings: Record<string, string>,
+  options: Omit<EmitOptions, 'localeRu'> = {},
+): BundleManifest {
+  const snapshotDir = options.snapshotDir ?? DEFAULT_SNAPSHOT_DIR;
+  const manifestPath = join(snapshotDir, 'manifest.json');
+  const existingManifest = BundleManifestSchema.parse(
+    JSON.parse(readFileSync(manifestPath, 'utf8')),
+  );
+
+  const localeBundle: LocaleBundle = LocaleBundleSchema.parse({
+    locale,
+    strings,
+  });
+
+  const relFile = `locales/${locale}.json`;
+  const shardKey = `locales/${locale}`;
+  const info = writeShard(snapshotDir, relFile, localeBundle);
+
+  const bundlesDir = options.bundlesDir ?? DEFAULT_BUNDLES_DIR;
+  const versionDir = join(bundlesDir, existingManifest.version);
+  if (existsSync(versionDir)) {
+    writeShard(versionDir, relFile, localeBundle);
+  }
+
+  const nextManifest: BundleManifest = BundleManifestSchema.parse({
+    ...existingManifest,
+    shards: {
+      ...existingManifest.shards,
+      [shardKey]: info,
+    },
+  });
+
+  const manifestJson = JSON.stringify(nextManifest, null, 2);
+  writeFileSync(manifestPath, manifestJson, 'utf8');
+  if (existsSync(versionDir)) {
+    writeFileSync(join(versionDir, 'manifest.json'), manifestJson, 'utf8');
+  }
+
+  return nextManifest;
 }

@@ -11,6 +11,7 @@ export const DATA_PACKAGE_ROOT = resolve(__dirname, '..', '..');
 export const DEFAULT_CACHE_DIR = join(DATA_PACKAGE_ROOT, '.cache');
 
 export const PUBLIC_EXPORT_INDEX_URL = 'https://origin.warframe.com/PublicExport/index_en.txt.lzma';
+export const PUBLIC_EXPORT_INDEX_RU_URL = 'https://origin.warframe.com/PublicExport/index_ru.txt.lzma';
 export const PUBLIC_EXPORT_MANIFEST_BASE = 'https://content.warframe.com/PublicExport/Manifest/';
 export const WIKI_API_URL = 'https://wiki.warframe.com/api.php';
 export const USER_AGENT =
@@ -24,6 +25,15 @@ export const REQUIRED_PUBLIC_EXPORTS = [
 ] as const;
 
 export type PublicExportKey = (typeof REQUIRED_PUBLIC_EXPORTS)[number];
+
+export const REQUIRED_PUBLIC_EXPORTS_RU = [
+  'ExportWarframes',
+  'ExportWeapons',
+  'ExportUpgrades',
+  'ExportRelicArcane',
+] as const;
+
+export type PublicExportRuKey = (typeof REQUIRED_PUBLIC_EXPORTS_RU)[number];
 
 export const WIKI_WEAPON_SUBMODULES = [
   'Module:Weapons/data/primary',
@@ -56,6 +66,16 @@ export interface PublicExportData {
   weapons: Record<string, unknown>;
   upgrades: Record<string, unknown>;
   manifest: Record<string, unknown>;
+}
+
+export interface PublicExportRuData {
+  locale: 'ru';
+  indexHash: string;
+  indexEntries: Record<PublicExportRuKey, string>;
+  warframes: Record<string, unknown>;
+  weapons: Record<string, unknown>;
+  upgrades: Record<string, unknown>;
+  relicArcane: Record<string, unknown>;
 }
 
 export interface WikiModuleEntry {
@@ -203,6 +223,72 @@ export async function fetchPublicExport(options: FetchOptions = {}): Promise<Pub
     weapons: results.ExportWeapons,
     upgrades: results.ExportUpgrades,
     manifest: results.ExportManifest,
+  };
+}
+
+export async function fetchPublicExportRu(options: FetchOptions = {}): Promise<PublicExportRuData> {
+  const cacheDir = join(options.cacheDir ?? DEFAULT_CACHE_DIR, 'public-export');
+  const fresh = Boolean(options.fresh);
+  const log = options.logger ?? ((m: string) => console.log(`[fetch] ${m}`));
+  ensureDir(cacheDir);
+
+  const indexCachePath = join(cacheDir, 'index_ru.txt');
+  let indexText: string;
+  if (!fresh && existsSync(indexCachePath)) {
+    log(`Using cached Russian Public Export index: ${indexCachePath}`);
+    indexText = readFileSync(indexCachePath, 'utf8');
+  } else {
+    log(`Fetching ${PUBLIC_EXPORT_INDEX_RU_URL}`);
+    const lzmaBuf = await fetchBuffer(PUBLIC_EXPORT_INDEX_RU_URL, 'PublicExport index_ru.txt.lzma');
+    indexText = decompressLzma(lzmaBuf);
+    writeFileSync(indexCachePath, indexText, 'utf8');
+  }
+
+  const indexHash = createHash('sha256').update(indexText).digest('hex');
+  const lines = indexText
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  const indexEntries = {} as Record<PublicExportRuKey, string>;
+  for (const key of REQUIRED_PUBLIC_EXPORTS_RU) {
+    const match = lines.find(
+      (line) => line.startsWith(`${key}_ru.json`) || line.startsWith(`${key}.json`),
+    );
+    if (!match) {
+      throw new Error(
+        `Russian Public Export index missing required entry "${key}_ru.json" / "${key}.json". Found: ${lines.join(', ')}`,
+      );
+    }
+    indexEntries[key] = match;
+  }
+
+  const results = {} as Record<PublicExportRuKey, Record<string, unknown>>;
+  for (const key of REQUIRED_PUBLIC_EXPORTS_RU) {
+    const entry = indexEntries[key];
+    const cachePath = join(cacheDir, `${key}_ru.json`);
+    let rawText: string;
+    if (!fresh && existsSync(cachePath)) {
+      log(`Using cached ${key}_ru: ${cachePath}`);
+      rawText = readFileSync(cachePath, 'utf8');
+    } else {
+      const url = `${PUBLIC_EXPORT_MANIFEST_BASE}${entry}`;
+      log(`Fetching ${key}_ru from ${url}`);
+      const buf = await fetchBuffer(url, `${key}_ru`);
+      rawText = buf.toString('utf8');
+      writeFileSync(cachePath, rawText, 'utf8');
+    }
+    results[key] = parsePublicExportJson(rawText, `${key}_ru`);
+  }
+
+  return {
+    locale: 'ru',
+    indexHash,
+    indexEntries,
+    warframes: results.ExportWarframes,
+    weapons: results.ExportWeapons,
+    upgrades: results.ExportUpgrades,
+    relicArcane: results.ExportRelicArcane,
   };
 }
 

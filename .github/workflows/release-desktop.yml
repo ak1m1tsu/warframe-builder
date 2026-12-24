@@ -5,12 +5,66 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0). Defaults to the ref name.'
+        required: false
+        type: string
+      draft:
+        description: 'Create the release as a draft'
+        required: false
+        default: false
+        type: boolean
+      prerelease:
+        description: 'Mark the release as a pre-release'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: resolve
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then
+            echo "tag=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Validate data
+        run: npm run data:validate
+
+      - name: Test
+        run: npm run test
+
   release:
+    needs: preflight
     strategy:
       fail-fast: false
       matrix:
@@ -69,9 +123,47 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: apps/app
-          tagName: ${{ github.ref_name }}
-          releaseName: 'Warframe Builder ${{ github.ref_name }}'
-          releaseBody: 'Desktop release for Warframe Builder ${{ github.ref_name }}.'
-          releaseDraft: true
-          prerelease: false
+          tagName: ${{ needs.preflight.outputs.tag }}
+          releaseName: 'Warframe Builder ${{ needs.preflight.outputs.tag }}'
+          releaseBody: 'Cross-platform desktop installers and offline Web PWA archive for Warframe Builder ${{ needs.preflight.outputs.tag }}. See CHANGELOG.md for full details.'
+          releaseDraft: ${{ github.event_name == 'workflow_dispatch' && inputs.draft || false }}
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
           args: ${{ matrix.args }}
+
+  release-web-bundle:
+    needs: [preflight, release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Web PWA archive
+        env:
+          VITE_BASE_PATH: /
+        run: npm run build
+
+      - name: Package Web PWA and data snapshot ZIPs
+        env:
+          TAG: ${{ needs.preflight.outputs.tag }}
+        run: |
+          (cd apps/app/dist && zip -r "../../../warframe-builder-web-${TAG}.zip" .)
+          (cd packages/data/snapshot && zip -r "../../../warframe-builder-data-${TAG}.zip" .)
+
+      - name: Upload Web PWA & data snapshot archives to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.preflight.outputs.tag }}
+        run: |
+          gh release upload "${TAG}" \
+            "warframe-builder-web-${TAG}.zip" \
+            "warframe-builder-data-${TAG}.zip" \
+            --clobber

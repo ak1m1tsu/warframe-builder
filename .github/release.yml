@@ -1,0 +1,27 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - dependabot[bot]
+  categories:
+    - title: Features
+      labels:
+        - enhancement
+        - feat
+    - title: Data & Math Engine
+      labels:
+        - data
+        - engine
+    - title: Bug Fixes
+      labels:
+        - bug
+        - fix
+    - title: Desktop & CI
+      labels:
+        - desktop
+        - ci
+        - release
+    - title: Other Changes
+      labels:
+        - '*'

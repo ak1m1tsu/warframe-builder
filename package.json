@@ -15,7 +15,8 @@
     "data:validate": "npm run validate -w @wf-builder/data",
     "dev": "npm run dev -w @wf-builder/app",
     "tauri:dev": "npm run tauri:dev -w @wf-builder/app",
-    "tauri:build": "npm run tauri:build -w @wf-builder/app"
+    "tauri:build": "npm run tauri:build -w @wf-builder/app",
+    "release:version": "node scripts/bump-version.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.22.0",

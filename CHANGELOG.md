@@ -4,6 +4,24 @@ All notable changes to **Warframe Builder** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-24
+
+### Added
+- **Mod Browser & Loadout PNG Export**: reworked mod browser layout into a scrollable bottom tray with responsive card columns, fixed-height Delta Preview strip, uniform mod card sizing with clamped previews and Radix hover tooltips, and added full Loadout PNG export modal (`LoadoutExportModal`).
+- **Automated E2E & RTL Coverage**: added isolated Playwright Web PWA (`S1`–`S8`) and Tauri desktop E2E suites plus React Testing Library coverage for the UI rework (`ui-rework-coverage.test.tsx`).
+- **Developer Tooling**: added `Makefile` for short commands.
+
+### Fixed
+- **Aura / Stance Slot Routing**: fixed Aura (Warframe) and Stance (Melee, incl. Staves/Polearms) mods routing properly to slot 9 even when a main slot is selected, and hid empty Aura/Stance slots on Primary/Secondary builds and export cards.
+- **Mobile Header & Accessibility**: wrapped `TopBar` action controls below desktop widths to eliminate horizontal overflow at `375px`, and added `aria-label`/`title` attributes to icon-only view nav, `External Buffs`, `Save`, and `Builds` buttons.
+- **Loadout Buff Flow Units**: unified `LoadoutsPage` Buff Flow rendering with `getActiveExternalBuffPills(..., 'decimal')` so percentages match `LoadoutExportModal` instead of displaying raw decimals.
+- **E2E Defect Sweep**: resolved 15 verified Web PWA and Tauri desktop E2E defects.
+
+## [0.1.1] - 2026-12-24
+
+### Fixed
+- **CI**: added `tauri` script to `@wf-builder/app` so desktop release builds execute properly.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

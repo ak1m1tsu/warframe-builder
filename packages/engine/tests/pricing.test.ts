@@ -22,7 +22,7 @@ import {
   resolveRankPrice,
   type CachedPriceEntry,
   type MarketSlugMap,
-} from '../src/pricing.js';
+} from '../src/pricing/pricing.js';
 
 const baseGunCo = {
   directScaling: 'additive' as const,

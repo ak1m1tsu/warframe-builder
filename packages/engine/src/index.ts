@@ -171,7 +171,7 @@ export {
   priceLoadout,
   resolveMarketSlug,
   resolveRankPrice,
-} from './pricing.js';
+} from './pricing/pricing.js';
 export type {
   BuildPriceSummary,
   CachedPriceEntry,
@@ -186,4 +186,4 @@ export type {
   PricedLineItemRole,
   PriceBuildInput,
   PriceLoadoutInput,
-} from './pricing.js';
+} from './pricing/pricing.js';

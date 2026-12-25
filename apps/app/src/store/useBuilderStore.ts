@@ -44,7 +44,7 @@ import {
   migrateLegacyBuild,
   normalizeBuildSlots,
   type LoadedGameData,
-} from '../data/loader';
+} from '../lib/data/loader';
 import type { Locale } from '../i18n';
 import {
   deleteBuildFromDb,
@@ -61,19 +61,19 @@ import {
   saveRivenToDb,
   setOwnedItemInDb,
   upsertCachedPricesInDb,
-} from '../db/database';
-import { getPlatformAdapter, type LivePriceRequest } from '../platform/adapter';
+} from '../lib/db/database';
+import { getPlatformAdapter, type LivePriceRequest } from '../lib/platform/adapter';
 import {
   loadMarketSlugMap,
   loadPriceSnapshot,
   mergeLiveResultsIntoCache,
   mergeSnapshotIntoCache,
-} from '../pricing/service';
+} from '../features/pricing/service';
 import {
   decodeBuildBundleFromHash,
   decodeLoadoutFromHash,
-} from '../share/codec';
-import { nextPolarity } from '../components/PolarityIcon';
+} from '../lib/share/codec';
+import { nextPolarity } from '../components/ui/PolarityIcon';
 import { sendWorkerRequest } from '../workers/workerClient';
 
 export type ActiveView = 'builder' | 'loadouts' | 'rivens';

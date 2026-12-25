@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { isTauriRuntime } from './platform/adapter';
+import { isTauriRuntime } from './lib/platform/adapter';
 import './index.css';
 
 if (typeof window !== 'undefined' && isTauriRuntime()) {
